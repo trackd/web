@@ -1,7 +1,7 @@
-import {fetchReleases} from './releases-api.js';
-import {renderReleaseNotes} from './release-markdown.js';
+import {fetchReleases,releasePagePath} from './releases-api.js';
+import {releaseSummary} from './updates-data.js';
 
-function renderRelease(release) {
+function renderRelease(release,module) {
   const article = document.createElement('article');
   article.className = 'release';
   const tag = document.createElement('span');
@@ -15,8 +15,12 @@ function renderRelease(release) {
     article.append(date);
   }
   const title = document.createElement('h2');
-  title.textContent = release.name;
-  const notes = renderReleaseNotes(release);
+  const page = document.createElement('a');
+  page.href = module.base + releasePagePath(module,release.tag);
+  page.textContent = release.name;
+  title.append(page);
+  const notes = document.createElement('p');
+  notes.textContent = releaseSummary(release);
   const link = document.createElement('a');
   link.href = release.url;
   link.textContent = 'Release on GitHub';
@@ -29,6 +33,7 @@ for (const section of document.querySelectorAll('[data-releases]')) {
   const list = section.querySelector('[data-release-list]');
   const refresh = section.querySelector('[data-release-refresh]');
   const more = section.querySelector('[data-release-more]');
+  const module={slug:section.dataset.moduleSlug,base:section.dataset.base,releaseTags:JSON.parse(section.dataset.releaseTags)};
   let page = 0;
   let pending = false;
   async function load(reset = false) {
@@ -40,7 +45,7 @@ for (const section of document.querySelectorAll('[data-releases]')) {
     try {
       const next = reset ? 1 : page + 1;
       const result = await fetchReleases(section.dataset.repository, next);
-      const articles = result.releases.map(renderRelease);
+      const articles = result.releases.map(release=>renderRelease(release,module));
       if (reset) list.replaceChildren(...articles);
       else list.append(...articles);
       page = next;

@@ -1,5 +1,4 @@
 import {releaseUpdates} from './updates-data.js';
-import {renderReleaseNotes} from './release-markdown.js';
 
 for (const root of document.querySelectorAll('[data-updates]')) {
   const list=root.querySelector('[data-update-list]');
@@ -18,19 +17,14 @@ for (const root of document.querySelectorAll('[data-updates]')) {
         const date=document.createElement('time');
         date.dateTime=item.date;
         date.textContent=item.date.slice(0,10)+' · '+item.kind;
-        const details=document.createElement('details');
-        const toggle=document.createElement('summary');
         const title=document.createElement('h2');
-        title.textContent=item.title;
-        toggle.append(title);
-        const notes=renderReleaseNotes(item);
         const link=document.createElement('a');
-        link.href=item.url;
-        link.textContent='Release on GitHub';
-        details.append(toggle,notes,link);
+        link.href=new URL(list.dataset.base+item.path,document.baseURI).href;
+        link.textContent=item.title;
+        title.append(link);
         const summary=document.createElement('p');
         summary.textContent=item.summary;
-        article.append(date,details,summary);
+        article.append(date,title,summary);
         return article;
       });
       list.replaceChildren(...[...posts,...entries].sort((a,b)=>Date.parse(b.dataset.date)-Date.parse(a.dataset.date)));

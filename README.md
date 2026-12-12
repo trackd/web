@@ -32,6 +32,10 @@ for wording changes. Archived packages keep their captured descriptions.
 The blog page loads GitHub releases when opened. `/blog/feed.xml` combines posts
 and release notes at build time. Release notifications and a six-hour schedule
 publish a fresh RSS feed, including later edits to GitHub release notes.
+Release entries link to `/<module>/releases/<tag>/` pages, which load current
+notes from GitHub. A `releases/read/?tag=...` page handles new tags until their
+permanent page is included in the next build. RSS GUIDs retain the GitHub release
+URL so moving links onto this site does not create duplicate feed entries.
 
 ## Refresh recordings
 

@@ -2,16 +2,18 @@
 import {site} from '../../lib/catalog.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ReleaseAssets from '../../components/ReleaseAssets.astro';
+import {releasePages} from '../../lib/release-pages.mjs';
 export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
 const {module}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const releaseTags=(await releasePages()).filter(record=>record.module.slug===module.slug).map(record=>record.release.tag);
 ---
 <SiteLayout title={`${module.name} releases`} module={module}>
   <div class="eyebrow">Module history</div>
   <h1>Release notes</h1>
   <p class="lead">Current releases from {module.name} on GitHub. The command reference documents v{module.version}.</p>
   <p><a class="button secondary" href={`${module.repository}/releases`}>Releases on GitHub</a> <a class="button secondary" href={`${module.repository}/releases.atom`}>Subscribe via Atom</a></p>
-  <section data-releases data-repository={module.repository} aria-label={`${module.name} releases`}>
+  <section data-releases data-repository={module.repository} data-module-slug={module.slug} data-release-tags={JSON.stringify(releaseTags)} data-base={base} aria-label={`${module.name} releases`}>
     <p data-release-status role="status">Loading releases from GitHub…</p>
     <div data-release-list></div>
     <button class="button secondary" data-release-refresh hidden>Refresh releases</button>

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {fetchReleases, releaseEndpoint} from '../assets/releases-api.js';
+import {fetchReleases, fetchRelease, releaseEndpoint, releasePagePath} from '../assets/releases-api.js';
 
 test('release requests use current public GitHub data without a stored cache or credentials', async () => {
   let count = 0;
@@ -16,6 +16,25 @@ test('release requests use current public GitHub data without a stored cache or 
   const edited = await fetchReleases('https://github.com/trackd/TextMate', 1, request);
   assert.equal(edited.releases[0].name, 'Edited 2');
   assert.equal(edited.hasMore, true);
+});
+
+test('release links use dedicated pages with a reader fallback for unbuilt tags',()=>{
+  assert.equal(releasePagePath({slug:'fullscreen'},'v0.5.0'),'/fullscreen/releases/v0.5.0/');
+  assert.equal(releasePagePath({slug:'fullscreen',releaseTags:['v0.5.0']},'v0.6.0'),'/fullscreen/releases/read/?tag=v0.6.0');
+  assert.equal(releasePagePath({slug:'TextMate'},'feature/v1'),'/TextMate/releases/feature/v1/');
+  assert.throws(()=>releasePagePath({slug:'../outside'},'v1'),/Invalid release page/);
+});
+
+test('a dedicated release page loads the current tag directly and handles missing releases',async()=>{
+  const result=await fetchRelease('https://github.com/trackd/TextMate','feature/v1',async(url,options)=>{
+    assert.equal(url,'https://api.github.com/repos/trackd/TextMate/releases/tags/feature%2Fv1');
+    assert.equal(options.cache,'no-store');
+    assert.equal(options.headers.Accept,'application/vnd.github.full+json');
+    return new Response(JSON.stringify({tag_name:'feature/v1',html_url:'https://github.com/trackd/TextMate/releases/tag/feature/v1',body_html:'<h2>Edited notes</h2>'}));
+  });
+  assert.equal(result.html,'<h2>Edited notes</h2>');
+  await assert.rejects(fetchRelease('https://github.com/trackd/TextMate','missing',async()=>new Response('{}',{status:404})),/not found/);
+  await assert.rejects(fetchRelease('https://github.com/trackd/TextMate',''),/Choose a release tag/);
 });
 
 test('release pagination, empty repositories, prereleases and missing notes are supported', async () => {
