@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Disable-Prompt.showcase.cast",
-  "sha256": "04adf9342b1deb600c52c25f539073709b67ccc1170ae71bd6edf1a836a287da",
+  "sha256": "74348f86b21fffc37adb126ce882976fa195e602433be7215adfda8226ca621e",
   "playbookSha256": "0f2fd6d8fff3f41d6ade9efa90d966119f4133f121039be8fce5f09b050e9f07",
   "exitCode": 0,
-  "duration": 6.6757613,
+  "duration": 6.7731251000000015,
   "presentation": {
     "sourceCast": "Disable-Prompt.showcase.raw.cast",
-    "sourceSha256": "5035253cf398d80fe52a6a1004edb1bceedb6c67cac68f79bae7f34f19e273b8",
-    "sourceDuration": 7.3438262,
-    "startSeconds": 0.5912556,
-    "endSeconds": 7.2670169,
-    "duration": 6.6757613,
+    "sourceSha256": "86499bc46df94470203c4d06959ec00500111fb9feded4fba5d442bfce25aa5f",
+    "sourceDuration": 7.760749800000001,
+    "startSeconds": 0.910957,
+    "endSeconds": 7.684082100000001,
+    "duration": 6.7731251000000015,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Disable-Prompt.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "a6cd5cea99bde61d071b7c5fb06789705016e7ae59580ed3ad94d58e055ceac9",
+    "sha256": "dcbcb551a57e8c929dda9f46d154cf1fa0b23ea44ec68c234b3a2536cab0b7ac",
     "policy": {
       "documentationId": "StatusLine",
       "exampleId": "Disable-Prompt.showcase",
@@ -281,6 +281,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "dc6d496d52532b157aaf64e6adf2f9b769454c3658394682f900bda7dce5c816"
+      },
+      {
+        "role": "example",
         "path": "Disable-Prompt.example.json",
         "bytes": 345,
         "sha256": "ee47a0f446018dc0dfdb4950cc78ae24a42537a3326538430c86c44bca170b84"
@@ -288,8 +306,8 @@
       {
         "role": "example",
         "path": "Disable-Prompt.json",
-        "bytes": 689,
-        "sha256": "bc6d168bad2db7edd10e35a601ff9725b50d83745fbdd9884097643a3761619e"
+        "bytes": 844,
+        "sha256": "fca19066218a4642a84ab85051c2b80861c9692bb79dd26f3a109db156c157df"
       },
       {
         "role": "example",
@@ -314,19 +332,19 @@
   "outputFiles": [
     {
       "path": "Disable-Prompt.showcase.cast",
-      "sha256": "04adf9342b1deb600c52c25f539073709b67ccc1170ae71bd6edf1a836a287da"
+      "sha256": "74348f86b21fffc37adb126ce882976fa195e602433be7215adfda8226ca621e"
     },
     {
       "path": "Disable-Prompt.showcase.raw.cast",
-      "sha256": "5035253cf398d80fe52a6a1004edb1bceedb6c67cac68f79bae7f34f19e273b8"
+      "sha256": "86499bc46df94470203c4d06959ec00500111fb9feded4fba5d442bfce25aa5f"
     }
   ],
-  "runId": "674b40751d9f41b4842ddc74882e7c4d",
+  "runId": "2f82734615f346b2a9d80940d0373498",
   "sourceCode": "$originalPrompt = (Get-Command prompt).Definition\n    Enable-Prompt -Left $projectBlock,$directoryBlock -StartColor $promptStart -EndColor $promptEnd\n    Disable-Prompt\n    [pscustomobject]@{ PreviousPromptRestored = (Get-Command prompt).Definition -eq $originalPrompt }",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE 'demo-project'\n[void][IO.Directory]::CreateDirectory($repositoryPath)\nSet-Content -LiteralPath (Join-Path $repositoryPath README.md) -Value '# Fictional documentation project'\n& git -c init.defaultBranch=main init --quiet $repositoryPath\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not initialize the fictional prompt repository.'\n}\nSet-Location -LiteralPath $repositoryPath\n$projectBlock = New-StatusLineBlock -Name Project -ScriptBlock { 'Atlas release' } -Foreground '#70e1c4' -Background '#142836' -Bold\n$directoryBlock = New-StatusLineBlock -Kind Directory -Foreground '#e3eaf3' -Background '#233449'\n$clockBlock = New-StatusLineBlock -Name Clock -ScriptBlock { Get-Date -Format 'HH:mm:ss' } -Foreground '#e8c282' -Background '#233449'\n$promptStart = [Drawing.Color]::FromArgb(112, 225, 196)\n$promptEnd = [Drawing.Color]::FromArgb(88, 166, 255)\n$statusPreview = [StatusLine.StatusBarConfiguration]::new()\n$statusPreview.Left = @($projectBlock, $directoryBlock)\n$statusPreview.Right = @($clockBlock)\n$statusPreview.StartColor = $promptStart\n$statusPreview.EndColor = $promptEnd\n$promptPreview = [StatusLine.PromptConfiguration]::new()\n$promptPreview.Left = @($projectBlock, $directoryBlock)\n$promptPreview.Right = @($clockBlock)\n$promptPreview.StartColor = $promptStart\n$promptPreview.EndColor = $promptEnd\n$promptPreview.Symbol = '>'\n$statusBlock = New-StatusLineBlock -Kind Status -Foreground '#ff7b72' -Background '#142836' -Bold\n$durationBlock = New-StatusLineBlock -Kind Duration -Foreground '#e8c282' -Background '#233449' -MinimumDurationMilliseconds 1000\n$promptPreview.Right = @($statusBlock, $durationBlock, $clockBlock)\n$promptPreview.ColorSymbolByExitCode = $true"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'use-case.pre.ps1')"
     },
     {
       "name": "Scene1:postScriptPath",

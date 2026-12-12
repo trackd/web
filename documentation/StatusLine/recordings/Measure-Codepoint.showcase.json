@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Measure-Codepoint.showcase.cast",
-  "sha256": "c0c5ca873ea8d74bece9112277904121ffacfe50839f7ba0e46b58ae059d08e2",
+  "sha256": "b8fb208c228cc150cf4893d0db4122f0ccf6bee985f8cc3462fe671d67f50b0a",
   "playbookSha256": "55ceb27a8b621f7b61e260e7b619599e1c45bbf21510ba11552219e9cd670130",
   "exitCode": 0,
-  "duration": 6.680365,
+  "duration": 6.6680188000000005,
   "presentation": {
     "sourceCast": "Measure-Codepoint.showcase.raw.cast",
-    "sourceSha256": "1275106196cd5ddd4101ca87694daa43296c896f4612ef46b2322e725df92167",
-    "sourceDuration": 7.2248661,
-    "startSeconds": 0.4688892,
-    "endSeconds": 7.1492542,
-    "duration": 6.680365,
+    "sourceSha256": "5922fc35324e083f72e90f89f2eac9b8f806f9573a2ea5305e9ff61bcc2f6f12",
+    "sourceDuration": 7.4232391,
+    "startSeconds": 0.6796224,
+    "endSeconds": 7.3476412,
+    "duration": 6.6680188000000005,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Measure-Codepoint.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "1f45b19d6a751992d163634d0f58ec6afc870a86a3a9782871ab3985a67de8b4",
+    "sha256": "c0018aa4caefcc903fe68588b1a7774d6198bb22f8db2dafdbf16057d91e3482",
     "policy": {
       "documentationId": "StatusLine",
       "exampleId": "Measure-Codepoint.showcase",
@@ -281,6 +281,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "dc6d496d52532b157aaf64e6adf2f9b769454c3658394682f900bda7dce5c816"
+      },
+      {
+        "role": "example",
         "path": "Measure-Codepoint.example.json",
         "bytes": 382,
         "sha256": "b34467d6066525a16e7dec86cbcbd4f7602b1e3ee99ed6d5367ecf6a828646fb"
@@ -288,8 +306,8 @@
       {
         "role": "example",
         "path": "Measure-Codepoint.json",
-        "bytes": 485,
-        "sha256": "7c165eae544580856f6c277c7c5ae2189b8a5a24dbfff34981b148fc51c766b5"
+        "bytes": 640,
+        "sha256": "72de1d0d9e223376dbac4ca8c2d19fef96695c18aceed1a4c214def65e723ec0"
       },
       {
         "role": "example",
@@ -314,19 +332,19 @@
   "outputFiles": [
     {
       "path": "Measure-Codepoint.showcase.cast",
-      "sha256": "c0c5ca873ea8d74bece9112277904121ffacfe50839f7ba0e46b58ae059d08e2"
+      "sha256": "b8fb208c228cc150cf4893d0db4122f0ccf6bee985f8cc3462fe671d67f50b0a"
     },
     {
       "path": "Measure-Codepoint.showcase.raw.cast",
-      "sha256": "1275106196cd5ddd4101ca87694daa43296c896f4612ef46b2322e725df92167"
+      "sha256": "5922fc35324e083f72e90f89f2eac9b8f806f9573a2ea5305e9ff61bcc2f6f12"
     }
   ],
-  "runId": "c9ef95b6293f471e87d3ad67be5ee1ac",
+  "runId": "7cc4618185df43c598894c8a2f875d6b",
   "sourceCode": "'日本', '\uD83D\uDC69‍\uD83D\uDCBB' | StatusLine\\Measure-Codepoint",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE 'demo-project'\n[void][IO.Directory]::CreateDirectory($repositoryPath)\nSet-Content -LiteralPath (Join-Path $repositoryPath README.md) -Value '# Fictional documentation project'\n& git -c init.defaultBranch=main init --quiet $repositoryPath\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not initialize the fictional prompt repository.'\n}\nSet-Location -LiteralPath $repositoryPath\n$projectBlock = New-StatusLineBlock -Name Project -ScriptBlock { 'Atlas release' } -Foreground '#70e1c4' -Background '#142836' -Bold\n$directoryBlock = New-StatusLineBlock -Kind Directory -Foreground '#e3eaf3' -Background '#233449'\n$clockBlock = New-StatusLineBlock -Name Clock -ScriptBlock { Get-Date -Format 'HH:mm:ss' } -Foreground '#e8c282' -Background '#233449'\n$promptStart = [Drawing.Color]::FromArgb(112, 225, 196)\n$promptEnd = [Drawing.Color]::FromArgb(88, 166, 255)\n$statusPreview = [StatusLine.StatusBarConfiguration]::new()\n$statusPreview.Left = @($projectBlock, $directoryBlock)\n$statusPreview.Right = @($clockBlock)\n$statusPreview.StartColor = $promptStart\n$statusPreview.EndColor = $promptEnd\n$promptPreview = [StatusLine.PromptConfiguration]::new()\n$promptPreview.Left = @($projectBlock, $directoryBlock)\n$promptPreview.Right = @($clockBlock)\n$promptPreview.StartColor = $promptStart\n$promptPreview.EndColor = $promptEnd\n$promptPreview.Symbol = '>'\n$statusBlock = New-StatusLineBlock -Kind Status -Foreground '#ff7b72' -Background '#142836' -Bold\n$durationBlock = New-StatusLineBlock -Kind Duration -Foreground '#e8c282' -Background '#233449' -MinimumDurationMilliseconds 1000\n$promptPreview.Right = @($statusBlock, $durationBlock, $clockBlock)\n$promptPreview.ColorSymbolByExitCode = $true"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'use-case.pre.ps1')"
     },
     {
       "name": "Scene1:postScriptPath",

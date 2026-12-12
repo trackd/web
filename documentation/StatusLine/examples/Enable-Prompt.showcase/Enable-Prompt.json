@@ -17,12 +17,14 @@
   "rows": 32,
   "module": "StatusLine",
   "inputPaths": [
-    "Enable-Prompt.example.json"
+    "DemoHarness",
+    "Enable-Prompt.example.json",
+    "use-case.pre.ps1"
   ],
   "columns": 120,
   "commands": [
     "Enable-Prompt"
   ],
   "version": 1,
-  "setupScriptPath": "use-case.pre.ps1"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'use-case.pre.ps1')"
 }

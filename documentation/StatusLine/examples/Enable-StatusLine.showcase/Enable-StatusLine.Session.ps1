@@ -11,6 +11,7 @@ Creates staged, unstaged and untracked changes only in the recording workspace.
 [CmdletBinding()]
 param([switch]$Interactive)
 
+. (Join-Path $PSScriptRoot 'DemoHarness/Initialize-DemoSession.ps1')
 if (-not $Interactive.IsPresent) {
     $executable = Join-Path $PSHOME $(if ($IsWindows) { 'pwsh.exe' } else { 'pwsh' })
     & $executable -NoProfile -NoLogo -NoExit -File $PSCommandPath -Interactive

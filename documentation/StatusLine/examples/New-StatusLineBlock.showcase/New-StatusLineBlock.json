@@ -17,12 +17,14 @@
   "rows": 32,
   "module": "StatusLine",
   "inputPaths": [
-    "New-StatusLineBlock.example.json"
+    "DemoHarness",
+    "New-StatusLineBlock.example.json",
+    "use-case.pre.ps1"
   ],
   "columns": 120,
   "commands": [
     "New-StatusLineBlock"
   ],
   "version": 1,
-  "setupScriptPath": "use-case.pre.ps1"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'use-case.pre.ps1')"
 }

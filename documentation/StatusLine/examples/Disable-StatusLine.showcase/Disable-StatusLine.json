@@ -11,12 +11,14 @@
   "rows": 28,
   "module": "StatusLine",
   "inputPaths": [
-    "Disable-StatusLine.example.json"
+    "DemoHarness",
+    "Disable-StatusLine.example.json",
+    "use-case.pre.ps1"
   ],
   "columns": 100,
   "commands": [
     "Disable-StatusLine"
   ],
   "version": 1,
-  "setupScriptPath": "use-case.pre.ps1"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'use-case.pre.ps1')"
 }
