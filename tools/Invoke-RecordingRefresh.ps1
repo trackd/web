@@ -154,7 +154,8 @@ foreach ($entry in $coverage) {
         (Get-Content -LiteralPath $archive -Raw | ConvertFrom-Json).module.version -ne $index.module.version
     })
 }
-$config | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $siteRoot site.json)
+$configText = ($config | ConvertTo-Json -Depth 10).Replace("`r`n", "`n") + "`n"
+[IO.File]::WriteAllText((Join-Path $siteRoot site.json), $configText)
 
 
 

@@ -117,7 +117,9 @@ try {
     }
     [void][IO.Directory]::CreateDirectory((Join-Path $writer documentation/Beta))
     Set-Content -LiteralPath (Join-Path $writer documentation/Beta/content.txt) -Value 'Independent module recording'
+    $config | ConvertTo-Json -Depth 10 -Compress | Set-Content -LiteralPath (Join-Path $writer site.json)
     Invoke-TestGit $writer @('add', '--force', 'documentation/Beta/content.txt') | Out-Null
+    Invoke-TestGit $writer @('add', 'site.json') | Out-Null
     Invoke-TestGit $writer @('-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '--quiet', '-m', 'Refresh Beta') | Out-Null
     Invoke-TestGit $writer @('push', '--quiet', 'origin', 'main') | Out-Null
     [IO.File]::WriteAllText($content, "second Alpha recording`r`n")

@@ -66,6 +66,17 @@ if ($remoteHead -ine $ExpectedCommit -and $ModuleName) {
         throw 'Could not compare the recording source to the destination branch.'
     }
     foreach ($changedPath in $changedPaths) {
+        if ($changedPath -ceq 'site.json') {
+            $baseText = & git -C $repositoryRoot show "${ExpectedCommit}:site.json"
+            if ($LASTEXITCODE -ne 0) { throw 'Could not read the recording source configuration.' }
+            $remoteText = & git -C $repositoryRoot show "${remoteHead}:site.json"
+            if ($LASTEXITCODE -ne 0) { throw 'Could not read the current site configuration.' }
+            $baseConfig = ($baseText -join "`n") | ConvertFrom-Json | ConvertTo-Json -Depth 100 -Compress
+            $remoteConfig = ($remoteText -join "`n") | ConvertFrom-Json | ConvertTo-Json -Depth 100 -Compress
+            if ($baseConfig -ceq $remoteConfig) {
+                continue
+            }
+        }
         if (-not $changedPath.StartsWith('documentation/', [StringComparison]::Ordinal) -or $changedPath.StartsWith("documentation/$ModuleName/", [StringComparison]::OrdinalIgnoreCase)) {
             throw 'Destination branch changed recording inputs or this module during recording. Rerun from its latest commit.'
         }
