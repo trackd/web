@@ -3,7 +3,7 @@
 body.rewind-standalone{--rewind-secondary-color:#adb8c6;margin:0;background:#11151b;color:#e3e7ed;font:16px/1.5 system-ui,sans-serif}
 body.rewind-standalone main{max-width:1200px;margin:2rem auto;padding:0 1rem}
 body.rewind-standalone h1{font-size:1.6rem}body.rewind-standalone a{color:#8ed8cc}body.rewind-standalone .recording{margin:1rem 0}
-.rewind-addon .ap-term{--term-font-family:var(--rewind-term-font-family,"Symbols Nerd Font Mono",Consolas,"Cascadia Mono",monospace)}
+.rewind-addon .ap-term{--term-font-family:var(--rewind-term-font-family,"CaskaydiaCove Nerd Font Mono",Consolas,"Cascadia Mono",monospace)}
 body.rewind-standalone .limitation{padding:.75rem 1rem;border-left:3px solid #d5ad61;background:#20212a}
 .rewind-addon [data-shell-details]{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}
 .rewind-addon [data-rewind-fidelity]{overflow-wrap:anywhere}
@@ -21,7 +21,8 @@ body.rewind-standalone .limitation{padding:.75rem 1rem;border-left:3px solid #d5
 
 .rewind-addon .ap-player{box-sizing:content-box}
 .rewind-run,.rewind-cell{display:inline-block;height:100%;vertical-align:top;position:relative}
-.rewind-cell{overflow:hidden;white-space:pre}
+.rewind-cell{overflow:visible;white-space:pre}
+.rewind-glyph-ink{display:inline-block;white-space:pre;transform-origin:left center}
 .rewind-recorded-background,.rewind-recorded-text{position:absolute;inset:var(--pad-y) auto auto var(--pad-x);width:calc(var(--term-cols) * 1ch);height:calc(var(--term-rows) * var(--term-line-height));overflow:hidden;white-space:pre;line-height:var(--term-line-height);font-variant-ligatures:none}
 .rewind-recorded-background{z-index:0;pointer-events:none}
 .rewind-recorded-background .rewind-cell{visibility:hidden}

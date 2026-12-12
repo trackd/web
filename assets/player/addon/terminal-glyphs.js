@@ -10,6 +10,9 @@ const boxPaths = {
 };
 const boxMasks = new Map(Object.entries(boxPaths).map(([glyph,path]) => [glyph,
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 20" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="white" stroke-width="1"/></svg>`)}")`]));
+// Fill complete terminal cells for Powerline caps rather than clipping font ink.
+for(const [glyph,path] of [['\ue0b0','M0 0L10 10L0 20Z'],['\ue0b2','M10 0L0 10L10 20Z'],['\ue0b4','M0 0A10 10 0 0 1 0 20Z'],['\ue0b6','M10 0A10 10 0 0 0 10 20Z']])
+  boxMasks.set(glyph,`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 20" preserveAspectRatio="none"><path d="${path}" fill="white"/></svg>`)}")`);
 const doublePaths = {
   '║':'M3.5 0V20M6.5 0V20', '═':'M0 8.5H10M0 11.5H10',
   '╔':'M3.5 20V8.5H10M6.5 20V11.5H10', '╗':'M0 8.5H6.5V20M0 11.5H3.5V20',

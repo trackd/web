@@ -9,15 +9,18 @@ second terminal player.
   bounded local bundle loading. Loaded only when a recording needs them.
 - `terminal-glyphs.js` and CSS: cell-aligned borders and prompt separators.
 - `rows.js`: inert recorded text rows, including exact grapheme and cell widths.
-- `fonts/`: licensed symbol-font fallback.
+- `fonts/`: pinned CaskaydiaCove Nerd Font Mono and license/source metadata;
+  text and icons use the same font metrics.
 - `vendor/`: the pinned fzstd reader and its source/license metadata.
 
 Playback uses speed 1 and preserves recorded idle time. Both terminal text and
 image overlays follow the official player's source-time clock. Graphics bundles
 use Rewind's recorded main-display rows so SIXEL cursor movement, transient
 prompts and glyph widths agree with the image and status layers. Ordinary casts
-retain the official terminal renderer. The bundled symbol font loads before
-player initialization, including supplementary-plane Nerd Font icons. Recorded commands
+retain the official terminal renderer. The bundled terminal font loads before
+player initialization, including supplementary-plane Nerd Font icons. Glyph ink
+is measured and fitted within the recorded advance without clipping its edges.
+Recorded commands
 are never executed. Images use local Blob URLs; disposal releases them.
 
 `index.html?src=recording.rewind.zst` remains a standalone bundle viewer. It uses

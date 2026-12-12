@@ -16,6 +16,37 @@ export function recordedCells(text,map,width){
   return cells;
 }
 
+let glyphContext;
+const glyphMeasurements=new Map();
+export function glyphPlacement(available,left,right){
+  const width=left+right;
+  if(![available,left,right].every(Number.isFinite)||available<=0||width<=0)return;
+  const scale=Math.min(1,available/width);
+  return {scale,offset:(available-width*scale)/2+left*scale};
+}
+export function fitRecordedGlyphs(root){
+  const inks=root.querySelectorAll('.rewind-glyph-ink');
+  if(!inks.length)return;
+  glyphContext??=document.createElement('canvas').getContext('2d');
+  if(!glyphContext)return;
+  for(const ink of inks){
+    const style=getComputedStyle(ink),cellStyle=getComputedStyle(ink.parentElement);
+    const font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const key=font+'\n'+ink.textContent;
+    let metric=glyphMeasurements.get(key);
+    if(!metric){
+      glyphContext.font=font;
+      const measured=glyphContext.measureText(ink.textContent);
+      metric={left:measured.actualBoundingBoxLeft??0,right:measured.actualBoundingBoxRight??measured.width};
+      if(glyphMeasurements.size>=4096)glyphMeasurements.clear();
+      glyphMeasurements.set(key,metric);
+    }
+    const placement=glyphPlacement(Number.parseFloat(cellStyle.width),metric.left,metric.right);
+    if(!placement)continue;
+    ink.style.transform=`translateX(${placement.offset}px) scaleX(${placement.scale})`;
+  }
+}
+
 export function recordedRow(html, {backgrounds=true}={}) {
   if(typeof html!=='string'||html.length>262144)throw new Error('Invalid recording row.');
   const parsed=document.createElement('template');
@@ -41,7 +72,11 @@ export function recordedRow(html, {backgrounds=true}={}) {
         for(const value of recordedCells(child.textContent,cells,width)){
           const cell=document.createElement('span');
           cell.className='rewind-cell';cell.style.width=`${value.columns}ch`;
-          cell.textContent=value.text;span.append(cell);
+          if(/[^\x00-\x7f]/.test(value.text)){
+            const ink=document.createElement('span');ink.className='rewind-glyph-ink';
+            ink.textContent=value.text;cell.append(ink);
+          }else cell.textContent=value.text;
+          span.append(cell);
         }
       }else copy(child,span,depth+1);
       parent.append(span);
@@ -67,6 +102,8 @@ export function attachRecordedRows(player,recording,{preview=false}={}){
   }
   term.classList.add('rewind-recorded-surface');
   term.prepend(background);term.append(text,cursor);
+  const geometry=new ResizeObserver(()=>fitRecordedGlyphs(text));
+  geometry.observe(term);
   return {
     render(frame){
       if(!frame)return;
@@ -75,12 +112,13 @@ export function attachRecordedRows(player,recording,{preview=false}={}){
         if(id===ids[index])continue;
         rows[index].ink.replaceChildren(recordedRow(recording.rowPool[id],{backgrounds:false}));
         rows[index].fill.replaceChildren(recordedRow(recording.rowPool[id]));
+        fitRecordedGlyphs(rows[index].ink);
         ids[index]=id;
       }
       cursor.hidden=preview||!frame.cursorVisible;
       cursor.style.left=`calc(var(--pad-x) + ${Math.max(0,frame.column-1)}ch)`;
       cursor.style.top=`calc(var(--pad-y) + ${Math.max(0,frame.row-1)} * var(--term-line-height))`;
     },
-    dispose(){background.remove();text.remove();cursor.remove();term.classList.remove('rewind-recorded-surface');}
+    dispose(){geometry.disconnect();background.remove();text.remove();cursor.remove();term.classList.remove('rewind-recorded-surface');}
   };
 }

@@ -2,7 +2,7 @@ import {attachImages} from './images.js';
 import {loadBundle} from './bundle.js';
 import {attachTerminalGlyphs} from './terminal-glyphs.js';
 import {recordingMetadata} from './metadata.js';
-import {recordedRow,attachRecordedRows} from './rows.js';
+import {recordedRow,attachRecordedRows,fitRecordedGlyphs} from './rows.js';
 
 export const addonVersion = 'official-addon-2';
 
@@ -104,7 +104,7 @@ export async function createAddon(root, {imageCache = {}} = {}) {
     const assetCount = Object.keys(recording.assets).length;
     const resourceSummary = assetCount ? `${assetCount} image resource${assetCount === 1 ? '' : 's'}` : 'Terminal recording ready';
     let lastUnsupported = -1, lastCwd, lastCommand, lastProgress;
-    await document.fonts.load('16px "Symbols Nerd Font Mono"','\ue0b0\uf07b\udb80\udf42');
+    await document.fonts.load('16px "CaskaydiaCove Nerd Font Mono"','\ue0b0\uf07b\udb80\udf42');
     player = AsciinemaPlayer.create(cast, host, {
       preload:true, adaptivePalette:false, controls:true,
       cursorMode:root.hasAttribute('data-preview')?'hidden':'blinking',
@@ -130,6 +130,7 @@ export async function createAddon(root, {imageCache = {}} = {}) {
       status.style.fontFamily = style.fontFamily; status.style.fontSize = style.fontSize;
       status.style.lineHeight = style.lineHeight; status.style.width = `${term.getBoundingClientRect().width}px`;
       status.style.paddingLeft = style.paddingLeft; status.style.paddingRight = style.paddingRight;
+      fitRecordedGlyphs(status);
       surface.style.paddingBottom = `${status.getBoundingClientRect().height + 4}px`;
     }
     geometry = new ResizeObserver(layoutStatus); geometry.observe(term);
@@ -191,7 +192,7 @@ export async function createAddon(root, {imageCache = {}} = {}) {
       if (frame?.statusVisible) {
         layoutStatus();
         status.style.backgroundColor = frame.background;
-        if (statusId !== frame.statusRow) { status.replaceChildren(recordedRow(recording.rowPool[frame.statusRow])); statusId = frame.statusRow; }
+        if (statusId !== frame.statusRow) { status.replaceChildren(recordedRow(recording.rowPool[frame.statusRow])); fitRecordedGlyphs(status); statusId = frame.statusRow; }
       }
       detailFrame = frame; updateDetails();
       if (unsupported !== lastUnsupported) {

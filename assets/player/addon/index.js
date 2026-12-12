@@ -30,7 +30,7 @@ for(const root of document.querySelectorAll('[data-official-player]')) {
   if(bytes.length>128*1024*1024)throw new Error('Recording exceeds the browser input limit.');
   await verifyRecording(bytes,metadata?.sha256);
   const castUrl=URL.createObjectURL(new Blob([bytes],{type:'application/x-asciicast'}));
-  await document.fonts.load('16px "Symbols Nerd Font Mono"','\ue0b0\uf07b\udb80\udf42');
+  await document.fonts.load('16px "CaskaydiaCove Nerd Font Mono"','\ue0b0\uf07b\udb80\udf42');
   const player=AsciinemaPlayer.create(castUrl,root,{
     preload:true,speed:1,idleTimeLimit:Infinity,adaptivePalette:false,
     ...(root.hasAttribute('data-preview')?{cursorMode:'hidden',autoPlay:!matchMedia('(prefers-reduced-motion: reduce)').matches,startAt:Number(root.dataset.startAt)||0}:{})
