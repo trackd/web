@@ -185,30 +185,13 @@ try {
         else {
             [void][IO.Directory]::CreateDirectory($cache)
         }
-        foreach ($example in $definition.examples) {
-            if (-not $example.requiresAddon -or ($CommandName -and $CommandName -notin $example.commands)) {
-                continue
-            }
-            $metadataPath = Join-Path $cache ([IO.Path]::ChangeExtension($example.cast, '.json'))
-            $metadata = Get-Content -LiteralPath $metadataPath -Raw | ConvertFrom-Json
-            $bundleName = [IO.Path]::GetFileNameWithoutExtension($example.cast) + '.rewind.zst'
-            $bundlePath = Join-Path $cache $bundleName
-            if (Test-Path -LiteralPath $bundlePath) {
-                Remove-Item -LiteralPath $bundlePath
-            }
-            Export-TerminalRecording -Path (Join-Path $cache $example.cast) -Destination $bundlePath -Format RewindV1 -Compression Zstandard
-            $metadata | Add-Member bundle $bundleName -Force
-            $metadata.player = 'addon'
-            $metadata.outputFiles = @($metadata.outputFiles | Where-Object path -CNE $bundleName) + @([pscustomobject]@{
-                path = $bundleName
-                sha256 = (Get-FileHash -LiteralPath $bundlePath).Hash.ToLowerInvariant()
-            })
-            $metadata | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $metadataPath
-        }
         $packagePath = Join-Path $moduleOutput package
         Export-RewindDocumentation -ManifestPath $catalog -HelpPath $helpPath -RecordingPath $cache -Destination $packagePath
         $validation = Test-RewindDocumentation -Path $packagePath -PassThru
-        if (-not $validation.IsValid) {
+        if (-not $validation.IsValid -or -not $validation.IsComplete) {
+            if ($validation.IsValid) {
+                throw "Documentation package contains unavailable recordings: $($entry.slug)"
+            }
             throw ($validation.Errors -join [Environment]::NewLine)
         }
         $package = Get-Content -LiteralPath (Join-Path $packagePath rewind-docs.json) -Raw | ConvertFrom-Json

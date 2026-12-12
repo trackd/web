@@ -9,27 +9,35 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TextMateGrammar.showcase.cast",
-  "sha256": "e0954fe5f2bd8ef29e566281a05a58dad07eefbf0bf93ec095777200d9f15a8a",
+  "sha256": "e26f9e79f0edf38406465d87eaf3f3dee706e128b2e8d4309ca244f8b39d92f4",
   "playbookSha256": "b45cb6b95d237de09172de83a3514c5d60e489b9ab06c8b769c9156a06efb293",
   "exitCode": 0,
-  "duration": 6.6696422,
+  "duration": 6.6815454,
   "presentation": {
     "sourceCast": "Get-TextMateGrammar.showcase.raw.cast",
-    "sourceSha256": "73ade0a3917f2b54ebd3f0a326bafe8b2d15a9bcf457e389f08909ab28317364",
-    "sourceDuration": 7.3198877,
-    "startSeconds": 0.5747566,
-    "endSeconds": 7.2443988,
-    "duration": 6.6696422,
+    "sourceSha256": "00403ad0da95c884659f29b7cbe43a577fe7e3ed2d08b78bfb585554963d3438",
+    "sourceDuration": 7.350874,
+    "startSeconds": 0.5924751,
+    "endSeconds": 7.2740205,
+    "duration": 6.6815454,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
   "synthetic": true,
   "imageCount": 0,
+  "recordingProfile": null,
+  "captureMetrics": {
+    "wallMilliseconds": 7702.3282,
+    "outputBytes": 784,
+    "captureAllocatedBytes": 10392,
+    "presentationPreparationMilliseconds": 16.9334
+  },
+  "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Get-TextMateGrammar.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "bbcdff1bf19a12076d60a98380df1ad74050174d17608f04f61f76e144bd45f4",
+    "sha256": "2b50ae1e921e288686f8173793440947fe842485f0c963f9c972eac1a9869057",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Get-TextMateGrammar.showcase",
@@ -43,12 +51,16 @@
       "enableKitty": true,
       "presentation": true,
       "requiresSixel": false,
+      "requiresAddon": false,
       "dataSource": "synthetic",
       "environment": {
         "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
         "NO_COLOR": null,
         "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
       },
+      "respondToTerminalQueries": true,
+      "recordingProfileSha256": null,
+      "recordingThemeSha256": null,
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
       "platform": "Ubuntu 26.04.1 LTS",
@@ -264,20 +276,14 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.dll",
-        "bytes": 641536,
-        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+        "bytes": 683008,
+        "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
       },
       {
         "role": "artifact",
         "path": "rewind/Rewind.format.ps1xml",
         "bytes": 1526,
         "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
-      },
-      {
-        "role": "artifact",
-        "path": "rewind/Rewind.pdb",
-        "bytes": 188488,
-        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -366,8 +372,8 @@
       {
         "role": "artifact",
         "path": "rewind/en-US/Rewind.dll-Help.xml",
-        "bytes": 292256,
-        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+        "bytes": 316359,
+        "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
       },
       {
         "role": "artifact",
@@ -413,21 +419,27 @@
       },
       {
         "role": "artifact",
+        "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+        "bytes": 960,
+        "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+      },
+      {
+        "role": "artifact",
         "path": "rewind/schemas/docs/example-v1.schema.json",
-        "bytes": 3441,
-        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+        "bytes": 3969,
+        "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/manifest-v1.schema.json",
-        "bytes": 1495,
-        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+        "bytes": 1998,
+        "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/package-v1.schema.json",
-        "bytes": 1815,
-        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+        "bytes": 1931,
+        "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
       },
       {
         "role": "artifact",
@@ -451,13 +463,13 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 3900,
-        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+        "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
       },
       {
         "role": "example",
         "path": "Get-TextMateGrammar.example.json",
-        "bytes": 408,
-        "sha256": "083c89bf638ba0148bc3b9079fe1fcfee8a7252cb743694ed2e5cde28d50c085"
+        "bytes": 358,
+        "sha256": "b0f060cf6171eae8c18a443e0c3044161f8578602d46fda5f4576fe8f68d936b"
       },
       {
         "role": "example",
@@ -482,14 +494,14 @@
   "outputFiles": [
     {
       "path": "Get-TextMateGrammar.showcase.cast",
-      "sha256": "e0954fe5f2bd8ef29e566281a05a58dad07eefbf0bf93ec095777200d9f15a8a"
+      "sha256": "e26f9e79f0edf38406465d87eaf3f3dee706e128b2e8d4309ca244f8b39d92f4"
     },
     {
       "path": "Get-TextMateGrammar.showcase.raw.cast",
-      "sha256": "73ade0a3917f2b54ebd3f0a326bafe8b2d15a9bcf457e389f08909ab28317364"
+      "sha256": "00403ad0da95c884659f29b7cbe43a577fe7e3ed2d08b78bfb585554963d3438"
     }
   ],
-  "runId": "47a9d6cc17024bcfbae228ca040d5e64",
+  "runId": "6657c2210511447ea38a02f3dfe3fe0f",
   "sourceCode": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
   "sourceHooks": [
     {

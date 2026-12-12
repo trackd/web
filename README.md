@@ -122,6 +122,7 @@ the commands being demonstrated stay visible in its steps:
 
 ```json
 {
+  "session": "Interactive",
   "setupScriptPath": "prepare.ps1",
   "steps": [{ "command": "Get-Thing -Name $fixtureName", "holdMilliseconds": 1500 }]
 }
@@ -129,6 +130,10 @@ the commands being demonstrated stay visible in its steps:
 
 Existing curated plans remain supported. Commands without examples retain help
 without an invented recording; `discovery.json` reports preparation outcomes.
+Interactive examples use Rewind's profileless host and PSReadLine; fixture hooks
+stay separate from the visible commands. Rewind selects the player and prepares
+compressed bundles from captured graphics/status features. The site validates
+package integrity and completeness before copying them into documentation.
 Capture failures fail the build and retain evidence; examples are never retried
 automatically. Keep useful native PowerShell objects and their default
 views in examples. Use full TUI layouts and deliberate viewing pauses. Live
@@ -151,7 +156,8 @@ Astro/SVGO accept a patched version themselves.
 `assets/player/addon/` contains all our player behavior: initialization, image
 and host-writable status integration, glyph corrections, fonts and the vendored Zstandard
 reader. There is no separate enhanced player. Recording pages load the addon
-entry point; only graphics recordings load the image overlay and bundle reader.
+entry point; graphics and host-written status recordings load the overlay and
+bundle reader. Plain recordings use the ordinary official renderer.
 Home, blog and module overview pages do not load a player.
 
 ## Publish
