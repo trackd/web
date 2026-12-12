@@ -56,12 +56,15 @@
       ],
       "cast": "Enable-StatusLine.showcase.cast",
       "playbook": "Enable-StatusLine.json",
-      "title": "Keep release status pinned while command output scrolls",
-      "description": "Enable the real DEC host-writable status line, then watch Ready, Working and Complete independently of scrolling command output.",
+      "title": "A two-row prompt and live status in a working Git repository",
+      "description": "Use the supplied prompt and status configuration in an isolated repository with staged, unstaged and untracked changes. Idle pauses allow the host-writable status area to refresh naturally.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic",
-      "requiresAddon": true
+      "requiresAddon": true,
+      "inputPaths": [
+        "Enable-StatusLine.example.json"
+      ]
     },
     {
       "id": "Measure-Codepoint.showcase",
