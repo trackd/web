@@ -45,6 +45,21 @@ See [the source-repo notification template](tools/templates/notify-documentation
 Call it after Gallery publication, or put its notification step at the end of
 the existing release job. Cross-repository dispatch needs a token scoped to
 `trackd/web`; the source repository's ordinary `GITHUB_TOKEN` cannot do this.
+For automatic release updates, add a job after the source Gallery publish job:
+
+```yaml
+documentation:
+  needs: publish
+  uses: trackd/web/.github/workflows/notify-module-release.yml@main
+  with:
+    module: TextMate
+    version: ${{ needs.publish.outputs.version }}
+  secrets:
+    docs_update_token: ${{ secrets.DOCS_UPDATE_TOKEN }}
+```
+
+Use the source workflow's actual publish job and version output. Pin the reusable
+workflow to a reviewed commit if release reproducibility requires it.
 
 TerminalSessions runs on Windows; the other eight modules run on Ubuntu. Each
 module run restores its SHA-256 locked package and
