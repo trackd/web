@@ -63,7 +63,7 @@ if ($plan.modules[0].slug -cne 'docs-demo' -or $plan.modules[0].modulePath -cne 
 }
 $planPath = Join-Path $testRoot plan.json
 $plan | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $planPath
-$coverage = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot output)
+$coverage = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot output) -RecordingPath (Join-Path $testRoot cache)
 if ($coverage.Recordings -ne 3 -or $coverage.CommandsWithRecordings -ne 2) {
     throw 'The default and override were not both recorded.'
 }
@@ -71,20 +71,45 @@ $discovery = Get-Content -LiteralPath (Join-Path $testRoot output/docs-demo/disc
 if (@($discovery.examples | Where-Object state -EQ Authored).Count -ne 1) {
     throw 'Numbered override was not selected.'
 }
-$castPath = Join-Path $testRoot output/docs-demo/recordings/Get-DemoItem.2.cast
+$castPath = Join-Path $testRoot cache/docs-demo/Get-DemoItem.2.cast
 $events = Get-TerminalRecording -Path $castPath -AsEvent
 if (($events.Data -join '') -notmatch 'Demo: Fixture value') {
     throw 'Fixture setup did not run in the recorded session.'
 }
-$plain = Get-Content (Join-Path $testRoot output/docs-demo/recordings/Get-DemoItem.2.json) -Raw | ConvertFrom-Json
-$status = Get-Content (Join-Path $testRoot output/docs-demo/recordings/Get-DemoStatus.1.json) -Raw | ConvertFrom-Json
+$plain = Get-Content (Join-Path $testRoot cache/docs-demo/Get-DemoItem.2.json) -Raw | ConvertFrom-Json
+$status = Get-Content (Join-Path $testRoot cache/docs-demo/Get-DemoStatus.1.json) -Raw | ConvertFrom-Json
 if ($plain.player -ne 'official' -or $status.player -ne 'addon' -or $status.imageCount -ne 0 -or -not $status.bundle) {
     throw 'Recorder-owned player selection was not retained.'
 }
-if (-not (Test-Path (Join-Path $testRoot "output/docs-demo/recordings/$($status.bundle)"))) {
+if (-not (Test-Path (Join-Path $testRoot "cache/docs-demo/$($status.bundle)"))) {
     throw 'Recorder-owned direct bundle was not prepared.'
 }
 if (-not (Test-RewindDocumentation -Path (Join-Path $testRoot output/docs-demo/package) -RequireComplete)) {
     throw 'The site did not export a complete package.'
+}
+if (Test-Path -LiteralPath (Join-Path $testRoot output/docs-demo/authored)) {
+    throw 'The default workflow still requires a generated demo harness.'
+}
+$index = Get-Content (Join-Path $coverage.PackagePath rewind-docs.json) -Raw | ConvertFrom-Json
+if ($index.id -cne 'docs-demo' -or $index.module.module -cne 'DocsDemo') {
+    throw 'Site routing identity must remain separate from module identity.'
+}
+$cachePath = Join-Path $testRoot cache
+$refreshed = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot refreshed) -RecordingPath $cachePath -CommandName Get-DemoItem
+$after = Get-Content (Join-Path $refreshed.PackagePath rewind-docs.json) -Raw | ConvertFrom-Json
+foreach ($beforeRecording in $index.recordings) {
+    $afterRecording = @($after.recordings | Where-Object id -CEQ $beforeRecording.id)
+    if ($afterRecording.Count -ne 1) {
+        throw 'A command refresh dropped an existing recording.'
+    }
+    if ($beforeRecording.id -like 'Get-DemoStatus.*' -and ($beforeRecording.metadata.runId -cne $afterRecording[0].metadata.runId -or $beforeRecording.sha256 -cne $afterRecording[0].sha256)) {
+        throw 'A command refresh changed an unselected recording.'
+    }
+    if ($beforeRecording.id -like 'Get-DemoItem.*' -and $beforeRecording.metadata.runId -ceq $afterRecording[0].metadata.runId) {
+        throw 'The selected command was not recorded again.'
+    }
+}
+if (-not (Test-RewindDocumentation -Path $refreshed.PackagePath -RequireComplete)) {
+    throw 'Partial refresh did not retain a complete package.'
 }
 Write-Host "PASS registration, help discovery, numbered override, fixture and validated capture: $testRoot"

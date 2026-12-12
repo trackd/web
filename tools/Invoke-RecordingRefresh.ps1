@@ -107,7 +107,7 @@ foreach ($entry in $coverage) {
             Join-Path (Split-Path $planFile -Parent) $modulePlan.modules[0].manifestPath
         }
         else {
-            Join-Path $outputDirectory "$Module/authored/rewind.docs.json"
+            $entry.CatalogPath
         }
         $catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json
         $selectedIds = @($catalog.examples | Where-Object { $CommandName -in $_.commands } | ForEach-Object id)
@@ -173,6 +173,3 @@ foreach ($entry in $coverage) {
 }
 $configText = ($config | ConvertTo-Json -Depth 10).Replace("`r`n", "`n") + "`n"
 [IO.File]::WriteAllText((Join-Path $siteRoot site.json), $configText)
-
-
-

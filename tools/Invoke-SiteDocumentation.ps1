@@ -104,89 +104,126 @@ try {
             throw "Module manifest hash mismatch: $($entry.slug)"
         }
         $moduleOutput = Join-Path $outputDirectory $entry.slug
-        [void][IO.Directory]::CreateDirectory($moduleOutput)
-        $helpPath = Join-Path $moduleOutput help
-        Export-RewindModuleHelp -ModulePath $moduleFile -Destination $helpPath
-        $exportedIdentity = Get-Content -LiteralPath (Join-Path $helpPath source.json) -Raw | ConvertFrom-Json
-        foreach ($exportedCommandName in $exportedIdentity.commands) {
-            $commandMetadata = Get-Command -Name "$($exportedIdentity.module)\$exportedCommandName"
-            $commandHelp = Get-Content -LiteralPath (Join-Path $helpPath "$exportedCommandName.json") -Raw | ConvertFrom-Json
-            foreach ($parameter in $commandHelp.parameters) {
-                $expectedType = $commandMetadata.Parameters[$parameter.name].ParameterType.FullName
-                if (-not $parameter.type -or $parameter.type -cne $expectedType) {
-                    throw "Exported parameter type differs from command metadata: $exportedCommandName/$($parameter.name)"
-                }
-            }
-        }
-        if ($entry.cmdlets) {
-            $moduleIdentity = Get-Content -LiteralPath (Join-Path $helpPath source.json) -Raw | ConvertFrom-Json
-            $missing = @($moduleIdentity.commands | Where-Object { $_ -notin $entry.cmdlets.name })
-            if ($missing.Count -gt 0 -or @($entry.cmdlets).Count -ne @($moduleIdentity.commands).Count) {
-                throw "Module plan does not cover every exported command: $($entry.slug)"
-            }
-        }
-        if ($entry.manifestPath) {
-            $catalog = [IO.Path]::GetFullPath($entry.manifestPath, $planRoot)
-        }
-        else {
-            $discoveryParameters = @{
+        # Use the public one-call workflow for convention-based modules.
+        # Partial refresh keeps the full catalog so cached examples remain in the package.
+        if (-not $entry.manifestPath -and -not $CommandName -and -not $entry.only -and -not $entry.cmdlets) {
+            $buildParameters = @{
+                Module = [IO.Path]::GetFileNameWithoutExtension($moduleFile)
                 ModulePath = $moduleFile
-                Destination = (Join-Path $moduleOutput discovered)
+                RewindModule = $rewindFile
+                Destination = $moduleOutput
                 PassThru = $true
+            }
+            if ($RecordingPath) {
+                $buildParameters.RecordingPath = Join-Path $RecordingPath $entry.slug
             }
             if ($entry.examplesPath) {
                 $examplesPath = [IO.Path]::GetFullPath($entry.examplesPath, $planRoot)
                 if (Test-Path -LiteralPath $examplesPath) {
-                    $discoveryParameters.Path = $examplesPath
+                    $buildParameters.ExamplePath = $examplesPath
                 }
             }
-            $discovery = Export-RewindExample @discoveryParameters
-            $catalog = $discovery.ManifestPath
-            # Route/package identity can differ from the PowerShell module name.
-            $generatedCatalog = Get-Content -LiteralPath $catalog -Raw | ConvertFrom-Json
-            $generatedCatalog.id = $entry.slug
-            $generatedCatalog | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $catalog -Encoding utf8NoBOM
-            Copy-Item -LiteralPath $discovery.DiscoveryPath -Destination (Join-Path $moduleOutput discovery.json)
-        }
-        $catalog = & (Join-Path $PSScriptRoot 'recording/demo/New-DemoHarness.ps1') -CatalogPath $catalog -Destination (Join-Path $moduleOutput authored)
-        $cache = if ($RecordingPath) {
-            Join-Path $RecordingPath $entry.slug
-        }
-        else {
-            Join-Path $moduleOutput recordings
-        }
-        $definition = Get-Content -LiteralPath $catalog -Raw | ConvertFrom-Json
-        if ($definition.id -cne $entry.slug) {
-            throw "Catalog identity mismatch: $($entry.slug)"
-        }
-        if (@($definition.examples).Count -gt 0) {
             $dependencies = @{}
             foreach ($property in $entry.dependencies.PSObject.Properties) {
                 $dependencies[$property.Name] = [IO.Path]::GetFullPath([string]$property.Value, $artifactDirectory)
             }
-            $captureParameters = @{
-                ManifestPath = $catalog
-                HelpPath = $helpPath
-                ModulePath = $moduleFile
-                RewindModule = $rewindFile
-                DependencyPath = $dependencies
-                Destination = $cache
-                Only = $entry.only
-            }
-            if ($CommandName) {
-                if ($CommandName -notin $exportedIdentity.commands) {
-                    throw "Command is not exported by the module: $CommandName"
-                }
-                $captureParameters.Only = @($CommandName)
-                $captureParameters.Force = $true
-            }
-            Invoke-RewindDocumentation @captureParameters
+            $buildParameters.DependencyPath = $dependencies
+            $build = Invoke-RewindDocumentation @buildParameters
+            $catalog = $build.ManifestPath
+            $helpPath = $build.HelpPath
+            $packagePath = $build.PackagePath
+            Copy-Item -LiteralPath $build.DiscoveryPath -Destination (Join-Path $moduleOutput discovery.json)
         }
         else {
-            [void][IO.Directory]::CreateDirectory($cache)
+            [void][IO.Directory]::CreateDirectory($moduleOutput)
+            $helpPath = Join-Path $moduleOutput help
+            Export-RewindModuleHelp -ModulePath $moduleFile -Destination $helpPath
+            $exportedIdentity = Get-Content -LiteralPath (Join-Path $helpPath source.json) -Raw | ConvertFrom-Json
+            foreach ($exportedCommandName in $exportedIdentity.commands) {
+                $commandMetadata = Get-Command -Name "$($exportedIdentity.module)\$exportedCommandName"
+                $commandHelp = Get-Content -LiteralPath (Join-Path $helpPath "$exportedCommandName.json") -Raw | ConvertFrom-Json
+                foreach ($parameter in $commandHelp.parameters) {
+                    $expectedType = $commandMetadata.Parameters[$parameter.name].ParameterType.FullName
+                    if (-not $parameter.type -or $parameter.type -cne $expectedType) {
+                        throw "Exported parameter type differs from command metadata: $exportedCommandName/$($parameter.name)"
+                    }
+                }
+            }
+            if ($entry.cmdlets) {
+                $moduleIdentity = Get-Content -LiteralPath (Join-Path $helpPath source.json) -Raw | ConvertFrom-Json
+                $missing = @($moduleIdentity.commands | Where-Object { $_ -notin $entry.cmdlets.name })
+                if ($missing.Count -gt 0 -or @($entry.cmdlets).Count -ne @($moduleIdentity.commands).Count) {
+                    throw "Module plan does not cover every exported command: $($entry.slug)"
+                }
+            }
+            if ($entry.manifestPath) {
+                $catalog = [IO.Path]::GetFullPath($entry.manifestPath, $planRoot)
+            }
+            else {
+                $discoveryParameters = @{
+                    ModulePath = $moduleFile
+                    Destination = (Join-Path $moduleOutput discovered)
+                    PassThru = $true
+                }
+                if ($entry.examplesPath) {
+                    $examplesPath = [IO.Path]::GetFullPath($entry.examplesPath, $planRoot)
+                    if (Test-Path -LiteralPath $examplesPath) {
+                        $discoveryParameters.Path = $examplesPath
+                    }
+                }
+                $discovery = Export-RewindExample @discoveryParameters
+                $catalog = $discovery.ManifestPath
+                Copy-Item -LiteralPath $discovery.DiscoveryPath -Destination (Join-Path $moduleOutput discovery.json)
+            }
+            if ($entry.manifestPath) {
+                $catalog = & (Join-Path $PSScriptRoot 'recording/demo/New-DemoHarness.ps1') -CatalogPath $catalog -Destination (Join-Path $moduleOutput authored)
+            }
+            $cache = if ($RecordingPath) {
+                Join-Path $RecordingPath $entry.slug
+            }
+            else {
+                Join-Path $moduleOutput recordings
+            }
+            $definition = Get-Content -LiteralPath $catalog -Raw | ConvertFrom-Json
+            if ($entry.manifestPath -and $definition.id -cne $entry.slug) {
+                throw "Catalog identity mismatch: $($entry.slug)"
+            }
+            if (@($definition.examples).Count -gt 0) {
+                $dependencies = @{}
+                foreach ($property in $entry.dependencies.PSObject.Properties) {
+                    $dependencies[$property.Name] = [IO.Path]::GetFullPath([string]$property.Value, $artifactDirectory)
+                }
+                $captureParameters = @{
+                    ManifestPath = $catalog
+                    HelpPath = $helpPath
+                    ModulePath = $moduleFile
+                    RewindModule = $rewindFile
+                    DependencyPath = $dependencies
+                    Destination = $cache
+                    Only = $entry.only
+                }
+                if ($CommandName) {
+                    if ($CommandName -notin $exportedIdentity.commands) {
+                        throw "Command is not exported by the module: $CommandName"
+                    }
+                    $captureParameters.Only = @($CommandName)
+                    $captureParameters.Force = $true
+                }
+                Invoke-RewindDocumentation @captureParameters
+            }
+            else {
+                [void][IO.Directory]::CreateDirectory($cache)
+            }
+            $packagePath = Join-Path $moduleOutput package
+            Export-RewindDocumentation -ManifestPath $catalog -HelpPath $helpPath -RecordingPath $cache -Destination $packagePath
         }
-        $packagePath = Join-Path $moduleOutput package
-        Export-RewindDocumentation -ManifestPath $catalog -HelpPath $helpPath -RecordingPath $cache -Destination $packagePath
+        if (-not $entry.manifestPath) {
+            # Site routing identity is presentation metadata, independent of the captured module.
+            $indexPath = Join-Path $packagePath rewind-docs.json
+            $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json
+            $index.id = $entry.slug
+            $index | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $indexPath -Encoding utf8NoBOM
+        }
         $validation = Test-RewindDocumentation -Path $packagePath -PassThru
         if (-not $validation.IsValid -or -not $validation.IsComplete) {
             if ($validation.IsValid) {
@@ -208,6 +245,7 @@ try {
             DedicatedPlaybooks = @($entry.cmdlets).Count
             PrimaryRecordings = $primaryCount
             ModuleManifestSha256 = (Get-FileHash -LiteralPath $moduleFile).Hash.ToLowerInvariant()
+            CatalogPath = $catalog
             PackagePath = $packagePath
         })
         ConvertTo-Json -InputObject @($coverage.ToArray()) -Depth 6 | Set-Content -LiteralPath (Join-Path $outputDirectory coverage.json)
@@ -217,6 +255,3 @@ try {
 finally {
     $env:PSModulePath = $previousModulePath
 }
-
-
-

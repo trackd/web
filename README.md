@@ -130,6 +130,20 @@ PowerShell preview is needed by the published DnsResolver module.
 TerminalSessions capture is Windows-only. ISpy preparation freezes its published
 manifest's existing Core branch; its binaries are unchanged.
 
+For recordings outside this website, Rewind needs only a module and a new output
+directory. A folder of numbered playbooks is optional:
+
+```powershell
+Invoke-RewindDocumentation -Module MyModule -Destination ./build
+# Replace individual help examples when needed:
+Invoke-RewindDocumentation -Module MyModule -ExamplePath ./examples -Destination ./review
+```
+
+Rewind handles help discovery, fixtures, readiness, recording and package export.
+Website registration, release tracking and publishing stay in this repository.
+The convention-based site path calls this same public command directly; it does
+not generate a demo harness or inject code into authored examples.
+
 New modules need a `site.json` registration (including package, documentation
 identity/path and presentation metadata) and one lock command:
 
