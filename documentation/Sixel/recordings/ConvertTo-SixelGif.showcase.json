@@ -9,17 +9,17 @@
   "player": "addon",
   "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
   "cast": "ConvertTo-SixelGif.showcase.cast",
-  "sha256": "e56417c49bcc4b64c9d14056ffd5d348d3b3c2bbb0d10c28e69f70c2336c36e0",
+  "sha256": "22a988f8a4b5629ec9f9ffb9dcd55f16eea8b356df0fa88b146e52d29a9ae72f",
   "playbookSha256": "985c915359ffd2b55f2a45f65f465c1bfd02a6f2a29b0df16cf80a15c86bb59d",
   "exitCode": 0,
-  "duration": 17.0022373,
+  "duration": 16.991866,
   "presentation": {
     "sourceCast": "ConvertTo-SixelGif.showcase.raw.cast",
-    "sourceSha256": "d64ee3f42c3d38e675c261e84789fe277b7982b0440242c50ab14c8681ce813a",
-    "sourceDuration": 17.5463662,
-    "startSeconds": 0.4683959,
-    "endSeconds": 17.4706332,
-    "duration": 17.0022373,
+    "sourceSha256": "8aa3eb6563f82dfe52f37b83e67e6a677f71ddd1140a2c4caee4bfb1958c3fc3",
+    "sourceDuration": 17.5364532,
+    "startSeconds": 0.4689822,
+    "endSeconds": 17.4608482,
+    "duration": 16.991866,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "ConvertTo-SixelGif.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "b21db6d092050ce15617fecca6886dc7b3b38b719166088c2f80d86c4f023d76",
+    "sha256": "abd6fa20fcbff13b14972826632f43549efb3dfdfd55a562fd422f9a247ab2dc",
     "policy": {
       "documentationId": "Sixel",
       "exampleId": "ConvertTo-SixelGif.showcase",
@@ -360,8 +360,26 @@
       {
         "role": "example",
         "path": "ConvertTo-SixelGif.json",
-        "bytes": 503,
-        "sha256": "427d95d299a84407c8f5f4ed6e4b8f0e62c4d772168a9d46077f605d2894da4e"
+        "bytes": 616,
+        "sha256": "b08f5eb3722650eaa77c856133776d609f1375b9ffef4aeb2a6a6b899f450bff"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
       },
       {
         "role": "example",
@@ -392,18 +410,23 @@
   "outputFiles": [
     {
       "path": "ConvertTo-SixelGif.showcase.cast",
-      "sha256": "e56417c49bcc4b64c9d14056ffd5d348d3b3c2bbb0d10c28e69f70c2336c36e0"
+      "sha256": "22a988f8a4b5629ec9f9ffb9dcd55f16eea8b356df0fa88b146e52d29a9ae72f"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.raw.cast",
-      "sha256": "d64ee3f42c3d38e675c261e84789fe277b7982b0440242c50ab14c8681ce813a"
+      "sha256": "8aa3eb6563f82dfe52f37b83e67e6a677f71ddd1140a2c4caee4bfb1958c3fc3"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.rewind.zst",
-      "sha256": "497aefb757f5f4a87cdb8fd6596b548197ae5def60eb93bdec65d09c25edc9b0"
+      "sha256": "865583331467e7ab60fbcb7e7658aa2f94424de85b66f53f4ebba014f97f7a2c"
     }
   ],
-  "runId": "3448f321a1004ada8028de8e13ed3a91",
+  "runId": "7f2cdf4c7da54cf297c817121b95a0a5",
   "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
-  "sourceHooks": []
+  "sourceHooks": [
+    {
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+    }
+  ]
 }

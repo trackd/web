@@ -17,13 +17,15 @@
   "module": "Sixel",
   "inputPaths": [
     "ConvertTo-Sixel.example.json",
-    "sample.png",
+    "DemoHarness",
     "motion.gif",
-    "New-DocumentationImage.ps1"
+    "New-DocumentationImage.ps1",
+    "sample.png"
   ],
   "columns": 100,
   "commands": [
     "ConvertTo-Sixel"
   ],
-  "version": 1
+  "version": 1,
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
 }
