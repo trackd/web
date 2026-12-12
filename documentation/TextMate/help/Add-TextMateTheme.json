@@ -4,7 +4,7 @@
   "description": [
     "Loads and validates a local theme supported by Tint, including VS Code JSON and TextMate plist themes. The name becomes available through Theme argument completion and works with every output format. Registration can occur after highlighting has started. Existing documents keep their original theme snapshot. Registrations are shared by the loaded module instance, are not written to disk, and last for the PowerShell process. Add registration commands to your profile for future processes. The command does not download themes."
   ],
-  "syntax": "TextMate\\Add-TextMateTheme (alias) -> Add-TextMateTheme\r\n\r\nTextMate\\Add-TextMateTheme [-Path] <string> -Name <string> [-Force] [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "TextMate\\Add-TextMateTheme (alias) -> Add-TextMateTheme\n\nTextMate\\Add-TextMateTheme [-Path] <string> -Name <string> [-Force] [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Confirm",

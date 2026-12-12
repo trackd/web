@@ -4,7 +4,7 @@
   "description": [
     "Test-TextMate verifies support for TextMate languages and extensions.\nUse the `-File` parameter to check a specific file path, `-Extension` to verify a file extension, or `-Language` to test a language identifier.\nThe cmdlet returns `true` or `false`"
   ],
-  "syntax": "TextMate\\Test-TextMate (alias) -> Test-TextMate\r\n\r\nTextMate\\Test-TextMate [-File] <string> [<CommonParameters>]\r\n\r\nTextMate\\Test-TextMate -Extension <string> [<CommonParameters>]\r\n\r\nTextMate\\Test-TextMate -Language <string> [<CommonParameters>]",
+  "syntax": "TextMate\\Test-TextMate (alias) -> Test-TextMate\n\nTextMate\\Test-TextMate [-File] <string> [<CommonParameters>]\n\nTextMate\\Test-TextMate -Extension <string> [<CommonParameters>]\n\nTextMate\\Test-TextMate -Language <string> [<CommonParameters>]",
   "parameters": [
     {
       "name": "Extension",

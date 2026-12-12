@@ -4,7 +4,7 @@
   "description": [
     "Format-TextMate renders textual input using an appropriate TextMate grammar.\nWhen `-Language` is provided it forces that language;\nwhen omitted the cmdlet may infer language from file extension or default to `powershell`.\nUse `-Alternate` to force the standard renderer for Markdown files."
   ],
-  "syntax": "TextMate\\Format-TextMate (alias) -> Format-TextMate\r\n\r\nTextMate\\Format-TextMate [-InputObject] <Object> [-Language <string>] [-Alternate] [-Theme <string>] [-OutputFormat <OutputFormat>] [-LineNumbers] [-Page] [-Width <int>] [<CommonParameters>]",
+  "syntax": "TextMate\\Format-TextMate (alias) -> Format-TextMate\n\nTextMate\\Format-TextMate [-InputObject] <Object> [-Language <string>] [-Alternate] [-Theme <string>] [-OutputFormat <OutputFormat>] [-LineNumbers] [-Page] [-Width <int>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Alternate",

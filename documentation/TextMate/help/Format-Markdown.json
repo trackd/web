@@ -4,7 +4,7 @@
   "description": [
     "Format-Markdown highlights Markdown content using the Markdown grammar where appropriate.\nUse the `-Alternate` switch to force TextMate renderer as opposed to custom Markdig rendering.\nInput may be piped in as text or read from files.\nThe cmdlet returns a `HighlightedDocument` object for rendering."
   ],
-  "syntax": "TextMate\\Format-Markdown (alias) -> Format-Markdown\r\n\r\nTextMate\\Format-Markdown [-InputObject] <Object> [-Alternate] [-Theme <string>] [-OutputFormat <OutputFormat>] [-LineNumbers] [-Page] [-Width <int>] [<CommonParameters>]",
+  "syntax": "TextMate\\Format-Markdown (alias) -> Format-Markdown\n\nTextMate\\Format-Markdown [-InputObject] <Object> [-Alternate] [-Theme <string>] [-OutputFormat <OutputFormat>] [-LineNumbers] [-Page] [-Width <int>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Alternate",

@@ -4,7 +4,7 @@
   "description": [
     "Format-CSharp renders C# input using the TextMate grammar for C#. Input can be provided as objects (strings) via the pipeline or by passing file contents.\nThe cmdlet produces a `HighlightedDocument` object suitable for rendering to console.\nUse `-Theme` to select a visual theme and `-LineNumbers` to include line numbers in the output."
   ],
-  "syntax": "TextMate\\Format-CSharp (alias) -> Format-CSharp\r\n\r\nTextMate\\Format-CSharp [-InputObject] <Object> [-Theme <string>] [-OutputFormat <OutputFormat>] [-LineNumbers] [-Page] [-Width <int>] [<CommonParameters>]",
+  "syntax": "TextMate\\Format-CSharp (alias) -> Format-CSharp\n\nTextMate\\Format-CSharp [-InputObject] <Object> [-Theme <string>] [-OutputFormat <OutputFormat>] [-LineNumbers] [-Page] [-Width <int>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "InputObject",

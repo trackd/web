@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TextMateGrammar.showcase.cast",
-  "sha256": "3e38dd3740690591e1fb5193a465160eef127423ca04289cc65964f9839c8208",
-  "playbookSha256": "010ea407d9d2ac7601006245a664fe60f48ca865b3669dd6c1f66bf2505f08fa",
+  "sha256": "9b0559ed7b2d5cb1435c5aaf978da05fcd419a87ea0927e5ec4dc44651c9d168",
+  "playbookSha256": "b45cb6b95d237de09172de83a3514c5d60e489b9ab06c8b769c9156a06efb293",
   "exitCode": 0,
-  "duration": 6.6756919,
+  "duration": 6.6717272,
   "presentation": {
     "sourceCast": "Get-TextMateGrammar.showcase.raw.cast",
-    "sourceSha256": "bfe7b4bf70b45ae51c7c457bbd19f991b445dc02022326ca974548db9af32c3f",
-    "sourceDuration": 7.4671767,
-    "startSeconds": 0.7096604,
-    "endSeconds": 7.3853523,
-    "duration": 6.6756919,
+    "sourceSha256": "929f0ba530e3b582700670d2ea5a6af4505c7e6b24b2887d8f5300e1c5305044",
+    "sourceDuration": 7.3216714,
+    "startSeconds": 0.5742091,
+    "endSeconds": 7.2459363,
+    "duration": 6.6717272,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-TextMateGrammar.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "8c5a7a6f12da8cd55a60d0b67d395a09688222b751e98e0785239e46e48c988f",
+    "sha256": "dafa34f2a67a72102d34ae127c4e985167b8517d8cfeabb4e770c1d23bd2f38a",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Get-TextMateGrammar.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
@@ -438,51 +438,51 @@
       {
         "role": "example",
         "path": "Get-TextMateGrammar.example.json",
-        "bytes": 417,
-        "sha256": "651ddd2cbd60328a202ead5dd7db1c30f7d6e95a422949f947ae7156ff3aceb1"
+        "bytes": 408,
+        "sha256": "083c89bf638ba0148bc3b9079fe1fcfee8a7252cb743694ed2e5cde28d50c085"
       },
       {
         "role": "example",
         "path": "Get-TextMateGrammar.json",
-        "bytes": 479,
-        "sha256": "3ace5ed287711268d5f4fae20d15ccab88a9c8c6c654c04374f8e6bc9a69b3de"
+        "bytes": 458,
+        "sha256": "9b2e6fd83e7d5d16ea99dbdce5e8ec0588a1d35899f7301fb2f7fbe5ee5b14ca"
       },
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 1554,
-        "sha256": "cb6b5fc547b262ff1cb52012b94009fd14d8a2481ae06ddfef2c649dd896a4e1"
+        "bytes": 1505,
+        "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 291,
-        "sha256": "58ee6ddb66e0a40a17cdf46187b4553ae26d0fc12f081c645a0b34c78110617f"
+        "bytes": 277,
+        "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Get-TextMateGrammar.showcase.cast",
-      "sha256": "3e38dd3740690591e1fb5193a465160eef127423ca04289cc65964f9839c8208"
+      "sha256": "9b0559ed7b2d5cb1435c5aaf978da05fcd419a87ea0927e5ec4dc44651c9d168"
     },
     {
       "path": "Get-TextMateGrammar.showcase.raw.cast",
-      "sha256": "bfe7b4bf70b45ae51c7c457bbd19f991b445dc02022326ca974548db9af32c3f"
+      "sha256": "929f0ba530e3b582700670d2ea5a6af4505c7e6b24b2887d8f5300e1c5305044"
     }
   ],
-  "runId": "f7a8167853514117974bc7dccb354b8f",
+  "runId": "7cebaa941ad348a2b4c097f29d0be7f9",
   "sourceCode": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\r\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\r\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\r\n$themePath = Join-Path $fixtureRoot mint-theme.json\r\n@{\r\n    name = 'Widget configuration'\r\n    scopeName = 'source.widget'\r\n    fileTypes = @('widget')\r\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\r\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\r\n@{\r\n    name = 'Documentation Mint'\r\n    settings = @(\r\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\r\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\r\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\r\n    )\r\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\r\n$source = @'\r\nfunction Get-Greeting {\r\n    param([string]$Name)\r\n    \"Hello, $Name\"\r\n}\r\n'@\r\n$markdown = @'\r\n# Atlas release\r\n\r\n> A deployment briefing you can read without leaving PowerShell.\r\n\r\n| Service | Status |\r\n| --- | --- |\r\n| api | Ready |\r\n| worker | Healthy |\r\n\r\n- Review the deployment\r\n- Keep the previous package\r\n\r\n## Verify the rollout\r\n\r\n```powershell\r\n$health = Invoke-RestMethod https://example.test/health\r\nif ($health.ready) {\r\n    'Ready for traffic'\r\n}\r\n```\r\n\r\n**One document:** headings, a table, a quote and highlighted source.\r\n'@\r\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\r\n"
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
     }
   ]
 }

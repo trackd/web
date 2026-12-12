@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Add-TextMateLanguage.showcase.cast",
-  "sha256": "04ac2ae164946b0a74647440641c1824ba0b1b1647509cf865a07063eb0f6245",
-  "playbookSha256": "5bb882257d88295c2df55e15a22be18533c9872f3b26eeebeebe199dc633681b",
+  "sha256": "105d4782ad568014096772b11688ee8d312343ceab52c44be0d83ca9d029f05d",
+  "playbookSha256": "323c09bab336d258c87a620d7c31050e1acb72036522a7193b1791d47ea17985",
   "exitCode": 0,
-  "duration": 6.9145392,
+  "duration": 6.7844059,
   "presentation": {
     "sourceCast": "Add-TextMateLanguage.showcase.raw.cast",
-    "sourceSha256": "2c9738848dd1855fd470c6d3db326dd8b8ebfa137dd5d8568c5c2ed92ee8001b",
-    "sourceDuration": 7.6265412,
-    "startSeconds": 0.6208472,
-    "endSeconds": 7.5353864,
-    "duration": 6.9145392,
+    "sourceSha256": "758c7917a436d8d4156f5385b4953491d85185722baf6ff304949286384f3f64",
+    "sourceDuration": 7.5574239,
+    "startSeconds": 0.6964939,
+    "endSeconds": 7.4808998,
+    "duration": 6.7844059,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Add-TextMateLanguage.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "f82272ece1da624a093452b60d8bda63968b502d8289e03eaf74bbef02fb19b6",
+    "sha256": "25c605f19da212630fc9eea30cf98cc23cb1ba481fcfa57c6142148d3b9b46cd",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Add-TextMateLanguage.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
@@ -438,51 +438,51 @@
       {
         "role": "example",
         "path": "Add-TextMateLanguage.example.json",
-        "bytes": 435,
-        "sha256": "1620b48777618a91ce67f8b08c3767fb9b263e665417d27d11db9433c019e922"
+        "bytes": 426,
+        "sha256": "eb8143205d3ebca12c7c62bbd00ff8327d9a34a70c40de7a1fbc4765981a6590"
       },
       {
         "role": "example",
         "path": "Add-TextMateLanguage.json",
-        "bytes": 563,
-        "sha256": "589fd09f3250c14752a4c9a1d9cd0a90a5b721be3ee35495b3b73c14451f084e"
+        "bytes": 542,
+        "sha256": "5150382ca845d20ac1118e081be1aee5e14fdda8666f4e8153ef29ad39f1863c"
       },
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 1554,
-        "sha256": "cb6b5fc547b262ff1cb52012b94009fd14d8a2481ae06ddfef2c649dd896a4e1"
+        "bytes": 1505,
+        "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 291,
-        "sha256": "58ee6ddb66e0a40a17cdf46187b4553ae26d0fc12f081c645a0b34c78110617f"
+        "bytes": 277,
+        "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Add-TextMateLanguage.showcase.cast",
-      "sha256": "04ac2ae164946b0a74647440641c1824ba0b1b1647509cf865a07063eb0f6245"
+      "sha256": "105d4782ad568014096772b11688ee8d312343ceab52c44be0d83ca9d029f05d"
     },
     {
       "path": "Add-TextMateLanguage.showcase.raw.cast",
-      "sha256": "2c9738848dd1855fd470c6d3db326dd8b8ebfa137dd5d8568c5c2ed92ee8001b"
+      "sha256": "758c7917a436d8d4156f5385b4953491d85185722baf6ff304949286384f3f64"
     }
   ],
-  "runId": "045537e49f6449e6a5ffae08d35603b2",
+  "runId": "d6beb33ae8a744a796f43af03a582609",
   "sourceCode": "Add-TextMateLanguage -Path $grammarPath -Name widget -Extension .widget -PassThru\n    'deploy api region north' | Format-TextMate -Language widget",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\r\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\r\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\r\n$themePath = Join-Path $fixtureRoot mint-theme.json\r\n@{\r\n    name = 'Widget configuration'\r\n    scopeName = 'source.widget'\r\n    fileTypes = @('widget')\r\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\r\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\r\n@{\r\n    name = 'Documentation Mint'\r\n    settings = @(\r\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\r\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\r\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\r\n    )\r\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\r\n$source = @'\r\nfunction Get-Greeting {\r\n    param([string]$Name)\r\n    \"Hello, $Name\"\r\n}\r\n'@\r\n$markdown = @'\r\n# Atlas release\r\n\r\n> A deployment briefing you can read without leaving PowerShell.\r\n\r\n| Service | Status |\r\n| --- | --- |\r\n| api | Ready |\r\n| worker | Healthy |\r\n\r\n- Review the deployment\r\n- Keep the previous package\r\n\r\n## Verify the rollout\r\n\r\n```powershell\r\n$health = Invoke-RestMethod https://example.test/health\r\nif ($health.ready) {\r\n    'Ready for traffic'\r\n}\r\n```\r\n\r\n**One document:** headings, a table, a quote and highlighted source.\r\n'@\r\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\r\n"
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
     }
   ]
 }

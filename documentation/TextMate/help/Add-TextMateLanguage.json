@@ -4,7 +4,7 @@
   "description": [
     "Loads and validates a local TextMate grammar supported by Tint, including JSON and plist grammars. Registers its language name, aliases and file extensions for highlighting and discovery. Registration can occur after highlighting has started. Existing documents retain their catalog and styles. Registrations are shared by the loaded module instance, are not written to disk, and last for the PowerShell process. Add commands to your profile to load them in future processes. The module does not download grammar files or dependencies."
   ],
-  "syntax": "TextMate\\Add-TextMateLanguage (alias) -> Add-TextMateLanguage\r\n\r\nTextMate\\Add-TextMateLanguage [-Path] <string> -Name <string> [-Extension <string[]>] [-Alias <string[]>] [-Force] [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "TextMate\\Add-TextMateLanguage (alias) -> Add-TextMateLanguage\n\nTextMate\\Add-TextMateLanguage [-Path] <string> -Name <string> [-Extension <string[]>] [-Alias <string[]>] [-Force] [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Alias",
