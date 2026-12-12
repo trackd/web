@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TerminalSession.showcase.cast",
-  "sha256": "9999e2a01b038b1c34b332b228e6b9af4669bfbd43b42963c270544717fa5887",
-  "playbookSha256": "fb71c2a1ef78eed021d0ad6678d3c679e6fc3763eaa16c20257f603bb8e4bfb6",
+  "sha256": "4131a4d33bf2dc546d0a0a11c3b01df6490f1dd8f170211fa07a907f92f9445e",
+  "playbookSha256": "67370247f7a023d72c877bdb447771d39341606b113062a84c7ffb7ffc0482c4",
   "exitCode": 0,
-  "duration": 9.1918425,
+  "duration": 9.1783126,
   "presentation": {
     "sourceCast": "Get-TerminalSession.showcase.raw.cast",
-    "sourceSha256": "56df17adf95917c99a6144741d7c6a961939ec35f428da3ef18b250a7db8f046",
-    "sourceDuration": 9.8898554,
-    "startSeconds": 0.6171558,
-    "endSeconds": 9.8089983,
-    "duration": 9.1918425,
+    "sourceSha256": "64eb9424cd0620a6eb7f1cb504bdda386768de76bffe3f76bddeb2167d322b2d",
+    "sourceDuration": 9.8931578,
+    "startSeconds": 0.6168143,
+    "endSeconds": 9.7951269,
+    "duration": 9.1783126,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -27,17 +27,17 @@
   "imageCount": 0,
   "recordingProfile": null,
   "captureMetrics": {
-    "wallMilliseconds": 10238.194,
-    "outputBytes": 570,
-    "captureAllocatedBytes": 0,
-    "presentationPreparationMilliseconds": 3.7407
+    "wallMilliseconds": 10246.6005,
+    "outputBytes": 563,
+    "captureAllocatedBytes": 8016,
+    "presentationPreparationMilliseconds": 3.9463
   },
   "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Get-TerminalSession.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "673fb585a89a5e09c1a72d076e4f8e04e404d456342d9fd971e0860f270e583f",
+    "sha256": "03c81c5a4d436b661ea4f605969406646a3b683ffd1c45601f32cd76fc33d8cd",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Get-TerminalSession.showcase",
@@ -319,25 +319,19 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 4162,
-        "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+        "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
       },
       {
         "role": "example",
         "path": "Get-TerminalSession.example.json",
-        "bytes": 411,
-        "sha256": "d86c5d3eb60c510a6c66fecf56f892263749a7fd1ff0cff88dc468cc0b1beb0d"
+        "bytes": 422,
+        "sha256": "4b0f8afeefabd487cd851999c39540f58a3d7c0d0cdd94f75576c4c81eda0f7f"
       },
       {
         "role": "example",
         "path": "Get-TerminalSession.json",
-        "bytes": 623,
-        "sha256": "51a8cf3a8be93f4bda694d577bd77eb4817730dfbb148e7fdfb9b11d3dcb49a7"
-      },
-      {
-        "role": "example",
-        "path": "cmdlet.pre.ps1",
-        "bytes": 1715,
-        "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
+        "bytes": 505,
+        "sha256": "64dfac12c9a06ce05ec1cba5f14fd4e6e3520044da87b856958b600e709442a3"
       },
       {
         "role": "help",
@@ -350,19 +344,19 @@
   "outputFiles": [
     {
       "path": "Get-TerminalSession.showcase.cast",
-      "sha256": "9999e2a01b038b1c34b332b228e6b9af4669bfbd43b42963c270544717fa5887"
+      "sha256": "4131a4d33bf2dc546d0a0a11c3b01df6490f1dd8f170211fa07a907f92f9445e"
     },
     {
       "path": "Get-TerminalSession.showcase.raw.cast",
-      "sha256": "56df17adf95917c99a6144741d7c6a961939ec35f428da3ef18b250a7db8f046"
+      "sha256": "64eb9424cd0620a6eb7f1cb504bdda386768de76bffe3f76bddeb2167d322b2d"
     }
   ],
-  "runId": "f89390fc20274ff7b667c5a5dfcb74e7",
-  "sourceCode": "Get-TerminalSession | Protect-DocumentationIdentity",
+  "runId": "d0e761d23a37491d8206cf1680ada297",
+  "sourceCode": "Get-TerminalSession",
   "sourceHooks": [
     {
       "name": "setup",
-      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
     }
   ]
 }

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Disconnect-TerminalSession.showcase.cast",
-  "sha256": "8a1b4e8376c2528490e1edf75831c83f85abb3e2482a03e58d1a65cf51672f4c",
+  "sha256": "cc1025d010df885de488d9fbcbc3128f1b4c21d7f141d5dc77ce037f8ff1b90c",
   "playbookSha256": "6deab469463fd64679090d6e4c2b2321bd2e1a434a8fc87a769d734690b62012",
   "exitCode": 0,
-  "duration": 6.577730900000001,
+  "duration": 6.5726252,
   "presentation": {
     "sourceCast": "Disconnect-TerminalSession.showcase.raw.cast",
-    "sourceSha256": "81236924f320c276918d794f838da7478df13a7b7896716dea207419d16d82d8",
-    "sourceDuration": 7.392003,
-    "startSeconds": 0.7260917,
-    "endSeconds": 7.3038226,
-    "duration": 6.577730900000001,
+    "sourceSha256": "35bc821361b0cb1b853c5f396d9dd410983fc549fa7685855ec454bfe21d45cf",
+    "sourceDuration": 7.295637,
+    "startSeconds": 0.6231908,
+    "endSeconds": 7.195816,
+    "duration": 6.5726252,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -27,17 +27,17 @@
   "imageCount": 0,
   "recordingProfile": null,
   "captureMetrics": {
-    "wallMilliseconds": 7823.9749,
+    "wallMilliseconds": 7705.0947,
     "outputBytes": 396,
     "captureAllocatedBytes": 264,
-    "presentationPreparationMilliseconds": 23.6286
+    "presentationPreparationMilliseconds": 23.3612
   },
   "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Disconnect-TerminalSession.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "aa14d50736f7377871f5537e51ca812a308ac770bcb78fdd5f6249a6d7ca27e1",
+    "sha256": "521a416442565bc9666faaff82fa2aa0b1726c5fdedb4423e090afdd9035d9cc",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Disconnect-TerminalSession.showcase",
@@ -319,7 +319,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 4162,
-        "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+        "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
       },
       {
         "role": "example",
@@ -344,14 +344,14 @@
   "outputFiles": [
     {
       "path": "Disconnect-TerminalSession.showcase.cast",
-      "sha256": "8a1b4e8376c2528490e1edf75831c83f85abb3e2482a03e58d1a65cf51672f4c"
+      "sha256": "cc1025d010df885de488d9fbcbc3128f1b4c21d7f141d5dc77ce037f8ff1b90c"
     },
     {
       "path": "Disconnect-TerminalSession.showcase.raw.cast",
-      "sha256": "81236924f320c276918d794f838da7478df13a7b7896716dea207419d16d82d8"
+      "sha256": "35bc821361b0cb1b853c5f396d9dd410983fc549fa7685855ec454bfe21d45cf"
     }
   ],
-  "runId": "e490249b859346a28d97681cf83ad061",
+  "runId": "58330fc72acd45708d7aeaf63199672f",
   "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Disconnect-TerminalSession -SessionInfo $selectedSession\n    }\n    else {\n        'No session selected. No disconnect was attempted.'\n    }",
   "sourceHooks": [
     {

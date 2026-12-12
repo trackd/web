@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Remove-TerminalSession.showcase.cast",
-  "sha256": "b917f916f99a477f141b800cfb62ffb15e1a87cf63545d212643d700a9e310ba",
+  "sha256": "51cb597bc1b1fbea51bcd6880a09e15bbfd3bc84ec0b23cffbff4b981837caad",
   "playbookSha256": "19bf26d53dd0501d46c96b8cbd8047d2dc8e4e60eb7b054f369333955ec43def",
   "exitCode": 0,
-  "duration": 11.6778668,
+  "duration": 6.688239599999999,
   "presentation": {
     "sourceCast": "Remove-TerminalSession.showcase.raw.cast",
-    "sourceSha256": "8c93b4ee576687eceac4710992328a4b2954e5b05722a626d015acea908162d6",
-    "sourceDuration": 12.3825691,
-    "startSeconds": 0.6229467,
-    "endSeconds": 12.3008135,
-    "duration": 11.6778668,
+    "sourceSha256": "a80a0d52d163a1f9e668f5d05a8b4b195efce2ee31bcc7a82d6c7613cc2b20ba",
+    "sourceDuration": 7.4988055,
+    "startSeconds": 0.7290638,
+    "endSeconds": 7.4173034,
+    "duration": 6.688239599999999,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -27,17 +27,17 @@
   "imageCount": 0,
   "recordingProfile": null,
   "captureMetrics": {
-    "wallMilliseconds": 12752.3032,
-    "outputBytes": 453,
+    "wallMilliseconds": 7920.7999,
+    "outputBytes": 425,
     "captureAllocatedBytes": 0,
-    "presentationPreparationMilliseconds": 4.0735
+    "presentationPreparationMilliseconds": 3.4888
   },
   "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Remove-TerminalSession.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "a144c0ec42d17317ba963f0d64e1d7d28ce50275f229bee4babe2e18bc71fc2c",
+    "sha256": "158e43269c097ba76293c635c7b48ed0f282e7b5168cb102f3d10c4a04f3bf0e",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Remove-TerminalSession.showcase",
@@ -319,7 +319,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 4162,
-        "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+        "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
       },
       {
         "role": "example",
@@ -330,14 +330,8 @@
       {
         "role": "example",
         "path": "Remove-TerminalSession.json",
-        "bytes": 751,
-        "sha256": "00e81a658db3f77374284984eb459228250321c5b497d406db7dc19b063a064e"
-      },
-      {
-        "role": "example",
-        "path": "cmdlet.pre.ps1",
-        "bytes": 1715,
-        "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
+        "bytes": 639,
+        "sha256": "d7898a4a4bddfe730c687db4243d43bed60b22418871752bcec8cc1a10395a37"
       },
       {
         "role": "help",
@@ -350,19 +344,19 @@
   "outputFiles": [
     {
       "path": "Remove-TerminalSession.showcase.cast",
-      "sha256": "b917f916f99a477f141b800cfb62ffb15e1a87cf63545d212643d700a9e310ba"
+      "sha256": "51cb597bc1b1fbea51bcd6880a09e15bbfd3bc84ec0b23cffbff4b981837caad"
     },
     {
       "path": "Remove-TerminalSession.showcase.raw.cast",
-      "sha256": "8c93b4ee576687eceac4710992328a4b2954e5b05722a626d015acea908162d6"
+      "sha256": "a80a0d52d163a1f9e668f5d05a8b4b195efce2ee31bcc7a82d6c7613cc2b20ba"
     }
   ],
-  "runId": "5a01c8d610774618ace9f0ea237c83ef",
-  "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Protect-DocumentationIdentity | Remove-TerminalSession -WhatIf",
+  "runId": "22199a79ace7452d88fded8421549903",
+  "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Remove-TerminalSession -WhatIf",
   "sourceHooks": [
     {
       "name": "setup",
-      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
     }
   ]
 }

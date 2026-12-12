@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TerminalInfo.showcase.cast",
-  "sha256": "baca7433287d80e8f97338abd8decd9dab32813ebf8d0cfb2d7e77f0b7c28fe8",
+  "sha256": "344da9b1edc32ef334dbfa2e4273a54274f3ae587b6f91428aa85109e730a3f7",
   "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
   "exitCode": 0,
-  "duration": 14.2688668,
+  "duration": 14.2651523,
   "presentation": {
     "sourceCast": "Get-TerminalInfo.showcase.raw.cast",
-    "sourceSha256": "1519d28bdfb83bf999ce74f8b55c3f91ddfb357862f4666202a55c580a1bb1a7",
-    "sourceDuration": 15.0570402,
-    "startSeconds": 0.7058696,
-    "endSeconds": 14.9747364,
-    "duration": 14.2688668,
+    "sourceSha256": "09fa7577cf8bdcfa363ef572120f87f279274184836bf46fa41870e09165ccd2",
+    "sourceDuration": 14.9568012,
+    "startSeconds": 0.6088211,
+    "endSeconds": 14.8739734,
+    "duration": 14.2651523,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -27,17 +27,17 @@
   "imageCount": 0,
   "recordingProfile": null,
   "captureMetrics": {
-    "wallMilliseconds": 15424.9227,
-    "outputBytes": 956,
+    "wallMilliseconds": 15297.6499,
+    "outputBytes": 957,
     "captureAllocatedBytes": 0,
-    "presentationPreparationMilliseconds": 3.4513
+    "presentationPreparationMilliseconds": 3.1243
   },
   "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Get-TerminalInfo.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "5871064ba76966cf13174e53c0fb794d85760e0e6af4ef6f6a5e88550b83bfba",
+    "sha256": "af12859af942d6b68a8d7f7c655bcf004ac09e0daf079bc4b68f8c874a0c3b6d",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Get-TerminalInfo.showcase",
@@ -319,25 +319,19 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 4162,
-        "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+        "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
       },
       {
         "role": "example",
         "path": "Get-TerminalInfo.example.json",
-        "bytes": 441,
-        "sha256": "d8e8a86fc34dca9ab3ebff1cf13eec96f78106b7203fc4ce770d67ad1a211bae"
+        "bytes": 402,
+        "sha256": "9cfc4aeb4334e1a9b8f3a28ebfe7ab8370bf7dcd1a0ffbb511c632a7cf05de95"
       },
       {
         "role": "example",
         "path": "Get-TerminalInfo.json",
-        "bytes": 956,
-        "sha256": "ab51cef5c0061ada8cb5b1d1859ebfe326fac0c1f93f043e69152027094d6705"
-      },
-      {
-        "role": "example",
-        "path": "cmdlet.pre.ps1",
-        "bytes": 1715,
-        "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
+        "bytes": 844,
+        "sha256": "4047cf2d7b9538c5887796f5e976814070c71b02afd57922723a54ca92ddbcf8"
       },
       {
         "role": "help",
@@ -350,19 +344,19 @@
   "outputFiles": [
     {
       "path": "Get-TerminalInfo.showcase.cast",
-      "sha256": "baca7433287d80e8f97338abd8decd9dab32813ebf8d0cfb2d7e77f0b7c28fe8"
+      "sha256": "344da9b1edc32ef334dbfa2e4273a54274f3ae587b6f91428aa85109e730a3f7"
     },
     {
       "path": "Get-TerminalInfo.showcase.raw.cast",
-      "sha256": "1519d28bdfb83bf999ce74f8b55c3f91ddfb357862f4666202a55c580a1bb1a7"
+      "sha256": "09fa7577cf8bdcfa363ef572120f87f279274184836bf46fa41870e09165ccd2"
     }
   ],
-  "runId": "f52a994f9cb74c338c4cf8e0046c1659",
-  "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo | Protect-DocumentationIdentity\n$details\n\n$details.IncomingBytes",
+  "runId": "66e8f1edb761435480638fa084f80bf5",
+  "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo\n$details\n\n$details.IncomingBytes",
   "sourceHooks": [
     {
       "name": "setup",
-      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
     }
   ]
 }

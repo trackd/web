@@ -112,7 +112,7 @@
       "commands": [
         "Get-TerminalSession"
       ],
-      "title": "Inspect session states without names",
+      "title": "Inspect Windows session states",
       "description": "Find active and disconnected Windows sessions before choosing a management action.",
       "metadata": "recordings/Get-TerminalSession.showcase.json",
       "sourceRoot": "examples/Get-TerminalSession.showcase",
@@ -196,14 +196,14 @@
     {
       "role": "media",
       "path": "recordings/Disconnect-TerminalSession.showcase.cast",
-      "bytes": 6802,
-      "sha256": "8a1b4e8376c2528490e1edf75831c83f85abb3e2482a03e58d1a65cf51672f4c"
+      "bytes": 6801,
+      "sha256": "cc1025d010df885de488d9fbcbc3128f1b4c21d7f141d5dc77ce037f8ff1b90c"
     },
     {
       "role": "media",
       "path": "recordings/Disconnect-TerminalSession.showcase.raw.cast",
-      "bytes": 7177,
-      "sha256": "81236924f320c276918d794f838da7478df13a7b7896716dea207419d16d82d8"
+      "bytes": 7171,
+      "sha256": "35bc821361b0cb1b853c5f396d9dd410983fc549fa7685855ec454bfe21d45cf"
     },
     {
       "role": "source",
@@ -221,7 +221,7 @@
       "role": "source",
       "path": "examples/Disconnect-TerminalSession.showcase/DemoHarness/terminal-theme.json",
       "bytes": 4162,
-      "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+      "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
     },
     {
       "role": "source",
@@ -238,20 +238,20 @@
     {
       "role": "provenance",
       "path": "recordings/Disconnect-TerminalSession.showcase.json",
-      "bytes": 12859,
-      "sha256": "e507304b691055a293fdcdb0dd62f707886b92ed47382beb4b29fc172fff7d65"
+      "bytes": 12842,
+      "sha256": "25fda5525a1d13ca80660a126c7bb8cc1a056f139fa16e7f1d20d89a517d4f53"
     },
     {
       "role": "media",
       "path": "recordings/Get-TerminalClientInfo.showcase.cast",
-      "bytes": 7485,
-      "sha256": "ebd95d912987a758d413f4f67e06d6fa340807b9cab8f0b53c917fcc1f1c0996"
+      "bytes": 7419,
+      "sha256": "1465326bc6e3eed365d8cc89dd53e5b64ca58c15197effeb00bd67f8962ed380"
     },
     {
       "role": "media",
       "path": "recordings/Get-TerminalClientInfo.showcase.raw.cast",
-      "bytes": 7876,
-      "sha256": "1ae7e67f1e194fa56735c5733637ecf5f3b1d9b0affad65a44a6f7cc693a4b68"
+      "bytes": 7842,
+      "sha256": "ebc4fb4cbe2484a5583c2feb14025182134031caaac3d88afd744f62994c91d7"
     },
     {
       "role": "source",
@@ -269,7 +269,7 @@
       "role": "source",
       "path": "examples/Get-TerminalClientInfo.showcase/DemoHarness/terminal-theme.json",
       "bytes": 4162,
-      "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+      "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
     },
     {
       "role": "source",
@@ -280,32 +280,26 @@
     {
       "role": "source",
       "path": "examples/Get-TerminalClientInfo.showcase/Get-TerminalClientInfo.json",
-      "bytes": 758,
-      "sha256": "5cbdc6460120004ce8656dd5d65ba20cddd54016a3cf44cc51512c5903c8ae07"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TerminalClientInfo.showcase/cmdlet.pre.ps1",
-      "bytes": 1715,
-      "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
+      "bytes": 646,
+      "sha256": "98fe0e23ac8406b02aadaeb9a3dee3cd421e7f68b95781f9848eb5a6c3a9aee5"
     },
     {
       "role": "provenance",
       "path": "recordings/Get-TerminalClientInfo.showcase.json",
-      "bytes": 13006,
-      "sha256": "278ecdc324e3e2cdf7e92664ee33b81d0a2ebfa9a29cc733fa0e5a545f98daea"
+      "bytes": 12741,
+      "sha256": "d4cc1e5dba9bb70ad52fc362fbd17fd1b975c72e034679056f0009dcd49c54d3"
     },
     {
       "role": "media",
       "path": "recordings/Get-TerminalInfo.showcase.cast",
-      "bytes": 7877,
-      "sha256": "baca7433287d80e8f97338abd8decd9dab32813ebf8d0cfb2d7e77f0b7c28fe8"
+      "bytes": 7881,
+      "sha256": "344da9b1edc32ef334dbfa2e4273a54274f3ae587b6f91428aa85109e730a3f7"
     },
     {
       "role": "media",
       "path": "recordings/Get-TerminalInfo.showcase.raw.cast",
-      "bytes": 8369,
-      "sha256": "1519d28bdfb83bf999ce74f8b55c3f91ddfb357862f4666202a55c580a1bb1a7"
+      "bytes": 8382,
+      "sha256": "09fa7577cf8bdcfa363ef572120f87f279274184836bf46fa41870e09165ccd2"
     },
     {
       "role": "source",
@@ -323,43 +317,37 @@
       "role": "source",
       "path": "examples/Get-TerminalInfo.showcase/DemoHarness/terminal-theme.json",
       "bytes": 4162,
-      "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+      "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
     },
     {
       "role": "source",
       "path": "examples/Get-TerminalInfo.showcase/Get-TerminalInfo.example.json",
-      "bytes": 441,
-      "sha256": "d8e8a86fc34dca9ab3ebff1cf13eec96f78106b7203fc4ce770d67ad1a211bae"
+      "bytes": 402,
+      "sha256": "9cfc4aeb4334e1a9b8f3a28ebfe7ab8370bf7dcd1a0ffbb511c632a7cf05de95"
     },
     {
       "role": "source",
       "path": "examples/Get-TerminalInfo.showcase/Get-TerminalInfo.json",
-      "bytes": 956,
-      "sha256": "ab51cef5c0061ada8cb5b1d1859ebfe326fac0c1f93f043e69152027094d6705"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TerminalInfo.showcase/cmdlet.pre.ps1",
-      "bytes": 1715,
-      "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
+      "bytes": 844,
+      "sha256": "4047cf2d7b9538c5887796f5e976814070c71b02afd57922723a54ca92ddbcf8"
     },
     {
       "role": "provenance",
       "path": "recordings/Get-TerminalInfo.showcase.json",
-      "bytes": 12990,
-      "sha256": "599c925bc7b63e89be5a19fc4eab03910fe5cb77ec4df511a92418a61eff4842"
+      "bytes": 12709,
+      "sha256": "56c25904086808be19da657a3ce36b744f9ae2ac017c817c08f6d42dcffebfa6"
     },
     {
       "role": "media",
       "path": "recordings/Get-TerminalSession.showcase.cast",
-      "bytes": 7238,
-      "sha256": "9999e2a01b038b1c34b332b228e6b9af4669bfbd43b42963c270544717fa5887"
+      "bytes": 7225,
+      "sha256": "4131a4d33bf2dc546d0a0a11c3b01df6490f1dd8f170211fa07a907f92f9445e"
     },
     {
       "role": "media",
       "path": "recordings/Get-TerminalSession.showcase.raw.cast",
-      "bytes": 7661,
-      "sha256": "56df17adf95917c99a6144741d7c6a961939ec35f428da3ef18b250a7db8f046"
+      "bytes": 7652,
+      "sha256": "64eb9424cd0620a6eb7f1cb504bdda386768de76bffe3f76bddeb2167d322b2d"
     },
     {
       "role": "source",
@@ -377,43 +365,37 @@
       "role": "source",
       "path": "examples/Get-TerminalSession.showcase/DemoHarness/terminal-theme.json",
       "bytes": 4162,
-      "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+      "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
     },
     {
       "role": "source",
       "path": "examples/Get-TerminalSession.showcase/Get-TerminalSession.example.json",
-      "bytes": 411,
-      "sha256": "d86c5d3eb60c510a6c66fecf56f892263749a7fd1ff0cff88dc468cc0b1beb0d"
+      "bytes": 422,
+      "sha256": "4b0f8afeefabd487cd851999c39540f58a3d7c0d0cdd94f75576c4c81eda0f7f"
     },
     {
       "role": "source",
       "path": "examples/Get-TerminalSession.showcase/Get-TerminalSession.json",
-      "bytes": 623,
-      "sha256": "51a8cf3a8be93f4bda694d577bd77eb4817730dfbb148e7fdfb9b11d3dcb49a7"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TerminalSession.showcase/cmdlet.pre.ps1",
-      "bytes": 1715,
-      "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
+      "bytes": 505,
+      "sha256": "64dfac12c9a06ce05ec1cba5f14fd4e6e3520044da87b856958b600e709442a3"
     },
     {
       "role": "provenance",
       "path": "recordings/Get-TerminalSession.showcase.json",
-      "bytes": 12842,
-      "sha256": "7bf6a7a1ac69ea1d8a275cb38ae17a86b0450203ca4b007194b8440bcb7f5ed9"
+      "bytes": 12565,
+      "sha256": "3ba478a7eea1010c5ae8977120c1b9125fbe2fee95798cbb11f8979799fd74a2"
     },
     {
       "role": "media",
       "path": "recordings/Remove-TerminalSession.showcase.cast",
-      "bytes": 6836,
-      "sha256": "b917f916f99a477f141b800cfb62ffb15e1a87cf63545d212643d700a9e310ba"
+      "bytes": 6808,
+      "sha256": "51cb597bc1b1fbea51bcd6880a09e15bbfd3bc84ec0b23cffbff4b981837caad"
     },
     {
       "role": "media",
       "path": "recordings/Remove-TerminalSession.showcase.raw.cast",
-      "bytes": 7205,
-      "sha256": "8c93b4ee576687eceac4710992328a4b2954e5b05722a626d015acea908162d6"
+      "bytes": 7179,
+      "sha256": "a80a0d52d163a1f9e668f5d05a8b4b195efce2ee31bcc7a82d6c7613cc2b20ba"
     },
     {
       "role": "source",
@@ -431,7 +413,7 @@
       "role": "source",
       "path": "examples/Remove-TerminalSession.showcase/DemoHarness/terminal-theme.json",
       "bytes": 4162,
-      "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+      "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
     },
     {
       "role": "source",
@@ -442,32 +424,26 @@
     {
       "role": "source",
       "path": "examples/Remove-TerminalSession.showcase/Remove-TerminalSession.json",
-      "bytes": 751,
-      "sha256": "00e81a658db3f77374284984eb459228250321c5b497d406db7dc19b063a064e"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-TerminalSession.showcase/cmdlet.pre.ps1",
-      "bytes": 1715,
-      "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
+      "bytes": 639,
+      "sha256": "d7898a4a4bddfe730c687db4243d43bed60b22418871752bcec8cc1a10395a37"
     },
     {
       "role": "provenance",
       "path": "recordings/Remove-TerminalSession.showcase.json",
-      "bytes": 13018,
-      "sha256": "8ade64997371bdefabd5ded3da4cb6669210ed6afda9b5ccff8636135e4b323b"
+      "bytes": 12748,
+      "sha256": "2982bc96b9c2a82cd4d0c1d439293f39fe6a445994a8a47bfea1540abeacfd56"
     },
     {
       "role": "media",
       "path": "recordings/Send-TerminalMessage.showcase.cast",
-      "bytes": 6900,
-      "sha256": "43ac0b2a60ab41ba2d2999b89105d2409442ea29f6d7ba90ec4c74b6eb7b46b5"
+      "bytes": 6899,
+      "sha256": "3d377bc14d5f2236d1dcfa726c1ceeba6109fe47b8a9cf0459ea87cf13b09fb9"
     },
     {
       "role": "media",
       "path": "recordings/Send-TerminalMessage.showcase.raw.cast",
-      "bytes": 7293,
-      "sha256": "61c0d08055bf9dcb708ddf49151f3d5ed59849023cef6e938ad6faa89e2a919a"
+      "bytes": 7295,
+      "sha256": "699bd3065c79b8732a9e029a0cd4ac143d9c94eb1927facc7d269d1dfa9d2312"
     },
     {
       "role": "source",
@@ -485,7 +461,7 @@
       "role": "source",
       "path": "examples/Send-TerminalMessage.showcase/DemoHarness/terminal-theme.json",
       "bytes": 4162,
-      "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+      "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
     },
     {
       "role": "source",
@@ -503,7 +479,7 @@
       "role": "provenance",
       "path": "recordings/Send-TerminalMessage.showcase.json",
       "bytes": 12850,
-      "sha256": "a1381dde761b754291b735a234f66eb383e5722e5582fdf965f3b4c8d95027ea"
+      "sha256": "a9c4af380b0217ff3b0a4e403fdcd9ac3e31bfe8bd7129c9845719c3dd5e94e0"
     }
   ],
   "captureStatus": "Complete"

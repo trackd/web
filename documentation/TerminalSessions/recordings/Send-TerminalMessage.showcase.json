@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Send-TerminalMessage.showcase.cast",
-  "sha256": "43ac0b2a60ab41ba2d2999b89105d2409442ea29f6d7ba90ec4c74b6eb7b46b5",
+  "sha256": "3d377bc14d5f2236d1dcfa726c1ceeba6109fe47b8a9cf0459ea87cf13b09fb9",
   "playbookSha256": "12a5c4dc37307516cb558bc2bd3adb9eb26ccad5520e4bff446a4cf46f375c89",
   "exitCode": 0,
-  "duration": 6.5703733,
+  "duration": 6.5722536,
   "presentation": {
     "sourceCast": "Send-TerminalMessage.showcase.raw.cast",
-    "sourceSha256": "61c0d08055bf9dcb708ddf49151f3d5ed59849023cef6e938ad6faa89e2a919a",
-    "sourceDuration": 7.2517819,
-    "startSeconds": 0.6004684,
-    "endSeconds": 7.1708417,
-    "duration": 6.5703733,
+    "sourceSha256": "699bd3065c79b8732a9e029a0cd4ac143d9c94eb1927facc7d269d1dfa9d2312",
+    "sourceDuration": 7.2534703,
+    "startSeconds": 0.5994351,
+    "endSeconds": 7.1716887,
+    "duration": 6.5722536,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -27,17 +27,17 @@
   "imageCount": 0,
   "recordingProfile": null,
   "captureMetrics": {
-    "wallMilliseconds": 7596.2119,
+    "wallMilliseconds": 7587.3253,
     "outputBytes": 474,
     "captureAllocatedBytes": 0,
-    "presentationPreparationMilliseconds": 3.1958
+    "presentationPreparationMilliseconds": 3.1801
   },
   "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Send-TerminalMessage.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "081b64493577aa809efb81f3c0b0529476e827701a50c1a5168b47dff720a8b5",
+    "sha256": "32f8fd06051f0b0dd5083f7bb200a70d52b32fa915bd0105f9ae1b19a51c8823",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Send-TerminalMessage.showcase",
@@ -319,7 +319,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 4162,
-        "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
+        "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
       },
       {
         "role": "example",
@@ -344,14 +344,14 @@
   "outputFiles": [
     {
       "path": "Send-TerminalMessage.showcase.cast",
-      "sha256": "43ac0b2a60ab41ba2d2999b89105d2409442ea29f6d7ba90ec4c74b6eb7b46b5"
+      "sha256": "3d377bc14d5f2236d1dcfa726c1ceeba6109fe47b8a9cf0459ea87cf13b09fb9"
     },
     {
       "path": "Send-TerminalMessage.showcase.raw.cast",
-      "sha256": "61c0d08055bf9dcb708ddf49151f3d5ed59849023cef6e938ad6faa89e2a919a"
+      "sha256": "699bd3065c79b8732a9e029a0cd4ac143d9c94eb1927facc7d269d1dfa9d2312"
     }
   ],
-  "runId": "2ae4987191b1412c8a3d9e7ab2a9752f",
+  "runId": "c485a26708354c52be7cfa5f0b497951",
   "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
   "sourceHooks": [
     {

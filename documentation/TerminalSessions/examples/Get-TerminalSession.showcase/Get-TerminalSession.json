@@ -6,18 +6,17 @@
   "steps": [
     {
       "timeoutSeconds": 60,
-      "title": "Inspect session states without names",
-      "command": "Get-TerminalSession | Protect-DocumentationIdentity",
+      "title": "Inspect Windows session states",
+      "command": "Get-TerminalSession",
       "holdMilliseconds": 9000
     }
   ],
   "rows": 36,
   "inputPaths": [
-    "cmdlet.pre.ps1",
     "DemoHarness",
     "Get-TerminalSession.example.json"
   ],
   "columns": 100,
   "version": 1,
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
 }
