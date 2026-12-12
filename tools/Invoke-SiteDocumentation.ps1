@@ -121,6 +121,7 @@ try {
             }
         }
         $catalog = [IO.Path]::GetFullPath($entry.manifestPath, $planRoot)
+        $catalog = & (Join-Path $PSScriptRoot 'recording/demo/New-DemoHarness.ps1') -CatalogPath $catalog -Destination (Join-Path $moduleOutput authored)
         $cache = if ($RecordingPath) {
             Join-Path $RecordingPath $entry.slug
         }

@@ -38,6 +38,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
           ./tests/Test-RecordingInput.ps1
           ./tests/Test-CaptureRetry.ps1
+          ./tools/Test-DemoHarness.ps1
           ./tests/Test-RecordingPersistence.ps1
       - name: Build Astro static site
         shell: pwsh -NoProfile -File {0}
