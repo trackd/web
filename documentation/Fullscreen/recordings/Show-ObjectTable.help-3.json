@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-ObjectTable.help-3.cast",
-  "sha256": "0e2bf34bcf3ab1e67de0ed76ddd1c553784c4f9162c2b52f79d19856a26ea0be",
+  "sha256": "ec87c8de678386bc37e6ef7f4893e8a231c377ab9dc173ed77004ea7aa1bc675",
   "playbookSha256": "e5e83e71a7def960ee44605b53d7c90025593275b0961fb4c74e6efc38ec5465",
   "exitCode": 0,
-  "duration": 33.7156594,
+  "duration": 33.7370045,
   "presentation": {
     "sourceCast": "Show-ObjectTable.help-3.raw.cast",
-    "sourceSha256": "8d2b279a8cb04166df5345499a0ccf2600233b52fe22870b325aeba10792554a",
-    "sourceDuration": 34.6837476,
-    "startSeconds": 0.756754,
-    "endSeconds": 34.4724134,
-    "duration": 33.7156594,
+    "sourceSha256": "3c88ed93b5c646208eb47345cd10cb9562249120d5e8bdf1ab99cbafbe1a83de",
+    "sourceDuration": 34.7041987,
+    "startSeconds": 0.755923,
+    "endSeconds": 34.4929275,
+    "duration": 33.7370045,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Show-ObjectTable.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "e5d110c35e5e61ceef26d6be8f4d6e8d7c9b82bf2128f824beb1904d153cf079",
+    "sha256": "b7568a6e315e6d053ed57abbb76e91cd4d87a4bdc30310b98f673b624ce0dbc8",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-ObjectTable.help-3",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -386,14 +386,14 @@
   "outputFiles": [
     {
       "path": "Show-ObjectTable.help-3.cast",
-      "sha256": "0e2bf34bcf3ab1e67de0ed76ddd1c553784c4f9162c2b52f79d19856a26ea0be"
+      "sha256": "ec87c8de678386bc37e6ef7f4893e8a231c377ab9dc173ed77004ea7aa1bc675"
     },
     {
       "path": "Show-ObjectTable.help-3.raw.cast",
-      "sha256": "8d2b279a8cb04166df5345499a0ccf2600233b52fe22870b325aeba10792554a"
+      "sha256": "3c88ed93b5c646208eb47345cd10cb9562249120d5e8bdf1ab99cbafbe1a83de"
     }
   ],
-  "runId": "d1c72fa8625f48d79230fcd63e0ab58a",
+  "runId": "3109850c4237478288cdce9117771e6e",
   "sourceCode": "$records | Show-ObjectTable -Property ProcessName,Id,CPU,WorkingSet -Title 'Investigate worker health'",
   "sourceHooks": [
     {

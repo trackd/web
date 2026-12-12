@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-LogViewer.walkthrough.cast",
-  "sha256": "0ca2d676267b8c453da0ec63fbcaf2e18e0e903f76b5706d696020b8a5ec6d60",
+  "sha256": "91632d2420ef9647b2c43aeff1ac04996e254cd78cc50ffc5c4ce373e7736bc8",
   "playbookSha256": "31c6ab6fcc366d8d84c8cf7ecb0b86e5763715374f28da795b751b5f003c403e",
   "exitCode": 0,
-  "duration": 36.2090671,
+  "duration": 36.2047865,
   "presentation": {
     "sourceCast": "Show-LogViewer.walkthrough.raw.cast",
-    "sourceSha256": "b755202abf9f7e020eb6f752fc19f5e85390c49cb44471bc0ed9ae1f9993cc29",
-    "sourceDuration": 37.8091411,
-    "startSeconds": 1.0117113,
-    "endSeconds": 37.2207784,
-    "duration": 36.2090671,
+    "sourceSha256": "745a8b995c4c3bf8aacd316d721e2ee6253ba0cb30dbf38d0dcee64435bca8b0",
+    "sourceDuration": 37.8072302,
+    "startSeconds": 1.0137152,
+    "endSeconds": 37.2185017,
+    "duration": 36.2047865,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Show-LogViewer.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "e8554c3964da8cd5e3d06784bed895ea95a8f81ffe96c3e645e8f118dab1f771",
+    "sha256": "aecab338af16ffd6a3270f2de33387e7d23452cce9578e026efd2be484f3a2dd",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-LogViewer.walkthrough",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -386,14 +386,14 @@
   "outputFiles": [
     {
       "path": "Show-LogViewer.walkthrough.cast",
-      "sha256": "0ca2d676267b8c453da0ec63fbcaf2e18e0e903f76b5706d696020b8a5ec6d60"
+      "sha256": "91632d2420ef9647b2c43aeff1ac04996e254cd78cc50ffc5c4ce373e7736bc8"
     },
     {
       "path": "Show-LogViewer.walkthrough.raw.cast",
-      "sha256": "b755202abf9f7e020eb6f752fc19f5e85390c49cb44471bc0ed9ae1f9993cc29"
+      "sha256": "745a8b995c4c3bf8aacd316d721e2ee6253ba0cb30dbf38d0dcee64435bca8b0"
     }
   ],
-  "runId": "0765d9fd15354da2ae3e8edda3434bb9",
+  "runId": "e80e85dd3ec743b4b9b7e7985434401a",
   "sourceCode": "Show-LogViewer -Path ./logs/*.log",
   "sourceHooks": [
     {

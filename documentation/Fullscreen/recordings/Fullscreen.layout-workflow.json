@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Fullscreen.layout-workflow.cast",
-  "sha256": "7d719b5d9d23c505e2dc511e71e520b8a8d678f38306a64bc7572578846bc0ee",
+  "sha256": "0a7e01ddd129b3a7d50de752c02b67111ace99b8bfa353a33edb83a6c7d4b860",
   "playbookSha256": "a2834e436f4c4b47b708f6c234205ac920166bf949577e76ec2ac93c1a2b9371",
   "exitCode": 0,
-  "duration": 20.3419535,
+  "duration": 20.3332917,
   "presentation": {
     "sourceCast": "Fullscreen.layout-workflow.raw.cast",
-    "sourceSha256": "e4f9f50400eb2f7b4133ca09fc4eb3e501b191708ba0405992bc09994fb153d2",
-    "sourceDuration": 21.4298113,
-    "startSeconds": 1.0122793,
-    "endSeconds": 21.3542328,
-    "duration": 20.3419535,
+    "sourceSha256": "bfdee818f0481a5420f3d6bf171d18cdb573ac2649f5f5e85fa440cd27f0e4a2",
+    "sourceDuration": 21.4214844,
+    "startSeconds": 1.0123449,
+    "endSeconds": 21.3456366,
+    "duration": 20.3332917,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Invoke-Tui.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "2c8eba77efbf45cbf289f90816ef8a5b408cc4123a2deb18240a82abfe876cc3",
+    "sha256": "084634e5d524e15a9533f020b924f2f10052dca7d3da8fa9ac6a884dd8385131",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Fullscreen.layout-workflow",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -392,14 +392,14 @@
   "outputFiles": [
     {
       "path": "Fullscreen.layout-workflow.cast",
-      "sha256": "7d719b5d9d23c505e2dc511e71e520b8a8d678f38306a64bc7572578846bc0ee"
+      "sha256": "0a7e01ddd129b3a7d50de752c02b67111ace99b8bfa353a33edb83a6c7d4b860"
     },
     {
       "path": "Fullscreen.layout-workflow.raw.cast",
-      "sha256": "e4f9f50400eb2f7b4133ca09fc4eb3e501b191708ba0405992bc09994fb153d2"
+      "sha256": "bfdee818f0481a5420f3d6bf171d18cdb573ac2649f5f5e85fa440cd27f0e4a2"
     }
   ],
-  "runId": "5128b3cc489a428fa81ebad7e4a2bfd0",
+  "runId": "d3609bdec3a64adb8a04c99a1c543655",
   "sourceCode": "$result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n    param($tuiEvent, $state)\n    if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n        @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n    }\n}\n$result.Value",
   "sourceHooks": [
     {

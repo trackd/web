@@ -9,27 +9,27 @@
   "player": "addon",
   "bundle": "Out-Chart.sixel.rewind.zst",
   "cast": "Out-Chart.sixel.cast",
-  "sha256": "aad5fd6f16849a3dc39b50c89babf7ad443bbe95ce1b3d64bba7437a27c8fe9f",
+  "sha256": "fc4fa0bb9344cb033622a5bb53bbc46e26ad23974677544cb196af196e30b67a",
   "playbookSha256": "cea54e725e34a7b71f9b9623bda33be0262b659ffcbf94725d46e5cf22536773",
   "exitCode": 0,
-  "duration": 39.914321300000005,
+  "duration": 39.9130406,
   "presentation": {
     "sourceCast": "Out-Chart.sixel.raw.cast",
-    "sourceSha256": "c072c598fffcd0f1bbbc95a08d90aeffeb22fe0c079ea8a1e181d5ac9e5fc440",
-    "sourceDuration": 41.4845506,
-    "startSeconds": 1.0720252,
-    "endSeconds": 40.9863465,
-    "duration": 39.914321300000005,
+    "sourceSha256": "8f7881a3c74f8d9a573eaa195d4f48cfa76cdc29e04f9c1ff482a18a443741fa",
+    "sourceDuration": 41.4528341,
+    "startSeconds": 1.0569997,
+    "endSeconds": 40.9700403,
+    "duration": 39.9130406,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
   "synthetic": true,
-  "imageCount": 52,
+  "imageCount": 50,
   "scriptPath": null,
   "playbook": "Out-Chart.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "bbfc10a5607f785ccc6105ca622067e3bd4e540ab5c0b4d970848386f7d35048",
+    "sha256": "fdf45a0ebc7eeed9f71ed8fbc0786c360af48784ce33553b06ce2587aa91a919",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Out-Chart.sixel",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -386,18 +386,18 @@
   "outputFiles": [
     {
       "path": "Out-Chart.sixel.cast",
-      "sha256": "aad5fd6f16849a3dc39b50c89babf7ad443bbe95ce1b3d64bba7437a27c8fe9f"
+      "sha256": "fc4fa0bb9344cb033622a5bb53bbc46e26ad23974677544cb196af196e30b67a"
     },
     {
       "path": "Out-Chart.sixel.raw.cast",
-      "sha256": "c072c598fffcd0f1bbbc95a08d90aeffeb22fe0c079ea8a1e181d5ac9e5fc440"
+      "sha256": "8f7881a3c74f8d9a573eaa195d4f48cfa76cdc29e04f9c1ff482a18a443741fa"
     },
     {
       "path": "Out-Chart.sixel.rewind.zst",
-      "sha256": "a886c1ebeb8c2dc21e225b8927b8f7edf8fa7c24ebe9121f0a564958092bc78a"
+      "sha256": "0795b7b82a5f23e1dce80721d82b6481c500ca816f35bacdb883b0e7f976a71d"
     }
   ],
-  "runId": "e86c22c8cc444d82a987384c31fd46bd",
+  "runId": "96aef2aac12a4cb084469aebd2c6515a",
   "sourceCode": "Out-Chart -Refresh {\n    $elapsedSeconds = $global:fullscreenDocsClock.Elapsed.TotalSeconds\n    $services = @('Gateway', 'Catalog', 'Search', 'Checkout', 'Payments', 'Notifications')\n    for ($index = 0; $index -lt $services.Count; $index++) {\n        [pscustomobject]@{\n            Service = $services[$index]\n            LatencyMs = [math]::Round(35 + 18 * $index + 12 * [math]::Sin($elapsedSeconds / 10 + $index), 1)\n            RequestsPerSecond = 1200 - 150 * $index\n            ErrorPercent = @(0.02, 0.04, 0.18, 0.08, 0.03, 0.01)[$index]\n            Owner = @('Platform', 'Commerce', 'Discovery', 'Commerce', 'Billing', 'Platform')[$index]\n        }\n    }\n} -RefreshInterval 1000 -XProperty Service -YProperty LatencyMs -GraphType Bars -Title 'Service latency' -ChartRenderer Sixel -ShowTooltips",
   "sourceHooks": [
     {

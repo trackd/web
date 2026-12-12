@@ -9,27 +9,27 @@
   "player": "addon",
   "bundle": "Show-SystemMonitor.showcase.rewind.zst",
   "cast": "Show-SystemMonitor.showcase.cast",
-  "sha256": "bf6ad931101580bd086683d35c7c5d55a7f46830ad8f9375f58b5f99b2e92869",
-  "playbookSha256": "eba1468052026de2e056b791547897bd47144844a77aaa13282c8c0e8d23b6c6",
+  "sha256": "79f9c22f0e4058d0c78f4819332a2eafd11675f714a2dd7723a5d20a9f1d6603",
+  "playbookSha256": "5b4993d981ac34dfe0123c0b5c669a40e6ae7627c73d87e258883a1345be05bc",
   "exitCode": 0,
-  "duration": 63.001482499999995,
+  "duration": 89.13307849999998,
   "presentation": {
     "sourceCast": "Show-SystemMonitor.showcase.raw.cast",
-    "sourceSha256": "dc9a5c02399800f3735226a9110316be13f3e81a3d08133f188b08640a3c98b3",
-    "sourceDuration": 181.2219976,
-    "startSeconds": 116.2880699,
-    "endSeconds": 179.2895524,
-    "duration": 63.001482499999995,
+    "sourceSha256": "79663f5c0a480fe0c99c3e9f32d2d51367da41549d3d92b3fb71bc58af8975b0",
+    "sourceDuration": 208.6965306,
+    "startSeconds": 117.8430342,
+    "endSeconds": 206.9761127,
+    "duration": 89.13307849999998,
     "preparationCuts": []
   },
   "dataSource": "local-system",
   "synthetic": false,
-  "imageCount": 976,
+  "imageCount": 1136,
   "scriptPath": null,
   "playbook": "Show-SystemMonitor.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "a9426dd97af3afd7ac16857cdf733611834eacd2de4b0455d0671d7c0760b9aa",
+    "sha256": "e2ecf944f026218b39525a5b6f112dad48052a5a4e6188d16961f79e9fd46dfb",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-SystemMonitor.showcase",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -348,14 +348,14 @@
       {
         "role": "example",
         "path": "Show-SystemMonitor.example.json",
-        "bytes": 845,
-        "sha256": "899fdf83877937e416a284c3892b2640ae583882672f74c8d81e039e7d20dc21"
+        "bytes": 829,
+        "sha256": "a0f5cd19d74b4e53630692bf89e28799ba51233683aa89d49f888c1082e3b57f"
       },
       {
         "role": "example",
         "path": "Show-SystemMonitor.json",
-        "bytes": 3361,
-        "sha256": "175d7dead01c4e7b1b297b225e65949e8398443c4329b82c18c902ae5e27c7d1"
+        "bytes": 4318,
+        "sha256": "9c5f387dfd56b4030be9792aec319824b3b4886459641ece28101d623932d0cd"
       },
       {
         "role": "example",
@@ -386,19 +386,19 @@
   "outputFiles": [
     {
       "path": "Show-SystemMonitor.showcase.cast",
-      "sha256": "bf6ad931101580bd086683d35c7c5d55a7f46830ad8f9375f58b5f99b2e92869"
+      "sha256": "79f9c22f0e4058d0c78f4819332a2eafd11675f714a2dd7723a5d20a9f1d6603"
     },
     {
       "path": "Show-SystemMonitor.showcase.raw.cast",
-      "sha256": "dc9a5c02399800f3735226a9110316be13f3e81a3d08133f188b08640a3c98b3"
+      "sha256": "79663f5c0a480fe0c99c3e9f32d2d51367da41549d3d92b3fb71bc58af8975b0"
     },
     {
       "path": "Show-SystemMonitor.showcase.rewind.zst",
-      "sha256": "de32a455e41c6b4d5aa319494168c047389855c65149f43e00110571b9073725"
+      "sha256": "936d50fbc6df60561d292d686b6224c7335fb959d5d8e5fb3aa648a1a6e1d3a8"
     }
   ],
-  "runId": "4eafb69c3fa24f3a8264aedadf6b88e0",
-  "sourceCode": "Show-SystemMonitor -View Processes -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
+  "runId": "67b49f0a503e4aa3ae56c6fb5db34ac5",
+  "sourceCode": "Show-SystemMonitor -View Dashboard -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
   "sourceHooks": [
     {
       "name": "setupScriptPath",

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-Commander.walkthrough.cast",
-  "sha256": "2a26a4d5d02815a6b64ef37afa244bcb691bae55c19c0dc914e7123dcaf1658d",
+  "sha256": "697cbb4da64faad2ef1a00193850f4d80c4d53ea9aa0f3cd3a61e43ac60fe359",
   "playbookSha256": "2d1f3300861ea9d40c4dbe48dfd1892a49ab7ee86f3f46b44ce0dd9ceffa91e8",
   "exitCode": 0,
-  "duration": 32.963478599999995,
+  "duration": 32.9608054,
   "presentation": {
     "sourceCast": "Show-Commander.walkthrough.raw.cast",
-    "sourceSha256": "935ff4ce9bf4079d8dc3b04106844d48b78f5b7754252efca4a7da8a7dfa2d81",
-    "sourceDuration": 34.4730495,
-    "startSeconds": 1.0264949,
-    "endSeconds": 33.9899735,
-    "duration": 32.963478599999995,
+    "sourceSha256": "a0224bff170f22da33d1a342417a17af36eee59faf8607a20ba7ee3fbe87da97",
+    "sourceDuration": 34.4559834,
+    "startSeconds": 1.0119881,
+    "endSeconds": 33.9727935,
+    "duration": 32.9608054,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Show-Commander.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "adcae363ef0d62153a0aa0c62229ae3011a3e008ea4b5a9db1942da9f0091a48",
+    "sha256": "5d712f7d7fbf06362d7b60e92b75c896fa51f8c708f8fd9616b0ef61e596c141",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-Commander.walkthrough",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -386,14 +386,14 @@
   "outputFiles": [
     {
       "path": "Show-Commander.walkthrough.cast",
-      "sha256": "2a26a4d5d02815a6b64ef37afa244bcb691bae55c19c0dc914e7123dcaf1658d"
+      "sha256": "697cbb4da64faad2ef1a00193850f4d80c4d53ea9aa0f3cd3a61e43ac60fe359"
     },
     {
       "path": "Show-Commander.walkthrough.raw.cast",
-      "sha256": "935ff4ce9bf4079d8dc3b04106844d48b78f5b7754252efca4a7da8a7dfa2d81"
+      "sha256": "a0224bff170f22da33d1a342417a17af36eee59faf8607a20ba7ee3fbe87da97"
     }
   ],
-  "runId": "9416aa2931584d54b011e43353436a76",
+  "runId": "5800ba8a36954850bb1a5e64fa732e04",
   "sourceCode": "Show-Commander -LeftPath ./source -RightPath ./release",
   "sourceHooks": [
     {

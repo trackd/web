@@ -11,22 +11,66 @@
     {
       "interactions": [
         {
-          "text": "pwsh",
           "action": "WaitForText",
-          "timeoutSeconds": 30
+          "timeoutSeconds": 30,
+          "text": "CPU"
         },
         {
-          "action": "Delay",
           "milliseconds": 115000,
+          "action": "Delay",
           "timeoutSeconds": 130
+        },
+        {
+          "text": "\u0015",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 1500,
+          "action": "Delay"
         },
         {
           "text": "Showcase start",
           "action": "Marker"
         },
         {
-          "text": "Live PowerShell workload and process sorting",
+          "text": "Dashboard: populated CPU, memory, disk and network histories",
           "action": "Marker"
+        },
+        {
+          "milliseconds": 10000,
+          "action": "Delay"
+        },
+        {
+          "text": "g",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "text": "Processes: PowerShell workload, sorting and process tree",
+          "action": "Marker"
+        },
+        {
+          "text": "1",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 300,
+          "action": "Delay"
+        },
+        {
+          "text": "/",
+          "action": "SendText"
+        },
+        {
+          "text": "pwsh",
+          "action": "SendText"
+        },
+        {
+          "key": "Enter",
+          "action": "SendKey"
         },
         {
           "milliseconds": 8000,
@@ -45,39 +89,27 @@
           "action": "SendText"
         },
         {
-          "milliseconds": 3000,
+          "milliseconds": 5000,
           "action": "Delay"
         },
         {
-          "text": "Dashboard: CPU, memory, disk and network histories",
+          "text": "\u0015",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 300,
+          "action": "Delay"
+        },
+        {
+          "text": "Services: actual runner services and header sorting",
           "action": "Marker"
         },
         {
-          "text": "7",
+          "text": "2",
           "action": "SendText"
         },
         {
-          "action": "Delay",
-          "milliseconds": 300
-        },
-        {
-          "action": "SendText",
-          "text": "\u0015"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 300
-        },
-        {
-          "milliseconds": 8000,
-          "action": "Delay"
-        },
-        {
-          "text": "g",
-          "action": "SendText"
-        },
-        {
-          "milliseconds": 8000,
+          "milliseconds": 10000,
           "action": "Delay"
         },
         {
@@ -89,19 +121,15 @@
           "action": "SendText"
         },
         {
-          "milliseconds": 8000,
+          "milliseconds": 10000,
           "action": "Delay"
         },
         {
-          "milliseconds": 8000,
-          "action": "Delay"
-        },
-        {
-          "text": "Disks: capacity and activity",
+          "text": "GPU: available devices and telemetry support",
           "action": "Marker"
         },
         {
-          "text": "5",
+          "text": "4",
           "action": "SendText"
         },
         {
@@ -109,23 +137,35 @@
           "action": "Delay"
         },
         {
-          "text": "Return to the live process view",
+          "text": "Disks: capacity, throughput and IOPS",
           "action": "Marker"
         },
         {
-          "action": "SendText",
-          "text": "/"
+          "text": "5",
+          "action": "SendText"
         },
         {
-          "action": "SendText",
-          "text": "pwsh"
+          "milliseconds": 10000,
+          "action": "Delay"
         },
         {
-          "action": "SendKey",
-          "key": "Enter"
+          "text": "Users: sessions and account-grouped processes",
+          "action": "Marker"
         },
         {
-          "text": "1",
+          "text": "6",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 10000,
+          "action": "Delay"
+        },
+        {
+          "text": "Dashboard: return to the complete machine overview",
+          "action": "Marker"
+        },
+        {
+          "text": "7",
           "action": "SendText"
         },
         {
@@ -141,9 +181,9 @@
           "action": "SendText"
         }
       ],
-      "command": "Show-SystemMonitor -View Processes -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
+      "command": "Show-SystemMonitor -View Dashboard -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
       "displayCommand": false,
-      "timeoutSeconds": 260,
+      "timeoutSeconds": 280,
       "postScriptPath": "Show-SystemMonitor.post.ps1"
     }
   ],

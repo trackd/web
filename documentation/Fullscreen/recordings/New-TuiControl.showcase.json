@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "New-TuiControl.showcase.cast",
-  "sha256": "f4ea5128badf09bf7084daa68beb7cb755d70051fe272b5705e5b3df92c5ebf9",
+  "sha256": "91817757b48efb03b46cc4c374d7c7c8c845a69c01e936093c21b31c4962fb0f",
   "playbookSha256": "ecb6edee86cdf1302a6b0b0b866eef48cf63ef9367b4527a08c07dcf7aadcc50",
   "exitCode": 0,
-  "duration": 24.5373834,
+  "duration": 24.5254394,
   "presentation": {
     "sourceCast": "New-TuiControl.showcase.raw.cast",
-    "sourceSha256": "815a88c89adb7a8e7fa273ac4ab2ad135ad6bc18b09c92a70550398548c131e6",
-    "sourceDuration": 25.0814326,
-    "startSeconds": 0.4684906,
-    "endSeconds": 25.005874,
-    "duration": 24.5373834,
+    "sourceSha256": "d1fa3661f844d9dfcdb7c874798ff41d91c4ac4cb0a339e6e324e65b8ffb76be",
+    "sourceDuration": 25.0694015,
+    "startSeconds": 0.4683943,
+    "endSeconds": 24.9938337,
+    "duration": 24.5254394,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "New-TuiControl.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "aa68d17f84bd10db4aa647bd0fe94c24929441a15746ed29718add49b9c3950e",
+    "sha256": "dc98341a27ee749092903c6a51eab59ada62acea4d970886760c56e06c2d5532",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "New-TuiControl.showcase",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -374,14 +374,14 @@
   "outputFiles": [
     {
       "path": "New-TuiControl.showcase.cast",
-      "sha256": "f4ea5128badf09bf7084daa68beb7cb755d70051fe272b5705e5b3df92c5ebf9"
+      "sha256": "91817757b48efb03b46cc4c374d7c7c8c845a69c01e936093c21b31c4962fb0f"
     },
     {
       "path": "New-TuiControl.showcase.raw.cast",
-      "sha256": "815a88c89adb7a8e7fa273ac4ab2ad135ad6bc18b09c92a70550398548c131e6"
+      "sha256": "d1fa3661f844d9dfcdb7c874798ff41d91c4ac4cb0a339e6e324e65b8ffb76be"
     }
   ],
-  "runId": "788d995bdfa6469c9cea08ebe5fdb96c",
+  "runId": "5e62a42aab7241b3b48e7bb0a6813618",
   "sourceCode": "$button = New-TuiControl Button -Id approve -Text 'Approve deployment'\n$button.Id\n$button.Type\n$button.Text\n\n$panel = New-TuiControl VStack -Id actions -Child @($button)\n\n$panel.Children.Id\n\n$panel.Children[0].Text = 'Approve staging'\n$panel.Children.Text",
   "sourceHooks": []
 }

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-AzureDevOpsManager.cast",
-  "sha256": "de18ec91f79085df17b0ad575963d33a3d629c600cf93d93dbd75e2545f48694",
+  "sha256": "87c2560bc3a9622a18c0bf4a3c26b0fa2ae485837c8ed5571704de5c25e3c139",
   "playbookSha256": "29141d8996e6ae12a2de81e58aaeb75470766088d441b230f4e826a835cdd5b2",
   "exitCode": 0,
-  "duration": 2.0383638,
+  "duration": 1.9314604999999998,
   "presentation": {
     "sourceCast": "Show-AzureDevOpsManager.raw.cast",
-    "sourceSha256": "0cfd40e004dd1e783922e40c772428e0ab9968799f8297f184d592a3901d9605",
-    "sourceDuration": 3.3975683,
-    "startSeconds": 0.4385414,
-    "endSeconds": 2.4769052,
-    "duration": 2.0383638,
+    "sourceSha256": "43f840edf99a52f070cd867e03897e03b3aaba98f32067b5abc7e48206ed9b51",
+    "sourceDuration": 3.3806985,
+    "startSeconds": 0.4385413,
+    "endSeconds": 2.3700018,
+    "duration": 1.9314604999999998,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Show-AzureDevOpsManager.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "63f33bb6b46e8d953a709659049241cf7ef2da54c8b174fac87405a0a31dec13",
+    "sha256": "ce60b13708346179ce76ffdeda66aed49a287c3c99c6ad1c2313661ef451b88c",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-AzureDevOpsManager",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39919330,
-        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
+        "bytes": 39920661,
+        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
+        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
       },
       {
         "role": "artifact",
@@ -440,14 +440,14 @@
   "outputFiles": [
     {
       "path": "Show-AzureDevOpsManager.cast",
-      "sha256": "de18ec91f79085df17b0ad575963d33a3d629c600cf93d93dbd75e2545f48694"
+      "sha256": "87c2560bc3a9622a18c0bf4a3c26b0fa2ae485837c8ed5571704de5c25e3c139"
     },
     {
       "path": "Show-AzureDevOpsManager.raw.cast",
-      "sha256": "0cfd40e004dd1e783922e40c772428e0ab9968799f8297f184d592a3901d9605"
+      "sha256": "43f840edf99a52f070cd867e03897e03b3aaba98f32067b5abc7e48206ed9b51"
     }
   ],
-  "runId": "ddfee999211b45808cd5554c03f7f214",
+  "runId": "340c924c6a4640b1b04c487fbf7b1a2d",
   "sourceCode": "$ErrorActionPreference = 'Stop'\n$escape = [char]27\nforeach ($name in @('azure-devops')) {\n    [Console]::Write(\"$escape[2J$escape[H\")\n    [Console]::Write([IO.File]::ReadAllText((Join-Path $PSScriptRoot \"seeded-frames/$name.ansi\")))\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/SEEDED_READY'), '')\n    Start-Sleep -Seconds 2\n}\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/EXAMPLE_COMPLETE'), '')\nStart-Sleep -Seconds 1\n",
   "sourceHooks": [
     {
