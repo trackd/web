@@ -130,8 +130,8 @@
       "commands": [
         "Enable-StatusLine"
       ],
-      "title": "Start and inspect a colored background status row",
-      "description": "Feed a host-managed status area, then inspect multiple real updates from its background worker.",
+      "title": "Keep release status pinned while command output scrolls",
+      "description": "Enable the real DEC host-writable status line, then watch Ready, Working and Complete independently of scrolling command output.",
       "metadata": "recordings/Enable-StatusLine.showcase.json",
       "sourceRoot": "examples/Enable-StatusLine.showcase",
       "sourceState": "captured",
@@ -200,392 +200,404 @@
     {
       "role": "help",
       "path": "help/source.json",
-      "bytes": 271,
-      "sha256": "45f1ac1cfbfd21cee545583e6268c5bbe54672ea7ca314a4b59e08b4ab28dfa4"
+      "bytes": 258,
+      "sha256": "f03f1b81420f4f5fb59a4ef77d621b96d580760e301329f8828c37960929560a"
     },
     {
       "role": "help",
       "path": "help/Disable-Prompt.json",
-      "bytes": 1200,
-      "sha256": "fb9c4ea0c818f95bdd1650daaf4146a1e1e3e4b03f19228ef7c25d58f8d773be"
+      "bytes": 1175,
+      "sha256": "e3a632d096f1d9187148888ea8a4ad98c005cf2439de4f649123023cf77a8c90"
     },
     {
       "role": "help",
       "path": "help/Disable-StatusLine.json",
-      "bytes": 1930,
-      "sha256": "4dca4e0db15005bd0909d45ca8f346e90733d90700a7067776bdfb55b67a6cc5"
+      "bytes": 1888,
+      "sha256": "dea327a74df91035605215bb9044164796eb5b13fdd1fe9a47c449e34de00ab9"
     },
     {
       "role": "help",
       "path": "help/Enable-Prompt.json",
-      "bytes": 19000,
-      "sha256": "2e53a9866066bf2454500a2868fe00801bfb0c8212df97abc49675c384a9ae13"
+      "bytes": 18732,
+      "sha256": "8d20b3b8da9bde149ec359f0e41080d261fc7c2b59b4a22ebab3d524a912c055"
     },
     {
       "role": "help",
       "path": "help/Enable-StatusLine.json",
-      "bytes": 16532,
-      "sha256": "6de249040207380aa30cb5dcf6d1a389601f87bfad89711dc4134f620c948245"
+      "bytes": 16310,
+      "sha256": "061fdac9a2203dea5ac1aea6dfd0c620dcd4aaace93a41bd20f8b0efc5533b48"
     },
     {
       "role": "help",
       "path": "help/Measure-Codepoint.json",
-      "bytes": 1941,
-      "sha256": "c341e01ed7ee26fe8111c5de70620c25f18c82ee30ff4bc4691335ba8bf77d89"
+      "bytes": 1899,
+      "sha256": "2a3b2a9504543d74f79b3eb7ba0092f53dc611c8346f25592857fbaa21309947"
     },
     {
       "role": "help",
       "path": "help/New-StatusLineBlock.json",
-      "bytes": 8563,
-      "sha256": "83c6b23f9f6abefb04f80f48353869228c1b208e4ea6e3d14020a89a1e1f0f7d"
+      "bytes": 8367,
+      "sha256": "0e47583169cc0d2a22455988fb4d2dfc23a65daa2888bd7e16467eb4dee21f0c"
     },
     {
       "role": "help",
       "path": "help/Show-Prompt.json",
-      "bytes": 3110,
-      "sha256": "4464d40f43efe49c714e40718954f2276af3b744b82a3a0c1632f9de42c3bce9"
+      "bytes": 3044,
+      "sha256": "b26778dc0b1aab0da8ae29e64e8e453fe53ed4a38c0d1c0b75fffe8e43644d82"
     },
     {
       "role": "help",
       "path": "help/Show-StatusLine.json",
-      "bytes": 3005,
-      "sha256": "cb0bbd3ccf05f52d426bea4104ac79b8613576b6bc832ae87f49ac2240ce024f"
+      "bytes": 2947,
+      "sha256": "4430befd428928d9d9334eef145e5d0a7887861dfec1932f9cbcf97d54cc4158"
     },
     {
       "role": "media",
       "path": "recordings/Disable-Prompt.showcase.cast",
-      "bytes": 1415,
-      "sha256": "1bea7c33f72cf6e8eeb248f2e8e980f5f7e4e809ec8bd32a9d5fc576e4d0a61d"
+      "bytes": 1095,
+      "sha256": "6ce31298d1c3c9269e67632a0806a9376b8a664c00d7010b9e7cc8a689439e59"
     },
     {
       "role": "media",
       "path": "recordings/Disable-Prompt.showcase.raw.cast",
-      "bytes": 1819,
-      "sha256": "21f33726c9ef572ee3c0910639d5e6d6139c57a7689eb3861c401c25e7582b35"
+      "bytes": 1322,
+      "sha256": "5b2af822a4d163df35a4f0788a5e1b8171a82bad33791e33dd275a7add41daee"
     },
     {
       "role": "source",
       "path": "examples/Disable-Prompt.showcase/Disable-Prompt.example.json",
-      "bytes": 354,
-      "sha256": "939b0be3158e0db713a695e8426a0f960051f870962333290fcdb9ec243b4e10"
+      "bytes": 345,
+      "sha256": "ee47a0f446018dc0dfdb4950cc78ae24a42537a3326538430c86c44bca170b84"
     },
     {
       "role": "source",
       "path": "examples/Disable-Prompt.showcase/Disable-Prompt.json",
-      "bytes": 711,
-      "sha256": "e2d3f8fdc8115492bd6368fea7bbc3736c6dab0dc5b61e02f95e3eb3896f63cb"
+      "bytes": 689,
+      "sha256": "bc6d168bad2db7edd10e35a601ff9725b50d83745fbdd9884097643a3761619e"
     },
     {
       "role": "source",
       "path": "examples/Disable-Prompt.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/Disable-Prompt.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/Disable-Prompt.showcase.json",
-      "bytes": 13543,
-      "sha256": "fc9aa9ed5f03f4392aa52c7c4ebd94c283efd28f3233e3338472735c04b5c907"
+      "bytes": 13121,
+      "sha256": "30637c1a0a8773718b4423f0c46e356c12e6694748b1a0f86d7e8a79165e0ace"
     },
     {
       "role": "media",
       "path": "recordings/Disable-StatusLine.showcase.cast",
-      "bytes": 1488,
-      "sha256": "c0ef1fd68c7a9947ea365888014f8167fa59a49f14b10f93c2d681e7a17d7bfc"
+      "bytes": 1147,
+      "sha256": "d1d8439371ac732468fcd41c35162f3a9cddbf027d55eafca840d25ceaa84d6a"
     },
     {
       "role": "media",
       "path": "recordings/Disable-StatusLine.showcase.raw.cast",
-      "bytes": 1923,
-      "sha256": "dc8f27222f1515420e0b0451cf9f8828e067021eec1fa3d32a5b2e74f425f1f9"
+      "bytes": 1363,
+      "sha256": "6710035126bec4aa801dcddf6ec6f92b63d3c60b81ae7b0379e5a26d901982c9"
     },
     {
       "role": "source",
       "path": "examples/Disable-StatusLine.showcase/Disable-StatusLine.example.json",
-      "bytes": 366,
-      "sha256": "e8847f0176f85cbffcf2d4f53903aeea9a6f5f4398d69900ead31adb11d3b7a1"
+      "bytes": 357,
+      "sha256": "8dd7f9d09d5053337b54cb527c257bd8512cd04060fb09162ec95862b7d331f9"
     },
     {
       "role": "source",
       "path": "examples/Disable-StatusLine.showcase/Disable-StatusLine.json",
-      "bytes": 777,
-      "sha256": "5657881c68c0543b44b8a18cc4d4908e304c269c7d581f4dc3ade2641abd1feb"
+      "bytes": 755,
+      "sha256": "859bb5816359b06d0123674079599cae13ad0dae1bbc4bcc057bf24ccd9c55a7"
     },
     {
       "role": "source",
       "path": "examples/Disable-StatusLine.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/Disable-StatusLine.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/Disable-StatusLine.showcase.json",
-      "bytes": 13630,
-      "sha256": "651ab011e61146e70c6f96b5e474a86a74f9c376b27fdc87a1220821d5c1d8e3"
+      "bytes": 13226,
+      "sha256": "5dc70c7f8a48ca48bb0efc8d468cca0beb4c3d0f2373850384cd0dc2cc28b92b"
     },
     {
       "role": "media",
       "path": "recordings/Enable-Prompt.showcase.cast",
-      "bytes": 2467,
-      "sha256": "bf78a2ab043acf4b577f39b4f6a3bb741ebb7c9ff1c01712a75d445b162ead76"
+      "bytes": 2105,
+      "sha256": "1384e60d71abc10e72cf51f69af3aa767b2c6183a355a3f463613a2a064b74ed"
     },
     {
       "role": "media",
       "path": "recordings/Enable-Prompt.showcase.raw.cast",
-      "bytes": 2947,
-      "sha256": "7a468045ac11cfa8704b1058b1af27af0e2310fdd68dbebae831cc87c7fe038f"
+      "bytes": 2361,
+      "sha256": "dfea2d5148a2c8306cecde9f84d41c08cbdb7d53685c6d011caf5d457a4699a6"
     },
     {
       "role": "source",
       "path": "examples/Enable-Prompt.showcase/Enable-Prompt.example.json",
-      "bytes": 377,
-      "sha256": "10d2b12d7f922075141f10c9b5cabb444b0878f4786152ef6ce596b16852e677"
+      "bytes": 368,
+      "sha256": "1c1eae83d4425d31caf420298bb2545948a360d35d86a5e74faedf56188d9d9e"
     },
     {
       "role": "source",
       "path": "examples/Enable-Prompt.showcase/Enable-Prompt.json",
-      "bytes": 768,
-      "sha256": "7ddf747ad1dd58b63a4b378562b7439a5176ed5e413477b740cbed493012cc36"
+      "bytes": 740,
+      "sha256": "e75485f39b52b1fbaa6fde7cea0ac3ef2e4f3601280e064574c288561a3e0e95"
     },
     {
       "role": "source",
       "path": "examples/Enable-Prompt.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/Enable-Prompt.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/Enable-Prompt.showcase.json",
-      "bytes": 13396,
-      "sha256": "0980ef0b804e5006f372f0be5318574b2d12ffed8e7deef74ae86c442f4e96b5"
+      "bytes": 13009,
+      "sha256": "1a67f365734edf29a2f1162ee9baaab53dd2d7af1262383998c81a1c34d6d069"
     },
     {
       "role": "media",
       "path": "recordings/Enable-StatusLine.showcase.cast",
-      "bytes": 3487,
-      "sha256": "2cdec911715c11ea9aef81a130a5a31153fb42525f6894c451bd72ed7d74c2e8"
+      "bytes": 8000,
+      "sha256": "41f097340e7cf25b7e0bc25a4cbce0b93ed43cc8a955980f74adc36f5cc0dd70"
     },
     {
       "role": "media",
       "path": "recordings/Enable-StatusLine.showcase.raw.cast",
-      "bytes": 4034,
-      "sha256": "37f8fe078869ea0660b650fda8f850b100c6f164852e1cbcd4d179b0757f8fc6"
+      "bytes": 8894,
+      "sha256": "96db8fe7a26c017d2a0ed332ee998b598762f7bce8198c952927cb061ae5664f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Enable-StatusLine.showcase.rewind.zst",
+      "bytes": 4795,
+      "sha256": "bf4ed3b3784b88c34aefc07656dc44279eeac984b0d9b22f777801f178d84198"
     },
     {
       "role": "source",
       "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.example.json",
-      "bytes": 564,
-      "sha256": "aabe425f5d8eba228400b62f97f80df3f8a5eb041cc897608ef92b17c1449272"
+      "bytes": 694,
+      "sha256": "4e096077357a06a6f66d530eb0d585dcce9810ab513ed9ebaff377a1d5943232"
     },
     {
       "role": "source",
       "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.json",
-      "bytes": 1384,
-      "sha256": "49359834487f0f85e45a2a9aec1df91258ba34d319ef08f05b7f38988968e877"
+      "bytes": 1468,
+      "sha256": "97f342b9e5361585811abe061019ad45ecb4d7297bbc70d30a1bd192954b6c00"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.pre.ps1",
+      "bytes": 398,
+      "sha256": "f910db51629e8887597ddee99e1676b8d08f5505a9badb96376a156292da3585"
     },
     {
       "role": "source",
       "path": "examples/Enable-StatusLine.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/Enable-StatusLine.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/Enable-StatusLine.showcase.json",
-      "bytes": 13918,
-      "sha256": "9cb94b7fbdb997745c9facd45febe80fae41369bdbabafded6ee1eaeeff67dc3"
+      "bytes": 12579,
+      "sha256": "9a2e3fa45353598563fcac35823a6c7c9c6a1897b8a6ab4db0ddb7d8fda52fdb"
     },
     {
       "role": "media",
       "path": "recordings/Measure-Codepoint.showcase.cast",
-      "bytes": 1465,
-      "sha256": "4bac80ccdda10f17faa0f0a5850cfa189102205ec23becdc1a6d2f56990eec13"
+      "bytes": 1141,
+      "sha256": "b0a6c9ba28e587657eeb7edf7a2b520720289fabfa5d49814f9a47e7b0c90e1c"
     },
     {
       "role": "media",
       "path": "recordings/Measure-Codepoint.showcase.raw.cast",
-      "bytes": 1916,
-      "sha256": "c4389664b5a4c8ec3bd380ba0981f6f3a4d812fc73ecfae3c30c3637f3f760bd"
+      "bytes": 1400,
+      "sha256": "e0d5ba2fcfc416d580e61c22c69d071ce9dde04bccdcc84ccb911727b7703c0c"
     },
     {
       "role": "source",
       "path": "examples/Measure-Codepoint.showcase/Measure-Codepoint.example.json",
-      "bytes": 391,
-      "sha256": "e1ac0c3506da63c894e833aa9cb6abd763d7575baa4b54d124393a1d9e2bef38"
+      "bytes": 382,
+      "sha256": "b34467d6066525a16e7dec86cbcbd4f7602b1e3ee99ed6d5367ecf6a828646fb"
     },
     {
       "role": "source",
       "path": "examples/Measure-Codepoint.showcase/Measure-Codepoint.json",
-      "bytes": 507,
-      "sha256": "a891b5110d7ea536986b43daca484499b78586dc5cf96680bbb62c55545bbd60"
+      "bytes": 485,
+      "sha256": "7c165eae544580856f6c277c7c5ae2189b8a5a24dbfff34981b148fc51c766b5"
     },
     {
       "role": "source",
       "path": "examples/Measure-Codepoint.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/Measure-Codepoint.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/Measure-Codepoint.showcase.json",
-      "bytes": 13359,
-      "sha256": "05dd97b586155b73c81491c7d03561889c436a518a57649f558021c1a1de64bf"
+      "bytes": 12955,
+      "sha256": "988abe400fc12f76beb60efb03bc1427497bff2a75572adbadaf06418d77a48e"
     },
     {
       "role": "media",
       "path": "recordings/New-StatusLineBlock.showcase.cast",
-      "bytes": 3600,
-      "sha256": "86ef3a8d60fd9ff3dedb1adf6b93b28bb3d42aa79ae05f58c1db76a96e151ded"
+      "bytes": 2986,
+      "sha256": "11819646b8b97475e3b2a3e68b5a307e40fac1ff1eb515907168014cfacd2b6b"
     },
     {
       "role": "media",
       "path": "recordings/New-StatusLineBlock.showcase.raw.cast",
-      "bytes": 4345,
-      "sha256": "66f20a0a6e3976c1036e0f94dae153b4376f94c7307331a2118b9da3820da970"
+      "bytes": 3328,
+      "sha256": "b741a094a0cf676368569f8f2cbd3479e9d2e922929fecfbb247f57a90b6092b"
     },
     {
       "role": "source",
       "path": "examples/New-StatusLineBlock.showcase/New-StatusLineBlock.example.json",
-      "bytes": 379,
-      "sha256": "9d7c8cc0bf69dac638b9c90eb422c9f0ccd55d8cce9443d33a2c4f3c30d3c273"
+      "bytes": 370,
+      "sha256": "12e03c298be037462a587539af2ae33f098590cc560422a65c4c843938ccdefc"
     },
     {
       "role": "source",
       "path": "examples/New-StatusLineBlock.showcase/New-StatusLineBlock.json",
-      "bytes": 923,
-      "sha256": "3857cc6fce0ff04b16f5b88692f5add4dee449ceabd495f20891e4419c547d6d"
+      "bytes": 895,
+      "sha256": "b48ca88cc121ebfffee6de03338e696f358fa900f37a968082c45986b084a52b"
     },
     {
       "role": "source",
       "path": "examples/New-StatusLineBlock.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/New-StatusLineBlock.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/New-StatusLineBlock.showcase.json",
-      "bytes": 13605,
-      "sha256": "10a2429e12e5323b541feb2e7e5241488c41377b0c3b29e34d8b574f9ca0d56b"
+      "bytes": 13217,
+      "sha256": "f32ffe45dcedb8537a6117727db7f50f18b13a95839bb1c650f02c5f74c9cac8"
     },
     {
       "role": "media",
       "path": "recordings/Show-Prompt.showcase.cast",
-      "bytes": 2763,
-      "sha256": "3e470a33fff7abc063ad2d27dc3e26d66c1896b0d78a91cdf6b898c0bf375e78"
+      "bytes": 2402,
+      "sha256": "8932649aeba42e5c318ac42c60f9f14afafe146286b11611451fa1795520d2d1"
     },
     {
       "role": "media",
       "path": "recordings/Show-Prompt.showcase.raw.cast",
-      "bytes": 3206,
-      "sha256": "86e5807ed592913b7422190f6065c8b9f4cf06aff5674f6e264cbe6646ca52d6"
+      "bytes": 2647,
+      "sha256": "bcad798e5801179e9e57f572d8ee81983d04b287a3df60784b47da6c1e87a59e"
     },
     {
       "role": "source",
       "path": "examples/Show-Prompt.showcase/Show-Prompt.example.json",
-      "bytes": 378,
-      "sha256": "6f46f983ab904b4b5903634adff24c8aac858bc2608a0d3e914730baa57535e2"
+      "bytes": 369,
+      "sha256": "45c423f22795d3aa0c0c6bb56e0185e819ee6e119789c2238cada6a0f028afe9"
     },
     {
       "role": "source",
       "path": "examples/Show-Prompt.showcase/Show-Prompt.json",
-      "bytes": 797,
-      "sha256": "f9d2d17fc5f77d24d5960e27d11ee81560d7792fb36e2b8bcef826841f52925c"
+      "bytes": 769,
+      "sha256": "4aa62a9cd84e9c7eec9d05ca4c8736d7c89ac28096d97b5fe018b01d68810e5d"
     },
     {
       "role": "source",
       "path": "examples/Show-Prompt.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/Show-Prompt.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/Show-Prompt.showcase.json",
-      "bytes": 13426,
-      "sha256": "67d160c88e2a4fce8ecd9100fd49899207c6378b4b42a0c49e662bbde40083d0"
+      "bytes": 13021,
+      "sha256": "e43bf2d7c46fdea9fbd5c26dfdd6d764ec2ba3169a9af5d349f02c008e452ce4"
     },
     {
       "role": "media",
       "path": "recordings/Show-StatusLine.showcase.cast",
-      "bytes": 2209,
-      "sha256": "3f25ec9144b22fb5d57cfbb5e93f7f831338be00983c8de0b721408a7f7251ab"
+      "bytes": 1850,
+      "sha256": "80b33cfd8054d87f846454d657176904f5ab0c0f361f8df8bf539dba85bad01b"
     },
     {
       "role": "media",
       "path": "recordings/Show-StatusLine.showcase.raw.cast",
-      "bytes": 2656,
-      "sha256": "53e79ad03dfd4d02fc20d292292d898b88b4484aa24df87fcd97a2ee898da4b5"
+      "bytes": 2086,
+      "sha256": "879c2da040967e839f40b7dfef8cda0a7c40b6f371eb6239458c57d19ac2cb98"
     },
     {
       "role": "source",
       "path": "examples/Show-StatusLine.showcase/Show-StatusLine.example.json",
-      "bytes": 378,
-      "sha256": "676e2026f19fa98c6bdbba9bc9e1de87cc74c8cdbe53eb49c94d5954588635d1"
+      "bytes": 369,
+      "sha256": "3caeaca37adf69ec33ffb572afe2b18c3e1d8e176ea0d3ad7316b664ccb369f1"
     },
     {
       "role": "source",
       "path": "examples/Show-StatusLine.showcase/Show-StatusLine.json",
-      "bytes": 719,
-      "sha256": "2542f6febd256491e686d0547c4c47854020725507f62844aed8aea6021a2da4"
+      "bytes": 691,
+      "sha256": "a636ae24811384e552c48b0e8233daf55b0a9a93f571a2ef4429d7d9b832c859"
     },
     {
       "role": "source",
       "path": "examples/Show-StatusLine.showcase/cmdlet.post.ps1",
-      "bytes": 96,
-      "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
     },
     {
       "role": "source",
       "path": "examples/Show-StatusLine.showcase/use-case.pre.ps1",
-      "bytes": 1761,
-      "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
+      "bytes": 1734,
+      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
     },
     {
       "role": "provenance",
       "path": "recordings/Show-StatusLine.showcase.json",
-      "bytes": 13383,
-      "sha256": "1271449956312b9599c0f771603fe92fea78b70030b28a24943dc5f1f5bd5885"
+      "bytes": 12979,
+      "sha256": "70a959ae00bd086fe86feaddccf021cbb464dd07558e8d784d447f7eef434914"
     }
   ]
 }

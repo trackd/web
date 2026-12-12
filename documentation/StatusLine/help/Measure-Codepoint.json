@@ -4,7 +4,7 @@
   "description": [
     "Uses the Unicode table implementation to report the UTF-16 offset consumed, grapheme cursor\nmovements, terminal columns, and whether terminal escape sequences were encountered.\nEscape sequences are skipped unless IncludeEscSequences is supplied. This cmdlet uses Unicode measurement independently of the\nexperimental TextMeasurement.UseUnicode renderer setting."
   ],
-  "syntax": "StatusLine\\Measure-Codepoint (alias) -> Measure-Codepoint\r\n\r\nStatusLine\\Measure-Codepoint [-InputString] <string> [-IncludeEscSequences] [<CommonParameters>]",
+  "syntax": "StatusLine\\Measure-Codepoint (alias) -> Measure-Codepoint\n\nStatusLine\\Measure-Codepoint [-InputString] <string> [-IncludeEscSequences] [<CommonParameters>]",
   "parameters": [
     {
       "name": "IncludeEscSequences",

@@ -4,7 +4,7 @@
   "description": [
     "Returns a styled status row preview as a string without installing hooks, starting the statusline updater, or selecting a terminal display. Due refreshes for script blocks and slow providers start together, and the preview waits up to the configured BlockTimeoutMilliseconds for them; values that are still not ready are omitted. Script output is cached for the block's IntervalMilliseconds, so an immediately repeated preview with different -ExitCode or -Duration values can show the earlier result."
   ],
-  "syntax": "StatusLine\\Show-StatusLine (alias) -> Show-StatusLine\r\n\r\nStatusLine\\Show-StatusLine [[-Configuration] <StatusBarConfiguration>] [-Width <int>] [-ExitCode <int>] [-Duration <timespan>] [<CommonParameters>]",
+  "syntax": "StatusLine\\Show-StatusLine (alias) -> Show-StatusLine\n\nStatusLine\\Show-StatusLine [[-Configuration] <StatusBarConfiguration>] [-Width <int>] [-ExitCode <int>] [-Duration <timespan>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Configuration",

@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Enable-StatusLine",
-  "title": "Start and inspect a colored background status row",
-  "useCase": "Feed a host-managed status area, then inspect multiple real updates from its background worker.",
-  "whatToNotice": "Blocks use explicit foreground and background colors. Readiness requires the configured Atlas release text, rather than an initial empty ANSI frame. File is the host-managed target; Show-StatusLine previews the active row in the recording.",
+  "title": "Keep release status pinned while command output scrolls",
+  "useCase": "Keep release progress visible in the terminal status area while a long command scrolls through its results.",
+  "whatToNotice": "This uses Target HostWritable, not a file-backed status row or a static preview. Explicitly colored blocks show Ready, Working and Complete below the scrolling terminal. The phase file shares state with the background worker; terminal escape sequences provide the actual status output. The addon replays the captured host-writable row on the original timeline.",
   "mode": "execution"
 }

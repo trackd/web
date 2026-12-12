@@ -4,7 +4,7 @@
   "description": [
     "Stops the thread started by Enable-StatusLine and switches the status line to the given mode.\nIdle/exit event subscriptions and owned boundary wrappers are removed, and file output is emptied. Definition objects remain reusable; a separately enabled prompt continues working. It is safe to call when nothing is running.\n\nIf another runspace owns the status line, a non-terminating `StatusLineOwnedByAnotherRunspace` error is written and nothing changes. If the worker does not stop within five seconds, a terminating `StatusLineStopTimeout` error is raised and ownership is retained."
   ],
-  "syntax": "StatusLine\\Disable-StatusLine (alias) -> Disable-StatusLine\r\n\r\nStatusLine\\Disable-StatusLine [[-Mode] <StatusLineMode>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "StatusLine\\Disable-StatusLine (alias) -> Disable-StatusLine\n\nStatusLine\\Disable-StatusLine [[-Mode] <StatusLineMode>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Force",

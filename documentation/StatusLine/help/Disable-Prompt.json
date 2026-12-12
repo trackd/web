@@ -4,7 +4,7 @@
   "description": [
     "Restores the prior prompt and PSConsoleHostReadLine while still owned. Restores PSReadLine PromptText\nonly if the prompt and the temporary PromptText value are still owned. ExtraPromptLineCount and\nkey handlers are not changed. Does not stop a separately running status-line timer.\nExpected terminal cleanup I/O failures do not prevent restoration; inspect\n`[StatusLine.PromptSession]::LastTerminalError` for the latest optional write failure."
   ],
-  "syntax": "StatusLine\\Disable-Prompt (alias) -> Disable-Prompt\r\n\r\nStatusLine\\Disable-Prompt [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "StatusLine\\Disable-Prompt (alias) -> Disable-Prompt\n\nStatusLine\\Disable-Prompt [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [],
   "examples": [
     {
