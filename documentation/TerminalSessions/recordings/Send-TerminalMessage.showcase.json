@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Send-TerminalMessage.showcase.cast",
-  "sha256": "46de25efab6f8b0248d992a8c1aa90f129d5b7524bbe7394ca1f1af277b0f69b",
+  "sha256": "5f1752773a3add47a7f6ba28192badc37c585355be76fe180831dab0e72971cd",
   "playbookSha256": "12a5c4dc37307516cb558bc2bd3adb9eb26ccad5520e4bff446a4cf46f375c89",
   "exitCode": 0,
-  "duration": 6.5671458,
+  "duration": 6.5718954,
   "presentation": {
     "sourceCast": "Send-TerminalMessage.showcase.raw.cast",
-    "sourceSha256": "0d1cd03a51af4acb7a1a6199c5a1b058fd4ac2a7742d48886b72b7e407849d69",
-    "sourceDuration": 7.1349069,
-    "startSeconds": 0.4869626,
-    "endSeconds": 7.0541084,
-    "duration": 6.5671458,
+    "sourceSha256": "4402ec0a7561b8b64410048e5fae3775fb2f7ca1f2663982ca81f1cfe7d82c9a",
+    "sourceDuration": 7.0541759,
+    "startSeconds": 0.4020509,
+    "endSeconds": 6.9739463,
+    "duration": 6.5718954,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -314,14 +314,14 @@
   "outputFiles": [
     {
       "path": "Send-TerminalMessage.showcase.cast",
-      "sha256": "46de25efab6f8b0248d992a8c1aa90f129d5b7524bbe7394ca1f1af277b0f69b"
+      "sha256": "5f1752773a3add47a7f6ba28192badc37c585355be76fe180831dab0e72971cd"
     },
     {
       "path": "Send-TerminalMessage.showcase.raw.cast",
-      "sha256": "0d1cd03a51af4acb7a1a6199c5a1b058fd4ac2a7742d48886b72b7e407849d69"
+      "sha256": "4402ec0a7561b8b64410048e5fae3775fb2f7ca1f2663982ca81f1cfe7d82c9a"
     }
   ],
-  "runId": "13ce2a29e0244dde81287ee8c98dd5e6",
+  "runId": "053d4313241c48938e88e0a413d5e33a",
   "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
   "sourceHooks": []
 }
