@@ -9,27 +9,37 @@
   "player": "addon",
   "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
   "cast": "ConvertTo-SixelGif.showcase.cast",
-  "sha256": "22a988f8a4b5629ec9f9ffb9dcd55f16eea8b356df0fa88b146e52d29a9ae72f",
+  "sha256": "fbff96b6d854b7ba20445aea9f393c5361e3585825cda9fff67839df7332edde",
   "playbookSha256": "985c915359ffd2b55f2a45f65f465c1bfd02a6f2a29b0df16cf80a15c86bb59d",
   "exitCode": 0,
-  "duration": 16.991866,
+  "duration": 17.4065214,
   "presentation": {
     "sourceCast": "ConvertTo-SixelGif.showcase.raw.cast",
-    "sourceSha256": "8aa3eb6563f82dfe52f37b83e67e6a677f71ddd1140a2c4caee4bfb1958c3fc3",
-    "sourceDuration": 17.5364532,
-    "startSeconds": 0.4689822,
-    "endSeconds": 17.4608482,
-    "duration": 16.991866,
+    "sourceSha256": "0e8424f040b4f02935bd7141d4844eadd8f07810d3d1cb3f37a63c7d827a2d73",
+    "sourceDuration": 18.2686198,
+    "startSeconds": 0.7864335,
+    "endSeconds": 18.1929549,
+    "duration": 17.4065214,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
   "synthetic": true,
   "imageCount": 42,
+  "recordingProfile": null,
+  "captureMetrics": {
+    "wallMilliseconds": 18598.466,
+    "outputBytes": 2976507,
+    "captureAllocatedBytes": 72,
+    "presentationPreparationMilliseconds": 1181.4579
+  },
+  "presentationFeatures": [
+    "images"
+  ],
   "scriptPath": null,
   "playbook": "ConvertTo-SixelGif.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "abd6fa20fcbff13b14972826632f43549efb3dfdfd55a562fd422f9a247ab2dc",
+    "sha256": "c07c86e3c124e4d1416582846fcab4eb405b2aca3fdacfa5c48223bc63512eae",
     "policy": {
       "documentationId": "Sixel",
       "exampleId": "ConvertTo-SixelGif.showcase",
@@ -43,12 +53,16 @@
       "enableKitty": true,
       "presentation": true,
       "requiresSixel": false,
+      "requiresAddon": false,
       "dataSource": "synthetic",
       "environment": {
         "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
         "NO_COLOR": null,
         "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
       },
+      "respondToTerminalQueries": true,
+      "recordingProfileSha256": null,
+      "recordingThemeSha256": null,
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
       "platform": "Ubuntu 26.04.1 LTS",
@@ -180,20 +194,14 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.dll",
-        "bytes": 641536,
-        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+        "bytes": 683008,
+        "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
       },
       {
         "role": "artifact",
         "path": "rewind/Rewind.format.ps1xml",
         "bytes": 1526,
         "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
-      },
-      {
-        "role": "artifact",
-        "path": "rewind/Rewind.pdb",
-        "bytes": 188488,
-        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -282,8 +290,8 @@
       {
         "role": "artifact",
         "path": "rewind/en-US/Rewind.dll-Help.xml",
-        "bytes": 292256,
-        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+        "bytes": 316359,
+        "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
       },
       {
         "role": "artifact",
@@ -329,21 +337,27 @@
       },
       {
         "role": "artifact",
+        "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+        "bytes": 960,
+        "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+      },
+      {
+        "role": "artifact",
         "path": "rewind/schemas/docs/example-v1.schema.json",
-        "bytes": 3441,
-        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+        "bytes": 3969,
+        "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/manifest-v1.schema.json",
-        "bytes": 1495,
-        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+        "bytes": 1998,
+        "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/package-v1.schema.json",
-        "bytes": 1815,
-        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+        "bytes": 1931,
+        "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
       },
       {
         "role": "artifact",
@@ -354,8 +368,8 @@
       {
         "role": "example",
         "path": "ConvertTo-SixelGif.example.json",
-        "bytes": 478,
-        "sha256": "44ca27f38ba587bf903251fb853a36c2b61becc525387190417d2cf4f595bf0c"
+        "bytes": 375,
+        "sha256": "056c4aaadd7bd47828c7b8be475bced29f4837758cab9adcce84c6a63eaf3bb4"
       },
       {
         "role": "example",
@@ -379,7 +393,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 3900,
-        "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
+        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
       },
       {
         "role": "example",
@@ -410,18 +424,18 @@
   "outputFiles": [
     {
       "path": "ConvertTo-SixelGif.showcase.cast",
-      "sha256": "22a988f8a4b5629ec9f9ffb9dcd55f16eea8b356df0fa88b146e52d29a9ae72f"
+      "sha256": "fbff96b6d854b7ba20445aea9f393c5361e3585825cda9fff67839df7332edde"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.raw.cast",
-      "sha256": "8aa3eb6563f82dfe52f37b83e67e6a677f71ddd1140a2c4caee4bfb1958c3fc3"
+      "sha256": "0e8424f040b4f02935bd7141d4844eadd8f07810d3d1cb3f37a63c7d827a2d73"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.rewind.zst",
-      "sha256": "865583331467e7ab60fbcb7e7658aa2f94424de85b66f53f4ebba014f97f7a2c"
+      "sha256": "20ccfbafd5d7cba1f820a54969bd079e9a4334cc38cdfbbc75b949c71a21fda5"
     }
   ],
-  "runId": "7f2cdf4c7da54cf297c817121b95a0a5",
+  "runId": "b5479f6403d24776a0772678169a5cd0",
   "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
   "sourceHooks": [
     {

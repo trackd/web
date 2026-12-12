@@ -9,27 +9,37 @@
   "player": "addon",
   "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
   "cast": "ConvertTo-Sixel.showcase.cast",
-  "sha256": "3bf4c11db5f5989b81fde5b28621c0b1b3f2e4f442e63c38d841f34181894843",
+  "sha256": "6ff4f8f95743993fe172f49c8003cdb11014e7125ca287936a3aeca9e793b0ba",
   "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
   "exitCode": 0,
-  "duration": 16.6762397,
+  "duration": 16.783935800000002,
   "presentation": {
     "sourceCast": "ConvertTo-Sixel.showcase.raw.cast",
-    "sourceSha256": "fac64eb33b6c7fc924b69e91ce96b51319fc2a4f68550c2842678df7d5807e6a",
-    "sourceDuration": 17.3676047,
-    "startSeconds": 0.6149401,
-    "endSeconds": 17.2911798,
-    "duration": 16.6762397,
+    "sourceSha256": "062982624499230298a8740e36068a710d83c2a96f93f8e465edc2f6dbf1c44a",
+    "sourceDuration": 17.6648028,
+    "startSeconds": 0.8041596000000001,
+    "endSeconds": 17.5880954,
+    "duration": 16.783935800000002,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
   "synthetic": true,
   "imageCount": 2,
+  "recordingProfile": null,
+  "captureMetrics": {
+    "wallMilliseconds": 18147.1508,
+    "outputBytes": 222780,
+    "captureAllocatedBytes": 280,
+    "presentationPreparationMilliseconds": 305.1762
+  },
+  "presentationFeatures": [
+    "images"
+  ],
   "scriptPath": null,
   "playbook": "ConvertTo-Sixel.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "b5219327a5ac3053ddd302110ffc25a99042a84ed6bca1d2857dd745c12fb55b",
+    "sha256": "2769ea8f527fb503c3d7b31cc8c97d63c898dccbb35bda40215ab03b4f612db5",
     "policy": {
       "documentationId": "Sixel",
       "exampleId": "ConvertTo-Sixel.showcase",
@@ -43,12 +53,16 @@
       "enableKitty": true,
       "presentation": true,
       "requiresSixel": false,
+      "requiresAddon": false,
       "dataSource": "synthetic",
       "environment": {
         "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
         "NO_COLOR": null,
         "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
       },
+      "respondToTerminalQueries": true,
+      "recordingProfileSha256": null,
+      "recordingThemeSha256": null,
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
       "platform": "Ubuntu 26.04.1 LTS",
@@ -180,20 +194,14 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.dll",
-        "bytes": 641536,
-        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+        "bytes": 683008,
+        "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
       },
       {
         "role": "artifact",
         "path": "rewind/Rewind.format.ps1xml",
         "bytes": 1526,
         "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
-      },
-      {
-        "role": "artifact",
-        "path": "rewind/Rewind.pdb",
-        "bytes": 188488,
-        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -282,8 +290,8 @@
       {
         "role": "artifact",
         "path": "rewind/en-US/Rewind.dll-Help.xml",
-        "bytes": 292256,
-        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+        "bytes": 316359,
+        "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
       },
       {
         "role": "artifact",
@@ -329,21 +337,27 @@
       },
       {
         "role": "artifact",
+        "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+        "bytes": 960,
+        "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+      },
+      {
+        "role": "artifact",
         "path": "rewind/schemas/docs/example-v1.schema.json",
-        "bytes": 3441,
-        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+        "bytes": 3969,
+        "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/manifest-v1.schema.json",
-        "bytes": 1495,
-        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+        "bytes": 1998,
+        "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/package-v1.schema.json",
-        "bytes": 1815,
-        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+        "bytes": 1931,
+        "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
       },
       {
         "role": "artifact",
@@ -354,8 +368,8 @@
       {
         "role": "example",
         "path": "ConvertTo-Sixel.example.json",
-        "bytes": 527,
-        "sha256": "85da03f4867ca10dd27119e7b10cbdfe6770b0652ff438e3227bc9044cd9ecd7"
+        "bytes": 409,
+        "sha256": "c38a2465ed0d7dd7a9834d487c7cd5cc81cf42620ecb0ad004c167240246e9ca"
       },
       {
         "role": "example",
@@ -379,7 +393,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 3900,
-        "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
+        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
       },
       {
         "role": "example",
@@ -410,18 +424,18 @@
   "outputFiles": [
     {
       "path": "ConvertTo-Sixel.showcase.cast",
-      "sha256": "3bf4c11db5f5989b81fde5b28621c0b1b3f2e4f442e63c38d841f34181894843"
+      "sha256": "6ff4f8f95743993fe172f49c8003cdb11014e7125ca287936a3aeca9e793b0ba"
     },
     {
       "path": "ConvertTo-Sixel.showcase.raw.cast",
-      "sha256": "fac64eb33b6c7fc924b69e91ce96b51319fc2a4f68550c2842678df7d5807e6a"
+      "sha256": "062982624499230298a8740e36068a710d83c2a96f93f8e465edc2f6dbf1c44a"
     },
     {
       "path": "ConvertTo-Sixel.showcase.rewind.zst",
-      "sha256": "227e2b09b819b907f8aced9c1c21ce2c64a88d05d306ae7fdc0f2a6cbe6b664a"
+      "sha256": "34cc66b1ea29374fa608d613142acff6e0655938a3de0829a85db607197978a9"
     }
   ],
-  "runId": "2a3ca2f4fd414f12ba70170183aeccab",
+  "runId": "d8d56e22372a493d8a9cf689b0e4a4f2",
   "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
   "sourceHooks": [
     {

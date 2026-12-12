@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "ConvertTo-SixelGif",
-  "title": "Watch a local release pipeline progress",
-  "useCase": "Show a bounded pipeline-progress animation inside the terminal.",
-  "whatToNotice": "The original 21-frame fixture progresses from zero to one hundred percent. LoopCount 2 makes two complete passes, then the command returns. The PNG and GIF are generated locally from the included source.",
+  "title": "Play a pipeline animation",
+  "useCase": "Play a short build-progress animation in the terminal.",
+  "whatToNotice": "The animation has 21 frames and runs twice with LoopCount 2. Both the PNG and GIF are created by the included setup script.",
   "mode": "execution"
 }
