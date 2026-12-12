@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Format-CSharp.showcase.cast",
-  "sha256": "5a18fd4a8cad7ba7df9774cc17e904a071a5927279d67903d011a686be4bbac6",
+  "sha256": "308ced7cee2dae92840daec6a56d89427603e0f3b80ca20756a07119aacfe929",
   "playbookSha256": "7b3f140f7f0dfdbf35391caed82f188522748a214f5ea8f21f69bc228a079d46",
   "exitCode": 0,
-  "duration": 6.9073847,
+  "duration": 7.0081961,
   "presentation": {
     "sourceCast": "Format-CSharp.showcase.raw.cast",
-    "sourceSha256": "2bc31a6e9d21ff29f089d07f9bb2b0a285930c5f491073dfd3d3973af5a7f032",
-    "sourceDuration": 7.5957197,
-    "startSeconds": 0.6067724000000001,
-    "endSeconds": 7.5141571,
-    "duration": 6.9073847,
+    "sourceSha256": "da1f1125ef251f15eb5ba719025b0842072c0b4bf44998f62b70211bcae9d81b",
+    "sourceDuration": 7.6932141,
+    "startSeconds": 0.6028572,
+    "endSeconds": 7.6110533,
+    "duration": 7.0081961,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -470,14 +470,14 @@
   "outputFiles": [
     {
       "path": "Format-CSharp.showcase.cast",
-      "sha256": "5a18fd4a8cad7ba7df9774cc17e904a071a5927279d67903d011a686be4bbac6"
+      "sha256": "308ced7cee2dae92840daec6a56d89427603e0f3b80ca20756a07119aacfe929"
     },
     {
       "path": "Format-CSharp.showcase.raw.cast",
-      "sha256": "2bc31a6e9d21ff29f089d07f9bb2b0a285930c5f491073dfd3d3973af5a7f032"
+      "sha256": "da1f1125ef251f15eb5ba719025b0842072c0b4bf44998f62b70211bcae9d81b"
     }
   ],
-  "runId": "38ce6947d1bf47d98979a1b16a9598e7",
+  "runId": "da6994a98d9243fa8884da993f228efd",
   "sourceCode": "@'\npublic class Deployment {\n    public bool IsReady(int checks) {\n        return checks >= 3;\n    }\n}\n'@ | Format-CSharp -LineNumbers",
   "sourceHooks": [
     {
