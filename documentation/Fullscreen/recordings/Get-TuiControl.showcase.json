@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TuiControl.showcase.cast",
-  "sha256": "11cb7bd88d7c3918531d9e277784bf2152ef18260cab31a46769a652100a4209",
+  "sha256": "0b1182f6658078d111f213cfc03f14945a80ddb47342179dd8660bb8301f5f4f",
   "playbookSha256": "9624c62dbc6d2d6f2022627c919380ae4eb55ab999d3f3c126d8503ea033f0f0",
   "exitCode": 0,
-  "duration": 18.2797063,
+  "duration": 18.258415000000003,
   "presentation": {
     "sourceCast": "Get-TuiControl.showcase.raw.cast",
-    "sourceSha256": "b7a305d5d2d4a7b7cb45a0b7b3c1625d641083eae5e5c6cd2b59787ee0060ba9",
-    "sourceDuration": 19.0968696,
-    "startSeconds": 0.7316139,
-    "endSeconds": 19.0113202,
-    "duration": 18.2797063,
+    "sourceSha256": "f498258395a29074e0c6d57a4892d4f076ede9300f873767c189e7140d2672ce",
+    "sourceDuration": 18.8321913,
+    "startSeconds": 0.4922794999999999,
+    "endSeconds": 18.7506945,
+    "duration": 18.258415000000003,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-TuiControl.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "5ebac091b846a66216fd8a441b0c169dbcfd3c7c93224f00bbc0ba5126b997bb",
+    "sha256": "e8985e544f4feaf357b55d4151205ec7b4eb10b93cfdcd5f6d13293d77f32d44",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Get-TuiControl.showcase",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40024549,
-        "sha256": "797f817a585d134f76ec30dd0a8753cfd5709369cd1fe4e09b3d0538241780c4"
+        "bytes": 40007926,
+        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 218,
-        "sha256": "b8ae298871d740589e99b1e8b67e2559f98f09042a94d3386d5727d174cf42c7"
+        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
       },
       {
         "role": "artifact",
@@ -374,14 +374,14 @@
   "outputFiles": [
     {
       "path": "Get-TuiControl.showcase.cast",
-      "sha256": "11cb7bd88d7c3918531d9e277784bf2152ef18260cab31a46769a652100a4209"
+      "sha256": "0b1182f6658078d111f213cfc03f14945a80ddb47342179dd8660bb8301f5f4f"
     },
     {
       "path": "Get-TuiControl.showcase.raw.cast",
-      "sha256": "b7a305d5d2d4a7b7cb45a0b7b3c1625d641083eae5e5c6cd2b59787ee0060ba9"
+      "sha256": "f498258395a29074e0c6d57a4892d4f076ede9300f873767c189e7140d2672ce"
     }
   ],
-  "runId": "dff72aa646434721803e510994e4ca33",
+  "runId": "864f61da6be64d3d95144473a4670532",
   "sourceCode": "$control = Get-TuiControl -Name FTable\n$control\n\n$control.PropertyDetails | Where-Object Name -In Bind,Columns,SelectionBind",
   "sourceHooks": []
 }

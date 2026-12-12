@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "New-TuiControl.showcase.cast",
-  "sha256": "2bf154ca31c6fbb3db86ff3e914d1ff8f7f79788850f27d991706b63325d6516",
+  "sha256": "eff210f0f4506da0fd1f3a3c870cebf2d9bf46dd9c6684f8f0b4a7adb23cc845",
   "playbookSha256": "67a0f886e3bba43624dfb4a0b6fa2d736cae633a62ef0642266cf6297f332807",
   "exitCode": 0,
-  "duration": 24.8786031,
+  "duration": 24.6631621,
   "presentation": {
     "sourceCast": "New-TuiControl.showcase.raw.cast",
-    "sourceSha256": "7d4fec35c109734ff6b71a35f87192d4956f8590e8358892ccca342a11a92dcc",
-    "sourceDuration": 25.4818449,
-    "startSeconds": 0.5191461,
-    "endSeconds": 25.3977492,
-    "duration": 24.8786031,
+    "sourceSha256": "189f42d469227aaf9683f9f87fc91af2c8d9c997467922e3712966264cf8885c",
+    "sourceDuration": 25.3422865,
+    "startSeconds": 0.5977556,
+    "endSeconds": 25.2609177,
+    "duration": 24.6631621,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "New-TuiControl.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "9991e080968c9d1e4698e66cd3332612e28c0d1b273e3045a9d7dc1083b228e8",
+    "sha256": "8ea759a86afb97c06558393457e56f770322d3edbaf1f05857ee9a68b4376f50",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "New-TuiControl.showcase",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40024549,
-        "sha256": "797f817a585d134f76ec30dd0a8753cfd5709369cd1fe4e09b3d0538241780c4"
+        "bytes": 40007926,
+        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 218,
-        "sha256": "b8ae298871d740589e99b1e8b67e2559f98f09042a94d3386d5727d174cf42c7"
+        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
       },
       {
         "role": "artifact",
@@ -374,14 +374,14 @@
   "outputFiles": [
     {
       "path": "New-TuiControl.showcase.cast",
-      "sha256": "2bf154ca31c6fbb3db86ff3e914d1ff8f7f79788850f27d991706b63325d6516"
+      "sha256": "eff210f0f4506da0fd1f3a3c870cebf2d9bf46dd9c6684f8f0b4a7adb23cc845"
     },
     {
       "path": "New-TuiControl.showcase.raw.cast",
-      "sha256": "7d4fec35c109734ff6b71a35f87192d4956f8590e8358892ccca342a11a92dcc"
+      "sha256": "189f42d469227aaf9683f9f87fc91af2c8d9c997467922e3712966264cf8885c"
     }
   ],
-  "runId": "cc2e9f4aa96847e8b97d8b5b14d36158",
+  "runId": "7dce99a1d348435ab431c0bf5393eb8c",
   "sourceCode": "$button = New-TuiControl Button -Id approve -Text 'Approve deployment'\n$button.Id\n$button.Type\n$button.Text\n\n$panel = New-TuiControl VStack -Id actions -Child @($button)\n\n$panel.Children.Id\n\n$panel.Children[0].Text = 'Approve staging'\n$panel.Children.Text",
   "sourceHooks": []
 }

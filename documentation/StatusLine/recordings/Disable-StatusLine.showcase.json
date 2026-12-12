@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Disable-StatusLine.showcase.cast",
-  "sha256": "77415a2061072ea3fb6354590b8b105f1d58cf95db180511f1c27b8978859c1c",
+  "sha256": "86b5687848e8c59e065cf3afad29625a3b8eea173349720a661a590ee7581ebb",
   "playbookSha256": "3ecb16da39eb22fe8c6752d324ed5db320c9a7db43e73272cca675a6b2675259",
   "exitCode": 0,
-  "duration": 6.7803189,
+  "duration": 6.6757007,
   "presentation": {
     "sourceCast": "Disable-StatusLine.showcase.raw.cast",
-    "sourceSha256": "8b5f3c0055475249cd044a81f16f5fb3e712b1f837c382285ca6112bdd10153b",
-    "sourceDuration": 7.4874468,
-    "startSeconds": 0.6251957,
-    "endSeconds": 7.4055146,
-    "duration": 6.7803189,
+    "sourceSha256": "672ffa83017058376ba334da861f9329c04045daefac468c435f95abe3d0cc10",
+    "sourceDuration": 7.359359,
+    "startSeconds": 0.6018533,
+    "endSeconds": 7.277554,
+    "duration": 6.6757007,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Disable-StatusLine.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "27f3a1e697fe0059e2568f34424258789c39605dceedbda889617e81de2b3048",
+    "sha256": "ea832243d8568fc27282bb0ad59fabddbbb9659fc3b542db362d9904560b3b68",
     "policy": {
       "documentationId": "StatusLine",
       "exampleId": "Disable-StatusLine.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
@@ -294,14 +294,14 @@
       {
         "role": "example",
         "path": "cmdlet.post.ps1",
-        "bytes": 94,
-        "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+        "bytes": 96,
+        "sha256": "01c1ab5976f7ac1098720f22b37c46120d6d269490261b0567ff052b4492e7a6"
       },
       {
         "role": "example",
         "path": "use-case.pre.ps1",
-        "bytes": 1736,
-        "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+        "bytes": 1761,
+        "sha256": "8f9ef87ab931aabc355ffbb2062fe07cdc465ed35765fe48a7acd86ed9b4d599"
       },
       {
         "role": "help",
@@ -314,23 +314,23 @@
   "outputFiles": [
     {
       "path": "Disable-StatusLine.showcase.cast",
-      "sha256": "77415a2061072ea3fb6354590b8b105f1d58cf95db180511f1c27b8978859c1c"
+      "sha256": "86b5687848e8c59e065cf3afad29625a3b8eea173349720a661a590ee7581ebb"
     },
     {
       "path": "Disable-StatusLine.showcase.raw.cast",
-      "sha256": "8b5f3c0055475249cd044a81f16f5fb3e712b1f837c382285ca6112bdd10153b"
+      "sha256": "672ffa83017058376ba334da861f9329c04045daefac468c435f95abe3d0cc10"
     }
   ],
-  "runId": "20a7d1d6a3b34c12875e9c35622648b8",
+  "runId": "e8e525e187234487b987157cdda3de87",
   "sourceCode": "$statusPath = Join-Path $env:REWIND_DOCS_WORKSPACE status.txt\n    Enable-StatusLine -Left $projectBlock -Right $clockBlock -StartColor $promptStart -EndColor $promptEnd -Target File -OutputPath $statusPath -IntervalMilliseconds 250\n    Disable-StatusLine\n    [pscustomobject]@{ BytesAfterStop = (Get-Item $statusPath).Length }",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE 'demo-project'\n[void][IO.Directory]::CreateDirectory($repositoryPath)\nSet-Content -LiteralPath (Join-Path $repositoryPath README.md) -Value '# Fictional documentation project'\n& git -c init.defaultBranch=main init --quiet $repositoryPath\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not initialize the fictional prompt repository.'\n}\nSet-Location -LiteralPath $repositoryPath\n$projectBlock = New-StatusLineBlock -Name Project -ScriptBlock { 'Atlas release' } -Foreground '#70e1c4' -Background '#142836' -Bold\n$directoryBlock = New-StatusLineBlock -Kind Directory -Foreground '#e3eaf3' -Background '#233449'\n$clockBlock = New-StatusLineBlock -Name Clock -ScriptBlock { Get-Date -Format 'HH:mm:ss' } -Foreground '#e8c282' -Background '#233449'\n$promptStart = [Drawing.Color]::FromArgb(112, 225, 196)\n$promptEnd = [Drawing.Color]::FromArgb(88, 166, 255)\r\n$statusPreview = [StatusLine.StatusBarConfiguration]::new()\n$statusPreview.Left = @($projectBlock, $directoryBlock)\n$statusPreview.Right = @($clockBlock)\n$statusPreview.StartColor = $promptStart\n$statusPreview.EndColor = $promptEnd\n$promptPreview = [StatusLine.PromptConfiguration]::new()\n$promptPreview.Left = @($projectBlock, $directoryBlock)\n$promptPreview.Right = @($clockBlock)\n$promptPreview.StartColor = $promptStart\n$promptPreview.EndColor = $promptEnd\n$promptPreview.Symbol = '>'\r\n$statusBlock = New-StatusLineBlock -Kind Status -Foreground '#ff7b72' -Background '#142836' -Bold\n$durationBlock = New-StatusLineBlock -Kind Duration -Foreground '#e8c282' -Background '#233449' -MinimumDurationMilliseconds 1000\n$promptPreview.Right = @($statusBlock, $durationBlock, $clockBlock)\n$promptPreview.ColorSymbolByExitCode = $true"
+      "source": "$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE 'demo-project'\r\n[void][IO.Directory]::CreateDirectory($repositoryPath)\r\nSet-Content -LiteralPath (Join-Path $repositoryPath README.md) -Value '# Fictional documentation project'\r\n& git -c init.defaultBranch=main init --quiet $repositoryPath\r\nif ($LASTEXITCODE -ne 0) {\r\n    throw 'Could not initialize the fictional prompt repository.'\r\n}\r\nSet-Location -LiteralPath $repositoryPath\r\n$projectBlock = New-StatusLineBlock -Name Project -ScriptBlock { 'Atlas release' } -Foreground '#70e1c4' -Background '#142836' -Bold\r\n$directoryBlock = New-StatusLineBlock -Kind Directory -Foreground '#e3eaf3' -Background '#233449'\r\n$clockBlock = New-StatusLineBlock -Name Clock -ScriptBlock { Get-Date -Format 'HH:mm:ss' } -Foreground '#e8c282' -Background '#233449'\r\n$promptStart = [Drawing.Color]::FromArgb(112, 225, 196)\r\n$promptEnd = [Drawing.Color]::FromArgb(88, 166, 255)\r\n$statusPreview = [StatusLine.StatusBarConfiguration]::new()\r\n$statusPreview.Left = @($projectBlock, $directoryBlock)\r\n$statusPreview.Right = @($clockBlock)\r\n$statusPreview.StartColor = $promptStart\r\n$statusPreview.EndColor = $promptEnd\r\n$promptPreview = [StatusLine.PromptConfiguration]::new()\r\n$promptPreview.Left = @($projectBlock, $directoryBlock)\r\n$promptPreview.Right = @($clockBlock)\r\n$promptPreview.StartColor = $promptStart\r\n$promptPreview.EndColor = $promptEnd\r\n$promptPreview.Symbol = '>'\r\n$statusBlock = New-StatusLineBlock -Kind Status -Foreground '#ff7b72' -Background '#142836' -Bold\r\n$durationBlock = New-StatusLineBlock -Kind Duration -Foreground '#e8c282' -Background '#233449' -MinimumDurationMilliseconds 1000\r\n$promptPreview.Right = @($statusBlock, $durationBlock, $clockBlock)\r\n$promptPreview.ColorSymbolByExitCode = $true"
     },
     {
       "name": "Scene1:postScriptPath",
-      "source": "Disable-StatusLine -ErrorAction SilentlyContinue\nDisable-Prompt -ErrorAction SilentlyContinue\n"
+      "source": "Disable-StatusLine -ErrorAction SilentlyContinue\r\nDisable-Prompt -ErrorAction SilentlyContinue\r\n"
     }
   ]
 }

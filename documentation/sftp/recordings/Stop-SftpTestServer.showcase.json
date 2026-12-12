@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Stop-SftpTestServer.showcase.cast",
-  "sha256": "c3e0e0b1fb513e3640187516b1c99c86b4653cbc4784df298d2c34dd0c33fca4",
+  "sha256": "a29e79415da1b7b69e82d15a20edbf9aa9e9d1d6e71dab114623d90c26b61aac",
   "playbookSha256": "aeacaff6b8cd8b900667068e1fde66c5d29f6a34017d94f8ff4e2158a3cb7ccb",
   "exitCode": 0,
-  "duration": 6.678309700000001,
+  "duration": 6.6894588,
   "presentation": {
     "sourceCast": "Stop-SftpTestServer.showcase.raw.cast",
-    "sourceSha256": "04d706f2554b409a1a6502bf021f65e00b9be87bc8f96644e665c14ece436c46",
-    "sourceDuration": 7.612024,
-    "startSeconds": 0.8503747,
-    "endSeconds": 7.5286844,
-    "duration": 6.678309700000001,
+    "sourceSha256": "c18d9b11a3a433492344f083be97ecaedc0e18491682fa49f119ddb49e8c7f2a",
+    "sourceDuration": 7.4930597,
+    "startSeconds": 0.7224579,
+    "endSeconds": 7.4119167,
+    "duration": 6.6894588,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Stop-SftpTestServer.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "3d887534eb20dc7ded4406d7fe8bafc2b011ffae1b3987aa2a7fe5b9c2b18bb5",
+    "sha256": "ebde16c5a70e8ee14981a9e385a8d44d98712811ae6efc25fbac3d8e8ff4c10c",
     "policy": {
       "documentationId": "sftp",
       "exampleId": "Stop-SftpTestServer.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
@@ -348,14 +348,14 @@
       {
         "role": "example",
         "path": "cmdlet.post.ps1",
-        "bytes": 282,
-        "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+        "bytes": 293,
+        "sha256": "de7f0bd865905663832cc681aef4fbff125c22eeb522d98f5da2a73e0b6d09da"
       },
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 1165,
-        "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+        "bytes": 1194,
+        "sha256": "f73dd06a1ad6d7233a6a3f6e33cb8527a0f9fbf51aa4521ebbdf34c93c5d7e5a"
       },
       {
         "role": "help",
@@ -368,23 +368,23 @@
   "outputFiles": [
     {
       "path": "Stop-SftpTestServer.showcase.cast",
-      "sha256": "c3e0e0b1fb513e3640187516b1c99c86b4653cbc4784df298d2c34dd0c33fca4"
+      "sha256": "a29e79415da1b7b69e82d15a20edbf9aa9e9d1d6e71dab114623d90c26b61aac"
     },
     {
       "path": "Stop-SftpTestServer.showcase.raw.cast",
-      "sha256": "04d706f2554b409a1a6502bf021f65e00b9be87bc8f96644e665c14ece436c46"
+      "sha256": "c18d9b11a3a433492344f083be97ecaedc0e18491682fa49f119ddb49e8c7f2a"
     }
   ],
-  "runId": "2e449895169c4440abc5876db8565ea1",
+  "runId": "ec7f354a2fed44eeac82fb5d96514a9c",
   "sourceCode": "$extraServer = Start-SftpTestServer -Root (Join-Path $fixtureRoot extra-server)\n    $extraServer | Stop-SftpTestServer\n    'The disposable server has stopped.'",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'transfer-fixture'\n$localFolder = Join-Path $fixtureRoot local\n$downloadFolder = Join-Path $fixtureRoot downloaded\n$remoteRoot = Join-Path $fixtureRoot remote\nforeach ($directory in @($localFolder, $downloadFolder, (Join-Path $remoteRoot reports), (Join-Path $remoteRoot upload))) {\n    [void][IO.Directory]::CreateDirectory($directory)\n}\n@'\nRegion,Sales\nnorth,42\nsouth,31\n'@ | Set-Content (Join-Path $localFolder sales.csv)\nSet-Content (Join-Path $remoteRoot reports/status.txt) 'Deployment complete. All checks passed.'\n@'\nRegion,Sales\nnorth,42\n'@ | Set-Content (Join-Path $remoteRoot reports/sales.csv)\nSet-Content (Join-Path $remoteRoot upload/stale.tmp) 'Disposable fixture'\nSet-Content (Join-Path $remoteRoot upload/run.sh) 'echo ready'\n$fixtureServer = Start-SftpTestServer -Root $remoteRoot\n$connectionOptions = @{\n    HostName = $fixtureServer.HostName\n    Port = $fixtureServer.Port\n    Credential = $fixtureServer.Credential\n    HostKeyFingerprint = $fixtureServer.HostKeyFingerprint\n}\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\n$fixtureTunnel = $null\nSet-Location $localFolder\n"
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'transfer-fixture'\r\n$localFolder = Join-Path $fixtureRoot local\r\n$downloadFolder = Join-Path $fixtureRoot downloaded\r\n$remoteRoot = Join-Path $fixtureRoot remote\r\nforeach ($directory in @($localFolder, $downloadFolder, (Join-Path $remoteRoot reports), (Join-Path $remoteRoot upload))) {\r\n    [void][IO.Directory]::CreateDirectory($directory)\r\n}\r\n@'\r\nRegion,Sales\r\nnorth,42\r\nsouth,31\r\n'@ | Set-Content (Join-Path $localFolder sales.csv)\r\nSet-Content (Join-Path $remoteRoot reports/status.txt) 'Deployment complete. All checks passed.'\r\n@'\r\nRegion,Sales\r\nnorth,42\r\n'@ | Set-Content (Join-Path $remoteRoot reports/sales.csv)\r\nSet-Content (Join-Path $remoteRoot upload/stale.tmp) 'Disposable fixture'\r\nSet-Content (Join-Path $remoteRoot upload/run.sh) 'echo ready'\r\n$fixtureServer = Start-SftpTestServer -Root $remoteRoot\r\n$connectionOptions = @{\r\n    HostName = $fixtureServer.HostName\r\n    Port = $fixtureServer.Port\r\n    Credential = $fixtureServer.Credential\r\n    HostKeyFingerprint = $fixtureServer.HostKeyFingerprint\r\n}\r\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\r\n$fixtureTunnel = $null\r\nSet-Location $localFolder\r\n"
     },
     {
       "name": "Scene1:postScriptPath",
-      "source": "try {\n    if ($fixtureTunnel) {\n        Remove-SshTunnel -Tunnel $fixtureTunnel -ErrorAction SilentlyContinue\n    }\n    Get-SftpSession | Where-Object Name -EQ docs | Disconnect-SftpServer\n}\nfinally {\n    if ($fixtureServer) {\n        $fixtureServer | Stop-SftpTestServer\n    }\n}\n\r\n"
+      "source": "try {\r\n    if ($fixtureTunnel) {\r\n        Remove-SshTunnel -Tunnel $fixtureTunnel -ErrorAction SilentlyContinue\r\n    }\r\n    Get-SftpSession | Where-Object Name -EQ docs | Disconnect-SftpServer\r\n}\r\nfinally {\r\n    if ($fixtureServer) {\r\n        $fixtureServer | Stop-SftpTestServer\r\n    }\r\n}\r\n\r\n"
     }
   ]
 }

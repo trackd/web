@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Send-TerminalMessage.showcase.cast",
-  "sha256": "670672dbee13d9121672f3d84f0eff0c1f71dacb4fcc851f0526b82bbb351ce7",
+  "sha256": "46de25efab6f8b0248d992a8c1aa90f129d5b7524bbe7394ca1f1af277b0f69b",
   "playbookSha256": "12a5c4dc37307516cb558bc2bd3adb9eb26ccad5520e4bff446a4cf46f375c89",
   "exitCode": 0,
-  "duration": 6.743348700000001,
+  "duration": 6.5671458,
   "presentation": {
     "sourceCast": "Send-TerminalMessage.showcase.raw.cast",
-    "sourceSha256": "c4bff04a35eb69f8265f0795edcb9d395300b11f2dc55437e3f2021dfd5897d8",
-    "sourceDuration": 7.582126200000001,
-    "startSeconds": 0.7326665,
-    "endSeconds": 7.476015200000001,
-    "duration": 6.743348700000001,
+    "sourceSha256": "0d1cd03a51af4acb7a1a6199c5a1b058fd4ac2a7742d48886b72b7e407849d69",
+    "sourceDuration": 7.1349069,
+    "startSeconds": 0.4869626,
+    "endSeconds": 7.0541084,
+    "duration": 6.5671458,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -29,7 +29,7 @@
   "playbook": "Send-TerminalMessage.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "3309f2933177e2e29fc3eda196da336aad17c40b0f963811e34075bbe7d5bac1",
+    "sha256": "3dc5998b41cbcdbb183bd7b180a146a9d2e43b61eefb3a74a01b4a631d1615a5",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Send-TerminalMessage.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
@@ -121,7 +121,7 @@
         "role": "artifact",
         "path": "rewind/Rewind.dll",
         "bytes": 641536,
-        "sha256": "a92fd4f8ea0fbf75940772adcaad2f51a59f9995bc1ac3af0f1c9e680789ceeb"
+        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
       },
       {
         "role": "artifact",
@@ -132,8 +132,8 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.pdb",
-        "bytes": 188380,
-        "sha256": "17025ed096c8ee0411c25ffc4d0241526c3b2ed3291e51bba5a86310ae8bff74"
+        "bytes": 188488,
+        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -314,14 +314,14 @@
   "outputFiles": [
     {
       "path": "Send-TerminalMessage.showcase.cast",
-      "sha256": "670672dbee13d9121672f3d84f0eff0c1f71dacb4fcc851f0526b82bbb351ce7"
+      "sha256": "46de25efab6f8b0248d992a8c1aa90f129d5b7524bbe7394ca1f1af277b0f69b"
     },
     {
       "path": "Send-TerminalMessage.showcase.raw.cast",
-      "sha256": "c4bff04a35eb69f8265f0795edcb9d395300b11f2dc55437e3f2021dfd5897d8"
+      "sha256": "0d1cd03a51af4acb7a1a6199c5a1b058fd4ac2a7742d48886b72b7e407849d69"
     }
   ],
-  "runId": "84b280b926ee40c5a52b03ce228e2583",
+  "runId": "13ce2a29e0244dde81287ee8c98dd5e6",
   "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
   "sourceHooks": []
 }

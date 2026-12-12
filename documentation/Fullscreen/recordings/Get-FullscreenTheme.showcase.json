@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-FullscreenTheme.showcase.cast",
-  "sha256": "2a218b70f8567439abc580578ac0883d03b19f0b3dc06c2249351ea1d46a27a7",
+  "sha256": "b69f0e27a1a7d48abce4620d2c7f723653e7db0c45303057d28e54544eedf22c",
   "playbookSha256": "73c32ef2744ac57cbec9f865ef668112e35d10ccef17c0c70fd252c4b5a4aa9b",
   "exitCode": 0,
-  "duration": 11.3748326,
+  "duration": 11.3826971,
   "presentation": {
     "sourceCast": "Get-FullscreenTheme.showcase.raw.cast",
-    "sourceSha256": "90b5e6e860f708c63565e48a741ccc69808595ff555575a4082f4e40dce63467",
-    "sourceDuration": 12.1929234,
-    "startSeconds": 0.7342774,
-    "endSeconds": 12.10911,
-    "duration": 11.3748326,
+    "sourceSha256": "e18f198ffc1bec8308e0c433fec5835f473c58d00799421b65b8242d94d9557f",
+    "sourceDuration": 11.9488666,
+    "startSeconds": 0.4847422,
+    "endSeconds": 11.8674393,
+    "duration": 11.3826971,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-FullscreenTheme.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "92e233138123c6257637a48b695dedd775adb37d48ae055a136fab3a10bd60b9",
+    "sha256": "b945e5a74edf5acc911bf76df244dcdb73919306e88597a07be48db3a0111539",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Get-FullscreenTheme.showcase",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40024549,
-        "sha256": "797f817a585d134f76ec30dd0a8753cfd5709369cd1fe4e09b3d0538241780c4"
+        "bytes": 40007926,
+        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 218,
-        "sha256": "b8ae298871d740589e99b1e8b67e2559f98f09042a94d3386d5727d174cf42c7"
+        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
       },
       {
         "role": "artifact",
@@ -374,14 +374,14 @@
   "outputFiles": [
     {
       "path": "Get-FullscreenTheme.showcase.cast",
-      "sha256": "2a218b70f8567439abc580578ac0883d03b19f0b3dc06c2249351ea1d46a27a7"
+      "sha256": "b69f0e27a1a7d48abce4620d2c7f723653e7db0c45303057d28e54544eedf22c"
     },
     {
       "path": "Get-FullscreenTheme.showcase.raw.cast",
-      "sha256": "90b5e6e860f708c63565e48a741ccc69808595ff555575a4082f4e40dce63467"
+      "sha256": "e18f198ffc1bec8308e0c433fec5835f473c58d00799421b65b8242d94d9557f"
     }
   ],
-  "runId": "593972783a214e9e88619f5b15fddaef",
+  "runId": "9f9f5ce9f749472cb3b8babd7e15abcd",
   "sourceCode": "$theme = Get-FullscreenTheme -Name Monokai\n\n$theme.Colors.GetEnumerator() | Where-Object Key -In Accent,Background,Keyword,ChartBlue,ChartGreen,ChartPurple",
   "sourceHooks": []
 }

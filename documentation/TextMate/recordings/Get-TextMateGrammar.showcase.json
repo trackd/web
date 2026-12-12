@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TextMateGrammar.showcase.cast",
-  "sha256": "6313b33249161bafb44af2d7f474f2f603188b6a49ac4e87628e1f6aab5a19e4",
+  "sha256": "46bf42b6204a8db25f97d9c9af9a1882fce561013ffcdd7e4edeaf6c7abcbb16",
   "playbookSha256": "010ea407d9d2ac7601006245a664fe60f48ca865b3669dd6c1f66bf2505f08fa",
   "exitCode": 0,
-  "duration": 6.6902919,
+  "duration": 6.6818985,
   "presentation": {
     "sourceCast": "Get-TextMateGrammar.showcase.raw.cast",
-    "sourceSha256": "3df4abd35e65780c751008879bba715f2b7eb973cf002ec630265f565242378f",
-    "sourceDuration": 7.5656321,
-    "startSeconds": 0.791357,
-    "endSeconds": 7.4816489,
-    "duration": 6.6902919,
+    "sourceSha256": "bee5d37d9b921b53705a8f3aeb8ff7b6c85b9a46ee3dc4939b051dfcc2beea81",
+    "sourceDuration": 7.3637512,
+    "startSeconds": 0.6003197,
+    "endSeconds": 7.2822182,
+    "duration": 6.6818985,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-TextMateGrammar.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "4c842fbcc8cc9fe3973f70df32bd096c0dce07f42dadda378ed9c5a5906fd2d2",
+    "sha256": "8c5a7a6f12da8cd55a60d0b67d395a09688222b751e98e0785239e46e48c988f",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Get-TextMateGrammar.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
@@ -450,8 +450,8 @@
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 1505,
-        "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+        "bytes": 1554,
+        "sha256": "cb6b5fc547b262ff1cb52012b94009fd14d8a2481ae06ddfef2c649dd896a4e1"
       },
       {
         "role": "example",
@@ -470,19 +470,19 @@
   "outputFiles": [
     {
       "path": "Get-TextMateGrammar.showcase.cast",
-      "sha256": "6313b33249161bafb44af2d7f474f2f603188b6a49ac4e87628e1f6aab5a19e4"
+      "sha256": "46bf42b6204a8db25f97d9c9af9a1882fce561013ffcdd7e4edeaf6c7abcbb16"
     },
     {
       "path": "Get-TextMateGrammar.showcase.raw.cast",
-      "sha256": "3df4abd35e65780c751008879bba715f2b7eb973cf002ec630265f565242378f"
+      "sha256": "bee5d37d9b921b53705a8f3aeb8ff7b6c85b9a46ee3dc4939b051dfcc2beea81"
     }
   ],
-  "runId": "6f45971a026946cf8506d9414156c938",
+  "runId": "b8af695db83c4b32bddccb5ea30f3b10",
   "sourceCode": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\r\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\r\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\r\n$themePath = Join-Path $fixtureRoot mint-theme.json\r\n@{\r\n    name = 'Widget configuration'\r\n    scopeName = 'source.widget'\r\n    fileTypes = @('widget')\r\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\r\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\r\n@{\r\n    name = 'Documentation Mint'\r\n    settings = @(\r\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\r\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\r\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\r\n    )\r\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\r\n$source = @'\r\nfunction Get-Greeting {\r\n    param([string]$Name)\r\n    \"Hello, $Name\"\r\n}\r\n'@\r\n$markdown = @'\r\n# Atlas release\r\n\r\n> A deployment briefing you can read without leaving PowerShell.\r\n\r\n| Service | Status |\r\n| --- | --- |\r\n| api | Ready |\r\n| worker | Healthy |\r\n\r\n- Review the deployment\r\n- Keep the previous package\r\n\r\n## Verify the rollout\r\n\r\n```powershell\r\n$health = Invoke-RestMethod https://example.test/health\r\nif ($health.ready) {\r\n    'Ready for traffic'\r\n}\r\n```\r\n\r\n**One document:** headings, a table, a quote and highlighted source.\r\n'@\r\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\r\n"
     }
   ]
 }

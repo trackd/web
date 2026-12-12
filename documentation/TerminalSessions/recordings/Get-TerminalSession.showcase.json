@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TerminalSession.showcase.cast",
-  "sha256": "4f87a9b628b3b9a8cb4824c16bf54cc00b445ea4505955cc0ff3d90263502514",
+  "sha256": "533e638665d749ade760ef15fa1570ceea6c4f01b98c77c50b865a26ea67501b",
   "playbookSha256": "fb71c2a1ef78eed021d0ad6678d3c679e6fc3763eaa16c20257f603bb8e4bfb6",
   "exitCode": 0,
-  "duration": 9.1855133,
+  "duration": 9.1866588,
   "presentation": {
     "sourceCast": "Get-TerminalSession.showcase.raw.cast",
-    "sourceSha256": "dcdca391fc5a207c673258ff5d305c401db05cd5b6c8c8e173ae27373ca14c6f",
-    "sourceDuration": 9.8841443,
-    "startSeconds": 0.6148563,
-    "endSeconds": 9.8003696,
-    "duration": 9.1855133,
+    "sourceSha256": "14a45b14a6e81dc8f28a88ccf6490b5c804a51f81db03c5a8aa1a44a7d4d21a4",
+    "sourceDuration": 9.7559831,
+    "startSeconds": 0.4881076,
+    "endSeconds": 9.6747664,
+    "duration": 9.1866588,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -29,7 +29,7 @@
   "playbook": "Get-TerminalSession.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "9d5680f428f7d644eadd8951043563e4992285106227305c14eff1a19bb1b4a7",
+    "sha256": "18684f8a253824dad2ebd68575d3c5604e1dfcc95428dcef68c94fc032781b05",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Get-TerminalSession.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
@@ -306,8 +306,8 @@
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 1671,
-        "sha256": "fb93a18221464bb1ad3eee531bbffc5d95751b67974bd61fc3777e2eabd8b4e7"
+        "bytes": 1715,
+        "sha256": "94856db8019678d9caaa8b6e784c758c303acea68ea82c76f7d40c1458332108"
       },
       {
         "role": "help",
@@ -320,19 +320,19 @@
   "outputFiles": [
     {
       "path": "Get-TerminalSession.showcase.cast",
-      "sha256": "4f87a9b628b3b9a8cb4824c16bf54cc00b445ea4505955cc0ff3d90263502514"
+      "sha256": "533e638665d749ade760ef15fa1570ceea6c4f01b98c77c50b865a26ea67501b"
     },
     {
       "path": "Get-TerminalSession.showcase.raw.cast",
-      "sha256": "dcdca391fc5a207c673258ff5d305c401db05cd5b6c8c8e173ae27373ca14c6f"
+      "sha256": "14a45b14a6e81dc8f28a88ccf6490b5c804a51f81db03c5a8aa1a44a7d4d21a4"
     }
   ],
-  "runId": "f6ab739e56a24ed2adc975b0eb247ba6",
+  "runId": "f5ba3c92437e406aa84a4ed194541c86",
   "sourceCode": "Get-TerminalSession | Protect-DocumentationIdentity",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "function Protect-DocumentationIdentity {\n    <#\n    .SYNOPSIS\n    Replaces identifying strings while retaining the module's native objects.\n    .DESCRIPTION\n    Edits writable display properties of returned local session/client objects.\n    It does not modify Windows sessions or replace their registered format views.\n    .PARAMETER InputObject\n    A native session or client information object to display in documentation.\n    .EXAMPLE\n    Get-TerminalSession | Protect-DocumentationIdentity\n    .EXAMPLE\n    $session | Get-TerminalInfo | Protect-DocumentationIdentity\n    .OUTPUTS\n    The same native object type, with fictional identifying display strings.\n    .NOTES\n    Call only after retrieving any dependent information from the session.\n    #>\n    [CmdletBinding()]\n    param(\n        [Parameter(Mandatory, ValueFromPipeline)]\n        [object]$InputObject\n    )\n    process {\n        foreach ($property in $InputObject.PSObject.Properties) {\n            if (-not $property.IsSettable) {\n                continue\n            }\n            if ($property.Name -match '^(UserName|Domain|DomainName|ComputerName|ClientName|ClientDirectory)$') {\n                $property.Value = switch ($property.Name) {\n                    'UserName' { 'demo-user' }\n                    'DomainName' { 'DOCS' }\n                    'Domain' { 'DOCS' }\n                    'ClientDirectory' { 'C:\\Documentation' }\n                    default { 'docs-runner' }\n                }\n            }\n            elseif ($property.Name -match 'Address' -and $property.Value -is [string]) {\n                $property.Value = '192.0.2.10'\n            }\n        }\n        $InputObject\n    }\n}\n\r\n"
+      "source": "function Protect-DocumentationIdentity {\r\n    <#\r\n    .SYNOPSIS\r\n    Replaces identifying strings while retaining the module's native objects.\r\n    .DESCRIPTION\r\n    Edits writable display properties of returned local session/client objects.\r\n    It does not modify Windows sessions or replace their registered format views.\r\n    .PARAMETER InputObject\r\n    A native session or client information object to display in documentation.\r\n    .EXAMPLE\r\n    Get-TerminalSession | Protect-DocumentationIdentity\r\n    .EXAMPLE\r\n    $session | Get-TerminalInfo | Protect-DocumentationIdentity\r\n    .OUTPUTS\r\n    The same native object type, with fictional identifying display strings.\r\n    .NOTES\r\n    Call only after retrieving any dependent information from the session.\r\n    #>\r\n    [CmdletBinding()]\r\n    param(\r\n        [Parameter(Mandatory, ValueFromPipeline)]\r\n        [object]$InputObject\r\n    )\r\n    process {\r\n        foreach ($property in $InputObject.PSObject.Properties) {\r\n            if (-not $property.IsSettable) {\r\n                continue\r\n            }\r\n            if ($property.Name -match '^(UserName|Domain|DomainName|ComputerName|ClientName|ClientDirectory)$') {\r\n                $property.Value = switch ($property.Name) {\r\n                    'UserName' { 'demo-user' }\r\n                    'DomainName' { 'DOCS' }\r\n                    'Domain' { 'DOCS' }\r\n                    'ClientDirectory' { 'C:\\Documentation' }\r\n                    default { 'docs-runner' }\r\n                }\r\n            }\r\n            elseif ($property.Name -match 'Address' -and $property.Value -is [string]) {\r\n                $property.Value = '192.0.2.10'\r\n            }\r\n        }\r\n        $InputObject\r\n    }\r\n}\r\n\r\n"
     }
   ]
 }

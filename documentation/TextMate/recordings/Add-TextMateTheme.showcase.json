@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Add-TextMateTheme.showcase.cast",
-  "sha256": "fe8f46cb51fd2133757f17e7fcd444ff028b3144cd0c9f804aa3beec52917626",
+  "sha256": "76ba5eaf829d796e05bc31f3ed89cb16320f14bc6e4a1aadd82705f7c6b623f4",
   "playbookSha256": "dbcf2d9eae76bc16bb25037c7c3b3d9bf758a9f77869587729ec8efb0ad2cc82",
   "exitCode": 0,
-  "duration": 6.958354899999999,
+  "duration": 6.8970861,
   "presentation": {
     "sourceCast": "Add-TextMateTheme.showcase.raw.cast",
-    "sourceSha256": "cbc1229bd08fb0cd72ee7549d9e4dd8782fd70828e8ac52577fe8f1fd7f4e9ba",
-    "sourceDuration": 7.661765399999999,
-    "startSeconds": 0.6175357,
-    "endSeconds": 7.575890599999999,
-    "duration": 6.958354899999999,
+    "sourceSha256": "d0c46db872b819baca4a4fff0db4618300fd50598b2b9534fd4c5b274c676355",
+    "sourceDuration": 7.5793668,
+    "startSeconds": 0.6010767,
+    "endSeconds": 7.4981628,
+    "duration": 6.8970861,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Add-TextMateTheme.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "b59d248b1750a8faa17c1178c64364e423544337272b50f8d161acbd48a42d80",
+    "sha256": "50f445ed5f37912c9303babbc88ff7c16eb1aa11426ae0ec4faf7d6f5f77fd24",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Add-TextMateTheme.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
@@ -265,7 +265,7 @@
         "role": "artifact",
         "path": "rewind/Rewind.dll",
         "bytes": 641536,
-        "sha256": "a92fd4f8ea0fbf75940772adcaad2f51a59f9995bc1ac3af0f1c9e680789ceeb"
+        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
       },
       {
         "role": "artifact",
@@ -276,8 +276,8 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.pdb",
-        "bytes": 188380,
-        "sha256": "17025ed096c8ee0411c25ffc4d0241526c3b2ed3291e51bba5a86310ae8bff74"
+        "bytes": 188488,
+        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -450,8 +450,8 @@
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 1505,
-        "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+        "bytes": 1554,
+        "sha256": "cb6b5fc547b262ff1cb52012b94009fd14d8a2481ae06ddfef2c649dd896a4e1"
       },
       {
         "role": "example",
@@ -470,19 +470,19 @@
   "outputFiles": [
     {
       "path": "Add-TextMateTheme.showcase.cast",
-      "sha256": "fe8f46cb51fd2133757f17e7fcd444ff028b3144cd0c9f804aa3beec52917626"
+      "sha256": "76ba5eaf829d796e05bc31f3ed89cb16320f14bc6e4a1aadd82705f7c6b623f4"
     },
     {
       "path": "Add-TextMateTheme.showcase.raw.cast",
-      "sha256": "cbc1229bd08fb0cd72ee7549d9e4dd8782fd70828e8ac52577fe8f1fd7f4e9ba"
+      "sha256": "d0c46db872b819baca4a4fff0db4618300fd50598b2b9534fd4c5b274c676355"
     }
   ],
-  "runId": "c65164d93e99432db8ed7149fd8bf9d2",
+  "runId": "c03803ebf7f649259a1212a39d40e9f5",
   "sourceCode": "Add-TextMateTheme -Path $themePath -Name DocumentationMint -PassThru\n    $source | Format-PowerShell -Theme DocumentationMint",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\r\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\r\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\r\n$themePath = Join-Path $fixtureRoot mint-theme.json\r\n@{\r\n    name = 'Widget configuration'\r\n    scopeName = 'source.widget'\r\n    fileTypes = @('widget')\r\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\r\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\r\n@{\r\n    name = 'Documentation Mint'\r\n    settings = @(\r\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\r\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\r\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\r\n    )\r\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\r\n$source = @'\r\nfunction Get-Greeting {\r\n    param([string]$Name)\r\n    \"Hello, $Name\"\r\n}\r\n'@\r\n$markdown = @'\r\n# Atlas release\r\n\r\n> A deployment briefing you can read without leaving PowerShell.\r\n\r\n| Service | Status |\r\n| --- | --- |\r\n| api | Ready |\r\n| worker | Healthy |\r\n\r\n- Review the deployment\r\n- Keep the previous package\r\n\r\n## Verify the rollout\r\n\r\n```powershell\r\n$health = Invoke-RestMethod https://example.test/health\r\nif ($health.ready) {\r\n    'Ready for traffic'\r\n}\r\n```\r\n\r\n**One document:** headings, a table, a quote and highlighted source.\r\n'@\r\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\r\n"
     }
   ]
 }

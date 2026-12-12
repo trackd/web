@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Resolve-DnsRecord.showcase.cast",
-  "sha256": "57f2c11e5383b5ace3dc2d948f231772d293dc4d72efb9ab05507c3f1b95e5d4",
+  "sha256": "00cdac9319047be631b9177104f3d01d14681d6c00c00e4ba30fb6e5508c9110",
   "playbookSha256": "83124f24548628d2934d1516864373170f614a35207914e36dd8a73ac90062df",
   "exitCode": 0,
-  "duration": 22.4190735,
+  "duration": 22.3629329,
   "presentation": {
     "sourceCast": "Resolve-DnsRecord.showcase.raw.cast",
-    "sourceSha256": "316b459e6bf2128df95980d80db9bc6f27c9cb6e1a4ebb88a424c65dca968904",
-    "sourceDuration": 23.1923891,
-    "startSeconds": 0.6928131,
-    "endSeconds": 23.1118866,
-    "duration": 22.4190735,
+    "sourceSha256": "7e612a7f355e7894b15fd9dd4ff1490723334be7e5c4669fe84f15f692edc18c",
+    "sourceDuration": 23.046924,
+    "startSeconds": 0.6029159,
+    "endSeconds": 22.9658488,
+    "duration": 22.3629329,
     "preparationCuts": []
   },
   "dataSource": "public-network",
@@ -29,7 +29,7 @@
   "playbook": "Resolve-DnsRecord.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "3a07d6af804d3523aa3f9d504106a86b6ba32d1b81a5cc3938cff923448fbfd7",
+    "sha256": "1d4af6cd2e6cc8a52772b4bcc4fcc1d008e9b71851b5d12310ff1125ec3e9ab5",
     "policy": {
       "documentationId": "DnsResolver",
       "exampleId": "Resolve-DnsRecord.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26300",
+      "platform": "Microsoft Windows 10.0.26100",
       "architecture": "X64",
-      "culture": "sv-SE",
-      "timeZone": "W. Europe Standard Time"
+      "culture": "en-US",
+      "timeZone": "UTC"
     },
     "files": [
       {
@@ -115,7 +115,7 @@
         "role": "artifact",
         "path": "rewind/Rewind.dll",
         "bytes": 641536,
-        "sha256": "a92fd4f8ea0fbf75940772adcaad2f51a59f9995bc1ac3af0f1c9e680789ceeb"
+        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
       },
       {
         "role": "artifact",
@@ -126,8 +126,8 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.pdb",
-        "bytes": 188380,
-        "sha256": "17025ed096c8ee0411c25ffc4d0241526c3b2ed3291e51bba5a86310ae8bff74"
+        "bytes": 188488,
+        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -308,14 +308,14 @@
   "outputFiles": [
     {
       "path": "Resolve-DnsRecord.showcase.cast",
-      "sha256": "57f2c11e5383b5ace3dc2d948f231772d293dc4d72efb9ab05507c3f1b95e5d4"
+      "sha256": "00cdac9319047be631b9177104f3d01d14681d6c00c00e4ba30fb6e5508c9110"
     },
     {
       "path": "Resolve-DnsRecord.showcase.raw.cast",
-      "sha256": "316b459e6bf2128df95980d80db9bc6f27c9cb6e1a4ebb88a424c65dca968904"
+      "sha256": "7e612a7f355e7894b15fd9dd4ff1490723334be7e5c4669fe84f15f692edc18c"
     }
   ],
-  "runId": "0343ae9f9c134fcc807daf02ef5365c4",
+  "runId": "3829342117fc45ec916f1d22ecb28439",
   "sourceCode": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records\n\n$records | Group-Object Type\n\n$records | Where-Object Type -EQ A",
   "sourceHooks": []
 }
