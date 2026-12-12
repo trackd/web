@@ -24,9 +24,9 @@ const versionHref=(version)=>{
     (()=>{let theme;try{theme=localStorage.getItem('trackd-theme');}catch{}document.documentElement.dataset.theme=theme==='light'||theme==='dark'?theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';})();
   </script>
   <link rel="stylesheet" href={href('/assets/site.css')}/>
-  <link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>
+  {shareRecording&&<link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>}
   {hasAddon&&<link rel="stylesheet" href={href('/assets/player/addon/player.css')}/>}
-  <script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>
+  {shareRecording&&<script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>}
   <script is:inline type="module" src={href('/assets/site.js')}></script>
 </head>
 <body>

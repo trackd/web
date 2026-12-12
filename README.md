@@ -26,6 +26,29 @@ The site URL and root base path live in `site.json`. `DOCS_SITE_URL` and
 hash-indexed packages under `documentation/`; building the site never executes
 PowerShell examples. All frontend dependencies use `package-lock.json`.
 
+## Frontend dependencies
+
+The only direct npm dependencies are Astro (static site generation) and Sharp
+(PNG sharing posters), both pinned as build-time dependencies. Sharp is also
+used by Astro; declaring our own import explicitly does not add another copy.
+There are no framework integrations, component libraries, search libraries or
+Markdown plugins. Search, themes, navigation and help rendering use local code.
+
+The browser player is the checked-in asciinema-player release with a local
+Rewind addon. The addon vendors fzstd for Zstandard recording bundles. Versions,
+licenses and hashes are retained beside those assets; they are not npm build
+dependencies. Player assets load only on recording pages, and the Rewind addon
+loads only for recordings that need it.
+
+Dependabot checks npm and pinned GitHub Actions weekly, grouping compatible npm
+updates and action updates. Major npm updates remain separate for review.
+CI restores the lockfile and runs `npm audit --audit-level=moderate`, content
+tests, a complete Astro build and page/resource checks before deployment.
+Keep the patched css-what override until Astro/SVGO accept a fixed version
+without it. Prefer local code for small site features; retain established
+parsers, image codecs and decompression implementations rather than rewriting
+them just to reduce the package count.
+
 ## Generate documentation and recordings
 
 Run **Refresh documentation recordings** in this repository. Leave the optional

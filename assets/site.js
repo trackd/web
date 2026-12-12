@@ -1,4 +1,3 @@
-import {attachTerminalGlyphs} from './player/terminal-glyphs.js';
 const themeButton=document.querySelector('[data-theme-toggle]');
 const systemTheme=matchMedia('(prefers-color-scheme: light)');
 let explicitTheme=false;
@@ -23,7 +22,9 @@ const filter=document.querySelector('[data-search]');
 const verification=new URL(document.URL).searchParams.has('verify') ? await import('./verification.js') : null;
 filter?.addEventListener('input',()=>{let visible=0;for(const link of document.querySelectorAll('[data-command-link]')){link.hidden=!link.textContent.toLowerCase().includes(filter.value.toLowerCase());if(!link.hidden)visible++;}const empty=document.querySelector('[data-search-empty]');if(empty)empty.hidden=visible>0;});
 for(const button of document.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{await navigator.clipboard.writeText(button.closest('.example').querySelector('pre').textContent);button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1500);});
-for(const root of document.querySelectorAll('[data-official-player]')) {
+const officialPlayers=document.querySelectorAll('[data-official-player]');
+const attachTerminalGlyphs=officialPlayers.length?(await import('./player/terminal-glyphs.js')).attachTerminalGlyphs:null;
+for(const root of officialPlayers) {
   const player=AsciinemaPlayer.create(root.dataset.cast,root,{preload:true,idleTimeLimit:Infinity,adaptivePalette:false});
   player.addEventListener('error',error=>{root.textContent='Recording could not be loaded: '+error.message;});
   let glyphs;
