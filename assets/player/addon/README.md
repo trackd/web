@@ -1,5 +1,9 @@
 # Rewind addon
 
+The canonical source is Rewind's `web/player/addon`. Apply changes there whenever
+editing this copy, including new imports, fonts/licenses and standalone exporter
+dependencies, then verify the runtime files match before publishing.
+
 The site uses the unmodified **asciinema-player 3.19.0** for terminal emulation,
 playback controls and its clock. This addon owns our integrations; it is not a
 second terminal player.
