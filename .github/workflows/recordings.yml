@@ -33,4 +33,5 @@ jobs:
           DOCS_MODULE: ${{ inputs.module || github.event.client_payload.module || 'all' }}
           DOCS_COMMAND: ${{ inputs.command || github.event.client_payload.command }}
           DOCS_BEFORE: ${{ github.event.before }}
-        run: ./tools/Start-ModuleRecording.ps1 -Module $env:DOCS_MODULE -CommandName $env:DOCS_COMMAND -BeforeCommit $env:DOCS_BEFORE
+          DOCS_VERSION: ${{ github.event.client_payload.version }}
+        run: ./tools/Start-ModuleRecording.ps1 -Module $env:DOCS_MODULE -CommandName $env:DOCS_COMMAND -BeforeCommit $env:DOCS_BEFORE -Version $env:DOCS_VERSION

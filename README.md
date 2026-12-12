@@ -38,9 +38,13 @@ gh workflow run record-module.yml --repo trackd/web --ref main -f module=Fullscr
 **Refresh documentation recordings** is the dispatcher: selecting `all` starts
 nine independent module runs. Changes limited to `examples/<module>/` refresh
 that module; shared recording inputs refresh all modules. A release workflow
-can send a `module-release` repository event with a `module` payload, for example
-`{"module":"Fullscreen"}`. Update the reviewed version/hash lock with the release
-before dispatching; the recorder installs the locked Gallery version.
+can send a `module-release` repository event with an exact published version,
+for example `{"module":"Fullscreen","version":"0.5.0"}`. The site downloads
+that Gallery package, validates its identity and locks its hash before recording.
+See [the source-repo notification template](tools/templates/notify-documentation.yml).
+Call it after Gallery publication, or put its notification step at the end of
+the existing release job. Cross-repository dispatch needs a token scoped to
+`trackd/web`; the source repository's ordinary `GITHUB_TOKEN` cannot do this.
 
 TerminalSessions runs on Windows; the other eight modules run on Ubuntu. Each
 module run restores its SHA-256 locked package and
@@ -57,8 +61,32 @@ PowerShell preview is needed by the published DnsResolver module.
 TerminalSessions capture is Windows-only. ISpy preparation freezes its published
 manifest's existing Core branch; its binaries are unchanged.
 
-Every module has `examples/<module>/plan.json`; each command has a playbook and
-an explanation file. Keep useful native PowerShell objects and their default
+New modules need a `site.json` registration (including package, documentation
+identity/path and presentation metadata) and one lock command:
+
+```powershell
+./tools/Update-RecordingModule.ps1 -Module MyModule -Version 1.0.0
+```
+
+No command inventory or recording workflow menu needs editing. If there is no
+curated `examples/<identity>/plan.json`, Rewind discovers the restored module's
+help examples. Review those commands before the first recording: help can use
+credentials, mutate state or require input. Discovery does not make them safe.
+Drop in `examples/<identity>/Get-Thing.1.json` to replace example 1, or use a new
+number to add an example. Setup/teardown scripts are relative to that JSON;
+the commands being demonstrated stay visible in its steps:
+
+```json
+{
+  "setupScriptPath": "prepare.ps1",
+  "steps": [{ "command": "Get-Thing -Name $fixtureName", "holdMilliseconds": 1500 }]
+}
+```
+
+Existing curated plans remain supported. Commands without examples retain help
+without an invented recording; `discovery.json` reports preparation outcomes.
+Capture failures fail the build and retain evidence; examples are never retried
+automatically. Keep useful native PowerShell objects and their default
 views in examples. Use full TUI layouts and deliberate viewing pauses. Live
 metrics should use elapsed time and a readable sampling interval. Presentation
 clips preserve elapsed time while excluding setup and cleanup.
@@ -84,6 +112,8 @@ Home, blog and module overview pages do not load a player.
 
 ## Publish
 
-Run **Documentation** on main with `publish: true` after reviewing the generated
-commit. Recording workflows save artifacts but do not deploy. See
+Successful **Record module** runs on main save validated packages and trigger
+**Documentation** to publish automatically. Runs on staging branches upload
+review artifacts and do not persist or deploy. **Documentation** also supports
+manual `publish: true` on main. See
 [RELEASE.md](RELEASE.md) for deployment and rollback.

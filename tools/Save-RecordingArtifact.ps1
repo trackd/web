@@ -86,7 +86,7 @@ elseif ($remoteHead -ine $ExpectedCommit) {
     throw 'Destination branch changed during recording. Rerun the refresh against its latest commit.'
 }
 foreach ($item in Get-ChildItem -LiteralPath $artifactRoot -Force) {
-    if ($item.Name -cnotin @('documentation', 'site.json')) {
+    if ($item.Name -cnotin @('documentation', 'site.json', 'recording-inputs.lock.json', 'gallery-packages.json')) {
         throw "Unexpected recording artifact resource: $($item.Name)"
     }
 }
@@ -96,11 +96,11 @@ if ((($config.modules.slug | Sort-Object) -join ',') -cne (($existing.modules.sl
     throw 'Recording artifact changes the configured module set.'
 }
 $copies = [Collections.Generic.List[object]]::new()
-if ($ModuleName -and $ModuleName -notin $config.modules.slug) {
+if ($ModuleName -and -not @($config.modules | Where-Object { $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName }).Count) {
     throw 'Recording artifact does not contain the selected module.'
 }
 foreach ($module in $config.modules) {
-    if ($ModuleName -and $module.slug -ine $ModuleName) {
+    if ($ModuleName -and $module.slug -ine $ModuleName -and $module.documentationId -ine $ModuleName) {
         continue
     }
     $current = $existing.modules | Where-Object slug -CEQ $module.slug
@@ -129,6 +129,47 @@ foreach ($module in $config.modules) {
     $copies.Add(@{ Source = $indexPath; Target = Join-Path $repositoryRoot "$($module.documentationPath)/rewind-docs.json" })
 }
 $copies.Add(@{ Source = Join-Path $artifactRoot site.json; Target = Join-Path $repositoryRoot site.json })
+$artifactLock = Join-Path $artifactRoot recording-inputs.lock.json
+if (Test-Path -LiteralPath $artifactLock) {
+    if (-not $ModuleName) {
+        throw 'Release lock persistence requires one selected module.'
+    }
+    $existingLockPath = Join-Path $repositoryRoot recording-inputs.lock.json
+    $oldLock = Get-Content -LiteralPath $existingLockPath -Raw | ConvertFrom-Json -AsHashtable
+    $newLock = Get-Content -LiteralPath $artifactLock -Raw | ConvertFrom-Json -AsHashtable
+    $selected = @($newLock.packages | Where-Object slug -IEQ $ModuleName)
+    $registration = $config.modules | Where-Object { $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName }
+    if ($selected.Count -ne 1 -or $selected[0].name -ine $registration.package -or $selected[0].version -cne $registration.version -or $selected[0].sha256 -notmatch '^[a-f0-9]{64}$' -or $selected[0].url -cne "https://www.powershellgallery.com/api/v2/package/$($registration.package)/$($registration.version)") {
+        throw 'Release lock differs from the validated module package.'
+    }
+    $oldLock.packages = @($oldLock.packages | Where-Object slug -INE $ModuleName | Sort-Object slug)
+    $newLock.packages = @($newLock.packages | Where-Object slug -INE $ModuleName | Sort-Object slug)
+    if (($oldLock | ConvertTo-Json -Depth 40 -Compress) -cne ($newLock | ConvertTo-Json -Depth 40 -Compress)) {
+        throw 'Release artifact changes unrelated recording inputs.'
+    }
+    $copies.Add(@{ Source = $artifactLock; Target = $existingLockPath })
+}
+$artifactGallery = Join-Path $artifactRoot gallery-packages.json
+if (Test-Path -LiteralPath $artifactGallery) {
+    if (-not (Test-Path -LiteralPath $artifactLock)) {
+        throw 'Gallery evidence requires a validated release lock.'
+    }
+    $existingGalleryPath = Join-Path $repositoryRoot content/gallery-packages.json
+    $oldGallery = Get-Content -LiteralPath $existingGalleryPath -Raw | ConvertFrom-Json -AsHashtable
+    $newGallery = Get-Content -LiteralPath $artifactGallery -Raw | ConvertFrom-Json -AsHashtable
+    $selectedEvidence = @($newGallery.packages | Where-Object name -IEQ $registration.package)
+    if ($selectedEvidence.Count -ne 1 -or $selectedEvidence[0].version -cne $registration.version -or $selectedEvidence[0].url -cne "https://www.powershellgallery.com/packages/$($registration.package)/$($registration.version)") {
+        throw 'Gallery evidence differs from the validated release.'
+    }
+    [void]$oldGallery.Remove('verifiedAt')
+    [void]$newGallery.Remove('verifiedAt')
+    $oldGallery.packages = @($oldGallery.packages | Where-Object name -INE $registration.package | Sort-Object name)
+    $newGallery.packages = @($newGallery.packages | Where-Object name -INE $registration.package | Sort-Object name)
+    if (($oldGallery | ConvertTo-Json -Depth 30 -Compress) -cne ($newGallery | ConvertTo-Json -Depth 30 -Compress)) {
+        throw 'Release artifact changes unrelated Gallery evidence.'
+    }
+    $copies.Add(@{ Source = $artifactGallery; Target = $existingGalleryPath })
+}
 if (-not $PSCmdlet.ShouldProcess("$repositoryRoot -> origin/$Branch", 'Commit and push validated documentation recordings')) {
     return
 }

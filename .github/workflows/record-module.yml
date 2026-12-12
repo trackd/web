@@ -6,12 +6,14 @@ on:
       module:
         description: Published module to refresh
         required: true
-        type: choice
-        options: [Fullscreen, TextMate, DnsResolver, ISpy, sftp, Sixel, sixkcd, StatusLine, TerminalSessions]
+        type: string
       command:
         description: Optional exported command; empty refreshes the whole module
         type: string
         required: false
+      version:
+        description: Optional exact Gallery release version; empty uses the lock
+        type: string
       bundle_url:
         description: Optional reviewed input ZIP URL
         type: string
@@ -33,6 +35,13 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
           dotnet-version: '10.0.405'
+      - name: Lock requested Gallery release
+        if: inputs.version != ''
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_MODULE: ${{ inputs.module }}
+          DOCS_VERSION: ${{ inputs.version }}
+        run: ./tools/Update-RecordingModule.ps1 -Module $env:DOCS_MODULE -Version $env:DOCS_VERSION
       - name: Restore pinned inputs or verify supplied bundle
         shell: pwsh -NoProfile -File {0}
         env:
@@ -73,6 +82,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
           ./tests/Test-RecordingInput.ps1
           ./tests/Test-CaptureRetry.ps1
+          ./tests/Test-RecordingRelease.ps1
+          ./tests/Test-ReleasePersistence.ps1
+          ./tests/Test-DocumentationDefaults.ps1 -RewindModule ./inputs/Rewind/Rewind.psd1
           ./tests/Test-RecordingPersistence.ps1
           npm run build
           if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }
@@ -96,12 +108,17 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
       - name: Save validated source for repository persistence
+        shell: pwsh -NoProfile -File {0}
+        run: Copy-Item ./content/gallery-packages.json ./gallery-packages.json
+      - name: Upload validated source for repository persistence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: documentation-recording-source-${{ inputs.module }}
           path: |
             documentation
             site.json
+            recording-inputs.lock.json
+            gallery-packages.json
           if-no-files-found: error
   persist:
     if: github.ref == 'refs/heads/main'

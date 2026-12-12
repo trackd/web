@@ -10,6 +10,8 @@ Configured module name, or all.
 Optional exported command in one selected module.
 .PARAMETER BeforeCommit
 Previous push commit; empty for manual and release dispatches.
+.PARAMETER Version
+Optional exact Gallery release version for one module.
 .EXAMPLE
 ./tools/Start-ModuleRecording.ps1 -Module Fullscreen -CommandName Show-SystemMonitor -WhatIf
 .EXAMPLE
@@ -23,26 +25,22 @@ Uses GH_TOKEN, GITHUB_REPOSITORY and GITHUB_REF_NAME from the runner environment
 param(
     [string]$Module = 'all',
     [string]$CommandName,
-    [string]$BeforeCommit
+    [string]$BeforeCommit,
+    [ValidatePattern('^$|^\d+\.\d+(?:\.\d+){0,2}(?:-[A-Za-z0-9][A-Za-z0-9.-]*)?$')]
+    [string]$Version
 )
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
-if ($Module -ne 'all' -and $Module -notin $config.modules.slug) {
-    throw 'Choose a configured Gallery module.'
-}
-if ($Module -ne 'all') {
-    $selectedModule = $config.modules | Where-Object slug -EQ $Module
-    if ($selectedModule.documentationId) {
-        $Module = $selectedModule.documentationId
-    }
+if ($Version -and ($Module -eq 'all' -or $CommandName)) {
+    throw 'A release refresh requires one whole module.'
 }
 if ($CommandName) {
     if ($Module -eq 'all') {
         throw 'Select one module when refreshing a command.'
     }
-    $plan = Get-Content -LiteralPath (Join-Path $siteRoot "examples/$Module/plan.json") -Raw | ConvertFrom-Json
-    if ($CommandName -notin $plan.modules[0].cmdlets.name) {
+    $plan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module
+    if ($plan.modules[0].cmdlets -and $CommandName -notin $plan.modules[0].cmdlets.name) {
         throw 'Choose an exported command in the selected module.'
     }
 }
@@ -50,8 +48,8 @@ $modules = if ($Module -eq 'all') {
     @($config.modules | ForEach-Object { if ($_.documentationId) { $_.documentationId } else { $_.slug } })
 }
 else {
-    $selectedModule = $config.modules | Where-Object slug -EQ $Module
-    @($(if ($selectedModule.documentationId) { $selectedModule.documentationId } else { $selectedModule.slug }))
+    $selectedPlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module
+    @($selectedPlan.modules[0].slug)
 }
 if ($Module -eq 'all' -and $BeforeCommit -and $BeforeCommit -notmatch '^0+$') {
     if ($BeforeCommit -notmatch '^[a-fA-F0-9]{40,64}$') {
@@ -76,6 +74,11 @@ foreach ($moduleName in $modules) {
             ref = $env:GITHUB_REF_NAME
             inputs = @{ module = $moduleName; command = $CommandName }
         } | ConvertTo-Json -Depth 4
+        if ($Version) {
+            $request = $requestBody | ConvertFrom-Json -AsHashtable
+            $request.inputs.version = $Version
+            $requestBody = $request | ConvertTo-Json -Depth 4
+        }
         Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/workflows/record-module.yml/dispatches" -Headers @{
             Authorization = "Bearer $env:GH_TOKEN"
             Accept = 'application/vnd.github+json'

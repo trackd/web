@@ -60,7 +60,12 @@ if ($plan.modulePlans) {
             throw 'Each module plan must describe exactly one module.'
         }
         $entry = $modulePlan.modules[0]
-        $entry.manifestPath = [IO.Path]::GetFullPath($entry.manifestPath, (Split-Path $modulePlanFile -Parent))
+        if ($entry.manifestPath) {
+            $entry.manifestPath = [IO.Path]::GetFullPath($entry.manifestPath, (Split-Path $modulePlanFile -Parent))
+        }
+        if ($entry.examplesPath) {
+            $entry.examplesPath = [IO.Path]::GetFullPath($entry.examplesPath, (Split-Path $modulePlanFile -Parent))
+        }
         $entry | Add-Member -NotePropertyName authorRoot -NotePropertyValue (Split-Path $modulePlanFile -Parent)
         $entry
     }
@@ -120,7 +125,25 @@ try {
                 throw "Module plan does not cover every exported command: $($entry.slug)"
             }
         }
-        $catalog = [IO.Path]::GetFullPath($entry.manifestPath, $planRoot)
+        if ($entry.manifestPath) {
+            $catalog = [IO.Path]::GetFullPath($entry.manifestPath, $planRoot)
+        }
+        else {
+            $discoveryParameters = @{
+                ModulePath = $moduleFile
+                Destination = (Join-Path $moduleOutput discovered)
+                PassThru = $true
+            }
+            if ($entry.examplesPath) {
+                $examplesPath = [IO.Path]::GetFullPath($entry.examplesPath, $planRoot)
+                if (Test-Path -LiteralPath $examplesPath) {
+                    $discoveryParameters.Path = $examplesPath
+                }
+            }
+            $discovery = Export-RewindExample @discoveryParameters
+            $catalog = $discovery.ManifestPath
+            Copy-Item -LiteralPath $discovery.DiscoveryPath -Destination (Join-Path $moduleOutput discovery.json)
+        }
         $catalog = & (Join-Path $PSScriptRoot 'recording/demo/New-DemoHarness.ps1') -CatalogPath $catalog -Destination (Join-Path $moduleOutput authored)
         $cache = if ($RecordingPath) {
             Join-Path $RecordingPath $entry.slug
@@ -147,33 +170,13 @@ try {
                 Only = $entry.only
             }
             if ($CommandName) {
-                if ($CommandName -notin $entry.cmdlets.name) {
-                    throw "Command is not in the module plan: $CommandName"
+                if ($CommandName -notin $exportedIdentity.commands) {
+                    throw "Command is not exported by the module: $CommandName"
                 }
                 $captureParameters.Only = @($CommandName)
                 $captureParameters.Force = $true
             }
-            for ($attempt = 1; $attempt -le 3; $attempt++) {
-                try {
-                    Invoke-RewindDocumentation @captureParameters
-                    break
-                }
-                catch {
-                    $transientFileError = $false
-                    $captureException = $_.Exception
-                    while ($null -ne $captureException) {
-                        if ($captureException -is [IO.IOException] -or $captureException -is [UnauthorizedAccessException]) {
-                            $transientFileError = $true
-                        }
-                        $captureException = $captureException.InnerException
-                    }
-                    if (-not $transientFileError -or $attempt -eq 3) {
-                        throw
-                    }
-                    Write-Warning "Transient file operation failed for $($entry.slug); resuming validated capture cache (attempt $($attempt + 1)/3)."
-                    Start-Sleep -Milliseconds 1000
-                }
-            }
+            Invoke-RewindDocumentation @captureParameters
         }
         else {
             [void][IO.Directory]::CreateDirectory($cache)

@@ -5,9 +5,8 @@ import {resolve,dirname} from 'node:path';
 import {site,root} from '../src/lib/catalog.mjs';
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
 
-test('EveryGalleryModuleHasItsOwnPlanAndEveryCommandHasAnExplainedPlaybook',()=>{
+test('CuratedPlansKeepEveryCommandAndItsExplainedPlaybook',()=>{
   const index=json(resolve(root,'recording-plan.json'));
-  assert.equal(index.modulePlans.length,site.modules.length);
   for(const path of index.modulePlans){
     const file=resolve(root,path),plan=json(file);
     assert.equal(plan.modules.length,1);
