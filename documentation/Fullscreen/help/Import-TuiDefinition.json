@@ -4,7 +4,7 @@
   "description": [
     "Reads versioned layout JSON or a .psd1 PowerShell data file into a plain PowerShell\nobject suitable for editing, Invoke-Tui, the designer or Export-TuiDefinition.\nValidates the layout using the same schema and size limits as Invoke-Tui.\nDoes not open a terminal or execute handlers."
   ],
-  "syntax": "fullscreen\\Import-TuiDefinition (alias) -> Import-TuiDefinition\r\n\r\nfullscreen\\Import-TuiDefinition [-Path] <string> [<CommonParameters>]",
+  "syntax": "fullscreen\\Import-TuiDefinition (alias) -> Import-TuiDefinition\n\nfullscreen\\Import-TuiDefinition [-Path] <string> [<CommonParameters>]",
   "parameters": [
     {
       "name": "Path",

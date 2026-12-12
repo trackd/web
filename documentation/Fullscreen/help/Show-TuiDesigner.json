@@ -4,7 +4,7 @@
   "description": [
     "Build custom TUI layouts visually by adding controls to the canvas and editing\ntheir properties. Preview changes without running PowerShell handlers; undo and\nredo are supported.\n\nRight-click or press F7 for control actions. F2 focuses the palette, F3 shows\nproperties, F5 rebuilds the preview and F10 closes the designer.\n\nSave layouts as PSD1 or JSON, or export a runnable script. A companion script\nprovides a starting point for application behavior and is never overwritten.\nLinked layouts allow later design changes without replacing custom code.\nUnsaved changes require confirmation before closing."
   ],
-  "syntax": "fullscreen\\Show-TuiDesigner (alias) -> Show-TuiDesigner\r\n\r\nfullscreen\\Show-TuiDesigner [[-Path] <string>] [-Definition <psobject>] [-PassThru] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "syntax": "fullscreen\\Show-TuiDesigner (alias) -> Show-TuiDesigner\n\nfullscreen\\Show-TuiDesigner [[-Path] <string>] [-Definition <psobject>] [-PassThru] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Definition",

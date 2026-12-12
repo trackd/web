@@ -4,7 +4,7 @@
   "description": [
     "Browse repository issues, open pull requests, workflow runs and workflows in a\nfullscreen terminal app. Inspect discussions, diffs, checks and reviews, with\nstatus colors matching GitHub conventions.\n\nEnter opens details or a run monitor with jobs, steps, published logs and artifact\ndownloads. GitHub normally makes job logs available after a job completes; this\nis not a live console stream. A or right-click opens actions such as commenting,\nreviewing, rerunning jobs and dispatching workflows. Changes require confirmation\nand remain subject to GitHub permissions and protection rules.\n\nRequires the GitHub CLI (gh), already signed in with gh auth login. The command\ndoes not sign in for you and produces no pipeline output."
   ],
-  "syntax": "fullscreen\\Show-GitHubManager (alias) -> Show-GitHubManager\r\n\r\nfullscreen\\Show-GitHubManager [[-Path] <string>] [-Repository <string>] [-HostName <string>] [-View <GitHubView>] [-ReadOnly] [-RefreshInterval <int>] [-PageSize <int>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "syntax": "fullscreen\\Show-GitHubManager (alias) -> Show-GitHubManager\n\nfullscreen\\Show-GitHubManager [[-Path] <string>] [-Repository <string>] [-HostName <string>] [-View <GitHubView>] [-ReadOnly] [-RefreshInterval <int>] [-PageSize <int>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
   "parameters": [
     {
       "name": "HostName",

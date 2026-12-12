@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "New-TuiDefinition.showcase.cast",
-  "sha256": "e6634b3e770acc75f49fc2e0cde6da895eb685b836b02ad8356660d499198c87",
-  "playbookSha256": "37249841822fe4ab7ed378d0380291f40edacf0dd30d56821c6aa58fb4208f4b",
+  "sha256": "f520fbac6a1bfa379480100240255275580e5f06cafd7c7192b5dff914bc00d1",
+  "playbookSha256": "2939274dbbb4d73992b070edd17ad16ad38aa1b323d6f206b2f1442f3c61377d",
   "exitCode": 0,
-  "duration": 15.368204500000001,
+  "duration": 15.361939600000001,
   "presentation": {
     "sourceCast": "New-TuiDefinition.showcase.raw.cast",
-    "sourceSha256": "333930486511f8ac57cdd136b2e48d7f6bbe526bdc51c51dbce49a1a7f0e9aa5",
-    "sourceDuration": 15.9413905,
-    "startSeconds": 0.4915872,
-    "endSeconds": 15.8597917,
-    "duration": 15.368204500000001,
+    "sourceSha256": "cf551f07c75a00b05c90437e2b2adc7f88998a22d0d5b57c8f4e9d14ebf2bfb8",
+    "sourceDuration": 16.0117907,
+    "startSeconds": 0.5742988,
+    "endSeconds": 15.9362384,
+    "duration": 15.361939600000001,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "New-TuiDefinition.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "bfdd5d2c932693f4e14398227075fdc059054d22773c362b7f6039816e604700",
+    "sha256": "c43ab8a3a44949796274a94a7452dad1056bf5a8597de28e02c6f7a90dd45607",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "New-TuiDefinition.showcase",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40007926,
-        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
+        "bytes": 39919330,
+        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
-        "bytes": 218,
-        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
+        "bytes": 210,
+        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
       },
       {
         "role": "artifact",
@@ -348,40 +348,40 @@
       {
         "role": "example",
         "path": "New-TuiDefinition.example.json",
-        "bytes": 433,
-        "sha256": "39b993182c988fd0276a611e8b506e51ae3f8ea7acf4c45e151803c81c9ad60b"
+        "bytes": 424,
+        "sha256": "96f73f160c9c6c7348eb1641f0fc4c550d05e50cfc47c649c622bf18d1bf1bbb"
       },
       {
         "role": "example",
         "path": "New-TuiDefinition.json",
-        "bytes": 709,
-        "sha256": "88fe58d190d0f506f99462f393254ab33ce5c3324fa79f1867d7ffde26e36d71"
+        "bytes": 683,
+        "sha256": "87af8f02b18bc310a243628de472ba5f2d8965e7e8ba47e727f148fbe3f6b870"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 501,
-        "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+        "bytes": 479,
+        "sha256": "94b88f2964b5739ecc4bf2720c457d2305a8d138248ffd02ffc93eeac6a475bb"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "New-TuiDefinition.showcase.cast",
-      "sha256": "e6634b3e770acc75f49fc2e0cde6da895eb685b836b02ad8356660d499198c87"
+      "sha256": "f520fbac6a1bfa379480100240255275580e5f06cafd7c7192b5dff914bc00d1"
     },
     {
       "path": "New-TuiDefinition.showcase.raw.cast",
-      "sha256": "333930486511f8ac57cdd136b2e48d7f6bbe526bdc51c51dbce49a1a7f0e9aa5"
+      "sha256": "cf551f07c75a00b05c90437e2b2adc7f88998a22d0d5b57c8f4e9d14ebf2bfb8"
     }
   ],
-  "runId": "20b5a6cfaa1c4f24a918c5b0fc76832b",
+  "runId": "9ddb557499454e54b53a324ff8e74fdf",
   "sourceCode": "$rootControl = New-TuiControl TextBlock -Id heading -Text 'Atlas deployment review'\n$layout = New-TuiDefinition -Title 'Deployment review' -Root $rootControl\n$layout\n\n$layout.Root.Type\n$layout.Root.Text",
   "sourceHooks": []
 }

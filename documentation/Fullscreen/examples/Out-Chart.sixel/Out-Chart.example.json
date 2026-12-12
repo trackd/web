@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Out-Chart",
-  "title": "Explore worker metrics with terminal graphics",
-  "useCase": "Compare several fictional worker measurements in a chart without leaving PowerShell.",
-  "whatToNotice": "The chart emits real SIXEL graphics. Watch the selection and inspection interactions, and compare the available fields rather than treating the chart as a static screenshot.",
+  "title": "Investigate service latency and inspect the underlying objects",
+  "useCase": "Compare six fictional services, then inspect the same rows for throughput, error rates and ownership without leaving the SIXEL chart.",
+  "whatToNotice": "The service-latency tour follows the object inspection and graph-style patterns in Fullscreen examples. Samples update once per second and vary by elapsed time, not by render callbacks. The detail view retains every property of the original PowerShell objects.",
   "mode": "execution"
 }

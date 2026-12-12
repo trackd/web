@@ -4,7 +4,7 @@
   "description": [
     "Browse changes, history, branches, remotes, worktrees, stashes and tags in a\nfullscreen terminal app. Stage and commit changes, manage branches and worktrees,\nand perform common Git operations with in-app confirmation. Git hooks, signing\nand permissions still apply.\n\nFile statuses, branch tracking and diff additions/deletions use semantic colors.\n\nEnter expands previews, Backspace returns, Tab switches views, / filters and\nF5 refreshes. A or right-click opens available actions. Produces no pipeline\noutput."
   ],
-  "syntax": "fullscreen\\Show-GitManager (alias) -> Show-GitManager\r\n\r\nfullscreen\\Show-GitManager [[-Path] <string>] [-View <GitView>] [-ReadOnly] [-RefreshInterval <int>] [-PageSize <int>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "syntax": "fullscreen\\Show-GitManager (alias) -> Show-GitManager\n\nfullscreen\\Show-GitManager [[-Path] <string>] [-View <GitView>] [-ReadOnly] [-RefreshInterval <int>] [-PageSize <int>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Minimal",

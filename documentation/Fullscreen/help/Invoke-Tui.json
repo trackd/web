@@ -4,7 +4,7 @@
   "description": [
     "Runs a validated TUI definition with shared state and optional event/tick handlers.\nBound controls read and update the supplied state. Handlers can request closure\nand return a result; see the callback parameters for their contracts.\n\nCallbacks run on the UI thread. Keep them short, avoid host output, and use\nbackground jobs for sustained work. Runtime objects belong in State rather than\nsaved layout files. See the custom TUI guide for commands, trees, linked charts,\nstyling and export workflows."
   ],
-  "syntax": "fullscreen\\Invoke-Tui (alias) -> Invoke-Tui\r\n\r\nfullscreen\\Invoke-Tui [-Definition] <psobject> [-State <hashtable>] [-OnEvent <scriptblock>] [-OnTick <scriptblock>] [-Handler <hashtable>] [-TickInterval <int>] [-ChartRenderer <ChartRenderer>] [-Theme <Object>] [-Minimal] [<CommonParameters>]\r\n\r\nfullscreen\\Invoke-Tui [-Path] <string> [-State <hashtable>] [-OnEvent <scriptblock>] [-OnTick <scriptblock>] [-Handler <hashtable>] [-TickInterval <int>] [-ChartRenderer <ChartRenderer>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "syntax": "fullscreen\\Invoke-Tui (alias) -> Invoke-Tui\n\nfullscreen\\Invoke-Tui [-Definition] <psobject> [-State <hashtable>] [-OnEvent <scriptblock>] [-OnTick <scriptblock>] [-Handler <hashtable>] [-TickInterval <int>] [-ChartRenderer <ChartRenderer>] [-Theme <Object>] [-Minimal] [<CommonParameters>]\n\nfullscreen\\Invoke-Tui [-Path] <string> [-State <hashtable>] [-OnEvent <scriptblock>] [-OnTick <scriptblock>] [-Handler <hashtable>] [-TickInterval <int>] [-ChartRenderer <ChartRenderer>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
   "parameters": [
     {
       "name": "ChartRenderer",

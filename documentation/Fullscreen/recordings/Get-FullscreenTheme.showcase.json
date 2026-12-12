@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-FullscreenTheme.showcase.cast",
-  "sha256": "b69f0e27a1a7d48abce4620d2c7f723653e7db0c45303057d28e54544eedf22c",
-  "playbookSha256": "73c32ef2744ac57cbec9f865ef668112e35d10ccef17c0c70fd252c4b5a4aa9b",
+  "sha256": "549bb802e618660134a8aa8d7b41c419a9d307eae64ea7103fc8f50e547bfb42",
+  "playbookSha256": "c4827537ef1a34e164801ef6cb0f82b4f073fd30e56d30e2806ba3556e32761d",
   "exitCode": 0,
-  "duration": 11.3826971,
+  "duration": 11.3642966,
   "presentation": {
     "sourceCast": "Get-FullscreenTheme.showcase.raw.cast",
-    "sourceSha256": "e18f198ffc1bec8308e0c433fec5835f473c58d00799421b65b8242d94d9557f",
-    "sourceDuration": 11.9488666,
-    "startSeconds": 0.4847422,
-    "endSeconds": 11.8674393,
-    "duration": 11.3826971,
+    "sourceSha256": "6e8815f360c83995c6439b04548c68ac10f0c7bb28cdf28e4213d3f63a2bd2ad",
+    "sourceDuration": 12.0144791,
+    "startSeconds": 0.5744442,
+    "endSeconds": 11.9387408,
+    "duration": 11.3642966,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-FullscreenTheme.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "b945e5a74edf5acc911bf76df244dcdb73919306e88597a07be48db3a0111539",
+    "sha256": "33b0ac978e2075795179d5199a9881df7cbeeec803b1b026b434550f44b66206",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Get-FullscreenTheme.showcase",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40007926,
-        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
+        "bytes": 39919330,
+        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
-        "bytes": 218,
-        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
+        "bytes": 210,
+        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
       },
       {
         "role": "artifact",
@@ -348,40 +348,40 @@
       {
         "role": "example",
         "path": "Get-FullscreenTheme.example.json",
-        "bytes": 445,
-        "sha256": "db24d31c66769b73e98db267235a3db1d58f3215e6086132cf78b10e7abec467"
+        "bytes": 436,
+        "sha256": "e874e5cbe4ad1a0676384f071296b7bcc4255d39ebe463ad989cf167d0abdb83"
       },
       {
         "role": "example",
         "path": "Get-FullscreenTheme.json",
-        "bytes": 663,
-        "sha256": "b35c2e6f31be3af7497b3a2c11865de4c5fc4ed125a8137e03e1c67a1153501e"
+        "bytes": 637,
+        "sha256": "552b0ba866e7776fda0213eed75bf489c7b4a4eb78115a1e43b32f63cf0f0d04"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 501,
-        "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+        "bytes": 479,
+        "sha256": "94b88f2964b5739ecc4bf2720c457d2305a8d138248ffd02ffc93eeac6a475bb"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Get-FullscreenTheme.showcase.cast",
-      "sha256": "b69f0e27a1a7d48abce4620d2c7f723653e7db0c45303057d28e54544eedf22c"
+      "sha256": "549bb802e618660134a8aa8d7b41c419a9d307eae64ea7103fc8f50e547bfb42"
     },
     {
       "path": "Get-FullscreenTheme.showcase.raw.cast",
-      "sha256": "e18f198ffc1bec8308e0c433fec5835f473c58d00799421b65b8242d94d9557f"
+      "sha256": "6e8815f360c83995c6439b04548c68ac10f0c7bb28cdf28e4213d3f63a2bd2ad"
     }
   ],
-  "runId": "9f9f5ce9f749472cb3b8babd7e15abcd",
+  "runId": "c571aaed72964ca0a02660898cb4047c",
   "sourceCode": "$theme = Get-FullscreenTheme -Name Monokai\n\n$theme.Colors.GetEnumerator() | Where-Object Key -In Accent,Background,Keyword,ChartBlue,ChartGreen,ChartPurple",
   "sourceHooks": []
 }

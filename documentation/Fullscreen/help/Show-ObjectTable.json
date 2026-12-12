@@ -4,7 +4,7 @@
   "description": [
     "Collects pipeline objects and opens an interactive table with Formatted, Inspect\nand JSON views. Enter or O browses children; I opens details. Press ? for controls.\nColumn selection, sorting, grouping and filters help explore large collections.\n\nWith PassThru, Enter in the root Formatted table returns marked objects or the\ncurrent selection; Q cancels. O still browses in that mode. Displaying and\nserializing objects runs their property getters, which can execute custom code.\nBrowsing method declarations does not invoke them.\n\nSee the object exploration guide for navigation, filtering and JSON folding."
   ],
-  "syntax": "fullscreen\\Show-ObjectTable (alias) -> Show-ObjectTable\r\n\r\nfullscreen\\Show-ObjectTable [[-InputObject] <psobject[]>] [-Property <string[]>] [-ExcludeProperty <string[]>] [-Title <string>] [-Filter <string>] [-SortBy <string>] [-GroupBy <string>] [-Descending] [-PassThru] [-View <ObjectView>] [-JsonDepth <int>] [-MaximumCount <int>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "syntax": "fullscreen\\Show-ObjectTable (alias) -> Show-ObjectTable\n\nfullscreen\\Show-ObjectTable [[-InputObject] <psobject[]>] [-Property <string[]>] [-ExcludeProperty <string[]>] [-Title <string>] [-Filter <string>] [-SortBy <string>] [-GroupBy <string>] [-Descending] [-PassThru] [-View <ObjectView>] [-JsonDepth <int>] [-MaximumCount <int>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Descending",

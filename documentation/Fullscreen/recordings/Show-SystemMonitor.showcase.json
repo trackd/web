@@ -6,30 +6,30 @@
   "command": "Show-SystemMonitor",
   "moduleVersion": "0.5.0",
   "kind": "cmdlet",
-  "player": "official",
-  "bundle": null,
+  "player": "addon",
+  "bundle": "Show-SystemMonitor.showcase.rewind.zst",
   "cast": "Show-SystemMonitor.showcase.cast",
-  "sha256": "8bb479f0bc77684e793916643fec7a6973e69a4f2939216b9471927c8f09dd11",
-  "playbookSha256": "a04ad661efec3739e0f75c5244ddd03e518c1b89e846920505cd319b9bcdbe82",
+  "sha256": "bf6ad931101580bd086683d35c7c5d55a7f46830ad8f9375f58b5f99b2e92869",
+  "playbookSha256": "eba1468052026de2e056b791547897bd47144844a77aaa13282c8c0e8d23b6c6",
   "exitCode": 0,
-  "duration": 47.1709622,
+  "duration": 63.001482499999995,
   "presentation": {
     "sourceCast": "Show-SystemMonitor.showcase.raw.cast",
-    "sourceSha256": "9b65558e3e8cfc9dbc1312cf8f29c728ca1bb5720fbe28c7f33105da80ea9fd7",
-    "sourceDuration": 50.8265212,
-    "startSeconds": 1.8062561,
-    "endSeconds": 48.9772183,
-    "duration": 47.1709622,
+    "sourceSha256": "dc9a5c02399800f3735226a9110316be13f3e81a3d08133f188b08640a3c98b3",
+    "sourceDuration": 181.2219976,
+    "startSeconds": 116.2880699,
+    "endSeconds": 179.2895524,
+    "duration": 63.001482499999995,
     "preparationCuts": []
   },
   "dataSource": "local-system",
   "synthetic": false,
-  "imageCount": 0,
+  "imageCount": 976,
   "scriptPath": null,
   "playbook": "Show-SystemMonitor.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "12039afa8058d8fc41f34b9891d2a5679d55bbbbe12189fe55ec8fecc373b93e",
+    "sha256": "a9426dd97af3afd7ac16857cdf733611834eacd2de4b0455d0671d7c0760b9aa",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-SystemMonitor.showcase",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40007926,
-        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
+        "bytes": 39919330,
+        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
-        "bytes": 218,
-        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
+        "bytes": 210,
+        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
       },
       {
         "role": "artifact",
@@ -348,61 +348,65 @@
       {
         "role": "example",
         "path": "Show-SystemMonitor.example.json",
-        "bytes": 671,
-        "sha256": "cadd9071981503bbf49008a17eb509491511aa1c77c2b042b99a42b02c0477e3"
+        "bytes": 845,
+        "sha256": "899fdf83877937e416a284c3892b2640ae583882672f74c8d81e039e7d20dc21"
       },
       {
         "role": "example",
         "path": "Show-SystemMonitor.json",
-        "bytes": 3670,
-        "sha256": "4eaaf26f0ae2f95ee4abb302ed777bf49a2fd2915e8714657acec1079f8f40f7"
+        "bytes": 3361,
+        "sha256": "175d7dead01c4e7b1b297b225e65949e8398443c4329b82c18c902ae5e27c7d1"
       },
       {
         "role": "example",
         "path": "Show-SystemMonitor.post.ps1",
-        "bytes": 31,
-        "sha256": "05dfaaaa6975845b6fea7fe7db8dfbb1232fbe8e65eaa621e28ef6e67818eb50"
+        "bytes": 30,
+        "sha256": "db6d88492ca9ac62a8e64c3d07ceca64a69c8e12fc87577a139bd91574c34c35"
       },
       {
         "role": "example",
         "path": "Show-SystemMonitor.pre.ps1",
-        "bytes": 1137,
-        "sha256": "bc9aaad619755a142fe31e5eb68cddb37c6a35d586347880c101129f2b06c8bd"
+        "bytes": 1097,
+        "sha256": "8df924cf31b5c1d0c381ab9fb0fd50caf214fbb057d1d9ebbf183935b72b2460"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 501,
-        "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+        "bytes": 479,
+        "sha256": "94b88f2964b5739ecc4bf2720c457d2305a8d138248ffd02ffc93eeac6a475bb"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Show-SystemMonitor.showcase.cast",
-      "sha256": "8bb479f0bc77684e793916643fec7a6973e69a4f2939216b9471927c8f09dd11"
+      "sha256": "bf6ad931101580bd086683d35c7c5d55a7f46830ad8f9375f58b5f99b2e92869"
     },
     {
       "path": "Show-SystemMonitor.showcase.raw.cast",
-      "sha256": "9b65558e3e8cfc9dbc1312cf8f29c728ca1bb5720fbe28c7f33105da80ea9fd7"
+      "sha256": "dc9a5c02399800f3735226a9110316be13f3e81a3d08133f188b08640a3c98b3"
+    },
+    {
+      "path": "Show-SystemMonitor.showcase.rewind.zst",
+      "sha256": "de32a455e41c6b4d5aa319494168c047389855c65149f43e00110571b9073725"
     }
   ],
-  "runId": "90a87bded3924875a42005ad28e421ab",
-  "sourceCode": "Show-SystemMonitor -View Processes -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 250 -ChartRenderer Native",
+  "runId": "4eafb69c3fa24f3a8264aedadf6b88e0",
+  "sourceCode": "Show-SystemMonitor -View Processes -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "Add-Type -TypeDefinition @'\r\nusing System;\r\nusing System.Diagnostics;\r\nusing System.Threading;\r\nusing System.Threading.Tasks;\r\n\r\npublic static class RecordingWorkload\r\n{\r\n    private static readonly CancellationTokenSource Stop = new();\r\n    private static Task[] workers = Array.Empty<Task>();\r\n    private static double result;\r\n\r\n    public static void Start()\r\n    {\r\n        workers = new[] { Task.Run(Pulse), Task.Run(Pulse) };\r\n    }\r\n\r\n    private static void Pulse()\r\n    {\r\n        var clock = Stopwatch.StartNew();\r\n        while (!Stop.IsCancellationRequested && clock.Elapsed.TotalSeconds < 90)\r\n        {\r\n            double sum = 0;\r\n            for (int i = 1; i < 8000000 && !Stop.IsCancellationRequested; i++)\r\n            {\r\n                sum += Math.Sqrt(i);\r\n            }\r\n            Volatile.Write(ref result, sum);\r\n            Thread.Sleep((int)(150 + 120 * Math.Sin(clock.Elapsed.TotalSeconds)));\r\n        }\r\n    }\r\n\r\n    public static void Finish()\r\n    {\r\n        Stop.Cancel();\r\n        Task.WaitAll(workers, TimeSpan.FromSeconds(5));\r\n        Stop.Dispose();\r\n    }\r\n}\r\n'@\r\n[RecordingWorkload]::Start()\r\n"
+      "source": "Add-Type -TypeDefinition @'\nusing System;\nusing System.Diagnostics;\nusing System.Threading;\nusing System.Threading.Tasks;\n\npublic static class RecordingWorkload\n{\n    private static readonly CancellationTokenSource Stop = new();\n    private static Task[] workers = Array.Empty<Task>();\n    private static double result;\n\n    public static void Start()\n    {\n        workers = new[] { Task.Run(Pulse), Task.Run(Pulse) };\n    }\n\n    private static void Pulse()\n    {\n        var clock = Stopwatch.StartNew();\n        while (!Stop.IsCancellationRequested && clock.Elapsed.TotalSeconds < 240)\n        {\n            double sum = 0;\n            for (int i = 1; i < 8000000 && !Stop.IsCancellationRequested; i++)\n            {\n                sum += Math.Sqrt(i);\n            }\n            Volatile.Write(ref result, sum);\n            Thread.Sleep((int)(150 + 120 * Math.Sin(clock.Elapsed.TotalSeconds)));\n        }\n    }\n\n    public static void Finish()\n    {\n        Stop.Cancel();\n        Task.WaitAll(workers, TimeSpan.FromSeconds(5));\n        Stop.Dispose();\n    }\n}\n'@\n[RecordingWorkload]::Start()\n"
     },
     {
       "name": "Scene1:postScriptPath",
-      "source": "[RecordingWorkload]::Finish()\r\n"
+      "source": "[RecordingWorkload]::Finish()\n"
     }
   ]
 }

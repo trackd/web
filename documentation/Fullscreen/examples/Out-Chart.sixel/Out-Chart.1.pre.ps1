@@ -31,4 +31,4 @@ $env:TERM = 'xterm-256color'
 $env:COLORTERM = 'truecolor'
 Import-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop
 Set-Location (Join-Path $PSScriptRoot '.fixtures/long')
-$global:fullscreenDocsTick = 0
+$global:fullscreenDocsClock = [Diagnostics.Stopwatch]::StartNew()

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Export-TuiDefinition.showcase.cast",
-  "sha256": "77216395092fc1487186bac7fd744afb1f4831001353e90f64926bdad7289b1b",
-  "playbookSha256": "6cd38320a394e27bf35493ad242abffcad339364eb759bd9204b288596663015",
+  "sha256": "ea9bf50ec487f18a2049b93f7d754ec585661729b2e8dab889cbc2da386c9f70",
+  "playbookSha256": "79a929e29c30c83a556cbb8955eb138e38abed0547ae4ef4b853f7bd49ffb98b",
   "exitCode": 0,
-  "duration": 14.3734582,
+  "duration": 14.3522692,
   "presentation": {
     "sourceCast": "Export-TuiDefinition.showcase.raw.cast",
-    "sourceSha256": "beaabb76403d0e58838a2a7a2ca1180fc1d53b5734060a8ae6590f6407dc07ed",
-    "sourceDuration": 14.9401393,
-    "startSeconds": 0.4849273,
-    "endSeconds": 14.8583855,
-    "duration": 14.3734582,
+    "sourceSha256": "42cfca4a6c9f1e06fbcf5e09b1c12b827e877ea7104f2dbf4f8ae26c9ce6d3d6",
+    "sourceDuration": 15.0170383,
+    "startSeconds": 0.5741817,
+    "endSeconds": 14.9264509,
+    "duration": 14.3522692,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Export-TuiDefinition.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "595dd1967f5a76e030ec6fb8a734aaa59b933f628a6551771e8e88cb12c66f6d",
+    "sha256": "c4bab1e9939f6cb53ba03464f75892028e4313254ca34362b0b901566b602a0f",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Export-TuiDefinition.showcase",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40007926,
-        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
+        "bytes": 39919330,
+        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
-        "bytes": 218,
-        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
+        "bytes": 210,
+        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
       },
       {
         "role": "artifact",
@@ -348,40 +348,40 @@
       {
         "role": "example",
         "path": "Export-TuiDefinition.example.json",
-        "bytes": 395,
-        "sha256": "0234d5878387e402df267690d749d508383e6c6db1efcca326b95a3f3aab47a1"
+        "bytes": 386,
+        "sha256": "c3e9704a6c18818df1e006294a87f44697bb2acd2b057ed03927e60cb747017e"
       },
       {
         "role": "example",
         "path": "Export-TuiDefinition.json",
-        "bytes": 765,
-        "sha256": "a4e7821abf90b2ceb29aed816dd67c61055de7e326376d490b1d8ca294c4ca39"
+        "bytes": 739,
+        "sha256": "3d335ec8fd45464351ad489f840a13dad68cb79d775b5468e06104fe29d9e4aa"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 501,
-        "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+        "bytes": 479,
+        "sha256": "94b88f2964b5739ecc4bf2720c457d2305a8d138248ffd02ffc93eeac6a475bb"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Export-TuiDefinition.showcase.cast",
-      "sha256": "77216395092fc1487186bac7fd744afb1f4831001353e90f64926bdad7289b1b"
+      "sha256": "ea9bf50ec487f18a2049b93f7d754ec585661729b2e8dab889cbc2da386c9f70"
     },
     {
       "path": "Export-TuiDefinition.showcase.raw.cast",
-      "sha256": "beaabb76403d0e58838a2a7a2ca1180fc1d53b5734060a8ae6590f6407dc07ed"
+      "sha256": "42cfca4a6c9f1e06fbcf5e09b1c12b827e877ea7104f2dbf4f8ae26c9ce6d3d6"
     }
   ],
-  "runId": "6cfd64ea5def451cad130a9910e3f387",
+  "runId": "18be3c48c78b4bd39316d48c47ef7dc3",
   "sourceCode": "$layoutPath = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json\n$layout = New-TuiDefinition -Title 'Deployment review'\n$layout | Export-TuiDefinition -Path $layoutPath -Script:$false\nGet-Item $layoutPath\n\nImport-TuiDefinition -LiteralPath $layoutPath",
   "sourceHooks": []
 }

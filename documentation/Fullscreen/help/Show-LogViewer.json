@@ -4,7 +4,7 @@
   "description": [
     "Opens up to 64 UTF-8 text or JSON log files in a fullscreen viewer that merges\nentries by timestamp and colors them by severity. Common JSON and Serilog compact\nfields and ISO timestamp prefixes are recognized; entries without a timestamp use\ntheir arrival time, and malformed JSON and unknown severities stay visible as\nplain entries.\n\nSearch with / or a column filter, choose minimum severity with L, and inspect\nthe source and raw entry with Enter. Space bookmarks entries and B shows only\nbookmarks. F toggles following new entries; Q closes the viewer.\n\nSupports following growing files and detecting rotation. Reads and retained\nentries are bounded; oversized lines are truncated."
   ],
-  "syntax": "fullscreen\\Show-LogViewer (alias) -> Show-LogViewer\r\n\r\nfullscreen\\Show-LogViewer [-Path] <string[]> [-Follow] [-MaximumCount <int>] [-PollInterval <int>] [-MinimumLevel <LogLevel>] [-Filter <string>] [-Theme <Object>] [-Minimal] [<CommonParameters>]\r\n\r\nfullscreen\\Show-LogViewer -LiteralPath <string[]> [-Follow] [-MaximumCount <int>] [-PollInterval <int>] [-MinimumLevel <LogLevel>] [-Filter <string>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "syntax": "fullscreen\\Show-LogViewer (alias) -> Show-LogViewer\n\nfullscreen\\Show-LogViewer [-Path] <string[]> [-Follow] [-MaximumCount <int>] [-PollInterval <int>] [-MinimumLevel <LogLevel>] [-Filter <string>] [-Theme <Object>] [-Minimal] [<CommonParameters>]\n\nfullscreen\\Show-LogViewer -LiteralPath <string[]> [-Follow] [-MaximumCount <int>] [-PollInterval <int>] [-MinimumLevel <LogLevel>] [-Filter <string>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Filter",

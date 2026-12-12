@@ -4,7 +4,7 @@
   "description": [
     "Builds an independent, validated control definition. Combine controls using Child,\nthen run them with New-TuiDefinition and Invoke-Tui. Creating a definition does\nnot access files or start background work.\n\nProperty supplies control-specific options listed by Get-TuiControl and cannot\noverride named base parameters. See the control cookbook for styling, charts,\ncomposite widgets and specialized input formats.\n\nTextMate highlights source supplied through Text or Bind. Code is a compatibility\nname for the same control. TextMate versions earlier than 0.4.0 use the Spectre\nbridge; 0.4.0 and newer provide native XenoAtom output. The native API is still\nunder development. Markdown remains a separate built-in control, and Spectre\ncontinues to accept runtime IRenderable objects from the caller."
   ],
-  "syntax": "fullscreen\\New-TuiControl (alias) -> New-TuiControl\r\n\r\nfullscreen\\New-TuiControl [-Type] <string> -Id <string> [-Text <string>] [-Bind <string>] [-Child <psobject[]>] [-Property <hashtable>] [<CommonParameters>]",
+  "syntax": "fullscreen\\New-TuiControl (alias) -> New-TuiControl\n\nfullscreen\\New-TuiControl [-Type] <string> -Id <string> [-Text <string>] [-Bind <string>] [-Child <psobject[]>] [-Property <hashtable>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Bind",

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-GitManager.history.cast",
-  "sha256": "d1ecebb87bb50ccc8697424f49209f26ab933e8bdb836d831de00e87ba2b2985",
-  "playbookSha256": "fc0d86c2b427757c6c715c6daefc4b4a67eab1aa65daec5d396e8f1634726617",
+  "sha256": "2689a834a98999b2cc00361a215893558f8b21bb22ded657d8fae344eab0cc58",
+  "playbookSha256": "d5209f24365a964e9a4e7ad4e09b2d49a919620bc4adc5355b96783f5a764a40",
   "exitCode": 0,
-  "duration": 42.8547805,
+  "duration": 42.7984761,
   "presentation": {
     "sourceCast": "Show-GitManager.history.raw.cast",
-    "sourceSha256": "2432495f589e490f9074d4b6b3fbfa8a155596a254200c8a3ca8979b941f5c53",
-    "sourceDuration": 47.0789598,
-    "startSeconds": 4.0008009,
-    "endSeconds": 46.8555814,
-    "duration": 42.8547805,
+    "sourceSha256": "8f66df4c47716e75baa4ef63d71d3fc4e7a52fb4c62406b098fa353af36dc860",
+    "sourceDuration": 45.8205817,
+    "startSeconds": 2.8101784,
+    "endSeconds": 45.6086545,
+    "duration": 42.7984761,
     "preparationCuts": []
   },
   "dataSource": "public-github-repository",
@@ -29,7 +29,7 @@
   "playbook": "Show-GitManager.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "5ca4910a252196a17395978b61af72b192648fe06ccc82e96e2d66d03047984a",
+    "sha256": "c2313da7a5d03cea8bfdfc3c75a5ab8dbfbec0e6a46055bd97cb6012cbd5e6d0",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-GitManager.history",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40007926,
-        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
+        "bytes": 39919330,
+        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
-        "bytes": 218,
-        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
+        "bytes": 210,
+        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
       },
       {
         "role": "artifact",
@@ -348,67 +348,67 @@
       {
         "role": "example",
         "path": "PowerShell.repository.json",
-        "bytes": 167,
-        "sha256": "009813364cf64fb55456e1fa0c76b56105994e57910b74732773b335971087bc"
+        "bytes": 161,
+        "sha256": "e7e279d39d41ba20b16fc898c013986c233ad8970a824a38a1590eecab45e1eb"
       },
       {
         "role": "example",
         "path": "Show-GitManager.1.post.ps1",
-        "bytes": 385,
-        "sha256": "0d02787cc1db34d6a47956446ae2e0983a7a04972487c6aa0c4ee6851a15f3e4"
+        "bytes": 375,
+        "sha256": "dc0b9c8d2bb00b3f198612b4c4f155e9325ee909417bce62c1b550e676682ecc"
       },
       {
         "role": "example",
         "path": "Show-GitManager.1.pre.ps1",
-        "bytes": 1176,
-        "sha256": "4ddcaa44a23f47c54024dcf375e23761980c6046faaea5b17bbdea260de2c2b2"
+        "bytes": 1145,
+        "sha256": "a12b4166032bd576b96c3251b3c2a4d1c614438ebfdbc0329f156f7182c4ea86"
       },
       {
         "role": "example",
         "path": "Show-GitManager.example.json",
-        "bytes": 721,
-        "sha256": "4a1efde5fc26ab6e7a9eff6bf5ec1a2d82dd605b0618f1cc799b38ff3f51ff7d"
+        "bytes": 706,
+        "sha256": "10da1cb0f4fa7c2691c9d51f6bd8f40905a56afa429d6fc5ece86f65596beea3"
       },
       {
         "role": "example",
         "path": "Show-GitManager.json",
-        "bytes": 3226,
-        "sha256": "32194b4b1ecb8ed2981d930042cd32f57d277f696eeae2142440fe0918b796ef"
+        "bytes": 3081,
+        "sha256": "48faf652eeab28864a55a7ec2c572c6a4a7a4e8708f6f77e9b2fa016486cabd4"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 501,
-        "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+        "bytes": 479,
+        "sha256": "94b88f2964b5739ecc4bf2720c457d2305a8d138248ffd02ffc93eeac6a475bb"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Show-GitManager.history.cast",
-      "sha256": "d1ecebb87bb50ccc8697424f49209f26ab933e8bdb836d831de00e87ba2b2985"
+      "sha256": "2689a834a98999b2cc00361a215893558f8b21bb22ded657d8fae344eab0cc58"
     },
     {
       "path": "Show-GitManager.history.raw.cast",
-      "sha256": "2432495f589e490f9074d4b6b3fbfa8a155596a254200c8a3ca8979b941f5c53"
+      "sha256": "8f66df4c47716e75baa4ef63d71d3fc4e7a52fb4c62406b098fa353af36dc860"
     }
   ],
-  "runId": "a5f2e7300e674828af76f1c70896c761",
+  "runId": "d9fae55a2d9d47f0b242de62e0e8676f",
   "sourceCode": "Show-GitManager -Path $repositoryPath -View History -ReadOnly",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "[CmdletBinding()]\r\nparam()\r\n$ErrorActionPreference = 'Stop'\r\n$snapshotRoot = $env:REWIND_DOCS_DEPENDENCY_PUBLICGIT\r\n$provenance = Get-Content (Join-Path $snapshotRoot provenance.json) -Raw | ConvertFrom-Json\r\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\r\nif (Test-Path -LiteralPath $repositoryPath) {\r\n    throw 'The public-repository workspace must be new.'\r\n}\r\n[IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $snapshotRoot PowerShell.zip), $repositoryPath)\r\n$commit = & git -C $repositoryPath rev-parse --verify HEAD\r\nif ($LASTEXITCODE -ne 0 -or $commit.Trim() -cne $provenance.commit) {\r\n    throw 'The PowerShell repository snapshot does not match its pinned revision.'\r\n}\r\n& git -C $repositoryPath config core.longpaths true\r\nif ($LASTEXITCODE -ne 0) {\r\n    throw 'Could not configure long paths in the owned snapshot.'\r\n}\r\n$autoCrlf = if ($provenance.PSObject.Properties['coreAutoCrlf']) {\r\n    $provenance.coreAutoCrlf\r\n}\r\nelse {\r\n    'true'\r\n}\r\n& git -C $repositoryPath config core.autocrlf $autoCrlf\r\nif ($LASTEXITCODE -ne 0) {\r\n    throw 'Could not restore the snapshot line-ending configuration.'\r\n}\r\n$env:GIT_OPTIONAL_LOCKS = '0'\r\n\r\n\r\n"
+      "source": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n$snapshotRoot = $env:REWIND_DOCS_DEPENDENCY_PUBLICGIT\n$provenance = Get-Content (Join-Path $snapshotRoot provenance.json) -Raw | ConvertFrom-Json\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\nif (Test-Path -LiteralPath $repositoryPath) {\n    throw 'The public-repository workspace must be new.'\n}\n[IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $snapshotRoot PowerShell.zip), $repositoryPath)\n$commit = & git -C $repositoryPath rev-parse --verify HEAD\nif ($LASTEXITCODE -ne 0 -or $commit.Trim() -cne $provenance.commit) {\n    throw 'The PowerShell repository snapshot does not match its pinned revision.'\n}\n& git -C $repositoryPath config core.longpaths true\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not configure long paths in the owned snapshot.'\n}\n$autoCrlf = if ($provenance.PSObject.Properties['coreAutoCrlf']) {\n    $provenance.coreAutoCrlf\n}\nelse {\n    'true'\n}\n& git -C $repositoryPath config core.autocrlf $autoCrlf\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not restore the snapshot line-ending configuration.'\n}\n$env:GIT_OPTIONAL_LOCKS = '0'\n\n\n"
     },
     {
       "name": "teardownScriptPath",
-      "source": "[CmdletBinding()]\r\nparam()\r\n$ErrorActionPreference = 'Stop'\r\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\r\nif (Test-Path -LiteralPath $repositoryPath) {\r\n    $status = & git -C $repositoryPath status --porcelain --untracked-files=no\r\n    if ($LASTEXITCODE -ne 0 -or $status) {\r\n        throw 'The read-only PowerShell repository snapshot was modified.'\r\n    }\r\n}\r\n"
+      "source": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\nif (Test-Path -LiteralPath $repositoryPath) {\n    $status = & git -C $repositoryPath status --porcelain --untracked-files=no\n    if ($LASTEXITCODE -ne 0 -or $status) {\n        throw 'The read-only PowerShell repository snapshot was modified.'\n    }\n}\n"
     }
   ]
 }

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-GitHubManager.pullrequests.cast",
-  "sha256": "fca02814dc0324303f551b6e6d6f0f9eee36423660b23bc84de968887f70e05b",
-  "playbookSha256": "35307a72257c4e834277f15652515af770dbd1d928234b93a1d1f31fa3290b7e",
+  "sha256": "091f3f9b545b955340901c6ffc5b2a58b3ea9b2045add1348ccc0b74b05cf720",
+  "playbookSha256": "80eeb2e08de24098d5c2acc8bdf82fee27d1609a8ad3430c2b64732935187cbe",
   "exitCode": 0,
-  "duration": 47.8172046,
+  "duration": 47.7850791,
   "presentation": {
     "sourceCast": "Show-GitHubManager.pullrequests.raw.cast",
-    "sourceSha256": "c6b9dc6a589a5e151c66a293f632e041ce9b9d364378cb568d37365faf0387aa",
-    "sourceDuration": 50.2899139,
-    "startSeconds": 2.2500757,
-    "endSeconds": 50.0672803,
-    "duration": 47.8172046,
+    "sourceSha256": "fb8cdcea558590e696b9c5a25b408f06a37b975395c4625c13fddee512a5e0b8",
+    "sourceDuration": 50.2601982,
+    "startSeconds": 2.2638236,
+    "endSeconds": 50.0489027,
+    "duration": 47.7850791,
     "preparationCuts": []
   },
   "dataSource": "public-github-readonly",
@@ -29,7 +29,7 @@
   "playbook": "Show-GitHubManager.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "ae969233a9b6706e136aaed6af3299ca72cd08ab521128b3d2ce7f1f98aba433",
+    "sha256": "da3b56692bc147bffc1c1f4be5adbbd3673fcc88adccd6517b82f11fc0041f42",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-GitHubManager.pullrequests",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40007926,
-        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
+        "bytes": 39919330,
+        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
-        "bytes": 218,
-        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
+        "bytes": 210,
+        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
       },
       {
         "role": "artifact",
@@ -348,51 +348,51 @@
       {
         "role": "example",
         "path": "Show-GitHubManager.1.pre.ps1",
-        "bytes": 211,
-        "sha256": "88b82dbef687f638cc68fcca821f0537c3c41ec464613c847f5e675a2a22b4bb"
+        "bytes": 204,
+        "sha256": "6c90d777ea0b5a02e78f66fcbf764f498f746911fa21e024cdfda390d3c68ee8"
       },
       {
         "role": "example",
         "path": "Show-GitHubManager.example.json",
-        "bytes": 684,
-        "sha256": "f6a59e80dea66a9fe66aeae046de46408d462abf1ea8e167668e179ad602c037"
+        "bytes": 669,
+        "sha256": "ddac51b5af0f76472e97d941687aaa5b76f9ea90fca7e358160ec848844949f8"
       },
       {
         "role": "example",
         "path": "Show-GitHubManager.json",
-        "bytes": 2897,
-        "sha256": "227ec30c82b8c6d8c6e7834b094c6a8d55f1293b1aa8077d627c28c13cd0bb09"
+        "bytes": 2767,
+        "sha256": "8c537d69b9bc1da1cf0357cac34215ab27267335f781468ecdb2fecefe3e5694"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 501,
-        "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+        "bytes": 479,
+        "sha256": "94b88f2964b5739ecc4bf2720c457d2305a8d138248ffd02ffc93eeac6a475bb"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Show-GitHubManager.pullrequests.cast",
-      "sha256": "fca02814dc0324303f551b6e6d6f0f9eee36423660b23bc84de968887f70e05b"
+      "sha256": "091f3f9b545b955340901c6ffc5b2a58b3ea9b2045add1348ccc0b74b05cf720"
     },
     {
       "path": "Show-GitHubManager.pullrequests.raw.cast",
-      "sha256": "c6b9dc6a589a5e151c66a293f632e041ce9b9d364378cb568d37365faf0387aa"
+      "sha256": "fb8cdcea558590e696b9c5a25b408f06a37b975395c4625c13fddee512a5e0b8"
     }
   ],
-  "runId": "9c002bad2396432687cf41d756f11962",
+  "runId": "57f4c38a016d40688731ddd81471673c",
   "sourceCode": "Show-GitHubManager -Repository PowerShell/PowerShell -View PullRequests -ReadOnly",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "[CmdletBinding()]\r\nparam()\r\n\r\n$ErrorActionPreference = 'Stop'\r\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\r\n$env:TERM = 'xterm-256color'\r\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\r\n"
+      "source": "[CmdletBinding()]\nparam()\n\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\n"
     }
   ]
 }

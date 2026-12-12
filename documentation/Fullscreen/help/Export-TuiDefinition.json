@@ -4,7 +4,7 @@
   "description": [
     "Save a validated TUI layout as PSD1, JSON or a runnable PowerShell script without\nopening a terminal or running handlers. Data-file exports also create a companion\nscript unless disabled; edit that script to add application behavior.\n\nExisting scripts are never overwritten. Linked layouts let you update layout\ndata without replacing custom script code."
   ],
-  "syntax": "fullscreen\\Export-TuiDefinition (alias) -> Export-TuiDefinition\r\n\r\nfullscreen\\Export-TuiDefinition [-Definition] <psobject> [-Path] <string> [-PassThru] [-Script] [-LinkedLayout] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "fullscreen\\Export-TuiDefinition (alias) -> Export-TuiDefinition\n\nfullscreen\\Export-TuiDefinition [-Definition] <psobject> [-Path] <string> [-PassThru] [-Script] [-LinkedLayout] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Definition",

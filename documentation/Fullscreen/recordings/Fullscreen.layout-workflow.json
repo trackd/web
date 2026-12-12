@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Fullscreen.layout-workflow.cast",
-  "sha256": "3fd8b4c8217dabdd0df0bf5dcd1a8db7531fb17750f7e8bbc42034d55774bc35",
-  "playbookSha256": "765f5122b7414712bbdaad57e821f70d21b5ef56f51adb6fe5df2aa5c86014a3",
+  "sha256": "7d719b5d9d23c505e2dc511e71e520b8a8d678f38306a64bc7572578846bc0ee",
+  "playbookSha256": "a2834e436f4c4b47b708f6c234205ac920166bf949577e76ec2ac93c1a2b9371",
   "exitCode": 0,
-  "duration": 20.3659347,
+  "duration": 20.3419535,
   "presentation": {
     "sourceCast": "Fullscreen.layout-workflow.raw.cast",
-    "sourceSha256": "2ca22966026ea20e5dfe2b2ff9e923cc17c00b19832e44ec1bcb1b76a6a25fb1",
-    "sourceDuration": 21.4911108,
-    "startSeconds": 1.0435857,
-    "endSeconds": 21.4095204,
-    "duration": 20.3659347,
+    "sourceSha256": "e4f9f50400eb2f7b4133ca09fc4eb3e501b191708ba0405992bc09994fb153d2",
+    "sourceDuration": 21.4298113,
+    "startSeconds": 1.0122793,
+    "endSeconds": 21.3542328,
+    "duration": 20.3419535,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Invoke-Tui.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "fd1ba216be94e356d03253f84b687655bd3aea9dee2c6837630854f29c3d4188",
+    "sha256": "2c8eba77efbf45cbf289f90816ef8a5b408cc4123a2deb18240a82abfe876cc3",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Fullscreen.layout-workflow",
@@ -51,23 +51,23 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 40007926,
-        "sha256": "11878e79be58588e4fe0c4709e597ca9b3a4256d49e7f66527e79f44d302ce42"
+        "bytes": 39919330,
+        "sha256": "339164a142bfa6a78adc5432a373a63053e0a4f8a1be9b48223a13480a242605"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
-        "bytes": 218,
-        "sha256": "4379000ac702bc14195cd63cf925df80a6f451982d9c20d282a388a15d8d84a9"
+        "bytes": 210,
+        "sha256": "a6ae7e9643763486dd1b9a53a8e2d4b18ae8a09775b0608aaab38b25fd6afde2"
       },
       {
         "role": "artifact",
@@ -348,71 +348,71 @@
       {
         "role": "example",
         "path": "Invoke-Tui.example.json",
-        "bytes": 482,
-        "sha256": "21668da57f521b0ad17a3fb21dd0519c92fcb73d5f3ca9ba097a2c8330ce96fe"
+        "bytes": 473,
+        "sha256": "58cb5b9d7e088cca31c49a4aef014be55d3faefd6fe2807aaccb7299b55e41b7"
       },
       {
         "role": "example",
         "path": "Invoke-Tui.json",
-        "bytes": 2249,
-        "sha256": "d0de1fe4870adf2614f0eea79d58dd0b47075e388a015cc5b8cce4922ebf6953"
+        "bytes": 2157,
+        "sha256": "d1b130c49f3c73bf67063f8bc4d23525ea0e3ddcb08f7325412109c670e22329"
       },
       {
         "role": "example",
         "path": "Invoke-Tui.review.post.ps1",
-        "bytes": 194,
-        "sha256": "7f9fecb26474d7a49c8c2fa3f32c945358d60108f0ef7aa2031b98347d649e19"
+        "bytes": 189,
+        "sha256": "fe3ca1743dfeb0194009c3b107ce54a68d8bfcb090f98089a3277b903fc53697"
       },
       {
         "role": "example",
         "path": "Invoke-Tui.review.pre.ps1",
-        "bytes": 1049,
-        "sha256": "6ff9db3a425efac743b64b5902fb2756a525c9401075b1f7c6b2c4735f77ebb5"
+        "bytes": 1028,
+        "sha256": "0d6ec2805480af3b3255912ae5ee998a06a97bd7ab01f8daef22629951da9bb0"
       },
       {
         "role": "example",
         "path": "Show-ObjectTable.3.post.ps1",
-        "bytes": 363,
-        "sha256": "4947204aa66973c9262b35bf8ddd6107dacb1b469bd66b2fd9548ffd6b0f4390"
+        "bytes": 352,
+        "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
       },
       {
         "role": "example",
         "path": "theme.json",
-        "bytes": 4162,
-        "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+        "bytes": 3900,
+        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 501,
-        "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+        "bytes": 479,
+        "sha256": "94b88f2964b5739ecc4bf2720c457d2305a8d138248ffd02ffc93eeac6a475bb"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Fullscreen.layout-workflow.cast",
-      "sha256": "3fd8b4c8217dabdd0df0bf5dcd1a8db7531fb17750f7e8bbc42034d55774bc35"
+      "sha256": "7d719b5d9d23c505e2dc511e71e520b8a8d678f38306a64bc7572578846bc0ee"
     },
     {
       "path": "Fullscreen.layout-workflow.raw.cast",
-      "sha256": "2ca22966026ea20e5dfe2b2ff9e923cc17c00b19832e44ec1bcb1b76a6a25fb1"
+      "sha256": "e4f9f50400eb2f7b4133ca09fc4eb3e501b191708ba0405992bc09994fb153d2"
     }
   ],
-  "runId": "83e84692733c4ddf93eb0e4b216c5946",
+  "runId": "5128b3cc489a428fa81ebad7e4a2bfd0",
   "sourceCode": "$result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n    param($tuiEvent, $state)\n    if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n        @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n    }\n}\n$result.Value",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "[CmdletBinding()]\r\nparam()\r\n$ErrorActionPreference = 'Stop'\r\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\r\n$folder = Join-Path $PSScriptRoot '.fixtures/long'\r\n[void][IO.Directory]::CreateDirectory($folder)\r\nSet-Location $folder\r\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\r\n    if (-not (Test-Path -LiteralPath (Join-Path $env:REWIND_SIGNAL_DIRECTORY 'signal-workflow-frame.ready'))) {\r\n        Send-RewindSignal -Name 'workflow-frame'\r\n    }\r\n}\r\n$heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\r\n$name = New-TuiControl TextBox -Id name -Bind name\r\n$greeting = New-TuiControl TextBlock -Id greeting -Bind name\r\n$accept = New-TuiControl Button -Id accept -Text 'Approve'\r\n$root = New-TuiControl VStack -Id root -Child @($heading, $name, $greeting, $accept)\r\n$layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\r\n$layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\r\n$colors = (Get-FullscreenTheme Monokai).Colors\r\n$colors.Accent = '#58d5e6'\r\n"
+      "source": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\n$folder = Join-Path $PSScriptRoot '.fixtures/long'\n[void][IO.Directory]::CreateDirectory($folder)\nSet-Location $folder\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    if (-not (Test-Path -LiteralPath (Join-Path $env:REWIND_SIGNAL_DIRECTORY 'signal-workflow-frame.ready'))) {\n        Send-RewindSignal -Name 'workflow-frame'\n    }\n}\n$heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n$name = New-TuiControl TextBox -Id name -Bind name\n$greeting = New-TuiControl TextBlock -Id greeting -Bind name\n$accept = New-TuiControl Button -Id accept -Text 'Approve'\n$root = New-TuiControl VStack -Id root -Child @($heading, $name, $greeting, $accept)\n$layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n$layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n$colors = (Get-FullscreenTheme Monokai).Colors\n$colors.Accent = '#58d5e6'\n"
     },
     {
       "name": "teardownScriptPath",
-      "source": "[CmdletBinding()]\r\nparam()\r\n\r\n$folder = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '.fixtures/long'))\r\n$expected = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '.fixtures/long'))\r\nif ($folder -ne $expected) {\r\n    throw 'Unexpected fixture cleanup path.'\r\n}\r\nif (Test-Path -LiteralPath $folder) {\r\n    Remove-Item -LiteralPath $folder -Recurse -Force\r\n}\r\n"
+      "source": "[CmdletBinding()]\nparam()\n\n$folder = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '.fixtures/long'))\n$expected = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '.fixtures/long'))\nif ($folder -ne $expected) {\n    throw 'Unexpected fixture cleanup path.'\n}\nif (Test-Path -LiteralPath $folder) {\n    Remove-Item -LiteralPath $folder -Recurse -Force\n}\n"
     },
     {
       "name": "Scene1:postScriptPath",
-      "source": "[CmdletBinding()]\r\nparam()\r\nif ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) {\r\n    throw 'Approval handler did not return the edited native object.'\r\n}\r\n"
+      "source": "[CmdletBinding()]\nparam()\nif ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) {\n    throw 'Approval handler did not return the edited native object.'\n}\n"
     }
   ]
 }
