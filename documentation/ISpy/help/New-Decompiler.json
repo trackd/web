@@ -4,7 +4,7 @@
   "description": [
     "Create a decompiler when you want to reuse one assembly with several decompilation commands. Pass the result through their -Decompiler parameter. Use -DecompilerSettings to supply settings from New-DecompilerSetting, or choose a C# language version and cleanup options directly."
   ],
-  "syntax": "ISpy\\New-Decompiler (alias) -> New-Decompiler\r\n\r\nISpy\\New-Decompiler [-Path] <string> [-LanguageVersion <LanguageVersion>] [-RemoveDeadStores] [-RemoveDeadCode] [-PDBFilePath <string>] [-DecompilerSettings <DecompilerSettings>] [<CommonParameters>]",
+  "syntax": "ISpy\\New-Decompiler (alias) -> New-Decompiler\n\nISpy\\New-Decompiler [-Path] <string> [-LanguageVersion <LanguageVersion>] [-RemoveDeadStores] [-RemoveDeadCode] [-PDBFilePath <string>] [-DecompilerSettings <DecompilerSettings>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "DecompilerSettings",

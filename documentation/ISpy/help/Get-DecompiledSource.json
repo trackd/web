@@ -4,7 +4,7 @@
   "description": [
     "Decompile a library into source objects, one per type. Use -TypeName to select a single type; without -Path, the type is found among loaded assemblies. Each result contains Source, TypeName, AssemblyPath, and Success. Use Expand-Type for interactive method inspection, or Export-DecompiledSource to write separate source files."
   ],
-  "syntax": "ISpy\\Get-DecompiledSource (alias) -> Get-DecompiledSource\r\n\r\nISpy\\Get-DecompiledSource [[-Path] <string>] [[-TypeName] <string>] [-Settings <DecompilerSettings>] [-Decompiler <CSharpDecompiler>] [<CommonParameters>]",
+  "syntax": "ISpy\\Get-DecompiledSource (alias) -> Get-DecompiledSource\n\nISpy\\Get-DecompiledSource [[-Path] <string>] [[-TypeName] <string>] [-Settings <DecompilerSettings>] [-Decompiler <CSharpDecompiler>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Decompiler",

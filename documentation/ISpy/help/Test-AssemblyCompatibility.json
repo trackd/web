@@ -4,7 +4,7 @@
   "description": [
     "Assess two versions of a library before upgrading a dependency. Checks public and protected APIs for changes such as removed methods, changed parameter or return types, added required parameters, and changed property access.\n\nReturns a report for each candidate assembly. HasBreakingChanges is true when a breaking change is detected. RequiresReview is true when a change needs closer inspection. Findings explains the issues; Findings.Changes contains the old and new values.\n\nRoutine additions and version changes are omitted unless -IncludeInformation is specified. Add -IncludeMetadata when you need full declaration details for a finding.\n\nThe assemblies must have the same assembly name unless -AllowNameMismatch is specified. Compare assemblies built for the same target framework. This assessment does not test runtime behavior or guarantee that an update is safe for your application."
   ],
-  "syntax": "ISpy\\Test-AssemblyCompatibility (alias) -> Test-AssemblyCompatibility\r\n\r\nISpy\\Test-AssemblyCompatibility [-ReferencePath] <string> [-DifferencePath] <string> [-IncludeMetadata] [-IncludeInformation] [-AllowNameMismatch] [<CommonParameters>]",
+  "syntax": "ISpy\\Test-AssemblyCompatibility (alias) -> Test-AssemblyCompatibility\n\nISpy\\Test-AssemblyCompatibility [-ReferencePath] <string> [-DifferencePath] <string> [-IncludeMetadata] [-IncludeInformation] [-AllowNameMismatch] [<CommonParameters>]",
   "parameters": [
     {
       "name": "AllowNameMismatch",

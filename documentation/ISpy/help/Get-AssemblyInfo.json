@@ -4,7 +4,7 @@
   "description": [
     "Read assembly information without decompiling its source. Results include Name, Version, TargetFramework, ProcessorArchitecture, Types (the type count), HasEntryPoint, and FilePath. Use -Path or pipe an assembly object. Use -TypeName to locate the assembly of a loaded type."
   ],
-  "syntax": "ISpy\\Get-AssemblyInfo (alias) -> Get-AssemblyInfo\r\n\r\nISpy\\Get-AssemblyInfo [[-Path] <string>] [[-TypeName] <string>] [<CommonParameters>]",
+  "syntax": "ISpy\\Get-AssemblyInfo (alias) -> Get-AssemblyInfo\n\nISpy\\Get-AssemblyInfo [[-Path] <string>] [[-TypeName] <string>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Path",

@@ -4,7 +4,7 @@
   "description": [
     "Compare two versions of a library to see added, removed, and changed types and members. The default comparison covers public and protected APIs. Use -IncludeAll to include private and internal declarations, including generated implementation types.\n\nEach result contains Before, After, and Differences. Differences identifies the declaration, what changed, and the old and new values. Type results also summarize changes to their members.\n\nMethod bodies are excluded by default. Add -IncludeSource to compare decompiled C# and display git-style source diffs. Use Test-AssemblyCompatibility when you need an assessment of breaking changes.\n\nThe assemblies must have the same assembly name unless you specify -AllowNameMismatch. Filenames can differ."
   ],
-  "syntax": "ISpy\\Compare-Assembly (alias) -> Compare-Assembly\r\n\r\nISpy\\Compare-Assembly [-ReferencePath] <string> [-DifferencePath] <string> [-IncludeAll] [-IncludeSource] [-IncludeMetadata] [-AllowNameMismatch] [<CommonParameters>]",
+  "syntax": "ISpy\\Compare-Assembly (alias) -> Compare-Assembly\n\nISpy\\Compare-Assembly [-ReferencePath] <string> [-DifferencePath] <string> [-IncludeAll] [-IncludeSource] [-IncludeMetadata] [-AllowNameMismatch] [<CommonParameters>]",
   "parameters": [
     {
       "name": "AllowNameMismatch",

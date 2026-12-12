@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Test-AssemblyCompatibility.showcase.cast",
-  "sha256": "54a221638260f87f729a880dca24d59f72e953161b282df6b48b5f6fb992623a",
-  "playbookSha256": "1f6b880e673acea57c4359baf0ecd7f95d5a841ce10537c0c7750abd493ba79a",
+  "sha256": "237a1d7a3e8a88cfb7b326f4d17f6f5c33164bc8dbfd3241bfb358244d2302e1",
+  "playbookSha256": "a3742af2bfbf39541fe30d6d8b68ba643b1d33da324811a300bafcf1c7497d8d",
   "exitCode": 0,
-  "duration": 36.6763714,
+  "duration": 36.639269899999995,
   "presentation": {
     "sourceCast": "Test-AssemblyCompatibility.showcase.raw.cast",
-    "sourceSha256": "494b9bf2b120623ab8981dfb3711c0393ad4b9195ec983f007a51466a6896026",
-    "sourceDuration": 37.3530543,
-    "startSeconds": 0.5951341,
-    "endSeconds": 37.2715055,
-    "duration": 36.6763714,
+    "sourceSha256": "7b9adefc073f0309db654d85fd1c6f9a3b115a9239d1512a42cb326da14b833b",
+    "sourceDuration": 37.2892414,
+    "startSeconds": 0.5744491,
+    "endSeconds": 37.213719,
+    "duration": 36.639269899999995,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Test-AssemblyCompatibility.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "92637d41a36a0c64143cf539a25c0b6c5ee42456821ef1e09fa622aa1922e74e",
+    "sha256": "376657dd1c1264847e092b2816d77b1bbfa38ba35f106701b22c1cf16ed6d3c6",
     "policy": {
       "documentationId": "ISpy",
       "exampleId": "Test-AssemblyCompatibility.showcase",
@@ -51,47 +51,47 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.deps.json",
-        "bytes": 427,
-        "sha256": "36d4454270c2ed494dec4bf8a7225424bce1c53d88eeed7bdceda6ac76a94eb3"
+        "bytes": 405,
+        "sha256": "49b125f00ff75a46ab8e8fa09e911a4ce32e20c642875656e79ba7b61bf42a14"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "68a275364d4672ed5828bfd41c0ee5981b74806fac190ddd2b2ea01607192f51"
+        "sha256": "bdad6b68921b701753eecb9b91306126530ded7e067b803ba313801d14174b85"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.pdb",
-        "bytes": 11476,
-        "sha256": "a54239b854f20013872a032e7fa104b5d4cd834518a5cb97413855e66738279e"
+        "bytes": 11532,
+        "sha256": "6e7c7fbba40224ad9509115d86b0716295779e2b1e19a100445aa9e0ff7e08dd"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.deps.json",
-        "bytes": 427,
-        "sha256": "36d4454270c2ed494dec4bf8a7225424bce1c53d88eeed7bdceda6ac76a94eb3"
+        "bytes": 405,
+        "sha256": "49b125f00ff75a46ab8e8fa09e911a4ce32e20c642875656e79ba7b61bf42a14"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "2944145840ee008d6175c48b9c7a95a8e6eb5d9c49f22281cf77e19f4d535323"
+        "sha256": "a08f1d5f6b0219f6cc8166fdcc7d78f1c1f3481a532fe0095eb669681265638b"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.pdb",
-        "bytes": 11472,
-        "sha256": "2df1dd8243a8c942828125c04e41e7b971ca4c563f712103f57ab7b7bb29db10"
+        "bytes": 11528,
+        "sha256": "1e06ec98c0b9b30b9da3108e18902420ea55ca610da4ff71f0426a39dc016787"
       },
       {
         "role": "artifact",
@@ -384,69 +384,69 @@
       {
         "role": "example",
         "path": "Test-AssemblyCompatibility.example.json",
-        "bytes": 548,
-        "sha256": "74199a9c9545c623ae27069c2bfccd2b65771013c943eedd5a4bb7919c7c0514"
+        "bytes": 539,
+        "sha256": "5444377338681aa33f4d3ac37b502ae851b8e7c88843671bb322218fb0e12e7b"
       },
       {
         "role": "example",
         "path": "Test-AssemblyCompatibility.json",
-        "bytes": 1227,
-        "sha256": "83d2d89f36d48b993954d9d8c46825c874d62ed18702b0d139ac53201c53de4d"
+        "bytes": 1184,
+        "sha256": "37022d5c6924b20f97b0b185fad26b007324c7f55a3d917efbad91357455a70b"
       },
       {
         "role": "example",
         "path": "assemblies/after/Calculator.cs",
-        "bytes": 161,
-        "sha256": "fe2922b4ef3a45631f3458ac38e47212e3ee3b6fade2ab6b6e7151b5441e4168"
+        "bytes": 154,
+        "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
       },
       {
         "role": "example",
         "path": "assemblies/after/DemoLibrary.csproj",
-        "bytes": 210,
-        "sha256": "621605e859ada17350b521449cb6da1476c3c8aeb5c3d70609f9393a3e0a1b22"
+        "bytes": 203,
+        "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
       },
       {
         "role": "example",
         "path": "assemblies/before/Calculator.cs",
-        "bytes": 158,
-        "sha256": "7e1ea4a3c18175d262131e6a0f2d1f3ff2e5c8409a03e1c97c5dfe3ac2a3b5f9"
+        "bytes": 151,
+        "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
       },
       {
         "role": "example",
         "path": "assemblies/before/DemoLibrary.csproj",
-        "bytes": 210,
-        "sha256": "621605e859ada17350b521449cb6da1476c3c8aeb5c3d70609f9393a3e0a1b22"
+        "bytes": 203,
+        "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
       },
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 350,
-        "sha256": "cbad10c59d516bef2789cd769017f8e7e39b417cbf49eb7aa363df0b23cec358"
+        "bytes": 345,
+        "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 367,
-        "sha256": "919c70f0bb14f4149128542fde7799ec0907cd88c3714e5f013f5e04d7efff6f"
+        "bytes": 351,
+        "sha256": "fcefbeea718f074bb487d83e8b6b41021e042f0b5d7fa88706fbe72ba1a1cc10"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Test-AssemblyCompatibility.showcase.cast",
-      "sha256": "54a221638260f87f729a880dca24d59f72e953161b282df6b48b5f6fb992623a"
+      "sha256": "237a1d7a3e8a88cfb7b326f4d17f6f5c33164bc8dbfd3241bfb358244d2302e1"
     },
     {
       "path": "Test-AssemblyCompatibility.showcase.raw.cast",
-      "sha256": "494b9bf2b120623ab8981dfb3711c0393ad4b9195ec983f007a51466a6896026"
+      "sha256": "7b9adefc073f0309db654d85fd1c6f9a3b115a9239d1512a42cb326da14b833b"
     }
   ],
-  "runId": "d1818877745e4b9dae0b191899471734",
+  "runId": "89293a1b2c9b4932823280712f7589c7",
   "sourceCode": "$report = Test-AssemblyCompatibility -ReferencePath $assemblyPath -DifferencePath $newAssemblyPath -AllowNameMismatch\n$report\n\n$report.Findings\n\n$report.Findings[0].Changes\n\n$report.Limitations",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'api-fixture'\r\n$sourceFolder = Join-Path $fixtureRoot exported\r\n[void][IO.Directory]::CreateDirectory($sourceFolder)\r\n$assemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE before/DemoLibrary.dll\r\n$newAssemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE after/DemoLibrary.dll\r\n"
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'api-fixture'\n$sourceFolder = Join-Path $fixtureRoot exported\n[void][IO.Directory]::CreateDirectory($sourceFolder)\n$assemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE before/DemoLibrary.dll\n$newAssemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE after/DemoLibrary.dll\n"
     }
   ]
 }

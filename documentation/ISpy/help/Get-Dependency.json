@@ -4,7 +4,7 @@
   "description": [
     "Shows the names, versions, cultures, and public-key tokens of assemblies referenced by a library. Referenced assemblies do not need to be installed: this command lists declared references, not whether they can be found or loaded."
   ],
-  "syntax": "ISpy\\Get-Dependency (alias) -> Get-Dependency\r\n\r\nISpy\\Get-Dependency [[-Path] <string>] [[-TypeName] <string>] [-ExternalOnly] [<CommonParameters>]",
+  "syntax": "ISpy\\Get-Dependency (alias) -> Get-Dependency\n\nISpy\\Get-Dependency [[-Path] <string>] [[-TypeName] <string>] [-ExternalOnly] [<CommonParameters>]",
   "parameters": [
     {
       "name": "ExternalOnly",

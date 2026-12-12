@@ -4,7 +4,7 @@
   "description": [
     "Export one C# file per type into a directory. Select types by full name with -TypeNames, or select a namespace with -Namespace. Use -CreateNamespaceDirectories to organize files into namespace directories. Existing files are skipped unless -Force is specified. Use -WhatIf to preview writes."
   ],
-  "syntax": "ISpy\\Export-DecompiledSource (alias) -> Export-DecompiledSource\r\n\r\nISpy\\Export-DecompiledSource [-Path] <string> [-OutputPath] <string> [-TypeNames <string[]>] [-Namespace <string>] [-CreateNamespaceDirectories] [-Settings <DecompilerSettings>] [-Decompiler <CSharpDecompiler>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "ISpy\\Export-DecompiledSource (alias) -> Export-DecompiledSource\n\nISpy\\Export-DecompiledSource [-Path] <string> [-OutputPath] <string> [-TypeNames <string[]>] [-Namespace <string>] [-CreateNamespaceDirectories] [-Settings <DecompilerSettings>] [-Decompiler <CSharpDecompiler>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "CreateNamespaceDirectories",
