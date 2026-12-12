@@ -10,12 +10,14 @@
   "rows": 28,
   "module": "TextMate",
   "inputPaths": [
-    "Add-TextMateLanguage.example.json"
+    "Add-TextMateLanguage.example.json",
+    "cmdlet.pre.ps1",
+    "DemoHarness"
   ],
   "columns": 100,
   "commands": [
     "Add-TextMateLanguage"
   ],
   "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
 }

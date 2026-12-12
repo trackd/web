@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Format-CSharp.showcase.cast",
-  "sha256": "5cba70288e84e65868d6f874692e98e7ef79c278dd5de0847923d2fd2e742b0b",
+  "sha256": "e3ebf9278cf1b6d0b03359729d6bfdb1e83c70b61ac28f9d448ba8c407a9ddb8",
   "playbookSha256": "87e55cde4e30888408bbee3296eabdf96796de36a746ae2fa1e2af86da40887e",
   "exitCode": 0,
-  "duration": 6.880127000000001,
+  "duration": 6.880783699999999,
   "presentation": {
     "sourceCast": "Format-CSharp.showcase.raw.cast",
-    "sourceSha256": "60fb207132f196a4da405c38061d033be37cf6574c7270af574ffddd45e1c086",
-    "sourceDuration": 7.5304969,
-    "startSeconds": 0.5747705,
-    "endSeconds": 7.4548975,
-    "duration": 6.880127000000001,
+    "sourceSha256": "9a5a157f54b82cc476469ca4a25bc34247d08b58cb61145ad1141829b2bde43a",
+    "sourceDuration": 7.5311637,
+    "startSeconds": 0.5748572,
+    "endSeconds": 7.4556409,
+    "duration": 6.880783699999999,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Format-CSharp.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "404388e0a1685b4504dc2268474ea1ae37ab7edf6b6b107bbb79e37b55cc13b8",
+    "sha256": "f459c7f278193ee30249b3d647761b5606636e2c33bb0509e712493e67ae6ce0",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Format-CSharp.showcase",
@@ -437,6 +437,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+      },
+      {
+        "role": "example",
         "path": "Format-CSharp.example.json",
         "bytes": 348,
         "sha256": "1251800cdb983f818fefdf11bf3037fb85d8f5bc1675a1176b0ec12c8b8da998"
@@ -444,20 +462,14 @@
       {
         "role": "example",
         "path": "Format-CSharp.json",
-        "bytes": 515,
-        "sha256": "2187062a7297c8f69f4b37456aea23c82691b39895cec80058be55fbe703ac73"
+        "bytes": 668,
+        "sha256": "043d2b6c354d1015955247b304a2e27c98fd934561fe684de62f0a8318ad3fcb"
       },
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
         "bytes": 1505,
         "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-      },
-      {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
@@ -470,19 +482,19 @@
   "outputFiles": [
     {
       "path": "Format-CSharp.showcase.cast",
-      "sha256": "5cba70288e84e65868d6f874692e98e7ef79c278dd5de0847923d2fd2e742b0b"
+      "sha256": "e3ebf9278cf1b6d0b03359729d6bfdb1e83c70b61ac28f9d448ba8c407a9ddb8"
     },
     {
       "path": "Format-CSharp.showcase.raw.cast",
-      "sha256": "60fb207132f196a4da405c38061d033be37cf6574c7270af574ffddd45e1c086"
+      "sha256": "9a5a157f54b82cc476469ca4a25bc34247d08b58cb61145ad1141829b2bde43a"
     }
   ],
-  "runId": "fbe5c13cbc4941dfa1221b303ef035e9",
+  "runId": "4ab533b308b54209acf884511b3d2852",
   "sourceCode": "@'\npublic class Deployment {\n    public bool IsReady(int checks) {\n        return checks >= 3;\n    }\n}\n'@ | Format-CSharp -LineNumbers",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
     }
   ]
 }
