@@ -184,8 +184,9 @@ export function attachRecordedRows(player,recording,{preview=false}={}){
         ids[index]=id;
       }
       cursor.hidden=preview||!frame.cursorVisible;
-      cursor.style.left=`calc(var(--pad-x) + ${Math.max(0,frame.column-1)}ch)`;
-      cursor.style.top=`calc(var(--pad-y) + ${Math.max(0,frame.row-1)} * var(--term-line-height))`;
+      // Rewind frames already store zero-based display coordinates.
+      cursor.style.left=`calc(var(--pad-x) + ${Math.max(0,frame.column)}ch)`;
+      cursor.style.top=`calc(var(--pad-y) + ${Math.max(0,frame.row)} * var(--term-line-height))`;
     },
     dispose(){geometry.disconnect();background.remove();text.remove();cursor.remove();term.classList.remove('rewind-recorded-surface');}
   };
