@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-GitManager.history.cast",
-  "sha256": "eed5c947e6dfa517805baa7aeadf45c9c3a9f98f94579945b1a00906350d9b61",
+  "sha256": "a9501c9a4d250f9e350bca8ab4c693090ca699b5a499e6f3029865bbe71c4980",
   "playbookSha256": "d5209f24365a964e9a4e7ad4e09b2d49a919620bc4adc5355b96783f5a764a40",
   "exitCode": 0,
-  "duration": 42.809736099999995,
+  "duration": 42.801276200000004,
   "presentation": {
     "sourceCast": "Show-GitManager.history.raw.cast",
-    "sourceSha256": "e977a7aec3adf965f3db8a15b4b95148c3bed2eace91dcc6b110a22746b9b4c7",
-    "sourceDuration": 45.7264046,
-    "startSeconds": 2.7050138,
-    "endSeconds": 45.5147499,
-    "duration": 42.809736099999995,
+    "sourceSha256": "dfc5989258aeb53e8c04b1df0072cb8dcf7446a768b56317b2a370134bb7f89f",
+    "sourceDuration": 45.5962793,
+    "startSeconds": 2.5832833,
+    "endSeconds": 45.3845595,
+    "duration": 42.801276200000004,
     "preparationCuts": []
   },
   "dataSource": "public-github-repository",
@@ -29,7 +29,7 @@
   "playbook": "Show-GitManager.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "9dee153fd12225e9a6527c56d4b2f08c563219230f255444e3631e1155989465",
+    "sha256": "ee15499ebc2460905e7b37f1ca510fb924e821d9c345f8a62ab694b9d09cb205",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-GitManager.history",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39920661,
-        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
+        "bytes": 39918884,
+        "sha256": "9284ac98607c1719d5be0f9d1cd46d54543b8fb0aaf90224befdd8b7ff553b08"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
+        "sha256": "59bb43b933c12b65b4da53ab9e06469f44561b9ea0e9f281245932523e60a0ed"
       },
       {
         "role": "artifact",
@@ -347,6 +347,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+      },
+      {
+        "role": "example",
         "path": "PowerShell.repository.json",
         "bytes": 161,
         "sha256": "e7e279d39d41ba20b16fc898c013986c233ad8970a824a38a1590eecab45e1eb"
@@ -372,14 +390,8 @@
       {
         "role": "example",
         "path": "Show-GitManager.json",
-        "bytes": 3081,
-        "sha256": "48faf652eeab28864a55a7ec2c572c6a4a7a4e8708f6f77e9b2fa016486cabd4"
-      },
-      {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
+        "bytes": 3245,
+        "sha256": "edfb54c1de372e39534e350a2e43e7458f425f76cb4f00ac83f5cc74b7ecedd3"
       },
       {
         "role": "help",
@@ -392,19 +404,19 @@
   "outputFiles": [
     {
       "path": "Show-GitManager.history.cast",
-      "sha256": "eed5c947e6dfa517805baa7aeadf45c9c3a9f98f94579945b1a00906350d9b61"
+      "sha256": "a9501c9a4d250f9e350bca8ab4c693090ca699b5a499e6f3029865bbe71c4980"
     },
     {
       "path": "Show-GitManager.history.raw.cast",
-      "sha256": "e977a7aec3adf965f3db8a15b4b95148c3bed2eace91dcc6b110a22746b9b4c7"
+      "sha256": "dfc5989258aeb53e8c04b1df0072cb8dcf7446a768b56317b2a370134bb7f89f"
     }
   ],
-  "runId": "c0359406167f4d8fbfcb331d5ea8b1bc",
+  "runId": "2a2db46aaf1e48ef94b7e64284cc6f98",
   "sourceCode": "Show-GitManager -Path $repositoryPath -View History -ReadOnly",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n$snapshotRoot = $env:REWIND_DOCS_DEPENDENCY_PUBLICGIT\n$provenance = Get-Content (Join-Path $snapshotRoot provenance.json) -Raw | ConvertFrom-Json\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\nif (Test-Path -LiteralPath $repositoryPath) {\n    throw 'The public-repository workspace must be new.'\n}\n[IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $snapshotRoot PowerShell.zip), $repositoryPath)\n$commit = & git -C $repositoryPath rev-parse --verify HEAD\nif ($LASTEXITCODE -ne 0 -or $commit.Trim() -cne $provenance.commit) {\n    throw 'The PowerShell repository snapshot does not match its pinned revision.'\n}\n& git -C $repositoryPath config core.longpaths true\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not configure long paths in the owned snapshot.'\n}\n$autoCrlf = if ($provenance.PSObject.Properties['coreAutoCrlf']) {\n    $provenance.coreAutoCrlf\n}\nelse {\n    'true'\n}\n& git -C $repositoryPath config core.autocrlf $autoCrlf\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not restore the snapshot line-ending configuration.'\n}\n$env:GIT_OPTIONAL_LOCKS = '0'\n\n\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-GitManager.1.pre.ps1')"
     },
     {
       "name": "teardownScriptPath",

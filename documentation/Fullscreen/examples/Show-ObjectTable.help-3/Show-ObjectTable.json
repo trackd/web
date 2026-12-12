@@ -4,7 +4,6 @@
   "commands": [
     "Show-ObjectTable"
   ],
-  "setupScriptPath": "Show-ObjectTable.3.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 130,
   "rows": 36,
@@ -120,6 +119,9 @@
     }
   ],
   "inputPaths": [
+    "DemoHarness",
+    "Show-ObjectTable.3.pre.ps1",
     "Show-ObjectTable.example.json"
-  ]
+  ],
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-ObjectTable.3.pre.ps1')"
 }

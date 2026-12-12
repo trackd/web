@@ -19,8 +19,10 @@
   ],
   "rows": 40,
   "inputPaths": [
+    "DemoHarness",
     "Export-TuiDefinition.example.json"
   ],
   "columns": 120,
-  "version": 1
+  "version": 1,
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
 }

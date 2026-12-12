@@ -9,27 +9,27 @@
   "player": "addon",
   "bundle": "Show-SystemMonitor.showcase.rewind.zst",
   "cast": "Show-SystemMonitor.showcase.cast",
-  "sha256": "79f9c22f0e4058d0c78f4819332a2eafd11675f714a2dd7723a5d20a9f1d6603",
+  "sha256": "1cf1c38be1a96a32b45710a44261a0c29759f78465394589c0f00f40fe8f8c90",
   "playbookSha256": "5b4993d981ac34dfe0123c0b5c669a40e6ae7627c73d87e258883a1345be05bc",
   "exitCode": 0,
-  "duration": 89.13307849999998,
+  "duration": 89.1237006,
   "presentation": {
     "sourceCast": "Show-SystemMonitor.showcase.raw.cast",
-    "sourceSha256": "79663f5c0a480fe0c99c3e9f32d2d51367da41549d3d92b3fb71bc58af8975b0",
-    "sourceDuration": 208.6965306,
-    "startSeconds": 117.8430342,
-    "endSeconds": 206.9761127,
-    "duration": 89.13307849999998,
+    "sourceSha256": "d6a9adbe34d041d0fd52fda3509968e8bdc79773e878d2899dd1f8a16211750e",
+    "sourceDuration": 208.7078494,
+    "startSeconds": 117.8613728,
+    "endSeconds": 206.9850734,
+    "duration": 89.1237006,
     "preparationCuts": []
   },
   "dataSource": "local-system",
   "synthetic": false,
-  "imageCount": 1136,
+  "imageCount": 1180,
   "scriptPath": null,
   "playbook": "Show-SystemMonitor.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "e2ecf944f026218b39525a5b6f112dad48052a5a4e6188d16961f79e9fd46dfb",
+    "sha256": "ded871a5121559f28fe69e3028efb9fa1f9a22538b5499a016952babcdd992dd",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-SystemMonitor.showcase",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39920661,
-        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
+        "bytes": 39918884,
+        "sha256": "9284ac98607c1719d5be0f9d1cd46d54543b8fb0aaf90224befdd8b7ff553b08"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
+        "sha256": "59bb43b933c12b65b4da53ab9e06469f44561b9ea0e9f281245932523e60a0ed"
       },
       {
         "role": "artifact",
@@ -347,6 +347,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+      },
+      {
+        "role": "example",
         "path": "Show-SystemMonitor.example.json",
         "bytes": 829,
         "sha256": "a0f5cd19d74b4e53630692bf89e28799ba51233683aa89d49f888c1082e3b57f"
@@ -354,8 +372,8 @@
       {
         "role": "example",
         "path": "Show-SystemMonitor.json",
-        "bytes": 4318,
-        "sha256": "9c5f387dfd56b4030be9792aec319824b3b4886459641ece28101d623932d0cd"
+        "bytes": 4483,
+        "sha256": "60f241a2a827e306a25ac2745ae92f616ab8389e47cfcc460c870377faf1f950"
       },
       {
         "role": "example",
@@ -370,12 +388,6 @@
         "sha256": "8df924cf31b5c1d0c381ab9fb0fd50caf214fbb057d1d9ebbf183935b72b2460"
       },
       {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
-      },
-      {
         "role": "help",
         "path": "source.json",
         "bytes": 479,
@@ -386,23 +398,23 @@
   "outputFiles": [
     {
       "path": "Show-SystemMonitor.showcase.cast",
-      "sha256": "79f9c22f0e4058d0c78f4819332a2eafd11675f714a2dd7723a5d20a9f1d6603"
+      "sha256": "1cf1c38be1a96a32b45710a44261a0c29759f78465394589c0f00f40fe8f8c90"
     },
     {
       "path": "Show-SystemMonitor.showcase.raw.cast",
-      "sha256": "79663f5c0a480fe0c99c3e9f32d2d51367da41549d3d92b3fb71bc58af8975b0"
+      "sha256": "d6a9adbe34d041d0fd52fda3509968e8bdc79773e878d2899dd1f8a16211750e"
     },
     {
       "path": "Show-SystemMonitor.showcase.rewind.zst",
-      "sha256": "936d50fbc6df60561d292d686b6224c7335fb959d5d8e5fb3aa648a1a6e1d3a8"
+      "sha256": "5acfa51b6018dc5d764c797066951f376241ab3521930a6b5ac8c258a669f7e9"
     }
   ],
-  "runId": "67b49f0a503e4aa3ae56c6fb5db34ac5",
+  "runId": "b340f95f89554989924774d23e42dc6c",
   "sourceCode": "Show-SystemMonitor -View Dashboard -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "Add-Type -TypeDefinition @'\nusing System;\nusing System.Diagnostics;\nusing System.Threading;\nusing System.Threading.Tasks;\n\npublic static class RecordingWorkload\n{\n    private static readonly CancellationTokenSource Stop = new();\n    private static Task[] workers = Array.Empty<Task>();\n    private static double result;\n\n    public static void Start()\n    {\n        workers = new[] { Task.Run(Pulse), Task.Run(Pulse) };\n    }\n\n    private static void Pulse()\n    {\n        var clock = Stopwatch.StartNew();\n        while (!Stop.IsCancellationRequested && clock.Elapsed.TotalSeconds < 240)\n        {\n            double sum = 0;\n            for (int i = 1; i < 8000000 && !Stop.IsCancellationRequested; i++)\n            {\n                sum += Math.Sqrt(i);\n            }\n            Volatile.Write(ref result, sum);\n            Thread.Sleep((int)(150 + 120 * Math.Sin(clock.Elapsed.TotalSeconds)));\n        }\n    }\n\n    public static void Finish()\n    {\n        Stop.Cancel();\n        Task.WaitAll(workers, TimeSpan.FromSeconds(5));\n        Stop.Dispose();\n    }\n}\n'@\n[RecordingWorkload]::Start()\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-SystemMonitor.pre.ps1')"
     },
     {
       "name": "Scene1:postScriptPath",

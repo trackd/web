@@ -4,7 +4,6 @@
   "commands": [
     "Invoke-Tui"
   ],
-  "setupScriptPath": "Invoke-Tui.review.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 120,
   "rows": 34,
@@ -87,6 +86,9 @@
     }
   ],
   "inputPaths": [
-    "Invoke-Tui.example.json"
-  ]
+    "DemoHarness",
+    "Invoke-Tui.example.json",
+    "Invoke-Tui.review.pre.ps1"
+  ],
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Invoke-Tui.review.pre.ps1')"
 }

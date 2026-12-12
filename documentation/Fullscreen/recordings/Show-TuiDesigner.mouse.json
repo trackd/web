@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-TuiDesigner.mouse.cast",
-  "sha256": "496adefb81bb67779be718ac6190ea3ef1455bed990cbc4420ef0d2982860a2c",
+  "sha256": "a3f7241af01ba13859bab3e54a483a95cf4fcecf5bcb45ead290d19e20a00f95",
   "playbookSha256": "c95519921ca0ecb2d769c58dbd484edd9ed77ccb78299224d0202216c9917aa6",
   "exitCode": 0,
-  "duration": 28.3119969,
+  "duration": 28.2690635,
   "presentation": {
     "sourceCast": "Show-TuiDesigner.mouse.raw.cast",
-    "sourceSha256": "58017eea781f66c6f657b6ca8bb52da7cf3109a16eec04acf3b29f0750d8f011",
-    "sourceDuration": 29.6420249,
-    "startSeconds": 1.1186242,
-    "endSeconds": 29.4306211,
-    "duration": 28.3119969,
+    "sourceSha256": "4e3e2aa84d47dd964acfc73ae2f83eed8f0906df41f179ecef22b398101bdd21",
+    "sourceDuration": 29.7051947,
+    "startSeconds": 1.2244505,
+    "endSeconds": 29.493514,
+    "duration": 28.2690635,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Show-TuiDesigner.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "428ac99b5b34ced322bd6e1eebc210f66126a84c7f252c50c6fb924adacfdff6",
+    "sha256": "59d4215690c1b7c48e99d2fbe3153d8ff41d135a5b27d187fb3b3970e6ff3dab",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-TuiDesigner.mouse",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39920661,
-        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
+        "bytes": 39918884,
+        "sha256": "9284ac98607c1719d5be0f9d1cd46d54543b8fb0aaf90224befdd8b7ff553b08"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
+        "sha256": "59bb43b933c12b65b4da53ab9e06469f44561b9ea0e9f281245932523e60a0ed"
       },
       {
         "role": "artifact",
@@ -347,6 +347,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+      },
+      {
+        "role": "example",
         "path": "Show-TuiDesigner.1.post.ps1",
         "bytes": 232,
         "sha256": "d5cf7b1c29dfef575d65172a80c87939713da141c9cf0e10d0b1081b87a4c33c"
@@ -372,14 +390,8 @@
       {
         "role": "example",
         "path": "Show-TuiDesigner.json",
-        "bytes": 4782,
-        "sha256": "321daa61034095b959ccdc94a3419d50f58873c47228ed8472c4df6600bec730"
-      },
-      {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
+        "bytes": 4947,
+        "sha256": "bf6d3c897c965f8102c372e8e24d6ac62a9a7ebbc85aebdeef2ebc08a88628a7"
       },
       {
         "role": "help",
@@ -392,19 +404,19 @@
   "outputFiles": [
     {
       "path": "Show-TuiDesigner.mouse.cast",
-      "sha256": "496adefb81bb67779be718ac6190ea3ef1455bed990cbc4420ef0d2982860a2c"
+      "sha256": "a3f7241af01ba13859bab3e54a483a95cf4fcecf5bcb45ead290d19e20a00f95"
     },
     {
       "path": "Show-TuiDesigner.mouse.raw.cast",
-      "sha256": "58017eea781f66c6f657b6ca8bb52da7cf3109a16eec04acf3b29f0750d8f011"
+      "sha256": "4e3e2aa84d47dd964acfc73ae2f83eed8f0906df41f179ecef22b398101bdd21"
     }
   ],
-  "runId": "6fa44e3c63794a7bbec9a59c818b1e05",
+  "runId": "baec500846584faba5c41fdf7f1119e9",
   "sourceCode": "$edited = $layout | Show-TuiDesigner -Path $path -PassThru\n\n$saved | Invoke-Tui",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "[CmdletBinding()]\nparam()\n\n$folder = Join-Path $PSScriptRoot '.fixtures'\nNew-Item $folder -ItemType Directory -Force | Out-Null\nforeach ($name in @('designer.tui.json', 'designer.tui.ps1')) {\n    $path = Join-Path $folder $name\n    if (Test-Path -LiteralPath $path) {\n        Remove-Item -LiteralPath $path\n    }\n}\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem -LiteralPath $signals -File | Remove-Item -Force\n$ErrorActionPreference = 'Stop'\n[void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '.signals'))\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\n$path = Join-Path $PSScriptRoot '.fixtures/designer.tui.json'\n$layout = New-TuiDefinition -Title 'Atlas deployment' -State @{ name = 'Demo operator' }\n$initialCount = @($layout.Root.Children).Count\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-TuiDesigner.1.pre.ps1')"
     },
     {
       "name": "teardownScriptPath",

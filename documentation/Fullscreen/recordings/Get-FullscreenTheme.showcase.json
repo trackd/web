@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-FullscreenTheme.showcase.cast",
-  "sha256": "d9b23c11cf6254158f106c1ed43f60db13c8c88b6bca219cb2b40e5483c729b0",
+  "sha256": "78e3253ba6bd82bd68605ac9f3798cae5b491e56e90c6d717e2e525c493c3d56",
   "playbookSha256": "c4827537ef1a34e164801ef6cb0f82b4f073fd30e56d30e2806ba3556e32761d",
   "exitCode": 0,
-  "duration": 11.357644,
+  "duration": 11.362368400000001,
   "presentation": {
     "sourceCast": "Get-FullscreenTheme.showcase.raw.cast",
-    "sourceSha256": "1dbb9d466835a73ac156d2b527cc94b614e6ad0980adc980ec6d1d99cd5fde25",
-    "sourceDuration": 11.9024819,
-    "startSeconds": 0.4690927,
-    "endSeconds": 11.8267367,
-    "duration": 11.357644,
+    "sourceSha256": "cc8a6c243f1a24e2b628b44a9f97d2516cfb9826592702164f0f5945d0d7dcac",
+    "sourceDuration": 11.906858700000003,
+    "startSeconds": 0.4687479,
+    "endSeconds": 11.831116300000001,
+    "duration": 11.362368400000001,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-FullscreenTheme.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "9b8d66339f6842da40441fa8cd1c61a26a9e45d5133edf6b70ee2594b81c0a49",
+    "sha256": "1469fcd7ec641e56d7259fab494d8112b0460f9c4d2518936e5742f65947f0f3",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Get-FullscreenTheme.showcase",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39920661,
-        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
+        "bytes": 39918884,
+        "sha256": "9284ac98607c1719d5be0f9d1cd46d54543b8fb0aaf90224befdd8b7ff553b08"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
+        "sha256": "59bb43b933c12b65b4da53ab9e06469f44561b9ea0e9f281245932523e60a0ed"
       },
       {
         "role": "artifact",
@@ -347,6 +347,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+      },
+      {
+        "role": "example",
         "path": "Get-FullscreenTheme.example.json",
         "bytes": 436,
         "sha256": "e874e5cbe4ad1a0676384f071296b7bcc4255d39ebe463ad989cf167d0abdb83"
@@ -354,14 +372,8 @@
       {
         "role": "example",
         "path": "Get-FullscreenTheme.json",
-        "bytes": 637,
-        "sha256": "552b0ba866e7776fda0213eed75bf489c7b4a4eb78115a1e43b32f63cf0f0d04"
-      },
-      {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
+        "bytes": 750,
+        "sha256": "9b780837b0a981c66a10214cb1c7c19b4eed5bdfa533767eb02a6d05c0e6f0c6"
       },
       {
         "role": "help",
@@ -374,14 +386,19 @@
   "outputFiles": [
     {
       "path": "Get-FullscreenTheme.showcase.cast",
-      "sha256": "d9b23c11cf6254158f106c1ed43f60db13c8c88b6bca219cb2b40e5483c729b0"
+      "sha256": "78e3253ba6bd82bd68605ac9f3798cae5b491e56e90c6d717e2e525c493c3d56"
     },
     {
       "path": "Get-FullscreenTheme.showcase.raw.cast",
-      "sha256": "1dbb9d466835a73ac156d2b527cc94b614e6ad0980adc980ec6d1d99cd5fde25"
+      "sha256": "cc8a6c243f1a24e2b628b44a9f97d2516cfb9826592702164f0f5945d0d7dcac"
     }
   ],
-  "runId": "82e3afdfd594468dbfe66e34cd180a0e",
+  "runId": "86de6262b51a4ec49b9ff61ae5ac2460",
   "sourceCode": "$theme = Get-FullscreenTheme -Name Monokai\n\n$theme.Colors.GetEnumerator() | Where-Object Key -In Accent,Background,Keyword,ChartBlue,ChartGreen,ChartPurple",
-  "sourceHooks": []
+  "sourceHooks": [
+    {
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+    }
+  ]
 }

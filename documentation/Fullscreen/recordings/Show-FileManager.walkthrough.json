@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-FileManager.walkthrough.cast",
-  "sha256": "32a7229b2a30b3a879b261a42656bc5287ebe50221b865052c0a39029b5494d4",
+  "sha256": "21378d9c4c11f5890fe662d746eb35a8e50e45cbcc44f808fd934f0ad3a3ca4c",
   "playbookSha256": "46595634a0d8b6fa8ba45506717597eb165a5c1416b48eb981733db04900e267",
   "exitCode": 0,
-  "duration": 33.1413237,
+  "duration": 33.1960761,
   "presentation": {
     "sourceCast": "Show-FileManager.walkthrough.raw.cast",
-    "sourceSha256": "a65ff41234438666f77d6d63556b12ad818536376e49e4ffe05ddcea2e08c7ef",
-    "sourceDuration": 34.5160328,
-    "startSeconds": 0.8920147,
-    "endSeconds": 34.0333384,
-    "duration": 33.1413237,
+    "sourceSha256": "0ee19fc156588727efd6191daa3613b51d9b156761f3c0a2c38681001f0bd78f",
+    "sourceDuration": 34.6622178,
+    "startSeconds": 0.9825551,
+    "endSeconds": 34.1786312,
+    "duration": 33.1960761,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Show-FileManager.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "6b25054c22c146eaffedb764175d84d25bd42bb8ffb8526437c834869d07f363",
+    "sha256": "f4724b6749f882e39eb2ba14bc90ef4cc41b6f1b2556e4a26c53fa3f0274f6eb",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Show-FileManager.walkthrough",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39920661,
-        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
+        "bytes": 39918884,
+        "sha256": "9284ac98607c1719d5be0f9d1cd46d54543b8fb0aaf90224befdd8b7ff553b08"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
+        "sha256": "59bb43b933c12b65b4da53ab9e06469f44561b9ea0e9f281245932523e60a0ed"
       },
       {
         "role": "artifact",
@@ -347,6 +347,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+      },
+      {
+        "role": "example",
         "path": "Show-Commander.1.pre.ps1",
         "bytes": 1798,
         "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
@@ -360,20 +378,14 @@
       {
         "role": "example",
         "path": "Show-FileManager.json",
-        "bytes": 3667,
-        "sha256": "b26cb226ce66a9c6a1e2c2ee8d69e9bd0738ad781828e1719359acc1b8c0e1a7"
+        "bytes": 3830,
+        "sha256": "f9af5c12a9c7a0ca7e42965c10250f7712b624022113cc73af5f61e7bb98545e"
       },
       {
         "role": "example",
         "path": "Show-ObjectTable.3.post.ps1",
         "bytes": 352,
         "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
-      },
-      {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
@@ -386,19 +398,19 @@
   "outputFiles": [
     {
       "path": "Show-FileManager.walkthrough.cast",
-      "sha256": "32a7229b2a30b3a879b261a42656bc5287ebe50221b865052c0a39029b5494d4"
+      "sha256": "21378d9c4c11f5890fe662d746eb35a8e50e45cbcc44f808fd934f0ad3a3ca4c"
     },
     {
       "path": "Show-FileManager.walkthrough.raw.cast",
-      "sha256": "a65ff41234438666f77d6d63556b12ad818536376e49e4ffe05ddcea2e08c7ef"
+      "sha256": "0ee19fc156588727efd6191daa3613b51d9b156761f3c0a2c38681001f0bd78f"
     }
   ],
-  "runId": "167a007697594af48e95af62216ece30",
+  "runId": "a597095eb47a41a898ada41f03cab317",
   "sourceCode": "Show-FileManager -Path ./source",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "[CmdletBinding()]\nparam()\n\n$ErrorActionPreference = 'Stop'\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem -LiteralPath $signals -File | Remove-Item -Force\n$folder = Join-Path $PSScriptRoot '.fixtures/long'\nforeach ($name in @('source', 'release', 'logs')) {\n    New-Item (Join-Path $folder $name) -ItemType Directory -Force | Out-Null\n}\nSet-Content (Join-Path $folder 'source/README.md') \"# Atlas sample project`n`nA fictional deployment service.\"\nSet-Content (Join-Path $folder 'source/settings.json') '{\"region\":\"north\",\"replicas\":3,\"environment\":\"staging\"}'\nSet-Content (Join-Path $folder 'source/deploy.ps1') \"Write-Output 'Preview deployment only'\"\nSet-Content (Join-Path $folder 'source/.sample-hidden') 'A harmless hidden-file example.'\nSet-Content (Join-Path $folder 'release/version.json') '{\"version\":\"1.4.0\",\"channel\":\"preview\"}'\nSet-Content (Join-Path $folder 'release/CHANGELOG.md') \"# Preview release`n`n- Improve retry handling`n- Add deployment health checks\"\n$lines = foreach ($index in 1..36) {\n    '2026-01-15T10:{0:00}:00Z {1} Atlas request={2:000} {3} latency={4}ms' -f $index, @('INFO', 'INFO', 'WARN', 'ERROR')[$index % 4], $index, $(if ($index % 4 -eq 3) {\n            'timeout'\n        }\n        else {\n            'completed'\n        }), (10 + $index)\n}\nSet-Content (Join-Path $folder 'logs/app.log') $lines\nSet-Content (Join-Path $folder 'logs/worker.log') @('2026-01-15T10:00:00Z INFO Worker started', '2026-01-15T10:01:00Z WARN Retry scheduled')\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-Commander.1.pre.ps1')"
     },
     {
       "name": "teardownScriptPath",

@@ -9,17 +9,17 @@
   "player": "addon",
   "bundle": "Out-Chart.sixel.rewind.zst",
   "cast": "Out-Chart.sixel.cast",
-  "sha256": "fc4fa0bb9344cb033622a5bb53bbc46e26ad23974677544cb196af196e30b67a",
+  "sha256": "faff200cd09edbcb419aaf272658842b884d9bd3ec5dd753e34d1eabb7178bed",
   "playbookSha256": "cea54e725e34a7b71f9b9623bda33be0262b659ffcbf94725d46e5cf22536773",
   "exitCode": 0,
-  "duration": 39.9130406,
+  "duration": 39.9133465,
   "presentation": {
     "sourceCast": "Out-Chart.sixel.raw.cast",
-    "sourceSha256": "8f7881a3c74f8d9a573eaa195d4f48cfa76cdc29e04f9c1ff482a18a443741fa",
-    "sourceDuration": 41.4528341,
-    "startSeconds": 1.0569997,
-    "endSeconds": 40.9700403,
-    "duration": 39.9130406,
+    "sourceSha256": "b2f77317b34c1c81ced1254d5d11ed457995ad2e10027131f2a3143037354e42",
+    "sourceDuration": 41.455176,
+    "startSeconds": 1.0586633,
+    "endSeconds": 40.9720098,
+    "duration": 39.9133465,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Out-Chart.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "fdf45a0ebc7eeed9f71ed8fbc0786c360af48784ce33553b06ce2587aa91a919",
+    "sha256": "a0b7cb763b5fc2de1b6c7100816eafe6bf92633d31ffada43312ec96292851fc",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "Out-Chart.sixel",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39920661,
-        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
+        "bytes": 39918884,
+        "sha256": "9284ac98607c1719d5be0f9d1cd46d54543b8fb0aaf90224befdd8b7ff553b08"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
+        "sha256": "59bb43b933c12b65b4da53ab9e06469f44561b9ea0e9f281245932523e60a0ed"
       },
       {
         "role": "artifact",
@@ -347,6 +347,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+      },
+      {
+        "role": "example",
         "path": "Out-Chart.1.pre.ps1",
         "bytes": 1864,
         "sha256": "21f06e28c61c0262157a6e03b999938bf67f20a35493e30aacdd3f2c259ee19f"
@@ -360,20 +378,14 @@
       {
         "role": "example",
         "path": "Out-Chart.json",
-        "bytes": 4377,
-        "sha256": "9d55a6052ad0489888ac3e34f1ad9f15c1ef5f2a766441ad65c4d49a8b40a826"
+        "bytes": 4535,
+        "sha256": "ec85a4b3b0eafe069d48d5e90af86f8805b110847b1f787a23f4810d65e0ca2c"
       },
       {
         "role": "example",
         "path": "Show-ObjectTable.3.post.ps1",
         "bytes": 352,
         "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
-      },
-      {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
       },
       {
         "role": "help",
@@ -386,23 +398,23 @@
   "outputFiles": [
     {
       "path": "Out-Chart.sixel.cast",
-      "sha256": "fc4fa0bb9344cb033622a5bb53bbc46e26ad23974677544cb196af196e30b67a"
+      "sha256": "faff200cd09edbcb419aaf272658842b884d9bd3ec5dd753e34d1eabb7178bed"
     },
     {
       "path": "Out-Chart.sixel.raw.cast",
-      "sha256": "8f7881a3c74f8d9a573eaa195d4f48cfa76cdc29e04f9c1ff482a18a443741fa"
+      "sha256": "b2f77317b34c1c81ced1254d5d11ed457995ad2e10027131f2a3143037354e42"
     },
     {
       "path": "Out-Chart.sixel.rewind.zst",
-      "sha256": "0795b7b82a5f23e1dce80721d82b6481c500ca816f35bacdb883b0e7f976a71d"
+      "sha256": "0b8f8b5e130996561f406aabf63ed39f7abbe9913080f7bf61ff757dbd4fdc46"
     }
   ],
-  "runId": "96aef2aac12a4cb084469aebd2c6515a",
+  "runId": "d2bf4985af6545a3bf4af87bdbba9d02",
   "sourceCode": "Out-Chart -Refresh {\n    $elapsedSeconds = $global:fullscreenDocsClock.Elapsed.TotalSeconds\n    $services = @('Gateway', 'Catalog', 'Search', 'Checkout', 'Payments', 'Notifications')\n    for ($index = 0; $index -lt $services.Count; $index++) {\n        [pscustomobject]@{\n            Service = $services[$index]\n            LatencyMs = [math]::Round(35 + 18 * $index + 12 * [math]::Sin($elapsedSeconds / 10 + $index), 1)\n            RequestsPerSecond = 1200 - 150 * $index\n            ErrorPercent = @(0.02, 0.04, 0.18, 0.08, 0.03, 0.01)[$index]\n            Owner = @('Platform', 'Commerce', 'Discovery', 'Commerce', 'Billing', 'Platform')[$index]\n        }\n    }\n} -RefreshInterval 1000 -XProperty Service -YProperty LatencyMs -GraphType Bars -Title 'Service latency' -ChartRenderer Sixel -ShowTooltips",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "[CmdletBinding()]\nparam()\n\n$ErrorActionPreference = 'Stop'\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem -LiteralPath $signals -File | Remove-Item -Force\n$folder = Join-Path $PSScriptRoot '.fixtures/long'\nforeach ($name in @('source', 'release', 'logs')) {\n    New-Item (Join-Path $folder $name) -ItemType Directory -Force | Out-Null\n}\nSet-Content (Join-Path $folder 'source/README.md') \"# Atlas sample project`n`nA fictional deployment service.\"\nSet-Content (Join-Path $folder 'source/settings.json') '{\"region\":\"north\",\"replicas\":3,\"environment\":\"staging\"}'\nSet-Content (Join-Path $folder 'source/deploy.ps1') \"Write-Output 'Preview deployment only'\"\nSet-Content (Join-Path $folder 'source/.sample-hidden') 'A harmless hidden-file example.'\nSet-Content (Join-Path $folder 'release/version.json') '{\"version\":\"1.4.0\",\"channel\":\"preview\"}'\nSet-Content (Join-Path $folder 'release/CHANGELOG.md') \"# Preview release`n`n- Improve retry handling`n- Add deployment health checks\"\n$lines = foreach ($index in 1..36) {\n    '2026-01-15T10:{0:00}:00Z {1} Atlas request={2:000} {3} latency={4}ms' -f $index, @('INFO', 'INFO', 'WARN', 'ERROR')[$index % 4], $index, $(if ($index % 4 -eq 3) {\n            'timeout'\n        }\n        else {\n            'completed'\n        }), (10 + $index)\n}\nSet-Content (Join-Path $folder 'logs/app.log') $lines\nSet-Content (Join-Path $folder 'logs/worker.log') @('2026-01-15T10:00:00Z INFO Worker started', '2026-01-15T10:01:00Z WARN Retry scheduled')\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$global:fullscreenDocsClock = [Diagnostics.Stopwatch]::StartNew()\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Out-Chart.1.pre.ps1')"
     },
     {
       "name": "teardownScriptPath",

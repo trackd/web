@@ -4,7 +4,6 @@
   "commands": [
     "Show-FileManager"
   ],
-  "setupScriptPath": "Show-Commander.1.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 110,
   "rows": 28,
@@ -174,6 +173,9 @@
     }
   ],
   "inputPaths": [
+    "DemoHarness",
+    "Show-Commander.1.pre.ps1",
     "Show-FileManager.example.json"
-  ]
+  ],
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-Commander.1.pre.ps1')"
 }

@@ -1,3 +1,5 @@
+. (Join-Path $PSScriptRoot '../../DemoHarness/Initialize-DemoSession.ps1')
+. (Join-Path $PSScriptRoot '../../DemoHarness/Initialize-DemoSession.ps1')
 $ErrorActionPreference = 'Stop'
 $escape = [char]27
 foreach ($name in @('azure-devops')) {

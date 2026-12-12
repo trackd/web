@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "New-TuiControl.showcase.cast",
-  "sha256": "91817757b48efb03b46cc4c374d7c7c8c845a69c01e936093c21b31c4962fb0f",
+  "sha256": "371665790d4dc8a89f1387c52c8fd233aee1630d67ec64dd6090ce911dbb739b",
   "playbookSha256": "ecb6edee86cdf1302a6b0b0b866eef48cf63ef9367b4527a08c07dcf7aadcc50",
   "exitCode": 0,
-  "duration": 24.5254394,
+  "duration": 24.522425300000002,
   "presentation": {
     "sourceCast": "New-TuiControl.showcase.raw.cast",
-    "sourceSha256": "d1fa3661f844d9dfcdb7c874798ff41d91c4ac4cb0a339e6e324e65b8ffb76be",
-    "sourceDuration": 25.0694015,
-    "startSeconds": 0.4683943,
-    "endSeconds": 24.9938337,
-    "duration": 24.5254394,
+    "sourceSha256": "51ed75cb00c1772bceb82e6d2e77af040ad320acbaff777dc144719e066f8aff",
+    "sourceDuration": 25.0672596,
+    "startSeconds": 0.46907370000000004,
+    "endSeconds": 24.991499,
+    "duration": 24.522425300000002,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "New-TuiControl.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "dc98341a27ee749092903c6a51eab59ada62acea4d970886760c56e06c2d5532",
+    "sha256": "8ad2ff8ccb4f03c01cb13a175ec486f5446bd344e04c8eae71e34b7406f1c288",
     "policy": {
       "documentationId": "Fullscreen",
       "exampleId": "New-TuiControl.showcase",
@@ -60,14 +60,14 @@
       {
         "role": "artifact",
         "path": "dependency/PublicGit/PowerShell.zip",
-        "bytes": 39920661,
-        "sha256": "7950fd7bc3bd69f1d036bd2dfdbe3c6b5ae8d0ecedb28d5e4e247fa00d86c140"
+        "bytes": 39918884,
+        "sha256": "9284ac98607c1719d5be0f9d1cd46d54543b8fb0aaf90224befdd8b7ff553b08"
       },
       {
         "role": "artifact",
         "path": "dependency/PublicGit/provenance.json",
         "bytes": 210,
-        "sha256": "a12503b45be33de6964e397e63ac10085775b4463fe93c559735991c4871bd76"
+        "sha256": "59bb43b933c12b65b4da53ab9e06469f44561b9ea0e9f281245932523e60a0ed"
       },
       {
         "role": "artifact",
@@ -347,6 +347,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+      },
+      {
+        "role": "example",
         "path": "New-TuiControl.example.json",
         "bytes": 425,
         "sha256": "48ced9fc5dd863fcddd81d83d51f7c38b6ef444d8b9a950a690d3b2752c47685"
@@ -354,14 +372,8 @@
       {
         "role": "example",
         "path": "New-TuiControl.json",
-        "bytes": 1056,
-        "sha256": "7b2642949cbe4dee30968a141c1eed46babae4394b6c3f910f32c6bc665a7ed5"
-      },
-      {
-        "role": "example",
-        "path": "theme.json",
-        "bytes": 3900,
-        "sha256": "ed241d6b542c564c683970076b426ce6cfe7e3036ede02d56ddc20beee70af79"
+        "bytes": 1169,
+        "sha256": "81c39bc46086200067b38dde0d319b562685ba1d45d60f42e41012a10e6a9267"
       },
       {
         "role": "help",
@@ -374,14 +386,19 @@
   "outputFiles": [
     {
       "path": "New-TuiControl.showcase.cast",
-      "sha256": "91817757b48efb03b46cc4c374d7c7c8c845a69c01e936093c21b31c4962fb0f"
+      "sha256": "371665790d4dc8a89f1387c52c8fd233aee1630d67ec64dd6090ce911dbb739b"
     },
     {
       "path": "New-TuiControl.showcase.raw.cast",
-      "sha256": "d1fa3661f844d9dfcdb7c874798ff41d91c4ac4cb0a339e6e324e65b8ffb76be"
+      "sha256": "51ed75cb00c1772bceb82e6d2e77af040ad320acbaff777dc144719e066f8aff"
     }
   ],
-  "runId": "5e62a42aab7241b3b48e7bb0a6813618",
+  "runId": "c309828481854225a5b850e75da75866",
   "sourceCode": "$button = New-TuiControl Button -Id approve -Text 'Approve deployment'\n$button.Id\n$button.Type\n$button.Text\n\n$panel = New-TuiControl VStack -Id actions -Child @($button)\n\n$panel.Children.Id\n\n$panel.Children[0].Text = 'Approve staging'\n$panel.Children.Text",
-  "sourceHooks": []
+  "sourceHooks": [
+    {
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+    }
+  ]
 }

@@ -3,7 +3,9 @@
     "Show-SystemMonitor"
   ],
   "inputPaths": [
-    "Show-SystemMonitor.example.json"
+    "DemoHarness",
+    "Show-SystemMonitor.example.json",
+    "Show-SystemMonitor.pre.ps1"
   ],
   "rows": 38,
   "module": "Fullscreen",
@@ -189,5 +191,5 @@
   ],
   "version": 1,
   "columns": 140,
-  "setupScriptPath": "Show-SystemMonitor.pre.ps1"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-SystemMonitor.pre.ps1')"
 }
