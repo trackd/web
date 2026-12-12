@@ -22,16 +22,18 @@
   "rows": 40,
   "module": "ISpy",
   "inputPaths": [
-    "Expand-Type.example.json",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
     "assemblies/before/DemoLibrary.csproj",
-    "assemblies/after/Calculator.cs",
-    "assemblies/after/DemoLibrary.csproj"
+    "cmdlet.pre.ps1",
+    "DemoHarness",
+    "Expand-Type.example.json"
   ],
   "columns": 120,
   "commands": [
     "Expand-Type"
   ],
   "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
 }

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-Type.showcase.cast",
-  "sha256": "d9b9257e7c076e6dc980a25e55331f129392f2810194fe74075786ebad4a8159",
+  "sha256": "32e23d198a11b110b19e7061841d645acf1648775e91ecea55b73e50d6aa52f1",
   "playbookSha256": "e5a57110d9263433a298ef154de7fe873b43d84e3f22c3fd795c2160ba28f86b",
   "exitCode": 0,
-  "duration": 6.7732199,
+  "duration": 6.6684005,
   "presentation": {
     "sourceCast": "Get-Type.showcase.raw.cast",
-    "sourceSha256": "7fc244feb54c66be5ad06f7142438090a755713e730dfb8448e3531bc11461ee",
-    "sourceDuration": 7.4228627,
-    "startSeconds": 0.5741389,
-    "endSeconds": 7.3473588,
-    "duration": 6.7732199,
+    "sourceSha256": "07f9354bb605e831defa3daa8b7afde25ab7b57f8006d1805af7139e64ef51b4",
+    "sourceDuration": 7.3187152,
+    "startSeconds": 0.5746972,
+    "endSeconds": 7.2430977,
+    "duration": 6.6684005,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-Type.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "26d80597c504f1a98e44c1453d5ef91e2e4d5f19db5dc7f4c6ceca151158ee2a",
+    "sha256": "d7a9ba233ba7a89c2a6272dce2b1a5ba61f8d280edec3fcfe92069335b0abe5c",
     "policy": {
       "documentationId": "ISpy",
       "exampleId": "Get-Type.showcase",
@@ -67,13 +67,13 @@
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "bdad6b68921b701753eecb9b91306126530ded7e067b803ba313801d14174b85"
+        "sha256": "64cdb93422a00f7e295ac39643cf247824ca0413587a27373cd05318c33eb438"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.pdb",
-        "bytes": 11532,
-        "sha256": "6e7c7fbba40224ad9509115d86b0716295779e2b1e19a100445aa9e0ff7e08dd"
+        "bytes": 11536,
+        "sha256": "f20e238252ff69b4ac3304f8b55f2faf47eb58ce44ff83d454ad1f2135176499"
       },
       {
         "role": "artifact",
@@ -85,13 +85,13 @@
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "a08f1d5f6b0219f6cc8166fdcc7d78f1c1f3481a532fe0095eb669681265638b"
+        "sha256": "c9bbe9df0b525fbb216d04c2795e64a9a3e754e14fdd50ec8b0dfe0564bf1856"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.pdb",
-        "bytes": 11528,
-        "sha256": "1e06ec98c0b9b30b9da3108e18902420ea55ca610da4ff71f0426a39dc016787"
+        "bytes": 11532,
+        "sha256": "d21284a07f069450c2a6b20f47d1dfad4aaa926cdee2ed96b6b98546663c45a5"
       },
       {
         "role": "artifact",
@@ -383,6 +383,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
+      },
+      {
+        "role": "example",
         "path": "Get-Type.example.json",
         "bytes": 335,
         "sha256": "3e00c052158b71d29e46ab0e6cc24292b031dc087d3d4646bd8abfc76d424b80"
@@ -390,8 +408,8 @@
       {
         "role": "example",
         "path": "Get-Type.json",
-        "bytes": 618,
-        "sha256": "b2a51470b7caa647b946a93808c1f656efda8bc236bf12ba17e942e2e06fad87"
+        "bytes": 771,
+        "sha256": "c394ed88193ab3a9e16cd113a3939d103f26a5e479af3534ff12352a128ba905"
       },
       {
         "role": "example",
@@ -434,19 +452,19 @@
   "outputFiles": [
     {
       "path": "Get-Type.showcase.cast",
-      "sha256": "d9b9257e7c076e6dc980a25e55331f129392f2810194fe74075786ebad4a8159"
+      "sha256": "32e23d198a11b110b19e7061841d645acf1648775e91ecea55b73e50d6aa52f1"
     },
     {
       "path": "Get-Type.showcase.raw.cast",
-      "sha256": "7fc244feb54c66be5ad06f7142438090a755713e730dfb8448e3531bc11461ee"
+      "sha256": "07f9354bb605e831defa3daa8b7afde25ab7b57f8006d1805af7139e64ef51b4"
     }
   ],
-  "runId": "8e31cf35bf464515bacb5fa4e1a04c8d",
+  "runId": "1d690ae0072a450583343d077a3063f3",
   "sourceCode": "ISpy\\Get-Type -Path $assemblyPath -PublicOnly -Namespace DemoLibrary -NamePattern '*Calculator*'",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'api-fixture'\n$sourceFolder = Join-Path $fixtureRoot exported\n[void][IO.Directory]::CreateDirectory($sourceFolder)\n$assemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE before/DemoLibrary.dll\n$newAssemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE after/DemoLibrary.dll\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
     }
   ]
 }
