@@ -2,10 +2,10 @@
 import {site} from '../lib/catalog.mjs';
 import {primaryRecordings,recordingPath,sharingUrls} from '../lib/sharing.mjs';
 import Recording from '../components/Recording.astro';
+import PlayerAssets from '../components/PlayerAssets.astro';
 export function getStaticPaths(){return [...site.modules,...site.snapshots].flatMap(module=>primaryRecordings(module).map(recording=>({params:{recording:recordingPath(module,recording).slice(1)+'/embed'},props:{module,recording}})));}
 const {module,recording}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const urls=sharingUrls(site,module,recording);
-const hasAddon=recording.meta.player==='addon';
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>{recording.title??recording.id} · {module.name}</title><link rel="stylesheet" href={`${base}/assets/site.css`}/><link rel="stylesheet" href={`${base}/assets/player/3.19.0/asciinema-player.css`}/><link rel="stylesheet" href={`${base}/assets/player/addon/player.css`}/><script is:inline defer src={`${base}/assets/player/3.19.0/asciinema-player.min.js`}></script><script is:inline type="module" src={`${base}/assets/player/addon/index.js`}></script></head><body class="embed-page"><Recording recording={recording} module={module} embed/><a class="embed-credit" href={urls.page} target="_blank" rel="noopener">{module.name} · {recording.title??recording.id}</a></body></html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>{recording.title??recording.id} · {module.name}</title><link rel="stylesheet" href={`${base}/assets/site.css`}/><PlayerAssets/></head><body class="embed-page"><Recording recording={recording} module={module} embed/><a class="embed-credit" href={urls.page} target="_blank" rel="noopener">{module.name} · {recording.title??recording.id}</a></body></html>

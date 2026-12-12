@@ -160,6 +160,10 @@ entry point; graphics and host-written status recordings load the overlay and
 bundle reader. Plain recordings use the ordinary official renderer.
 Home, blog and module overview pages do not load a player.
 
+Direct embeds and command pages share the cache startup. Preview player URLs stay
+on the preview origin. The terminal font prefers installed full/PostScript names;
+font binaries are loaded through CSS when needed, outside the cache-refresh batch.
+
 ## Publish
 
 Successful **Record module** runs on main save validated packages and trigger
