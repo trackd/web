@@ -65,6 +65,13 @@ export function attachImages(player, recording, base, onFrame, resources) {
     node.bitmap.removeAttribute('src');
     node.element.remove();
   }
+  function retirePreviousImages() {
+    // Keep the preceding raster visible until the replacement PNGs decode.
+    // Removing it when src is assigned causes blank charts during playback.
+    if ([...nodes.values()].some(node => node.seen && !node.bitmap.complete)) return;
+    for (const [key,node] of nodes) if (!node.seen) { releaseNode(node); nodes.delete(key); }
+    resources?.trim();
+  }
   function render() {
     if (disposed) return;
     const time = player.getCurrentTime() ?? 0;
@@ -107,11 +114,13 @@ export function attachImages(player, recording, base, onFrame, resources) {
           if (disposed) return;
           failedAssets.add(image.asset);
           element.style.visibility = 'hidden';
+          retirePreviousImages();
           onFrame?.(frameIndex < 0 ? null : recording.frames[frameIndex], unsupported + failedAssets.size);
         };
         const onLoad = () => {
           if (disposed) return;
           element.style.visibility = '';
+          retirePreviousImages();
           if (failedAssets.delete(image.asset))
             onFrame?.(frameIndex < 0 ? null : recording.frames[frameIndex], unsupported + failedAssets.size);
         };
@@ -148,8 +157,7 @@ export function attachImages(player, recording, base, onFrame, resources) {
         objectFit: cropped ? 'fill' : image.preserveAspect ? 'contain' : 'fill'
       });
     }
-    for (const [key, node] of nodes) if (!node.seen) { releaseNode(node); nodes.delete(key); }
-    resources?.trim();
+    retirePreviousImages();
     if (images.some(image => imageLayer(image) === 'deep')) {
       backgroundRects = explicitBackgrounds(recording.frames[next]);
       const holes = backgroundRects.map(rect => `<rect x="${rect.x}" y="${rect.y}" width="${rect.width}" height="${rect.height}" fill="black"/>`).join('');
