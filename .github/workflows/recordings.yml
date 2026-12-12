@@ -40,8 +40,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
           dotnet-version: '10.0.405'
       - name: Restore pinned inputs or verify supplied bundle
@@ -67,7 +67,7 @@ jobs:
           DOCS_MODULE: ${{ inputs.module || github.event.client_payload.module || 'all' }}
           GH_TOKEN: ${{ github.token }}
         run: ./tools/Invoke-RecordingRefresh.ps1 -BundleRoot ./inputs -Destination ./.local/recording-refresh -Module $env:DOCS_MODULE
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.22.3'
           cache: npm
@@ -88,7 +88,7 @@ jobs:
           ./tools/Test-Release.ps1 -Path ./dist
       - name: Retain preview and recording evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: documentation-recording-review
           path: |
@@ -103,7 +103,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
       - name: Save validated source for repository persistence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: documentation-recording-source
           path: |
@@ -122,10 +122,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: documentation-recording-source
           path: .local/recording-source

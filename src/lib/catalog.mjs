@@ -1,0 +1,104 @@
+import {readFileSync,readdirSync,existsSync,mkdirSync,cpSync,writeFileSync,rmSync} from 'node:fs';
+import {resolve,relative,isAbsolute,dirname,join} from 'node:path';
+import {createHash} from 'node:crypto';
+export const root=resolve(process.env.DOCS_CONTENT_ROOT??process.cwd());
+export function within(base,path) {
+  const target=resolve(base,path),part=relative(resolve(base),target);
+  if(isAbsolute(part)||part==='..'||part.startsWith('..'+(process.platform==='win32'?'\\':'/')))throw Error('Content path escapes its package: '+path);
+  return target;
+}
+const json=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));
+const files=directory=>existsSync(directory)?readdirSync(directory).filter(name=>name.endsWith('.json')).sort():[];
+function versionParts(version) {
+  if(typeof version!=='string'||!/^\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(version))throw Error('Invalid documentation version');
+  const [core,...suffix]=version.split('-');
+  return {core:core.split('.').map(BigInt),pre:suffix.join('-')};
+}
+function newestFirst(a,b) {
+  const x=versionParts(a.version),y=versionParts(b.version);
+  for(let i=0;i<4;i++){const left=x.core[i]??0n,right=y.core[i]??0n;if(left!==right)return left>right?-1:1;}
+  if(!x.pre||!y.pre)return x.pre?1:y.pre?-1:0;
+  const left=x.pre.split('.'),right=y.pre.split('.');
+  for(let i=0;i<Math.max(left.length,right.length);i++){
+    if(left[i]===undefined)return 1;if(right[i]===undefined)return -1;
+    if(left[i]===right[i])continue;
+    const ln=/^\d+$/.test(left[i]),rn=/^\d+$/.test(right[i]);
+    if(ln&&rn)return BigInt(left[i])>BigInt(right[i])?-1:1;
+    if(ln!==rn)return ln?1:-1;
+    return left[i]>right[i]?-1:1;
+  }
+  return 0;
+}
+export function loadCatalog(directory) {
+  const config=json(join(directory,'site.json')),slugs=new Set();
+  const snapshots=config.modules.flatMap(module=>{
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(module.slug)||slugs.has(module.slug.toLowerCase()))throw Error('Invalid or duplicate module slug');
+    slugs.add(module.slug.toLowerCase());
+    if(!module.documentationPath)throw Error('Configure a Rewind.Docs package for '+module.slug);
+    const paths=[...new Set([module.documentationPath,...(module.documentationVersions??[])])];
+    const loaded=paths.map(documentationPath=>{
+    const packageRoot=within(directory,documentationPath),index=json(join(packageRoot,'rewind-docs.json'));
+    if(index.format!=='rewind-docs'||index.version!==1)throw Error('Unsupported Rewind.Docs package');
+    versionParts(index.module.version);
+    if(index.id!==module.slug)throw Error('Documentation package module identity mismatch');
+    const indexed=new Set();
+    for(const file of index.files) {
+      if(indexed.has(file.path))throw Error('Duplicate package resource');
+      indexed.add(file.path);
+      const path=within(packageRoot,file.path);
+      if(!existsSync(path)||createHash('sha256').update(readFileSync(path)).digest('hex')!==file.sha256)throw Error('Package integrity failed: '+file.path);
+    }
+    function readIndexed(path) {
+      if(!indexed.has(path))throw Error('Unindexed documentation resource: '+path);
+      return json(within(packageRoot,path));
+    }
+    const byId=new Map(index.recordings.map(entry=>[entry.id,entry]));
+    function recording(id,command) {
+      const entry=byId.get(id);
+      if(!entry)throw Error('Unknown recording association: '+id);
+      const meta=readIndexed(entry.metadata);
+      if(!['official','addon'].includes(meta.player))throw Error('Unknown recording player');
+      for(const path of [meta.cast,meta.bundle,meta.presentation?.sourceCast].filter(Boolean))if(!indexed.has('recordings/'+path))throw Error('Missing recording resource: '+path);
+      const exampleRoot=within(packageRoot,entry.sourceRoot),bookPath=within(exampleRoot,entry.playbook),book=readIndexed(entry.sourceRoot+'/'+entry.playbook);
+      const sourcePath=path=>within(exampleRoot,relative(exampleRoot,resolve(dirname(bookPath),path)));
+      const source=meta.sourceCode??(book.scriptPath?readFileSync(sourcePath(book.scriptPath),'utf8'):'');
+      const hooks=meta.sourceHooks??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readFileSync(sourcePath(book[key]),'utf8')}));
+      const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';
+      const information=indexed.has(informationPath)?readIndexed(informationPath):null;
+      return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataFile:entry.metadata.split('/').pop()};
+    }
+    const commands=index.commands.map(command=>{
+      const help=readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;
+      const additional=command.examples.filter(id=>id!==command.primary).map(id=>recording(id,command.name));
+      return {help,primary,additional,hasAddon:[primary,...additional].some(example=>example?.meta.player==='addon')};
+    });
+    const releasePath=join(directory,'content',module.slug,'releases','releases.json');
+    return {...module,version:index.module.version,commands,releases:existsSync(releasePath)?json(releasePath):[],packageRoot,packageIndex:index};
+    }).sort(newestFirst);
+    const unique=[];
+    for(const entry of loaded){const previous=unique.find(item=>item.version===entry.version);if(previous){if(JSON.stringify(previous.packageIndex)!==JSON.stringify(entry.packageIndex))throw Error('Conflicting documentation snapshots for '+module.slug+' '+entry.version);}else unique.push(entry);}
+    const versions=unique.map(entry=>({version:entry.version,path:`/${module.slug}/versions/${entry.version}`,commands:entry.commands.map(command=>command.help.name.toLowerCase())}));
+    return unique.map((entry,i)=>({...entry,isLatest:i===0,latestVersion:unique[0].version,versions,path:`/${module.slug}/versions/${entry.version}`,assetPath:`/documentation/${module.slug}/versions/${entry.version}`}));
+  });
+  const modules=snapshots.filter(module=>module.isLatest).map(module=>({...module,path:`/${module.slug}`,assetPath:`/documentation/${module.slug}`}));
+  const posts=files(join(directory,'content','posts')).map(name=>json(join(directory,'content','posts',name))).sort((a,b)=>b.date.localeCompare(a.date));
+  return {...config,modules,snapshots,posts};
+}
+export const site=loadCatalog(root);
+export function stageAssets(directory=root,catalog=loadCatalog(directory)) {
+  const target=within(directory,'.generated/public');
+  rmSync(target,{recursive:true,force:true});
+  mkdirSync(target,{recursive:true});
+  cpSync(join(directory,'assets'),join(target,'assets'),{recursive:true});
+  for(const module of [...catalog.modules,...catalog.snapshots]) {
+    const publicRoot=within(target,'.'+module.assetPath);
+    mkdirSync(publicRoot,{recursive:true});
+    cpSync(join(module.packageRoot,'rewind-docs.json'),join(publicRoot,'rewind-docs.json'));
+    for(const file of module.packageIndex.files) {
+      const destination=within(publicRoot,file.path);
+      mkdirSync(dirname(destination),{recursive:true});cpSync(within(module.packageRoot,file.path),destination);
+    }
+  }
+  writeFileSync(join(target,'.nojekyll'),'');
+  writeFileSync(join(target,'build.json'),JSON.stringify({framework:'astro',basePath:(process.env.DOCS_BASE_PATH??catalog.basePath??'').replace(/\/$/,''),modules:catalog.modules.map(module=>module.slug)}));
+}
