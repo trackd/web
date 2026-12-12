@@ -191,7 +191,7 @@ for ($offset = 0; $offset -lt $copies.Count; $offset += 16) {
         throw 'Could not stage recording artifacts.'
     }
 }
-& git -C $repositoryRoot diff --cached --quiet -- documentation site.json
+& git -C $repositoryRoot diff --cached --quiet
 if ($LASTEXITCODE -eq 0) {
     [pscustomobject]@{ Changed = $false; Commit = $head }
     return
