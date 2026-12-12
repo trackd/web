@@ -1,7 +1,7 @@
 ---
 import {site} from '../lib/catalog.mjs';
 import ShareMetadata from '../components/ShareMetadata.astro';
-const {title,module,current,sections=[],shareRecording,description,headingLinks=false}=Astro.props;
+const {title,module,current,sections=[],shareRecording,hasRecording=Boolean(shareRecording),description,headingLinks=false}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=(path)=>base+path;
 const versionHref=(version)=>{
@@ -24,10 +24,10 @@ const versionHref=(version)=>{
     (()=>{let theme;try{theme=localStorage.getItem('trackd-theme');}catch{}document.documentElement.dataset.theme=theme==='light'||theme==='dark'?theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';})();
   </script>
   <link rel="stylesheet" href={href('/assets/site.css')}/>
-  {shareRecording&&<link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>}
-  {shareRecording&&<link rel="stylesheet" href={href('/assets/player/addon/player.css')}/>}
-  {shareRecording&&<script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>}
-  {shareRecording&&<script is:inline type="module" src={href('/assets/player/addon/index.js')}></script>}
+  {hasRecording&&<link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>}
+  {hasRecording&&<link rel="stylesheet" href={href('/assets/player/addon/player.css')}/>}
+  {hasRecording&&<script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>}
+  {hasRecording&&<script is:inline type="module" src={href('/assets/player/addon/index.js')}></script>}
   <script is:inline type="module" src={href('/assets/site.js')}></script>
 </head>
 <body>

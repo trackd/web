@@ -1,6 +1,6 @@
 ---
 import {recordingPath,recordingAnchor} from '../lib/sharing.mjs';
-const {recording,module,primary=false,embed=false,showHeading=true}=Astro.props;
+const {recording,module,primary=false,embed=false,showHeading=true,preview=false}=Astro.props;
 const {meta,source,playbookName,hooks,information}=recording;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const records=`${base}${module.assetPath}/recordings`;
@@ -15,7 +15,7 @@ const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame rep
 {meta.kind==='seeded-ui-replay'&&<p class="notice">This preview replays deterministic UI frames from the module’s documentation fixtures. It does not connect to a real machine or service. This is not a live cmdlet execution.</p>}
 <div class="example">
   {!embed&&<details><summary>{recording.sourceState==='legacy-current'?'Example source · legacy capture provenance':'Commands and fixtures executed'}</summary><pre><code>{source}</code></pre></details>}
-  {meta.player==='addon'?<div data-rewind-addon data-verification={JSON.stringify(recording.checks)} data-bundle={`${records}/${meta.bundle}`}><div class="recording" data-player-host></div><p data-health></p><p data-shell-details></p></div>:<div class="recording" data-official-player data-verification={JSON.stringify(recording.checks)} data-cast={`${records}/${meta.cast}`}></div>}
+  {meta.player==='addon'?<div data-rewind-addon data-verification={JSON.stringify(recording.checks)} data-metadata={`${records}/${recording.metadataFile}`} data-bundle={`${records}/${meta.bundle}`}><div class="recording" data-player-host></div><p data-health></p><p data-shell-details></p></div>:<div class="recording" data-official-player data-preview={preview||undefined} data-verification={JSON.stringify(recording.checks)} data-metadata={`${records}/${recording.metadataFile}`} data-cast={`${records}/${meta.cast}`}></div>}
   {!embed&&<div class="caption"><a href={`${base}${recordingPath(module,recording)}/#${recordingAnchor(recording)}`}>Link to this example</a><span>{kind}</span>{meta.presentation&&<><span>Presentation clip · opens on content and ends before cleanup</span><a href={`${records}/${meta.presentation.sourceCast}`} download>Full raw capture</a></>}<a href={`${records}/${meta.cast}`} download>Download cast</a><a href={`${records}/${recording.metadataFile}`}>Provenance</a><a href={`${examples}/${playbookName}`}>Interaction playbook</a></div>}
 </div>
 {primary&&!embed&&hooks.map(hook=><details><summary>{hook.name} · fixture lifecycle</summary><pre><code>{hook.source}</code></pre></details>)}

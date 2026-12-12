@@ -1,5 +1,6 @@
 /* Rewind v1 browser input. Stored ZIP only; never executes or extracts archive paths. */
 import {createImageResources} from './image-resources.js';
+import {verifyRecording} from './metadata.js';
 const limit = 128 * 1024 * 1024;
 const utf8 = new TextDecoder("utf-8", {fatal: true});
 
@@ -216,10 +217,11 @@ export function parseBundle(bytes, {imageCache} = {}) {
   } catch (error) { dispose(); throw error; }
 }
 
-export async function loadBundle(source, {signal, maxDecodedBytes = limit, imageCache} = {}) {
-  const response = await fetch(source, {signal});
+export async function loadBundle(source, {signal, maxDecodedBytes = limit, imageCache,expectedSha256} = {}) {
+  const response = await fetch(source, {signal,cache:'no-cache'});
   if (!response.ok) throw new Error("Could not load recording: HTTP " + response.status);
   let bytes = await bounded(response.body);
+  await verifyRecording(bytes,expectedSha256);
   if (bytes.length >= 4) {
     const magic = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(0, true);
     if (magic === 0xfd2fb528 || (magic & 0xfffffff0) >>> 0 === 0x184d2a50) bytes = await decodeZstandard(bytes, signal, maxDecodedBytes);

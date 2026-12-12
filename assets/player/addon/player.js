@@ -1,6 +1,7 @@
 import {attachImages} from './images.js';
 import {loadBundle} from './bundle.js';
 import {attachTerminalGlyphs} from './terminal-glyphs.js';
+import {recordingMetadata} from './metadata.js';
 
 export const addonVersion = 'official-addon-2';
 
@@ -64,10 +65,12 @@ export async function createAddon(root, {imageCache = {}} = {}) {
   function onPageHide(event) { if (!event.persisted) dispose(); }
   window.addEventListener('pagehide', onPageHide);
   try {
+    const current=await recordingMetadata(root,stop.signal);
+    const expectedHash=current?.outputFiles?.find(file=>file.path===current.bundle)?.sha256;
     let recording, timeline, cast;
     if (root.dataset.bundle) {
       timeline = new URL(root.dataset.bundle, document.baseURI);
-      bundle = await loadBundle(timeline, {signal:stop.signal,imageCache});
+      bundle = await loadBundle(timeline, {signal:stop.signal,imageCache,expectedSha256:expectedHash});
       recording = bundle.recording; cast = bundle.rawUrl;
     } else {
       timeline = new URL(root.dataset.timeline, document.baseURI);
