@@ -9,17 +9,17 @@
   "player": "addon",
   "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
   "cast": "ConvertTo-Sixel.showcase.cast",
-  "sha256": "5765938f1c731f6aeec728ef58e1f0dbd8d8752ae8428e9d74cd1f922d7662e7",
+  "sha256": "4e206ea485b0bf1afc201064f74bb9d53794b6676de41f8b7155436090f7f043",
   "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
   "exitCode": 0,
-  "duration": 16.678145699999998,
+  "duration": 16.680488500000003,
   "presentation": {
     "sourceCast": "ConvertTo-Sixel.showcase.raw.cast",
-    "sourceSha256": "18c77752df560a86db8b87e62a14d0e08d046cb579d1934253bca6680a8dc65d",
-    "sourceDuration": 17.45501,
-    "startSeconds": 0.7001914,
-    "endSeconds": 17.3783371,
-    "duration": 16.678145699999998,
+    "sourceSha256": "57ff07c8e50b5f3ce3ed6c26a5beb74f8be4b5737c624d3c86c6d81117c0eb70",
+    "sourceDuration": 17.3823284,
+    "startSeconds": 0.625427,
+    "endSeconds": 17.3059155,
+    "duration": 16.680488500000003,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -392,18 +392,18 @@
   "outputFiles": [
     {
       "path": "ConvertTo-Sixel.showcase.cast",
-      "sha256": "5765938f1c731f6aeec728ef58e1f0dbd8d8752ae8428e9d74cd1f922d7662e7"
+      "sha256": "4e206ea485b0bf1afc201064f74bb9d53794b6676de41f8b7155436090f7f043"
     },
     {
       "path": "ConvertTo-Sixel.showcase.raw.cast",
-      "sha256": "18c77752df560a86db8b87e62a14d0e08d046cb579d1934253bca6680a8dc65d"
+      "sha256": "57ff07c8e50b5f3ce3ed6c26a5beb74f8be4b5737c624d3c86c6d81117c0eb70"
     },
     {
       "path": "ConvertTo-Sixel.showcase.rewind.zst",
-      "sha256": "6dd2e905d11e2665b3c9b5ae00fa5ba159d41b3a83f4c40ef0af2b3620aa8038"
+      "sha256": "f8ecbb078865fefe57683ae9c7c49079398b6a0fb00ea9ee6602069c4a2865e6"
     }
   ],
-  "runId": "6692fee7ff4d422584fd481d46202bfa",
+  "runId": "b00ed8a1af3f4c198b28c761cc050639",
   "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
   "sourceHooks": []
 }
