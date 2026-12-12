@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Test-DnsRecord.showcase.cast",
-  "sha256": "e7964331573b4ed7f1d7e8920f21cdb50c9dbeffc95887c6ce99aad6634b2137",
+  "sha256": "9112c695961768e93b9a7702e84bf5711345f4d23b62c3e1769ac52f3d1c6bb1",
   "playbookSha256": "5ce467babf4bb658e57e2f9c377abf02842d3c91813ee0ea9c988f91525c8a2f",
   "exitCode": 0,
-  "duration": 6.6677488,
+  "duration": 6.6682369,
   "presentation": {
     "sourceCast": "Test-DnsRecord.showcase.raw.cast",
-    "sourceSha256": "865cb4afb46a96fb348a0930ace5526e606d9f9901ea2d2de6d80d591359ed70",
-    "sourceDuration": 7.3195819,
-    "startSeconds": 0.5761589,
-    "endSeconds": 7.2439077,
-    "duration": 6.6677488,
+    "sourceSha256": "62280003f404b577f7ac741d5551d86f6e8beb0a88e060c3384dd36f4dbe0473",
+    "sourceDuration": 7.3181192,
+    "startSeconds": 0.5743005,
+    "endSeconds": 7.2425374,
+    "duration": 6.6682369,
     "preparationCuts": []
   },
   "dataSource": "public-network",
@@ -29,7 +29,7 @@
   "playbook": "Test-DnsRecord.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "98fab81b670856ea92f51863b9f0405f5609932f1604010727b17673b30efb5b",
+    "sha256": "12fa1ea4c8fcc079251671baeb7a6b2c12e907656847c0f78a810fd64042a111",
     "policy": {
       "documentationId": "DnsResolver",
       "exampleId": "Test-DnsRecord.showcase",
@@ -287,6 +287,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+      },
+      {
+        "role": "example",
         "path": "Test-DnsRecord.example.json",
         "bytes": 396,
         "sha256": "ce41abdcde4eeab6e5eb13d511f804045aeacd451dfe518caa1dc8b6da6681c0"
@@ -294,8 +312,8 @@
       {
         "role": "example",
         "path": "Test-DnsRecord.json",
-        "bytes": 402,
-        "sha256": "e5fb2f27a515c87f42539e2d796aeb28561dffc5b91db191a3f276f74e94b325"
+        "bytes": 515,
+        "sha256": "ad6db62804f368ee319d17011aa49557df3b0d7e0a3b863487507b0cf332aa9a"
       },
       {
         "role": "help",
@@ -308,14 +326,19 @@
   "outputFiles": [
     {
       "path": "Test-DnsRecord.showcase.cast",
-      "sha256": "e7964331573b4ed7f1d7e8920f21cdb50c9dbeffc95887c6ce99aad6634b2137"
+      "sha256": "9112c695961768e93b9a7702e84bf5711345f4d23b62c3e1769ac52f3d1c6bb1"
     },
     {
       "path": "Test-DnsRecord.showcase.raw.cast",
-      "sha256": "865cb4afb46a96fb348a0930ace5526e606d9f9901ea2d2de6d80d591359ed70"
+      "sha256": "62280003f404b577f7ac741d5551d86f6e8beb0a88e060c3384dd36f4dbe0473"
     }
   ],
-  "runId": "484176c004554b9abbbaa09e6ee415d8",
+  "runId": "eee3706f0f7b4eee8ab9bda531ae87db",
   "sourceCode": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
-  "sourceHooks": []
+  "sourceHooks": [
+    {
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+    }
+  ]
 }
