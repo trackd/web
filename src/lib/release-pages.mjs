@@ -1,7 +1,12 @@
 import {site} from './catalog.mjs';
 import {fetchReleases} from '../../assets/releases-api.js';
+import {createHash} from 'node:crypto';
 
 let pending;
+export function releaseCacheSignature(records) {
+  const values=records.map(({module,release})=>({module:module.slug,tag:release.tag,name:release.name,body:release.body,url:release.url,published:release.published,prerelease:release.prerelease})).sort((a,b)=>(a.module+'/'+a.tag).localeCompare(b.module+'/'+b.tag));
+  return createHash('sha256').update(JSON.stringify(values)).digest('hex');
+}
 export function releasePages() {
   return pending ??= Promise.all(site.modules.map(async module=>{
     const records=[];

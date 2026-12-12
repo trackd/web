@@ -29,13 +29,29 @@ Edit site copy in the page templates, `site.json`, `content/posts/`, and
 example descriptions from those authored files. They do not require new recordings
 for wording changes. Archived packages keep their captured descriptions.
 
-The blog page loads GitHub releases when opened. `/blog/feed.xml` combines posts
-and release notes at build time. Release notifications and a six-hour schedule
-publish a fresh RSS feed, including later edits to GitHub release notes.
-Release entries link to `/<module>/releases/<tag>/` pages, which load current
-notes from GitHub. A `releases/read/?tag=...` page handles new tags until their
-permanent page is included in the next build. RSS GUIDs retain the GitHub release
-URL so moving links onto this site does not create duplicate feed entries.
+Release notes, module release lists and the blog are rendered during the build.
+Visitors read the published HTML without making GitHub API calls. Builds use the
+runner's read token and the HTML parser already supplied by Astro. No extra npm
+packages or GitHub credentials are shipped to browsers.
+
+CI checks for release-note changes every 30 minutes. It compares release content
+with `/release-cache.json` and skips the build if nothing changed. Release-note
+notifications publish immediately. If GitHub or a build fails, the last successful
+deployment stays available. `/blog/feed.xml` uses the same published data.
+
+Release entries link to `/<module>/releases/<tag>/`. The older
+`releases/read/?tag=...` reader uses this site's saved JSON, never GitHub's API.
+RSS GUIDs retain the GitHub release URL to avoid duplicate feed entries.
+
+For event-driven updates, configure `DOCS_UPDATE_TOKEN` in each monitored source
+repository: a fine-grained token scoped only to `trackd/web`, with Contents write.
+Then copy `tools/templates/notify-release-notes.yml` into its `.github/workflows/`.
+The reusable notifier handles publication (including prereleases), edits, deletion
+and unpublishing. It sends `release-notes`, which refreshes the site without
+re-recording examples. The existing Gallery `module-release` notification remains
+separate. Repositories must include the listener in their release refs; releases
+created with `GITHUB_TOKEN` should call the notifier from their publishing workflow
+because GitHub suppresses follow-up release events. Polling covers missed events.
 
 ## Refresh recordings
 

@@ -1,0 +1,14 @@
+# Copy into .github/workflows/ in a monitored module repository after configuring
+# DOCS_UPDATE_TOKEN. It covers both stable releases and prereleases.
+name: Refresh release notes
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: trackd/web/.github/workflows/notify-release-notes.yml@main
+    secrets:
+      docs_update_token: ${{ secrets.DOCS_UPDATE_TOKEN }}

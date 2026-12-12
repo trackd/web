@@ -6,7 +6,7 @@ on:
   repository_dispatch:
     types: [module-release, release-notes]
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17,47 * * * *'
   workflow_run:
     workflows: ['Record module']
     types: [completed]
@@ -17,6 +17,10 @@ on:
         description: Publish the reviewed site to GitHub Pages
         type: boolean
         default: false
+      check_releases:
+        description: Build only when published release notes have changed
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -24,8 +28,27 @@ concurrency:
   group: docs-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || github.event_name == 'workflow_run') && 'publish' || 'check' }}
   cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || github.event_name == 'workflow_run') }}
 jobs:
+  release-cache:
+    if: github.event_name == 'schedule' || inputs.check_releases
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.releases.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+      - name: Compare GitHub notes with the published cache
+        id: releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          node tools/check-release-cache.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Release cache check failed.' }
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: release-cache
+    if: ${{ !cancelled() && ((github.event_name != 'schedule' && !inputs.check_releases) || needs.release-cache.outputs.changed == 'true') && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -51,6 +74,7 @@ jobs:
           ./tests/Test-CaptureRetry.ps1
           ./tests/Test-RecordingRelease.ps1
           ./tests/Test-ReleasePersistence.ps1
+          ./tests/Test-ReleaseNotification.ps1
           ./tools/Test-DemoHarness.ps1
           ./tests/Test-RecordingPersistence.ps1
       - name: Build Astro static site

@@ -1,5 +1,5 @@
-const allowed = new Set('p div span h1 h2 h3 h4 h5 h6 ul ol li blockquote pre code strong em b i del s a br hr table thead tbody tfoot tr th td img details summary kbd samp sup sub input'.split(' '));
-const blocked = new Set('script style iframe object embed svg math form button select textarea link meta base'.split(' '));
+export const allowed = new Set('p div span h1 h2 h3 h4 h5 h6 ul ol li blockquote pre code strong em b i del s a br hr table thead tbody tfoot tr th td img details summary kbd samp sup sub input'.split(' '));
+export const blocked = new Set('script style iframe object embed svg math form button select textarea link meta base'.split(' '));
 
 export function releaseContentUrl(value, base, image = false) {
   try {

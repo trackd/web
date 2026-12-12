@@ -1,7 +1,7 @@
 ---
 const {entry}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const files=['releases-api.js','release-markdown.js','release-markdown.css','updates-data.js',entry].map(file=>`${base}/assets/${file}`);
+const files=['release-markdown.js','release-markdown.css',entry].map(file=>`${base}/assets/${file}`);
 const startup=`
 try {
   const files=${JSON.stringify(files)};
