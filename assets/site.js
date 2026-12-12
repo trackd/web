@@ -20,7 +20,6 @@ window.addEventListener('hashchange',revealHeadingTarget);
 revealHeadingTarget();
 const filter=document.querySelector('[data-search]');
 filter?.addEventListener('input',()=>{let visible=0;for(const link of document.querySelectorAll('[data-command-link]')){link.hidden=!link.textContent.toLowerCase().includes(filter.value.toLowerCase());if(!link.hidden)visible++;}const empty=document.querySelector('[data-search-empty]');if(empty)empty.hidden=visible>0;});
-for(const button of document.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{await navigator.clipboard.writeText(button.closest('.example').querySelector('pre').textContent);button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1500);});
 const moduleFilter=document.querySelector('[data-module-filter]');
 moduleFilter?.addEventListener('input',()=>{
   const query=moduleFilter.value.trim().toLocaleLowerCase();
