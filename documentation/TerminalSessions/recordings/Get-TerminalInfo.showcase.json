@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TerminalInfo.showcase.cast",
-  "sha256": "5d6b201ec6d7688b81e0bee58c6105c4799d27d7c9dd45050ad866f25a6942af",
+  "sha256": "a78dbd8d2602022e38f8bf04307c3519a75a3accb6f54352e4d62487e1266ffe",
   "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
   "exitCode": 0,
-  "duration": 14.269561399999999,
+  "duration": 14.2775991,
   "presentation": {
     "sourceCast": "Get-TerminalInfo.showcase.raw.cast",
-    "sourceSha256": "62e2832a318d5192e4a25dbcd1b55a9e4011cc60f1241ab33684d5c9bdc431ba",
-    "sourceDuration": 14.8546467,
-    "startSeconds": 0.4893186,
-    "endSeconds": 14.75888,
-    "duration": 14.269561399999999,
+    "sourceSha256": "3982fba84bd32fb283a6750c2f47b9e64bfafe795b697737976a13fef6bea2e3",
+    "sourceDuration": 14.9626678,
+    "startSeconds": 0.6031529,
+    "endSeconds": 14.880752,
+    "duration": 14.2775991,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -29,7 +29,7 @@
   "playbook": "Get-TerminalInfo.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "fc4241cc469635bfc34e229740210f85e82678e88efcb9b52796380b6de882ce",
+    "sha256": "87024a159bcb51f4ff8f523d32e89018df2d3f3e69787f29d948e1f4555ceb14",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Get-TerminalInfo.showcase",
@@ -293,6 +293,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1362,
+        "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 558,
+        "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 4162,
+        "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+      },
+      {
+        "role": "example",
         "path": "Get-TerminalInfo.example.json",
         "bytes": 486,
         "sha256": "23259b5a44ffa676c0b56f903dea087c64d497a97a59d5d2259e20f29db23fb5"
@@ -300,8 +318,8 @@
       {
         "role": "example",
         "path": "Get-TerminalInfo.json",
-        "bytes": 801,
-        "sha256": "7b705081055327f4bef69a604d353618b9c27c122d062117b2e2e4e0dda98751"
+        "bytes": 956,
+        "sha256": "ab51cef5c0061ada8cb5b1d1859ebfe326fac0c1f93f043e69152027094d6705"
       },
       {
         "role": "example",
@@ -320,19 +338,19 @@
   "outputFiles": [
     {
       "path": "Get-TerminalInfo.showcase.cast",
-      "sha256": "5d6b201ec6d7688b81e0bee58c6105c4799d27d7c9dd45050ad866f25a6942af"
+      "sha256": "a78dbd8d2602022e38f8bf04307c3519a75a3accb6f54352e4d62487e1266ffe"
     },
     {
       "path": "Get-TerminalInfo.showcase.raw.cast",
-      "sha256": "62e2832a318d5192e4a25dbcd1b55a9e4011cc60f1241ab33684d5c9bdc431ba"
+      "sha256": "3982fba84bd32fb283a6750c2f47b9e64bfafe795b697737976a13fef6bea2e3"
     }
   ],
-  "runId": "41d5e7fb665a4e6ba7f9ccd65d422bff",
+  "runId": "5159c144a8fa4492b1c382b7486a0878",
   "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo | Protect-DocumentationIdentity\n$details\n\n$details.IncomingBytes",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "function Protect-DocumentationIdentity {\r\n    <#\r\n    .SYNOPSIS\r\n    Replaces identifying strings while retaining the module's native objects.\r\n    .DESCRIPTION\r\n    Edits writable display properties of returned local session/client objects.\r\n    It does not modify Windows sessions or replace their registered format views.\r\n    .PARAMETER InputObject\r\n    A native session or client information object to display in documentation.\r\n    .EXAMPLE\r\n    Get-TerminalSession | Protect-DocumentationIdentity\r\n    .EXAMPLE\r\n    $session | Get-TerminalInfo | Protect-DocumentationIdentity\r\n    .OUTPUTS\r\n    The same native object type, with fictional identifying display strings.\r\n    .NOTES\r\n    Call only after retrieving any dependent information from the session.\r\n    #>\r\n    [CmdletBinding()]\r\n    param(\r\n        [Parameter(Mandatory, ValueFromPipeline)]\r\n        [object]$InputObject\r\n    )\r\n    process {\r\n        foreach ($property in $InputObject.PSObject.Properties) {\r\n            if (-not $property.IsSettable) {\r\n                continue\r\n            }\r\n            if ($property.Name -match '^(UserName|Domain|DomainName|ComputerName|ClientName|ClientDirectory)$') {\r\n                $property.Value = switch ($property.Name) {\r\n                    'UserName' { 'demo-user' }\r\n                    'DomainName' { 'DOCS' }\r\n                    'Domain' { 'DOCS' }\r\n                    'ClientDirectory' { 'C:\\Documentation' }\r\n                    default { 'docs-runner' }\r\n                }\r\n            }\r\n            elseif ($property.Name -match 'Address' -and $property.Value -is [string]) {\r\n                $property.Value = '192.0.2.10'\r\n            }\r\n        }\r\n        $InputObject\r\n    }\r\n}\r\n\r\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
     }
   ]
 }

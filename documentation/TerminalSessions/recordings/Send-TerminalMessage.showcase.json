@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Send-TerminalMessage.showcase.cast",
-  "sha256": "80550b5a288a28ee1c958c0197dd577af01a63345bcd243d9a0a6416b8a1b642",
+  "sha256": "03228fd574dbcf274fdcb04beb9d7182cf3aef920c9dd0740711acba58a780db",
   "playbookSha256": "12a5c4dc37307516cb558bc2bd3adb9eb26ccad5520e4bff446a4cf46f375c89",
   "exitCode": 0,
-  "duration": 6.5899703999999995,
+  "duration": 6.5738205999999995,
   "presentation": {
     "sourceCast": "Send-TerminalMessage.showcase.raw.cast",
-    "sourceSha256": "43446f150bfb4a44b1bfc106b35adbdf6ccf66c71cd5563e91eeea91f6a3f398",
-    "sourceDuration": 7.1688244,
-    "startSeconds": 0.497423,
-    "endSeconds": 7.0873934,
-    "duration": 6.5899703999999995,
+    "sourceSha256": "bbc661718368424ce1300b3a1aa5a64fd2a790b21592a67cffa7126e84fe85c2",
+    "sourceDuration": 7.2502381,
+    "startSeconds": 0.5953299,
+    "endSeconds": 7.1691505,
+    "duration": 6.5738205999999995,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -29,7 +29,7 @@
   "playbook": "Send-TerminalMessage.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "3dc5998b41cbcdbb183bd7b180a146a9d2e43b61eefb3a74a01b4a631d1615a5",
+    "sha256": "075867cabd5ec708ca80a21d7413046827f762691cb52845e22a960784e96cfe",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Send-TerminalMessage.showcase",
@@ -293,6 +293,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1362,
+        "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 558,
+        "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 4162,
+        "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+      },
+      {
+        "role": "example",
         "path": "Send-TerminalMessage.example.json",
         "bytes": 395,
         "sha256": "9bd69f140c4bf84fdd661c36a72bf398341b1644788c6e7a25b5e7e494b2e792"
@@ -300,8 +318,8 @@
       {
         "role": "example",
         "path": "Send-TerminalMessage.json",
-        "bytes": 675,
-        "sha256": "96172c81e93387d1edb7fcc1e5af5aa3baaa4b9c25465ab51791398c37256389"
+        "bytes": 790,
+        "sha256": "5a77231028be48634dc5b9c4aa3c6803fb441a34972ad6626ba0e040cd6766bb"
       },
       {
         "role": "help",
@@ -314,14 +332,19 @@
   "outputFiles": [
     {
       "path": "Send-TerminalMessage.showcase.cast",
-      "sha256": "80550b5a288a28ee1c958c0197dd577af01a63345bcd243d9a0a6416b8a1b642"
+      "sha256": "03228fd574dbcf274fdcb04beb9d7182cf3aef920c9dd0740711acba58a780db"
     },
     {
       "path": "Send-TerminalMessage.showcase.raw.cast",
-      "sha256": "43446f150bfb4a44b1bfc106b35adbdf6ccf66c71cd5563e91eeea91f6a3f398"
+      "sha256": "bbc661718368424ce1300b3a1aa5a64fd2a790b21592a67cffa7126e84fe85c2"
     }
   ],
-  "runId": "97ef3c9e712b45bb8852c429d5e2c131",
+  "runId": "60e8e80cc3394e909f81a4cfc68901f2",
   "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
-  "sourceHooks": []
+  "sourceHooks": [
+    {
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+    }
+  ]
 }

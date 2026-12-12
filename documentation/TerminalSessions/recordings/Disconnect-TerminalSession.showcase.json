@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Disconnect-TerminalSession.showcase.cast",
-  "sha256": "71467c435218b612977a23f2f5bce2368fb70acae8c2dd5eb656e33aaf5eb8ba",
+  "sha256": "2e153ca07c64a802d7e718d921a007c9a85e5f94777cbbd01634de08849b4a70",
   "playbookSha256": "6deab469463fd64679090d6e4c2b2321bd2e1a434a8fc87a769d734690b62012",
   "exitCode": 0,
-  "duration": 6.577575400000001,
+  "duration": 6.574357900000001,
   "presentation": {
     "sourceCast": "Disconnect-TerminalSession.showcase.raw.cast",
-    "sourceSha256": "f8c30a1b8b6d5a690ca744c047fceed5aa68ff00d249072b9538dc8163efa2ab",
-    "sourceDuration": 7.0858851,
-    "startSeconds": 0.3886378,
-    "endSeconds": 6.9662132,
-    "duration": 6.577575400000001,
+    "sourceSha256": "844aadafc53b1149679117fba0b60bef8699d350b223039cf5d25b1bf70e5496",
+    "sourceDuration": 7.2840299,
+    "startSeconds": 0.6211074,
+    "endSeconds": 7.1954653,
+    "duration": 6.574357900000001,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -29,7 +29,7 @@
   "playbook": "Disconnect-TerminalSession.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "0c00b310be645202a4c3e39c35897f6dd76aafb671902416a9bc60e271d25964",
+    "sha256": "4f998dd3b8ba2ecae2d67e9e5938080e3197f5747df5e90cc16f10668b468831",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Disconnect-TerminalSession.showcase",
@@ -293,6 +293,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1362,
+        "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 558,
+        "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 4162,
+        "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+      },
+      {
+        "role": "example",
         "path": "Disconnect-TerminalSession.example.json",
         "bytes": 444,
         "sha256": "aed3f4feeb4faf20377c8a9afbebce811f6379edeb1ff974bedcd1601738ee44"
@@ -300,8 +318,8 @@
       {
         "role": "example",
         "path": "Disconnect-TerminalSession.json",
-        "bytes": 604,
-        "sha256": "a250662d592e1a4ca8fa17a30287425feb97b742791bb43a91e1160910290794"
+        "bytes": 719,
+        "sha256": "31c818fcbd672ea9c919f3ef430fd52428ae1f3305bd392e77e640d6110e5d75"
       },
       {
         "role": "help",
@@ -314,14 +332,19 @@
   "outputFiles": [
     {
       "path": "Disconnect-TerminalSession.showcase.cast",
-      "sha256": "71467c435218b612977a23f2f5bce2368fb70acae8c2dd5eb656e33aaf5eb8ba"
+      "sha256": "2e153ca07c64a802d7e718d921a007c9a85e5f94777cbbd01634de08849b4a70"
     },
     {
       "path": "Disconnect-TerminalSession.showcase.raw.cast",
-      "sha256": "f8c30a1b8b6d5a690ca744c047fceed5aa68ff00d249072b9538dc8163efa2ab"
+      "sha256": "844aadafc53b1149679117fba0b60bef8699d350b223039cf5d25b1bf70e5496"
     }
   ],
-  "runId": "6cc1d6f77bb245e588c358109b84c50a",
+  "runId": "877a5f3f80884b48931c52c29f5935eb",
   "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Disconnect-TerminalSession -SessionInfo $selectedSession\n    }\n    else {\n        'No session selected. No disconnect was attempted.'\n    }",
-  "sourceHooks": []
+  "sourceHooks": [
+    {
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+    }
+  ]
 }

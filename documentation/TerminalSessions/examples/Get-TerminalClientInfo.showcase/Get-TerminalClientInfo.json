@@ -13,9 +13,11 @@
   ],
   "rows": 36,
   "inputPaths": [
+    "cmdlet.pre.ps1",
+    "DemoHarness",
     "Get-TerminalClientInfo.example.json"
   ],
   "columns": 100,
   "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
 }
