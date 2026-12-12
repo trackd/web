@@ -44,6 +44,17 @@ if (@($lock.packages).Count -ne @($config.modules).Count) {
 if ($Module -ne 'all' -and $Module -notin $config.modules.slug) {
     throw 'Choose a configured Gallery module.'
 }
+$requiredPackages = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+if ($Module -ne 'all') {
+    [void]$requiredPackages.Add($Module)
+    $selectedPlan = Get-Content -LiteralPath (Join-Path $siteRoot "examples/$Module/plan.json") -Raw | ConvertFrom-Json
+    foreach ($dependencyPath in $selectedPlan.modules[0].dependencies.PSObject.Properties.Value) {
+        $dependencyName = ($dependencyPath -split '[/\\]')[0]
+        if ($dependencyName -in $config.modules.slug) {
+            [void]$requiredPackages.Add($dependencyName)
+        }
+    }
+}
 [void][IO.Directory]::CreateDirectory($destinationPath)
 $downloadRoot = Join-Path $destinationPath downloads
 [void][IO.Directory]::CreateDirectory($downloadRoot)
@@ -56,7 +67,7 @@ $downloads = @([pscustomobject]@{
     Output = (Join-Path $destinationPath powershell)
 })
 foreach ($package in $lock.packages) {
-    if ($Module -ne 'all' -and $package.slug -ine $Module) {
+    if ($Module -ne 'all' -and -not $requiredPackages.Contains($package.slug)) {
         continue
     }
     $siteModule = $config.modules | Where-Object slug -EQ $package.slug
