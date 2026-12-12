@@ -31,6 +31,12 @@ $config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | Conver
 if ($Module -ne 'all' -and $Module -notin $config.modules.slug) {
     throw 'Choose a configured Gallery module.'
 }
+if ($Module -ne 'all') {
+    $selectedModule = $config.modules | Where-Object slug -EQ $Module
+    if ($selectedModule.documentationId) {
+        $Module = $selectedModule.documentationId
+    }
+}
 if ($CommandName) {
     if ($Module -eq 'all') {
         throw 'Select one module when refreshing a command.'
@@ -40,7 +46,13 @@ if ($CommandName) {
         throw 'Choose an exported command in the selected module.'
     }
 }
-$modules = if ($Module -eq 'all') { @($config.modules.slug) } else { @($Module) }
+$modules = if ($Module -eq 'all') {
+    @($config.modules | ForEach-Object { if ($_.documentationId) { $_.documentationId } else { $_.slug } })
+}
+else {
+    $selectedModule = $config.modules | Where-Object slug -EQ $Module
+    @($(if ($selectedModule.documentationId) { $selectedModule.documentationId } else { $selectedModule.slug }))
+}
 if ($Module -eq 'all' -and $BeforeCommit -and $BeforeCommit -notmatch '^0+$') {
     if ($BeforeCommit -notmatch '^[a-fA-F0-9]{40,64}$') {
         throw 'Invalid push base commit.'

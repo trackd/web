@@ -40,7 +40,7 @@ export function loadCatalog(directory) {
     const packageRoot=within(directory,documentationPath),index=json(join(packageRoot,'rewind-docs.json'));
     if(index.format!=='rewind-docs'||index.version!==1)throw Error('Unsupported Rewind.Docs package');
     versionParts(index.module.version);
-    if(index.id!==module.slug)throw Error('Documentation package module identity mismatch');
+    if(index.id!==(module.documentationId??module.slug))throw Error('Documentation package module identity mismatch');
     const indexed=new Set();
     for(const file of index.files) {
       if(indexed.has(file.path))throw Error('Duplicate package resource');
@@ -69,7 +69,7 @@ export function loadCatalog(directory) {
     }
     const commands=index.commands.map(command=>{
       const help=readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;
-      if(typeof help.syntax==='string')help.syntax=help.syntax.replaceAll(module.slug+'\\',module.name+'\\');
+      if(typeof help.syntax==='string')help.syntax=help.syntax.replaceAll(index.id+'\\',module.name+'\\');
       const additional=command.examples.filter(id=>id!==command.primary).map(id=>recording(id,command.name));
       return {help,primary,additional,hasAddon:[primary,...additional].some(example=>example?.meta.player==='addon')};
     });

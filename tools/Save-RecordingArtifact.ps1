@@ -104,13 +104,15 @@ foreach ($module in $config.modules) {
         continue
     }
     $current = $existing.modules | Where-Object slug -CEQ $module.slug
-    if ($module.documentationPath -cne $current.documentationPath -or $module.documentationPath -cne "documentation/$($module.slug)") {
+    $documentationId = if ($module.documentationId) { $module.documentationId } else { $module.slug }
+    $currentDocumentationId = if ($current.documentationId) { $current.documentationId } else { $current.slug }
+    if ($documentationId -cne $currentDocumentationId -or $module.documentationPath -cne $current.documentationPath -or $module.documentationPath -cne "documentation/$documentationId") {
         throw 'Recording package destination is not an owned module directory.'
     }
     $packageRoot = Join-Path $artifactRoot $module.documentationPath
     $indexPath = Join-Path $packageRoot rewind-docs.json
     $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json
-    if ($index.format -ne 'rewind-docs' -or $index.version -ne 1 -or $index.id -cne $module.slug -or $index.module.version -cne $module.version) {
+    if ($index.format -ne 'rewind-docs' -or $index.version -ne 1 -or $index.id -cne $documentationId -or $index.module.version -cne $module.version) {
         throw 'Recording package identity differs from site configuration.'
     }
     foreach ($resource in $index.files) {

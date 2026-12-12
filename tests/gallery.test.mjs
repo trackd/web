@@ -11,14 +11,16 @@ test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
   for(const module of site.modules){
     assert.ok(verified.packages.some(item=>item.name.toLowerCase()===module.package.toLowerCase()&&item.version===module.version),`Verify ${module.name} ${module.version} on PowerShell Gallery before including it`);
   }
-  assert.deepEqual(entries.map(module=>module.slug).sort(),site.modules.map(module=>module.slug).sort());
+  assert.deepEqual(entries.map(module=>module.slug).sort(),site.modules.map(module=>module.documentationId??module.slug).sort());
   assert.equal(verified.packages.length,site.modules.length);
 });
 
-test('FullscreenUsesItsPublishedLowercaseNameWithStableRoutes',()=>{
-  const module=site.modules.find(module=>module.slug==='Fullscreen');
+test('FullscreenUsesItsPublishedLowercaseNameAndLowercaseRoutes',()=>{
+  const module=site.modules.find(module=>module.slug==='fullscreen');
   assert.equal(module.name,'fullscreen');
   assert.equal(module.package,'fullscreen');
-  assert.equal(module.path,'/Fullscreen');
+  assert.equal(module.path,'/fullscreen');
+  assert.equal(module.assetPath,'/documentation/fullscreen');
+  assert.ok(site.snapshots.filter(snapshot=>snapshot.slug==='fullscreen').every(snapshot=>snapshot.path.startsWith('/fullscreen/versions/')));
   for(const command of module.commands)assert.ok(!command.help.syntax?.includes('Fullscreen\\'));
 });

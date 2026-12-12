@@ -11,7 +11,7 @@ test('EveryGalleryModuleHasItsOwnPlanAndEveryCommandHasAnExplainedPlaybook',()=>
   for(const path of index.modulePlans){
     const file=resolve(root,path),plan=json(file);
     assert.equal(plan.modules.length,1);
-    const entry=plan.modules[0],module=site.modules.find(module=>module.slug===entry.slug);
+    const entry=plan.modules[0],module=site.modules.find(module=>(module.documentationId??module.slug)===entry.slug);
     assert.ok(module);
     assert.deepEqual(entry.cmdlets.map(item=>item.name).sort(),module.commands.map(item=>item.help.name).sort());
     const suite=json(resolve(dirname(file),entry.manifestPath));
