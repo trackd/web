@@ -2,7 +2,7 @@ import {attachImages} from './images.js';
 import {loadBundle} from './bundle.js';
 import {attachTerminalGlyphs} from './terminal-glyphs.js';
 import {recordingMetadata} from './metadata.js';
-import {recordedRow,attachRecordedRows,fitRecordedGlyphs} from './rows.js';
+import {recordedRow,attachRecordedRows,fitRecordedGlyphs,replaceStatusRow} from './rows.js';
 
 export const addonVersion = 'official-addon-2';
 
@@ -128,7 +128,9 @@ export async function createAddon(root, {imageCache = {}} = {}) {
       if (!status || status.hidden) { surface.style.paddingBottom = '0px'; return; }
       const style = getComputedStyle(term);
       status.style.fontFamily = style.fontFamily; status.style.fontSize = style.fontSize;
-      status.style.lineHeight = style.lineHeight; status.style.width = `${term.getBoundingClientRect().width}px`;
+      const lineHeight=getComputedStyle(term.querySelector('.ap-term-text')).lineHeight;
+      status.style.lineHeight = lineHeight; status.style.height = lineHeight;
+      status.style.width = `${term.getBoundingClientRect().width}px`;
       status.style.paddingLeft = style.paddingLeft; status.style.paddingRight = style.paddingRight;
       fitRecordedGlyphs(status);
       surface.style.paddingBottom = `${status.getBoundingClientRect().height + 4}px`;
@@ -192,7 +194,7 @@ export async function createAddon(root, {imageCache = {}} = {}) {
       if (frame?.statusVisible) {
         layoutStatus();
         status.style.backgroundColor = frame.background;
-        if (statusId !== frame.statusRow) { status.replaceChildren(recordedRow(recording.rowPool[frame.statusRow])); fitRecordedGlyphs(status); statusId = frame.statusRow; }
+        if (statusId !== frame.statusRow) { replaceStatusRow(status,recording.rowPool[frame.statusRow]); statusId = frame.statusRow; }
       }
       detailFrame = frame; updateDetails();
       if (unsupported !== lastUnsupported) {

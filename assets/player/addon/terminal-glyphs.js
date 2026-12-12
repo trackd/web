@@ -42,6 +42,7 @@ export function attachTerminalGlyphs(player) {
     return false;
   }
   function decorate(span) {
+    if(span.hasAttribute('data-rewind-vector'))return;
     const value = span.textContent, mask = boxMasks.get(value);
     if (mask) {
       mark(span,mask);

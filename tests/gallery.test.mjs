@@ -14,3 +14,11 @@ test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
   assert.deepEqual(entries.map(module=>module.slug).sort(),site.modules.map(module=>module.slug).sort());
   assert.equal(verified.packages.length,site.modules.length);
 });
+
+test('FullscreenUsesItsPublishedLowercaseNameWithStableRoutes',()=>{
+  const module=site.modules.find(module=>module.slug==='Fullscreen');
+  assert.equal(module.name,'fullscreen');
+  assert.equal(module.package,'fullscreen');
+  assert.equal(module.path,'/Fullscreen');
+  for(const command of module.commands)assert.ok(!command.help.syntax?.includes('Fullscreen\\'));
+});

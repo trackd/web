@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {recordedCells,glyphPlacement} from '../assets/player/addon/rows.js';
+import {recordedCells,glyphPlacement,glyphWhitespace} from '../assets/player/addon/rows.js';
+import {powerlineShape} from '../assets/player/addon/powerline.js';
 
 test('RecordedCellWidthsPreserveNerdIconsCombiningClustersAndWideEmoji',()=>{
   assert.deepEqual(recordedCells('A\udb80\udf42e\u0301\u2600\ufe0f','1:1,2:1,2:1,2:2',50),[
@@ -24,4 +25,21 @@ test('FullGlyphInkFitsItsRecordedAdvanceIncludingLeftOverhang',()=>{
     assert.ok(right*scale+offset<=available+1e-9,'Right ink remains visible');
   }
   assert.equal(glyphPlacement(8,0,0),undefined,'Spaces require no ink fitting');
+});
+
+test('IconsBorrowBlankPaddingBeforeAnyUniformScaling',()=>{
+  const cells=[{text:' ',columns:1},{text:'\uf07c',columns:1},{text:'\u2009',columns:1},{text:'a',columns:1}];
+  assert.deepEqual(glyphWhitespace(cells,1),{before:.5,after:.5});
+  assert.deepEqual(glyphWhitespace(cells,2),{before:0,after:0});
+  const fitted=glyphPlacement(6,1,7,3,3);
+  assert.equal(fitted.scale,1,'Available padding keeps the icon at its natural proportions');
+  assert.ok(-1+fitted.offset>=-3);
+  assert.ok(7+fitted.offset<=9);
+  assert.equal(glyphPlacement(6,1,7).scale,.75,'Constrained icons use a uniform scale');
+});
+
+test('PowerlineCapsAndCutoutsHaveFontIndependentGeometry',()=>{
+  for(const glyph of ['\ue0b0','\ue0b2','\ue0b4','\ue0b6','\ue0d6','\ue0d7'])assert.ok(powerlineShape(glyph)?.path);
+  assert.equal(powerlineShape('\ue0d7').fillRule,'evenodd');
+  assert.equal(powerlineShape('a'),undefined);
 });

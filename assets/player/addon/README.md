@@ -19,7 +19,9 @@ use Rewind's recorded main-display rows so SIXEL cursor movement, transient
 prompts and glyph widths agree with the image and status layers. Ordinary casts
 retain the official terminal renderer. The bundled terminal font loads before
 player initialization, including supplementary-plane Nerd Font icons. Glyph ink
-is measured and fitted within the recorded advance without clipping its edges.
+keeps its proportions and borrows available blank padding; constrained glyphs
+scale uniformly. Powerline caps and fills share an SVG cell grid rather than
+font bearings. Foreground caps retain their place above negative-z images.
 Recorded commands
 are never executed. Images use local Blob URLs; disposal releases them.
 

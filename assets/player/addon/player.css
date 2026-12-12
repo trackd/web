@@ -8,7 +8,7 @@ body.rewind-standalone .limitation{padding:.75rem 1rem;border-left:3px solid #d5
 .rewind-addon [data-shell-details]{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}
 .rewind-addon [data-rewind-fidelity]{overflow-wrap:anywhere}
 .rewind-addon [data-health],body.rewind-standalone footer{color:var(--rewind-secondary-color,inherit);font-size:.9rem}
-.rewind-addon .rewind-status-display{white-space:pre;overflow:hidden;box-sizing:border-box;padding:0 var(--pad-x,0);min-height:1lh}
+.rewind-addon .rewind-status-display{position:relative;white-space:pre;overflow:hidden;box-sizing:border-box;padding:0 var(--pad-x,0);min-height:1lh}
 .rewind-addon .rewind-status-display[hidden]{display:none}
 .rewind-addon [data-rewind-details]{margin:.75rem 0;border:1px solid #53607155;border-radius:.5rem;padding:.65rem .9rem}
 .rewind-addon [data-rewind-details] summary{cursor:pointer}
@@ -20,9 +20,13 @@ body.rewind-standalone .limitation{padding:.75rem 1rem;border-left:3px solid #d5
 .rewind-addon [data-rewind-contexts] h4{margin:.75rem 0 0}
 
 .rewind-addon .ap-player{box-sizing:content-box}
-.rewind-run,.rewind-cell{display:inline-block;height:100%;vertical-align:top;position:relative}
+.rewind-run,.rewind-cell{display:inline-block;height:100%;vertical-align:top;position:relative;top:0}
 .rewind-cell{overflow:visible;white-space:pre}
 .rewind-glyph-ink{display:inline-block;white-space:pre;transform-origin:left center}
+.rewind-cell[data-rewind-vector]{-webkit-text-fill-color:transparent}
+.rewind-row-background{display:block;width:100%;height:100%;overflow:visible}
+.rewind-row-foreground{position:absolute;inset:0;pointer-events:none}
+.rewind-status-fill,.rewind-status-ink{position:absolute;inset:0 var(--pad-x,0);height:100%}
 .rewind-recorded-background,.rewind-recorded-text{position:absolute;inset:var(--pad-y) auto auto var(--pad-x);width:calc(var(--term-cols) * 1ch);height:calc(var(--term-rows) * var(--term-line-height));overflow:hidden;white-space:pre;line-height:var(--term-line-height);font-variant-ligatures:none}
 .rewind-recorded-background{z-index:0;pointer-events:none}
 .rewind-recorded-background .rewind-cell{visibility:hidden}

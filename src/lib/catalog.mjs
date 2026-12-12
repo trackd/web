@@ -69,6 +69,7 @@ export function loadCatalog(directory) {
     }
     const commands=index.commands.map(command=>{
       const help=readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;
+      if(typeof help.syntax==='string')help.syntax=help.syntax.replaceAll(module.slug+'\\',module.name+'\\');
       const additional=command.examples.filter(id=>id!==command.primary).map(id=>recording(id,command.name));
       return {help,primary,additional,hasAddon:[primary,...additional].some(example=>example?.meta.player==='addon')};
     });
