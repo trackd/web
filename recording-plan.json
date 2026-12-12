@@ -10,5 +10,9 @@
     "examples/sixkcd/plan.json",
     "examples/StatusLine/plan.json",
     "examples/TerminalSessions/plan.json"
-  ]
+  ],
+  "dependencies": {
+    "Presentation": "../examples/presentation"
+  },
+  "recordingProfilePath": "../examples/presentation/recording-profile.json"
 }

@@ -25,10 +25,9 @@
   ],
   "rows": 40,
   "inputPaths": [
-    "presentation",
     "Resolve-DnsRecord.example.json"
   ],
   "columns": 120,
   "version": 1,
-  "setupScriptPath": "presentation/Initialize.ps1"
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1"
 }

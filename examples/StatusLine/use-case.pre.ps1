@@ -1,10 +1,14 @@
-. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
+. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 $repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE 'demo-project'
 [void][IO.Directory]::CreateDirectory($repositoryPath)
 Set-Content -LiteralPath (Join-Path $repositoryPath README.md) -Value '# Fictional documentation project'
-& git -c init.defaultBranch=main init --quiet $repositoryPath
+& git -c core.longpaths=true -c init.defaultBranch=main init --quiet $repositoryPath
 if ($LASTEXITCODE -ne 0) {
     throw 'Could not initialize the fictional prompt repository.'
+}
+& git -C $repositoryPath config core.longpaths true
+if ($LASTEXITCODE -ne 0) {
+    throw 'Could not configure long paths in the fictional prompt repository.'
 }
 Set-Location -LiteralPath $repositoryPath
 $projectBlock = New-StatusLineBlock -Name Project -ScriptBlock { 'Atlas release' } -Foreground '#70e1c4' -Background '#142836' -Bold

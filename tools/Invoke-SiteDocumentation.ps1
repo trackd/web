@@ -77,6 +77,19 @@ if ($plan.version -ne 1 -or @($plan.modules).Count -eq 0) {
 $slugs = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
 $recordingPlatform = if ($IsWindows) { 'Windows' } elseif ($IsLinux) { 'Linux' } else { 'macOS' }
 foreach ($entry in $plan.modules) {
+    if (-not $entry.PSObject.Properties['recordingProfilePath'] -and $plan.recordingProfilePath) {
+        $entry | Add-Member -NotePropertyName recordingProfilePath -NotePropertyValue $plan.recordingProfilePath
+    }
+    $dependencies = [ordered]@{}
+    foreach ($property in $plan.dependencies.PSObject.Properties) {
+        $dependencies[$property.Name] = $property.Value
+    }
+    foreach ($property in $entry.dependencies.PSObject.Properties) {
+        $dependencies[$property.Name] = $property.Value
+    }
+    if ($dependencies.Count) {
+        $entry | Add-Member -NotePropertyName dependencies -NotePropertyValue ([pscustomobject]$dependencies) -Force
+    }
     if ($entry.slug -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$' -or -not $slugs.Add($entry.slug)) {
         throw 'Invalid or duplicate module slug.'
     }
@@ -128,6 +141,9 @@ try {
                 $dependencies[$property.Name] = [IO.Path]::GetFullPath([string]$property.Value, $artifactDirectory)
             }
             $buildParameters.DependencyPath = $dependencies
+            if ($entry.recordingProfilePath) {
+                $buildParameters.RecordingProfilePath = [IO.Path]::GetFullPath($entry.recordingProfilePath, $artifactDirectory)
+            }
             $build = Invoke-RewindDocumentation @buildParameters
             $catalog = $build.ManifestPath
             $helpPath = $build.HelpPath
@@ -198,6 +214,9 @@ try {
                     DependencyPath = $dependencies
                     Destination = $cache
                     Only = $entry.only
+                }
+                if ($entry.recordingProfilePath) {
+                    $captureParameters.RecordingProfilePath = [IO.Path]::GetFullPath($entry.recordingProfilePath, $artifactDirectory)
                 }
                 if ($CommandName) {
                     if ($CommandName -notin $exportedIdentity.commands) {

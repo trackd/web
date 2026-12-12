@@ -1,4 +1,4 @@
-. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
+. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 Add-Type -TypeDefinition @'
 using System;
 using System.Diagnostics;

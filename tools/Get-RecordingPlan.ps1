@@ -53,4 +53,21 @@ else {
         examplesPath = $authorRoot
     }
 }
+$defaultsPath = Join-Path $SiteRoot recording-plan.json
+if (Test-Path -LiteralPath $defaultsPath) {
+    $defaults = Get-Content -LiteralPath $defaultsPath -Raw | ConvertFrom-Json
+    if (-not $entry.PSObject.Properties['recordingProfilePath'] -and $defaults.recordingProfilePath) {
+        $entry | Add-Member -NotePropertyName recordingProfilePath -NotePropertyValue $defaults.recordingProfilePath
+    }
+    $dependencies = [ordered]@{}
+    foreach ($property in $defaults.dependencies.PSObject.Properties) {
+        $dependencies[$property.Name] = $property.Value
+    }
+    foreach ($property in $entry.dependencies.PSObject.Properties) {
+        $dependencies[$property.Name] = $property.Value
+    }
+    if ($dependencies.Count) {
+        $entry | Add-Member -NotePropertyName dependencies -NotePropertyValue ([pscustomobject]$dependencies) -Force
+    }
+}
 [pscustomobject]@{ version = 1; modules = @($entry) }

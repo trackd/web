@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param()
 
-. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
+. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 $folder = Join-Path $PSScriptRoot '.fixtures'
 New-Item $folder -ItemType Directory -Force | Out-Null
 foreach ($name in @('designer.tui.json', 'designer.tui.ps1')) {

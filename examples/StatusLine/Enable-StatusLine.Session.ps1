@@ -11,7 +11,7 @@ Creates staged, unstaged and untracked changes only in the recording workspace.
 [CmdletBinding()]
 param([switch]$Interactive)
 
-. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
+. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 if (-not $Interactive.IsPresent) {
     $executable = Join-Path $PSHOME $(if ($IsWindows) { 'pwsh.exe' } else { 'pwsh' })
     & $executable -NoProfile -NoLogo -NoExit -File $PSCommandPath -Interactive
@@ -30,7 +30,7 @@ if (Test-Path -LiteralPath $repositoryPath) {
 function Invoke-DemoGit {
     # All mutations are confined to the newly created recording fixture.
     param([string[]]$Argument)
-    & git -C $repositoryPath -c core.autocrlf=false -c commit.gpgsign=false -c "core.hooksPath=$repositoryPath/empty-hooks" -c user.name='Atlas Demo' -c user.email=demo@example.invalid @Argument
+    & git -C $repositoryPath -c core.longpaths=true -c core.autocrlf=false -c commit.gpgsign=false -c "core.hooksPath=$repositoryPath/empty-hooks" -c user.name='Atlas Demo' -c user.email=demo@example.invalid @Argument
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not prepare the isolated Git fixture.'
     }
@@ -39,6 +39,7 @@ function Invoke-DemoGit {
 [IO.File]::WriteAllText((Join-Path $repositoryPath app.psd1), "@{ Region = 'north'; Replicas = 2 }`n")
 [IO.File]::WriteAllText((Join-Path $repositoryPath src/Deploy.ps1), "Get-Date`n")
 Invoke-DemoGit -Argument @('init', '--quiet', '--initial-branch=main')
+Invoke-DemoGit -Argument @('config', 'core.longpaths', 'true')
 Invoke-DemoGit -Argument @('config', 'core.autocrlf', 'false')
 Invoke-DemoGit -Argument @('add', 'README.md', 'app.psd1', 'src/Deploy.ps1')
 Invoke-DemoGit -Argument @('commit', '--quiet', '-m', 'Create Atlas deployment fixture')

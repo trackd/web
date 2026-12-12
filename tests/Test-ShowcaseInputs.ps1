@@ -27,17 +27,26 @@ if ($RewindModule) {
 }
 $modules = 0
 $examples = 0
+$sharedRoot = Join-Path $siteRoot examples/presentation
+$theme = Get-Content (Join-Path $sharedRoot theme.json) -Raw | ConvertFrom-Json
+if ($theme.palette.Count -ne 256 -or $theme.palette[0] -cne '#3B4252' -or $theme.palette[16] -cne '#000000' -or $theme.palette[255] -cne '#eeeeee') {
+    throw 'The shared captured palette changed.'
+}
 try {
     foreach ($directory in Get-ChildItem (Join-Path $siteRoot examples) -Directory) {
         $catalogPath = Join-Path $directory.FullName rewind.docs.json
         if (-not (Test-Path -LiteralPath $catalogPath)) { continue }
         $catalog = Get-Content $catalogPath -Raw | ConvertFrom-Json
-        if ($catalog.id -cne $directory.Name -or $catalog.themePath -cne 'presentation/theme.json' -or 'presentation' -notin $catalog.inputPaths) {
-            throw "Showcase identity or declared presentation inputs differ: $($directory.Name)"
+        if ($catalog.id -cne $directory.Name -or $catalog.themePath -or (Test-Path (Join-Path $directory.FullName presentation))) {
+            throw "Showcase identity differs or shared presentation was copied: $($directory.Name)"
         }
-        $theme = Get-Content (Join-Path $directory.FullName $catalog.themePath) -Raw | ConvertFrom-Json
-        if ($theme.palette.Count -ne 256 -or $theme.palette[0] -cne '#3B4252' -or $theme.palette[16] -cne '#000000' -or $theme.palette[255] -cne '#eeeeee') {
-            throw "The captured palette changed: $($directory.Name)"
+        $authoredPlan = Get-Content (Join-Path $directory.FullName plan.json) -Raw | ConvertFrom-Json
+        if ($authoredPlan.modules[0].dependencies.Presentation -or $authoredPlan.modules[0].recordingProfilePath) {
+            throw 'Module plans must inherit presentation settings rather than repeating them.'
+        }
+        $plan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module $directory.Name
+        if ($plan.modules[0].dependencies.Presentation -cne '../examples/presentation' -or $plan.modules[0].recordingProfilePath -cne '../examples/presentation/recording-profile.json') {
+            throw 'Showcases must reference the one shared dependency and recording profile.'
         }
         $published = Get-Content (Join-Path $siteRoot "documentation/$($directory.Name)/rewind-docs.json") -Raw | ConvertFrom-Json
         $baseline = if ($BaselinePath) { Get-Content (Join-Path $BaselinePath "$($directory.Name)/rewind.docs.json") -Raw | ConvertFrom-Json }
@@ -58,14 +67,14 @@ try {
                 }
             }
             if ($book.module) {
-                if (-not $book.setupScriptPath -or 'presentation' -notin $book.inputPaths) {
+                if (-not $book.setupScriptPath -or 'presentation' -in $book.inputPaths) {
                     throw "An authored example is missing its explicit fixture: $($example.id)"
                 }
                 if ($RewindModule) {
                     $compiled = Join-Path $temporaryRoot "$($directory.Name)/$($example.id)"
                     Export-RewindExample -Path $bookPath -Destination $compiled
-                    if (-not (Test-Path (Join-Path $compiled presentation/Initialize.ps1))) {
-                        throw "Rewind did not retain the presentation fixture: $($example.id)"
+                    if (Test-Path (Join-Path $compiled presentation/Initialize.ps1)) {
+                        throw "Rewind copied the shared dependency into an example: $($example.id)"
                     }
                 }
             }
@@ -79,11 +88,11 @@ try {
         }
         $modules++
     }
-    . (Join-Path $siteRoot examples/TextMate/presentation/Initialize.ps1)
+    . (Join-Path $sharedRoot Initialize.ps1)
     if ($PSStyle.Formatting.TableHeader -cne ($PSStyle.Foreground.Cyan + $PSStyle.Bold) -or (Get-PSReadLineOption).KeywordColor -cne "`e[38;2;197;134;192m") {
         throw 'PowerShell and PSReadLine presentation preferences changed.'
     }
-    Write-Output "PASS $modules modules, $examples stable recording IDs, palette, syntax and explicit fixtures."
+    Write-Output "PASS $modules modules, $examples stable recording IDs, one shared presentation dependency, palette and syntax."
 }
 finally {
     if (Test-Path -LiteralPath $temporaryRoot) {

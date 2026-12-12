@@ -52,6 +52,20 @@ Export-ModuleMember -Function Get-DemoItem, Get-DemoStatus
     Set-Content -LiteralPath (Join-Path $moduleRoot DocsDemo.psd1)
 @{ modules = @(@{ slug = 'docs-demo'; package = 'DocsDemo' }) } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $testRoot site.json)
+$presentationRoot = Join-Path $testRoot examples/presentation
+[void][IO.Directory]::CreateDirectory($presentationRoot)
+'# One shared fixture dependency.' | Set-Content (Join-Path $presentationRoot Initialize.ps1)
+@{
+    version = 1
+    columns = 80
+    rows = 24
+} |
+    ConvertTo-Json | Set-Content (Join-Path $presentationRoot recording-profile.json)
+@{
+    version = 1
+    recordingProfilePath = '../examples/presentation/recording-profile.json'
+    dependencies = @{ Presentation = '../examples/presentation' }
+} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $testRoot recording-plan.json)
 '$demoName = ''Fixture value''' | Set-Content -LiteralPath (Join-Path $authorRoot prepare.ps1)
 @{
     setupScriptPath = 'prepare.ps1'
@@ -61,6 +75,14 @@ $plan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module docs-demo -S
 if ($plan.modules[0].slug -cne 'docs-demo' -or $plan.modules[0].modulePath -cne 'docs-demo/DocsDemo.psd1') {
     throw 'Registration was not resolved to its documentation identity.'
 }
+if (-not $plan.modules[0].dependencies.Presentation -or -not $plan.modules[0].recordingProfilePath) {
+    throw 'The module did not inherit shared recording defaults.'
+}
+# Exercise root-plan inheritance as well as Get-RecordingPlan's per-module result.
+$plan | Add-Member -NotePropertyName dependencies -NotePropertyValue $plan.modules[0].dependencies
+$plan | Add-Member -NotePropertyName recordingProfilePath -NotePropertyValue $plan.modules[0].recordingProfilePath
+$plan.modules[0].PSObject.Properties.Remove('dependencies')
+$plan.modules[0].PSObject.Properties.Remove('recordingProfilePath')
 $planPath = Join-Path $testRoot plan.json
 $plan | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $planPath
 $coverage = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot output) -RecordingPath (Join-Path $testRoot cache)

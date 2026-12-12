@@ -13,10 +13,9 @@
   ],
   "rows": 28,
   "inputPaths": [
-    "presentation",
     "Test-DnsRecord.example.json"
   ],
   "columns": 100,
   "version": 1,
-  "setupScriptPath": "presentation/Initialize.ps1"
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1"
 }

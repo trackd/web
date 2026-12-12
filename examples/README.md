@@ -1,7 +1,10 @@
 Each module folder is a portable Rewind showcase. The catalog selects examples
 and stable recording IDs; playbooks hold the visible commands and interactions.
-Fixture scripts prepare isolated data, while `presentation/` supplies the terminal
-palette and PowerShell preferences through normal Rewind inputs and setup hooks.
+Fixture scripts prepare isolated data. The single shared `presentation/` folder
+supplies the terminal palette and PowerShell preferences through a recording
+profile and a named Rewind dependency. Module folders do not copy this setup.
+The root `recording-plan.json` binds those shared inputs once for the website;
+individual module plans inherit them.
 No website startup script or source rewriting is required.
 
 For example, with Rewind, TextMate and Sixel installed, run this from the repository
@@ -12,7 +15,7 @@ Import-Module Rewind
 $textMate = (Get-Module TextMate -ListAvailable | Sort-Object Version -Descending | Select-Object -First 1).Path
 $sixel = (Get-Module Sixel -ListAvailable | Sort-Object Version -Descending | Select-Object -First 1).Path
 Export-RewindModuleHelp -ModulePath $textMate -Destination ./build/help
-Invoke-RewindDocumentation -ManifestPath ./examples/TextMate/rewind.docs.json -HelpPath ./build/help -ModulePath $textMate -DependencyPath @{ Sixel = $sixel } -Destination ./build/recordings
+Invoke-RewindDocumentation -ManifestPath ./examples/TextMate/rewind.docs.json -HelpPath ./build/help -ModulePath $textMate -DependencyPath @{ Sixel = $sixel; Presentation = './examples/presentation' } -RecordingProfilePath ./examples/presentation/recording-profile.json -Destination ./build/recordings
 Export-RewindDocumentation -ManifestPath ./examples/TextMate/rewind.docs.json -HelpPath ./build/help -RecordingPath ./build/recordings -Destination ./build/package
 Test-RewindDocumentation -Path ./build/package -RequireComplete
 ```
@@ -28,6 +31,13 @@ preserve published links. The `*.example.json` files supply website explanations
 they do not control recording execution. Per-module `plan.json` files describe the
 website's pinned artifacts and coverage expectations and are unnecessary for the
 direct Rewind commands above.
+
+A shared child-session hook can use
+`"setupScriptPath": "dependency:Presentation/Initialize.ps1"`. Rewind resolves it
+through the named `DependencyPath`, fingerprints the supplied files and executes
+the script without copying it into each authored example. Module-specific setup
+scripts can dot-source the same file through
+`$env:REWIND_DOCS_DEPENDENCY_PRESENTATION`.
 
 New modules can instead use `Invoke-RewindDocumentation -Module MyModule` with
 an optional numbered override folder. Use a catalog when choosing tailored

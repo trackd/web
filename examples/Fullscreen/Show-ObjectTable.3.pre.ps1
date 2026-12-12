@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param()
 
-. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
+. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 $ErrorActionPreference = 'Stop'
 $signals = Join-Path $PSScriptRoot '.signals'
 [void][IO.Directory]::CreateDirectory($signals)

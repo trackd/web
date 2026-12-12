@@ -1,4 +1,4 @@
-. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
+. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 $fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'transfer-fixture'
 $localFolder = Join-Path $fixtureRoot local
 $downloadFolder = Join-Path $fixtureRoot downloaded
