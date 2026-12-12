@@ -1,9 +1,19 @@
 ---
-import {site} from '../lib/catalog.mjs';
+import {site,root} from '../lib/catalog.mjs';
+import {readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {loadFreshPlayer} from '../../assets/player/addon/cache-bootstrap.js';
 import ShareMetadata from '../components/ShareMetadata.astro';
 const {title,module,current,sections=[],shareRecording,hasRecording=Boolean(shareRecording),description,headingLinks=false}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=(path)=>base+path;
+const playerConfig=hasRecording?{
+  worker:href('/player-cache-worker.js'),scope:href('/'),
+  entry:new URL(href('/assets/player/addon/index.js'),Astro.url).href,
+  style:href('/assets/player/addon/player.css'),
+  files:readdirSync(join(root,'assets/player/addon'),{recursive:true}).map(path=>path.replaceAll('\\','/')).filter(path=>/\.(js|css|ttf)$/.test(path)).map(path=>href('/assets/player/addon/'+path))
+}:null;
+const playerBootstrap=hasRecording?`(${loadFreshPlayer.toString()})(${JSON.stringify(playerConfig).replaceAll('<','\\u003c')}).catch(error=>{for(const root of document.querySelectorAll('[data-metadata]'))root.textContent=error.message;});`:'';
 const versionHref=(version)=>{
   let suffix='';
   if(current&&version.commands.includes(current.toLowerCase()))suffix=`/cmdlets/${current.toLowerCase()}`;
@@ -28,9 +38,8 @@ const versionHref=(version)=>{
   </script>
   <link rel="stylesheet" href={href('/assets/site.css')}/>
   {hasRecording&&<link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>}
-  {hasRecording&&<link rel="stylesheet" href={href('/assets/player/addon/player.css')}/>}
   {hasRecording&&<script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>}
-  {hasRecording&&<script is:inline type="module" src={href('/assets/player/addon/index.js')}></script>}
+  {hasRecording&&<script is:inline type="module" set:html={playerBootstrap}></script>}
   <script is:inline type="module" src={href('/assets/site.js')}></script>
 </head>
 <body>

@@ -1,5 +1,12 @@
 # Rewind addon
 
+Hosted pages embed `loadFreshPlayer` from `cache-bootstrap.js` in their HTML.
+It activates the root `player-cache-worker.js` before loading addon CSS and code.
+The worker revalidates navigations, addon dependencies/fonts and recording files
+without an offline cache or versioned URLs. Restricted browsers refresh the
+dependency HTTP cache before starting the player. The site build copies
+`cache-worker.js` to the root; standalone offline exports keep their local loader.
+
 The canonical source is Rewind's `web/player/addon`. Apply changes there whenever
 editing this copy, including new imports, fonts/licenses and standalone exporter
 dependencies, then verify the runtime files match before publishing.

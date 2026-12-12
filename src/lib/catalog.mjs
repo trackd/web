@@ -90,6 +90,8 @@ export function stageAssets(directory=root,catalog=loadCatalog(directory)) {
   rmSync(target,{recursive:true,force:true});
   mkdirSync(target,{recursive:true});
   cpSync(join(directory,'assets'),join(target,'assets'),{recursive:true});
+  const cacheWorker=join(directory,'assets/player/addon/cache-worker.js');
+  if(existsSync(cacheWorker))cpSync(cacheWorker,join(target,'player-cache-worker.js'));
   for(const module of [...catalog.modules,...catalog.snapshots]) {
     const publicRoot=within(target,'.'+module.assetPath);
     mkdirSync(publicRoot,{recursive:true});
