@@ -7,7 +7,7 @@
     {
       "timeoutSeconds": 60,
       "title": "Inspect activity for the current session",
-      "command": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo | Protect-DocumentationIdentity\n$details",
+      "command": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo\n$details",
       "holdMilliseconds": 9000
     },
     {
@@ -22,6 +22,5 @@
     "Get-TerminalInfo.example.json"
   ],
   "columns": 180,
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "version": 1
 }

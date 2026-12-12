@@ -7,7 +7,7 @@
     {
       "timeoutSeconds": 60,
       "title": "Preview a logoff target",
-      "command": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Protect-DocumentationIdentity | Remove-TerminalSession -WhatIf",
+      "command": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Remove-TerminalSession -WhatIf",
       "holdMilliseconds": 6500
     }
   ],
@@ -16,6 +16,5 @@
     "Remove-TerminalSession.example.json"
   ],
   "columns": 100,
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "version": 1
 }
