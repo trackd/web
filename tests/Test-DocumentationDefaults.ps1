@@ -37,9 +37,18 @@ function Get-DemoItem {
     param([string]$Name)
     "Demo: $Name"
 }
-Export-ModuleMember -Function Get-DemoItem
+function Get-DemoStatus {
+    <#
+    .SYNOPSIS
+    Writes a host-owned status line.
+    .EXAMPLE
+    Get-DemoStatus
+    #>
+    [Console]::Write("`e[2$~`e[1$}Build ready`e[0$}")
+}
+Export-ModuleMember -Function Get-DemoItem, Get-DemoStatus
 '@ | Set-Content -LiteralPath (Join-Path $moduleRoot DocsDemo.psm1)
-"@{ RootModule = 'DocsDemo.psm1'; ModuleVersion = '1.0.0'; FunctionsToExport = @('Get-DemoItem') }" |
+"@{ RootModule = 'DocsDemo.psm1'; ModuleVersion = '1.0.0'; FunctionsToExport = @('Get-DemoItem','Get-DemoStatus') }" |
     Set-Content -LiteralPath (Join-Path $moduleRoot DocsDemo.psd1)
 @{ modules = @(@{ slug = 'docs-demo'; package = 'DocsDemo' }) } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $testRoot site.json)
@@ -55,7 +64,7 @@ if ($plan.modules[0].slug -cne 'docs-demo' -or $plan.modules[0].modulePath -cne 
 $planPath = Join-Path $testRoot plan.json
 $plan | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $planPath
 $coverage = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot output)
-if ($coverage.Recordings -ne 2 -or $coverage.CommandsWithRecordings -ne 1) {
+if ($coverage.Recordings -ne 3 -or $coverage.CommandsWithRecordings -ne 2) {
     throw 'The default and override were not both recorded.'
 }
 $discovery = Get-Content -LiteralPath (Join-Path $testRoot output/docs-demo/discovery.json) -Raw | ConvertFrom-Json
@@ -66,5 +75,16 @@ $castPath = Join-Path $testRoot output/docs-demo/recordings/Get-DemoItem.2.cast
 $events = Get-TerminalRecording -Path $castPath -AsEvent
 if (($events.Data -join '') -notmatch 'Demo: Fixture value') {
     throw 'Fixture setup did not run in the recorded session.'
+}
+$plain = Get-Content (Join-Path $testRoot output/docs-demo/recordings/Get-DemoItem.2.json) -Raw | ConvertFrom-Json
+$status = Get-Content (Join-Path $testRoot output/docs-demo/recordings/Get-DemoStatus.1.json) -Raw | ConvertFrom-Json
+if ($plain.player -ne 'official' -or $status.player -ne 'addon' -or $status.imageCount -ne 0 -or -not $status.bundle) {
+    throw 'Recorder-owned player selection was not retained.'
+}
+if (-not (Test-Path (Join-Path $testRoot "output/docs-demo/recordings/$($status.bundle)"))) {
+    throw 'Recorder-owned direct bundle was not prepared.'
+}
+if (-not (Test-RewindDocumentation -Path (Join-Path $testRoot output/docs-demo/package) -RequireComplete)) {
+    throw 'The site did not export a complete package.'
 }
 Write-Host "PASS registration, help discovery, numbered override, fixture and validated capture: $testRoot"
