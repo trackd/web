@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Receive-ScpFile.showcase.cast",
-  "sha256": "9e32f797e292f3d0978171d396bcf5b6d63293e1630f8e6533b8e29e45e75f8a",
+  "sha256": "dddf7a4a1c568126cc33f4ccda7f9ada726c6ad2495af4391540434b14d53590",
   "playbookSha256": "e0e62b558e74c75fe28c82ed47e8ac51f4c5f768aa97ae94348ca86f73e6379e",
   "exitCode": 0,
-  "duration": 6.6882861,
+  "duration": 6.6875098,
   "presentation": {
     "sourceCast": "Receive-ScpFile.showcase.raw.cast",
-    "sourceSha256": "15487fd5dddf25c9ef1fadee380f3fd89b874559de5a76f04aa0b7ade244c9c5",
-    "sourceDuration": 7.4817543,
-    "startSeconds": 0.7118664,
-    "endSeconds": 7.4001525,
-    "duration": 6.6882861,
+    "sourceSha256": "82fbd0202b4c83a63a45c170c3dd6654ea61ff0f4800b19f58db815a3cb77784",
+    "sourceDuration": 7.5979084,
+    "startSeconds": 0.8285319,
+    "endSeconds": 7.5160417,
+    "duration": 6.6875098,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Receive-ScpFile.showcase.cast",
-      "sha256": "9e32f797e292f3d0978171d396bcf5b6d63293e1630f8e6533b8e29e45e75f8a"
+      "sha256": "dddf7a4a1c568126cc33f4ccda7f9ada726c6ad2495af4391540434b14d53590"
     },
     {
       "path": "Receive-ScpFile.showcase.raw.cast",
-      "sha256": "15487fd5dddf25c9ef1fadee380f3fd89b874559de5a76f04aa0b7ade244c9c5"
+      "sha256": "82fbd0202b4c83a63a45c170c3dd6654ea61ff0f4800b19f58db815a3cb77784"
     }
   ],
-  "runId": "3da8444eac9b4bc1a034d4d9944a7110",
+  "runId": "253329d58e3d4c0996da252f31ac74de",
   "sourceCode": "Receive-ScpFile -Path /reports/sales.csv -Destination $downloadFolder\n    Get-Content (Join-Path $downloadFolder sales.csv)",
   "sourceHooks": [
     {

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-SshHostKey.showcase.cast",
-  "sha256": "be4c5ae8ec821a18814635abc9f26407ecda88c9699197914f33def1d8fa4367",
+  "sha256": "d693215064d3da73b7beabf2b4d5cddfe6390e86c45ff347b980800caa97d49c",
   "playbookSha256": "facaaeb654f9475bbe4720053a2e4dadb0f5acd2601b8b9e6b415cd9e751ee6e",
   "exitCode": 0,
-  "duration": 6.6847734999999995,
+  "duration": 6.6790724,
   "presentation": {
     "sourceCast": "Get-SshHostKey.showcase.raw.cast",
-    "sourceSha256": "551c6095f047b23efb514354d685f6c198808143b89211f93ba3b1f370a3437c",
-    "sourceDuration": 7.4857517,
-    "startSeconds": 0.7197306,
-    "endSeconds": 7.4045041,
-    "duration": 6.6847734999999995,
+    "sourceSha256": "e4a72dafa389bab8df854dd362620825568f9ddf1e147967231261e58f191e57",
+    "sourceDuration": 7.5867622,
+    "startSeconds": 0.8259524,
+    "endSeconds": 7.5050248,
+    "duration": 6.6790724,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Get-SshHostKey.showcase.cast",
-      "sha256": "be4c5ae8ec821a18814635abc9f26407ecda88c9699197914f33def1d8fa4367"
+      "sha256": "d693215064d3da73b7beabf2b4d5cddfe6390e86c45ff347b980800caa97d49c"
     },
     {
       "path": "Get-SshHostKey.showcase.raw.cast",
-      "sha256": "551c6095f047b23efb514354d685f6c198808143b89211f93ba3b1f370a3437c"
+      "sha256": "e4a72dafa389bab8df854dd362620825568f9ddf1e147967231261e58f191e57"
     }
   ],
-  "runId": "294d48b4c1fa4735a6a2c27320f46d9c",
+  "runId": "9fcd0410ea9241f99998592d6adbe128",
   "sourceCode": "$key = Get-SshHostKey -HostName $fixtureServer.HostName -Port $fixtureServer.Port\n    $key",
   "sourceHooks": [
     {

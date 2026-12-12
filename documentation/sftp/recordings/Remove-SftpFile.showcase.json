@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Remove-SftpFile.showcase.cast",
-  "sha256": "09212c0a623128714f79f8cdcd672bdaa820951aba41470dd88c988762d8b144",
+  "sha256": "cda7c81ab44abe5a0e7f5e8474fa4d117113be5d7875a5371bea6135fcc21bab",
   "playbookSha256": "d9c0b06648790494eba65e25956d91493c7c900a0e04f21aab4299a249be267d",
   "exitCode": 0,
-  "duration": 6.6886206,
+  "duration": 6.6751005999999995,
   "presentation": {
     "sourceCast": "Remove-SftpFile.showcase.raw.cast",
-    "sourceSha256": "74a259eb4f874986c08e99ac6efd469820a8d8b7ce2a02dcfa221e7f613e5fd6",
-    "sourceDuration": 7.4798282,
-    "startSeconds": 0.7096689,
-    "endSeconds": 7.3982895,
-    "duration": 6.6886206,
+    "sourceSha256": "bffd21a5483fbddaa6eed99c339ce34d6f5f0013577b3147baf6589165d31a99",
+    "sourceDuration": 7.5803084,
+    "startSeconds": 0.8238749999999999,
+    "endSeconds": 7.4989756,
+    "duration": 6.6751005999999995,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Remove-SftpFile.showcase.cast",
-      "sha256": "09212c0a623128714f79f8cdcd672bdaa820951aba41470dd88c988762d8b144"
+      "sha256": "cda7c81ab44abe5a0e7f5e8474fa4d117113be5d7875a5371bea6135fcc21bab"
     },
     {
       "path": "Remove-SftpFile.showcase.raw.cast",
-      "sha256": "74a259eb4f874986c08e99ac6efd469820a8d8b7ce2a02dcfa221e7f613e5fd6"
+      "sha256": "bffd21a5483fbddaa6eed99c339ce34d6f5f0013577b3147baf6589165d31a99"
     }
   ],
-  "runId": "ff7c9efcdc1b492abc90f6d0054d86e2",
+  "runId": "f8730d4399694371a7083c19c514196b",
   "sourceCode": "Remove-SftpFile -Path /upload/*.tmp -WhatIf\n    Remove-SftpFile -Path /upload/*.tmp -Confirm:$false\n    Test-SftpPath -Path /upload/stale.tmp",
   "sourceHooks": [
     {

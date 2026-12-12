@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "New-SshTunnel.showcase.cast",
-  "sha256": "312aff52855bf384e827cde0c1e1262e8b82e394f4fb144b14c40c247f779ff6",
+  "sha256": "c414f6b0f022e361ae09fcb0b1124ba121f5daf7723c376a1656d2cc69500b13",
   "playbookSha256": "82fdd02027724b30733364ec08202b3df8b0334896b636fcd4ae598668a92973",
   "exitCode": 0,
-  "duration": 6.6762507,
+  "duration": 6.6765971,
   "presentation": {
     "sourceCast": "New-SshTunnel.showcase.raw.cast",
-    "sourceSha256": "f89c82b97993363e936ab9cf5f057a43c464cc17bb0bc803105d11626d885956",
-    "sourceDuration": 7.4747885,
-    "startSeconds": 0.7165945,
-    "endSeconds": 7.3928452,
-    "duration": 6.6762507,
+    "sourceSha256": "c15aab760db5eadd88139f6af60be2c8e56d447ad357dffeb6dbb2b7c8128ebe",
+    "sourceDuration": 7.587495,
+    "startSeconds": 0.8286361999999999,
+    "endSeconds": 7.5052333,
+    "duration": 6.6765971,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "New-SshTunnel.showcase.cast",
-      "sha256": "312aff52855bf384e827cde0c1e1262e8b82e394f4fb144b14c40c247f779ff6"
+      "sha256": "c414f6b0f022e361ae09fcb0b1124ba121f5daf7723c376a1656d2cc69500b13"
     },
     {
       "path": "New-SshTunnel.showcase.raw.cast",
-      "sha256": "f89c82b97993363e936ab9cf5f057a43c464cc17bb0bc803105d11626d885956"
+      "sha256": "c15aab760db5eadd88139f6af60be2c8e56d447ad357dffeb6dbb2b7c8128ebe"
     }
   ],
-  "runId": "0ae52d9176db4df8894e9e18aa767a9b",
+  "runId": "ff426848013440cbb03337f53e7ac4f4",
   "sourceCode": "$fixtureTunnel = New-SshTunnel -RemoteHost 127.0.0.1 -RemotePort 8080\n    $fixtureTunnel",
   "sourceHooks": [
     {

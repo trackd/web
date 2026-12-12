@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Sync-SftpFolder.showcase.cast",
-  "sha256": "26c07e048f0272ef4abfd40ea1ec6c095036c19e9d9cd445db25f9c6ebee73da",
+  "sha256": "efcf9b170c4593cc9baa908e2d49c58ce636267ffdf9e341eef96479d5577f1a",
   "playbookSha256": "64349d5421c3ba904967560ff0c7c7c96f839dd543d44d913ba3c2bc0647f33e",
   "exitCode": 0,
-  "duration": 13.3728013,
+  "duration": 13.3813747,
   "presentation": {
     "sourceCast": "Sync-SftpFolder.showcase.raw.cast",
-    "sourceSha256": "59dd0a5f1f90a8e7b5c624e970b9bed9596c34efb6e43688bb04952d4e9dffe9",
-    "sourceDuration": 14.1828273,
-    "startSeconds": 0.7134277999999998,
-    "endSeconds": 14.0862291,
-    "duration": 13.3728013,
+    "sourceSha256": "b9f4dd0f560085d53907f983b9fb998f277e67dc0a4302a84dcdfeee451c1aef",
+    "sourceDuration": 14.4009469,
+    "startSeconds": 0.9373874000000001,
+    "endSeconds": 14.3187621,
+    "duration": 13.3813747,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Sync-SftpFolder.showcase.cast",
-      "sha256": "26c07e048f0272ef4abfd40ea1ec6c095036c19e9d9cd445db25f9c6ebee73da"
+      "sha256": "efcf9b170c4593cc9baa908e2d49c58ce636267ffdf9e341eef96479d5577f1a"
     },
     {
       "path": "Sync-SftpFolder.showcase.raw.cast",
-      "sha256": "59dd0a5f1f90a8e7b5c624e970b9bed9596c34efb6e43688bb04952d4e9dffe9"
+      "sha256": "b9f4dd0f560085d53907f983b9fb998f277e67dc0a4302a84dcdfeee451c1aef"
     }
   ],
-  "runId": "0265a2cf8f334725a3bc15ca08735ac6",
+  "runId": "24c825800eab4e04ad3c25e8fafda4e7",
   "sourceCode": "Sync-SftpFolder -LocalPath $localFolder -RemotePath /upload -Direction Upload\n\nGet-SftpFile -Path /upload",
   "sourceHooks": [
     {

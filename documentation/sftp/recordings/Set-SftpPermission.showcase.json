@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Set-SftpPermission.showcase.cast",
-  "sha256": "d2b038a77bc7290cb47edadfcdf9bb346fb4538c267a9bd8b5d76bf6e4d13f40",
+  "sha256": "42043871d0eb661dd2353e988229098129e0fc0844dcbdfe71ab5a9f69883d70",
   "playbookSha256": "1a236d31d959ca85b32987406b7a158a4cf5399ef61955ff33a803bb0337c235",
   "exitCode": 0,
-  "duration": 6.6892372,
+  "duration": 6.6764475,
   "presentation": {
     "sourceCast": "Set-SftpPermission.showcase.raw.cast",
-    "sourceSha256": "65fd355ad1ddb61715a514ad17a040c91d9f7fe294c51a694effc16999126171",
-    "sourceDuration": 7.4805228,
-    "startSeconds": 0.7100853,
-    "endSeconds": 7.3993225,
-    "duration": 6.6892372,
+    "sourceSha256": "7f52847fc7674811a3f8e82f909f67837c683ddfe15d257e2569911958ada360",
+    "sourceDuration": 7.5780541,
+    "startSeconds": 0.8195734,
+    "endSeconds": 7.4960209,
+    "duration": 6.6764475,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Set-SftpPermission.showcase.cast",
-      "sha256": "d2b038a77bc7290cb47edadfcdf9bb346fb4538c267a9bd8b5d76bf6e4d13f40"
+      "sha256": "42043871d0eb661dd2353e988229098129e0fc0844dcbdfe71ab5a9f69883d70"
     },
     {
       "path": "Set-SftpPermission.showcase.raw.cast",
-      "sha256": "65fd355ad1ddb61715a514ad17a040c91d9f7fe294c51a694effc16999126171"
+      "sha256": "7f52847fc7674811a3f8e82f909f67837c683ddfe15d257e2569911958ada360"
     }
   ],
-  "runId": "759330bcb4c14bc7a5c72ca0f761bad8",
+  "runId": "f76fcff769de4ac2a6dddeb437735254",
   "sourceCode": "Set-SftpPermission -Path /upload/run.sh -Mode 0750\n    Get-SftpPermission -Path /upload/run.sh",
   "sourceHooks": [
     {

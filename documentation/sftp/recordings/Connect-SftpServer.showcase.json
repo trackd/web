@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Connect-SftpServer.showcase.cast",
-  "sha256": "bba05c0733d262836f404e1bcfc2c83496d5d1fa02762caaa33a8516ea615117",
+  "sha256": "cbc20abc650d0f122f38f61b441d284e8f0736fb4ce11379295b542b2f9a786b",
   "playbookSha256": "ce7384536124af1f54850c5e58873c5a203c3fc4bbdfa971b1d14151f3dce3b6",
   "exitCode": 0,
-  "duration": 53.4449768,
+  "duration": 53.4363276,
   "presentation": {
     "sourceCast": "Connect-SftpServer.showcase.raw.cast",
-    "sourceSha256": "1b1d52f304d899d1bacb8edcb39e38424d5055b6ca44f15a2cbd95060c1c0721",
-    "sourceDuration": 54.2323668,
-    "startSeconds": 0.7056793,
-    "endSeconds": 54.1506561,
-    "duration": 53.4449768,
+    "sourceSha256": "bec382dc639f1a34536e59faf72ca905d2250b147ef135519705f8d321a7aadd",
+    "sourceDuration": 54.3782082,
+    "startSeconds": 0.8521126,
+    "endSeconds": 54.2884402,
+    "duration": 53.4363276,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Connect-SftpServer.showcase.cast",
-      "sha256": "bba05c0733d262836f404e1bcfc2c83496d5d1fa02762caaa33a8516ea615117"
+      "sha256": "cbc20abc650d0f122f38f61b441d284e8f0736fb4ce11379295b542b2f9a786b"
     },
     {
       "path": "Connect-SftpServer.showcase.raw.cast",
-      "sha256": "1b1d52f304d899d1bacb8edcb39e38424d5055b6ca44f15a2cbd95060c1c0721"
+      "sha256": "bec382dc639f1a34536e59faf72ca905d2250b147ef135519705f8d321a7aadd"
     }
   ],
-  "runId": "a3d029968e36447e8bb3e14f03dcf136",
+  "runId": "5516a646356f48eb8ca574362be610dc",
   "sourceCode": "Disconnect-SftpServer -Session $fixtureSession\r\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\r\n$fixtureSession\n\nGet-SftpFile -Path /reports\n\nGet-Content (Join-Path $localFolder sales.csv)\r\nSend-SftpFile -Path (Join-Path $localFolder sales.csv) -Destination /upload\n\nGet-SftpFile -Path /upload\n\nReceive-SftpFile -Path /upload/sales.csv -Destination $downloadFolder\n\n$sentHash = (Get-FileHash (Join-Path $localFolder sales.csv)).Hash\r\n$receivedHash = (Get-FileHash (Join-Path $downloadFolder sales.csv)).Hash\r\n[pscustomobject]@{ Report = 'sales.csv'; BytesMatch = $sentHash -eq $receivedHash }\n\nSync-SftpFolder -LocalPath $localFolder -RemotePath /upload -Direction Upload\n\nGet-SftpFile -Path /upload",
   "sourceHooks": [
     {

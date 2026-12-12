@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Stop-SftpTestServer.showcase.cast",
-  "sha256": "a29e79415da1b7b69e82d15a20edbf9aa9e9d1d6e71dab114623d90c26b61aac",
+  "sha256": "e98edb7f0212f6efd5007bc80cac5c23f6116a15b8751e4716a11be5a532321c",
   "playbookSha256": "aeacaff6b8cd8b900667068e1fde66c5d29f6a34017d94f8ff4e2158a3cb7ccb",
   "exitCode": 0,
-  "duration": 6.6894588,
+  "duration": 6.6757641,
   "presentation": {
     "sourceCast": "Stop-SftpTestServer.showcase.raw.cast",
-    "sourceSha256": "c18d9b11a3a433492344f083be97ecaedc0e18491682fa49f119ddb49e8c7f2a",
-    "sourceDuration": 7.4930597,
-    "startSeconds": 0.7224579,
-    "endSeconds": 7.4119167,
-    "duration": 6.6894588,
+    "sourceSha256": "edda496a9203a2bd4794f1c403d593e6f30928f6ce6451261519f96f745d1ec9",
+    "sourceDuration": 7.6727425,
+    "startSeconds": 0.818486,
+    "endSeconds": 7.4942501,
+    "duration": 6.6757641,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Stop-SftpTestServer.showcase.cast",
-      "sha256": "a29e79415da1b7b69e82d15a20edbf9aa9e9d1d6e71dab114623d90c26b61aac"
+      "sha256": "e98edb7f0212f6efd5007bc80cac5c23f6116a15b8751e4716a11be5a532321c"
     },
     {
       "path": "Stop-SftpTestServer.showcase.raw.cast",
-      "sha256": "c18d9b11a3a433492344f083be97ecaedc0e18491682fa49f119ddb49e8c7f2a"
+      "sha256": "edda496a9203a2bd4794f1c403d593e6f30928f6ce6451261519f96f745d1ec9"
     }
   ],
-  "runId": "ec7f354a2fed44eeac82fb5d96514a9c",
+  "runId": "144c94abfbf04b1da590e561d3ba8467",
   "sourceCode": "$extraServer = Start-SftpTestServer -Root (Join-Path $fixtureRoot extra-server)\n    $extraServer | Stop-SftpTestServer\n    'The disposable server has stopped.'",
   "sourceHooks": [
     {

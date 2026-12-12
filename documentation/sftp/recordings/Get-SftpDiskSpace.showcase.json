@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-SftpDiskSpace.showcase.cast",
-  "sha256": "a68d118c9aba9d022360e4c8d4db138f4dcf9436b25e744d0c03a22ea317489f",
+  "sha256": "fefe5aeba4b72bdd7530c51f2f7a0f250421a5e67af377e3cd431f80ab7a5bbc",
   "playbookSha256": "01e08f7b19f048b2f02c3f3b481e9c36a03ed6eac699ddb87f881b1afa80072b",
   "exitCode": 0,
-  "duration": 13.3761085,
+  "duration": 13.3696541,
   "presentation": {
     "sourceCast": "Get-SftpDiskSpace.showcase.raw.cast",
-    "sourceSha256": "fe1ca7032ddcba05fd1ef9d7575a2c3c43f4a43569e99f5b0bab59613dc31c55",
-    "sourceDuration": 14.1817778,
-    "startSeconds": 0.7091874,
-    "endSeconds": 14.0852959,
-    "duration": 13.3761085,
+    "sourceSha256": "18b096c2595dddbdf27a20d7317a20b2c03c04fa4f796c46aa47cc0291ed74ca",
+    "sourceDuration": 14.2760061,
+    "startSeconds": 0.8242391,
+    "endSeconds": 14.1938932,
+    "duration": 13.3696541,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Get-SftpDiskSpace.showcase.cast",
-      "sha256": "a68d118c9aba9d022360e4c8d4db138f4dcf9436b25e744d0c03a22ea317489f"
+      "sha256": "fefe5aeba4b72bdd7530c51f2f7a0f250421a5e67af377e3cd431f80ab7a5bbc"
     },
     {
       "path": "Get-SftpDiskSpace.showcase.raw.cast",
-      "sha256": "fe1ca7032ddcba05fd1ef9d7575a2c3c43f4a43569e99f5b0bab59613dc31c55"
+      "sha256": "18b096c2595dddbdf27a20d7317a20b2c03c04fa4f796c46aa47cc0291ed74ca"
     }
   ],
-  "runId": "806aadbb8eca41c594c8853192a9dff1",
+  "runId": "eb82463872474e6d9231378dcf1ed8bb",
   "sourceCode": "$space = Get-SftpDiskSpace -Path /upload\n$space\n\n$space.TotalBytes\n$space.AvailableBytes",
   "sourceHooks": [
     {

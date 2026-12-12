@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Move-SftpFile.showcase.cast",
-  "sha256": "cb4f80f064fe9b1ec94bd99df1c37cefd3974277dddbdc4c4bbccdcee73cf62b",
+  "sha256": "5d499378204ee017122b290ef3092287584fd79ef596e12185e12b5507adccd2",
   "playbookSha256": "a8c04db2c4062553d4ba9bb46ff8731be0d10dd30c8cfebad0646fb9d5927747",
   "exitCode": 0,
-  "duration": 6.6778889,
+  "duration": 6.6750244,
   "presentation": {
     "sourceCast": "Move-SftpFile.showcase.raw.cast",
-    "sourceSha256": "5266bcc2cb586bc81a866a45ef0db949af4dbe0d1d6941c75fde7ef8afc23cb6",
-    "sourceDuration": 7.4674817,
-    "startSeconds": 0.7081574,
-    "endSeconds": 7.3860463,
-    "duration": 6.6778889,
+    "sourceSha256": "9378644c38cdeca4886caeeb5a8b3d5af0949a9b6a48e880bde94b6e942bb19d",
+    "sourceDuration": 7.5856417,
+    "startSeconds": 0.8285649000000002,
+    "endSeconds": 7.5035893,
+    "duration": 6.6750244,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Move-SftpFile.showcase.cast",
-      "sha256": "cb4f80f064fe9b1ec94bd99df1c37cefd3974277dddbdc4c4bbccdcee73cf62b"
+      "sha256": "5d499378204ee017122b290ef3092287584fd79ef596e12185e12b5507adccd2"
     },
     {
       "path": "Move-SftpFile.showcase.raw.cast",
-      "sha256": "5266bcc2cb586bc81a866a45ef0db949af4dbe0d1d6941c75fde7ef8afc23cb6"
+      "sha256": "9378644c38cdeca4886caeeb5a8b3d5af0949a9b6a48e880bde94b6e942bb19d"
     }
   ],
-  "runId": "53dc95c5c09c4e39b86aac9ab038e04e",
+  "runId": "465c59c86b084527ba01098f65a6f945",
   "sourceCode": "Move-SftpFile -Path /upload/stale.tmp -Destination /upload/ready.txt\n    Get-SftpFile -Path /upload",
   "sourceHooks": [
     {

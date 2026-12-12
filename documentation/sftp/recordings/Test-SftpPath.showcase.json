@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Test-SftpPath.showcase.cast",
-  "sha256": "71406d27984b19624f6c3f55aea892bd0d6ceda2116cec7e3bbda11bfeb1aa01",
+  "sha256": "bd626d9d9badc4032fe350e00bfe5522bea0c83ac748a6c5a307c0e4d17b95bc",
   "playbookSha256": "0a2b5bf9b480d2b24dc6353f49cdf1c466523ab184882378fc76f1816405c5be",
   "exitCode": 0,
-  "duration": 6.6824411,
+  "duration": 6.677382100000001,
   "presentation": {
     "sourceCast": "Test-SftpPath.showcase.raw.cast",
-    "sourceSha256": "eaa3e0485840fc0bccf73d468b4175e88d506747f7bfb6e58ddc380fab22775f",
-    "sourceDuration": 7.4765761,
-    "startSeconds": 0.7129971,
-    "endSeconds": 7.3954382,
-    "duration": 6.6824411,
+    "sourceSha256": "4f92ef53382eaf5e0748a0b1bde21574d1e85542b098f69790ecc95ca2e0e9f2",
+    "sourceDuration": 7.7106156,
+    "startSeconds": 0.9516181999999999,
+    "endSeconds": 7.6290003,
+    "duration": 6.677382100000001,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -368,14 +368,14 @@
   "outputFiles": [
     {
       "path": "Test-SftpPath.showcase.cast",
-      "sha256": "71406d27984b19624f6c3f55aea892bd0d6ceda2116cec7e3bbda11bfeb1aa01"
+      "sha256": "bd626d9d9badc4032fe350e00bfe5522bea0c83ac748a6c5a307c0e4d17b95bc"
     },
     {
       "path": "Test-SftpPath.showcase.raw.cast",
-      "sha256": "eaa3e0485840fc0bccf73d468b4175e88d506747f7bfb6e58ddc380fab22775f"
+      "sha256": "4f92ef53382eaf5e0748a0b1bde21574d1e85542b098f69790ecc95ca2e0e9f2"
     }
   ],
-  "runId": "8a531e856aed4d62840f02c295609b51",
+  "runId": "86afebc6c97141608b7936bd89f52f3f",
   "sourceCode": "[pscustomobject]@{\n        ReportAvailable = Test-SftpPath -Path /reports/sales.csv -PathType Leaf\n        MissingReport = Test-SftpPath -Path /reports/not-created.csv\n    }",
   "sourceHooks": [
     {
