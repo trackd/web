@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-Type.showcase.cast",
-  "sha256": "22627ce32e3ec3d2d09d510587bf3a91d930431fd403a468b7255c0ab4362dbd",
+  "sha256": "a709294b77ff11e1365c4bd0f50ab699b983dc035a61a4d49648b7d518b16f01",
   "playbookSha256": "db8d312f0edc2ffa3721574cd35b0cf9c1b59f8bc2a51812eb23a16b002621d3",
   "exitCode": 0,
-  "duration": 6.683998900000001,
+  "duration": 6.7872012999999995,
   "presentation": {
     "sourceCast": "Get-Type.showcase.raw.cast",
-    "sourceSha256": "a651d326f42ca2da6105cd0681b45e396edb48b0586608b9583765cc02f8ce78",
-    "sourceDuration": 7.2524619,
-    "startSeconds": 0.4865811,
-    "endSeconds": 7.17058,
-    "duration": 6.683998900000001,
+    "sourceSha256": "44f72498843c35c6e274136eadf482ca71f28e9cb53da9d8b458eeb6a423cef5",
+    "sourceDuration": 7.4840594,
+    "startSeconds": 0.6152857,
+    "endSeconds": 7.402487,
+    "duration": 6.7872012999999995,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-Type.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "c504d40c231649cb7d9b8443b7f4e0a37bd2e174da0c217d6143ba6ab88cfa17",
+    "sha256": "2cfa5dd38bd5476f8fdd9a9f4364b2fd394c7d192744051ff79a43734ce92113",
     "policy": {
       "documentationId": "ISpy",
       "exampleId": "Get-Type.showcase",
@@ -67,13 +67,13 @@
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "6c3ab0b71cd73a8d90f148d4b16e382664b974037c4a7c50fd1b305a03e1ec80"
+        "sha256": "68a275364d4672ed5828bfd41c0ee5981b74806fac190ddd2b2ea01607192f51"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.pdb",
-        "bytes": 11472,
-        "sha256": "ad7f8021c120d3c506d4cd272a2d2fcd71382a8cf70f568ba2af940e093f581b"
+        "bytes": 11476,
+        "sha256": "a54239b854f20013872a032e7fa104b5d4cd834518a5cb97413855e66738279e"
       },
       {
         "role": "artifact",
@@ -85,13 +85,13 @@
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "bd40107c9907da142cb5589bf3ff03770ae7ec4c948c6e270677352e25f4e4e9"
+        "sha256": "2944145840ee008d6175c48b9c7a95a8e6eb5d9c49f22281cf77e19f4d535323"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.pdb",
         "bytes": 11472,
-        "sha256": "a2a7188f6f0b9eea2ff307528f60581820a66b5cd2af7ece0e708a679a0511a6"
+        "sha256": "2df1dd8243a8c942828125c04e41e7b971ca4c563f712103f57ab7b7bb29db10"
       },
       {
         "role": "artifact",
@@ -434,14 +434,14 @@
   "outputFiles": [
     {
       "path": "Get-Type.showcase.cast",
-      "sha256": "22627ce32e3ec3d2d09d510587bf3a91d930431fd403a468b7255c0ab4362dbd"
+      "sha256": "a709294b77ff11e1365c4bd0f50ab699b983dc035a61a4d49648b7d518b16f01"
     },
     {
       "path": "Get-Type.showcase.raw.cast",
-      "sha256": "a651d326f42ca2da6105cd0681b45e396edb48b0586608b9583765cc02f8ce78"
+      "sha256": "44f72498843c35c6e274136eadf482ca71f28e9cb53da9d8b458eeb6a423cef5"
     }
   ],
-  "runId": "fedf78ca442b48708b61cae1ddcff0f7",
+  "runId": "bb25db0dd6e24df0bf0d42c44177cd00",
   "sourceCode": "ISpy\\Get-Type -Path $assemblyPath -PublicOnly -Namespace DemoLibrary -NamePattern '*Calculator*'",
   "sourceHooks": [
     {

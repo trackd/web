@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "New-DecompilerFormattingOption.showcase.cast",
-  "sha256": "7999627c84a946a9cbdf66b6a9bdbd4b4e86816403babaa30480cc0d6567b01f",
+  "sha256": "6afc1dc6a579002e0ed6c549c43d2c4cc247a23cd3726aa073ad0ae83fc8550b",
   "playbookSha256": "488a4e80795c33bd57a9ba8406f5b9e85975e629dd92686e62bfd60ff496b6ca",
   "exitCode": 0,
-  "duration": 7.129721399999999,
+  "duration": 7.139460000000001,
   "presentation": {
     "sourceCast": "New-DecompilerFormattingOption.showcase.raw.cast",
-    "sourceSha256": "e2770a5d849011b1fbb52f3a4e24e1da0950cc38c09477b5104c06050894475d",
-    "sourceDuration": 7.702116199999999,
-    "startSeconds": 0.49063889999999993,
-    "endSeconds": 7.620360299999999,
-    "duration": 7.129721399999999,
+    "sourceSha256": "aa1cf1f1d0e31bbf8b4fcf2a9770b8d8bf8fb9bd3ddc2db81f065560a85ffd06",
+    "sourceDuration": 7.8220097,
+    "startSeconds": 0.6017255,
+    "endSeconds": 7.7411855,
+    "duration": 7.139460000000001,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "New-DecompilerFormattingOption.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "41969aa0bf6716218e105f6e5733c6f499edd69752536330c7e69bab25b3c6de",
+    "sha256": "49abd432719192f395297e03ba6ba0976ecd65652748a6200ded745f7108ae5e",
     "policy": {
       "documentationId": "ISpy",
       "exampleId": "New-DecompilerFormattingOption.showcase",
@@ -67,13 +67,13 @@
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "6c3ab0b71cd73a8d90f148d4b16e382664b974037c4a7c50fd1b305a03e1ec80"
+        "sha256": "68a275364d4672ed5828bfd41c0ee5981b74806fac190ddd2b2ea01607192f51"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/after/DemoLibrary.pdb",
-        "bytes": 11472,
-        "sha256": "ad7f8021c120d3c506d4cd272a2d2fcd71382a8cf70f568ba2af940e093f581b"
+        "bytes": 11476,
+        "sha256": "a54239b854f20013872a032e7fa104b5d4cd834518a5cb97413855e66738279e"
       },
       {
         "role": "artifact",
@@ -85,13 +85,13 @@
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.dll",
         "bytes": 4096,
-        "sha256": "bd40107c9907da142cb5589bf3ff03770ae7ec4c948c6e270677352e25f4e4e9"
+        "sha256": "2944145840ee008d6175c48b9c7a95a8e6eb5d9c49f22281cf77e19f4d535323"
       },
       {
         "role": "artifact",
         "path": "dependency/ApiFixture/before/DemoLibrary.pdb",
         "bytes": 11472,
-        "sha256": "a2a7188f6f0b9eea2ff307528f60581820a66b5cd2af7ece0e708a679a0511a6"
+        "sha256": "2df1dd8243a8c942828125c04e41e7b971ca4c563f712103f57ab7b7bb29db10"
       },
       {
         "role": "artifact",
@@ -434,14 +434,14 @@
   "outputFiles": [
     {
       "path": "New-DecompilerFormattingOption.showcase.cast",
-      "sha256": "7999627c84a946a9cbdf66b6a9bdbd4b4e86816403babaa30480cc0d6567b01f"
+      "sha256": "6afc1dc6a579002e0ed6c549c43d2c4cc247a23cd3726aa073ad0ae83fc8550b"
     },
     {
       "path": "New-DecompilerFormattingOption.showcase.raw.cast",
-      "sha256": "e2770a5d849011b1fbb52f3a4e24e1da0950cc38c09477b5104c06050894475d"
+      "sha256": "aa1cf1f1d0e31bbf8b4fcf2a9770b8d8bf8fb9bd3ddc2db81f065560a85ffd06"
     }
   ],
-  "runId": "d4bb0821582f45f2a694319bf9f4c093",
+  "runId": "2695b6f67fb249a2a8030bb37cbaad4b",
   "sourceCode": "$format = New-DecompilerFormattingOption -IndentationString '    ' -MethodBraceStyle EndOfLine\n    $settings = New-DecompilerSetting -CSharpFormattingOptions $format\n    [Math]::Truncate | Expand-Type -Settings $settings",
   "sourceHooks": [
     {
