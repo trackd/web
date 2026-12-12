@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Test-DnsRecord.showcase.cast",
-  "sha256": "9112c695961768e93b9a7702e84bf5711345f4d23b62c3e1769ac52f3d1c6bb1",
+  "sha256": "4c9430b4a444d0636b1ecb965f09fccf2634e4fa023eb11ca1763deeac4cda83",
   "playbookSha256": "5ce467babf4bb658e57e2f9c377abf02842d3c91813ee0ea9c988f91525c8a2f",
   "exitCode": 0,
-  "duration": 6.6682369,
+  "duration": 6.6733548,
   "presentation": {
     "sourceCast": "Test-DnsRecord.showcase.raw.cast",
-    "sourceSha256": "62280003f404b577f7ac741d5551d86f6e8beb0a88e060c3384dd36f4dbe0473",
-    "sourceDuration": 7.3181192,
-    "startSeconds": 0.5743005,
-    "endSeconds": 7.2425374,
-    "duration": 6.6682369,
+    "sourceSha256": "31ac7db2ab3d3073f79185b0a8e1363a4f2ff861aa150c61b1030e24365f5370",
+    "sourceDuration": 7.5641442,
+    "startSeconds": 0.8138337,
+    "endSeconds": 7.4871885,
+    "duration": 6.6733548,
     "preparationCuts": []
   },
   "dataSource": "public-network",
@@ -29,7 +29,7 @@
   "playbook": "Test-DnsRecord.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "12fa1ea4c8fcc079251671baeb7a6b2c12e907656847c0f78a810fd64042a111",
+    "sha256": "c10e5e4cd09e90e849ba3ae7803d7043ad72340ed7e8d87e5cb4254c985bcb0c",
     "policy": {
       "documentationId": "DnsResolver",
       "exampleId": "Test-DnsRecord.showcase",
@@ -301,7 +301,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 3900,
-        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+        "sha256": "dc6d496d52532b157aaf64e6adf2f9b769454c3658394682f900bda7dce5c816"
       },
       {
         "role": "example",
@@ -326,14 +326,14 @@
   "outputFiles": [
     {
       "path": "Test-DnsRecord.showcase.cast",
-      "sha256": "9112c695961768e93b9a7702e84bf5711345f4d23b62c3e1769ac52f3d1c6bb1"
+      "sha256": "4c9430b4a444d0636b1ecb965f09fccf2634e4fa023eb11ca1763deeac4cda83"
     },
     {
       "path": "Test-DnsRecord.showcase.raw.cast",
-      "sha256": "62280003f404b577f7ac741d5551d86f6e8beb0a88e060c3384dd36f4dbe0473"
+      "sha256": "31ac7db2ab3d3073f79185b0a8e1363a4f2ff861aa150c61b1030e24365f5370"
     }
   ],
-  "runId": "eee3706f0f7b4eee8ab9bda531ae87db",
+  "runId": "abd0e5330edb4ec28214c329e83f083c",
   "sourceCode": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
   "sourceHooks": [
     {
