@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TextMateGrammar.showcase.cast",
-  "sha256": "e26f9e79f0edf38406465d87eaf3f3dee706e128b2e8d4309ca244f8b39d92f4",
+  "sha256": "21ff68a6c058f20e340cdd301df4d303830547d202eb6242bce7daed983108d4",
   "playbookSha256": "b45cb6b95d237de09172de83a3514c5d60e489b9ab06c8b769c9156a06efb293",
   "exitCode": 0,
-  "duration": 6.6815454,
+  "duration": 6.6697432,
   "presentation": {
     "sourceCast": "Get-TextMateGrammar.showcase.raw.cast",
-    "sourceSha256": "00403ad0da95c884659f29b7cbe43a577fe7e3ed2d08b78bfb585554963d3438",
-    "sourceDuration": 7.350874,
-    "startSeconds": 0.5924751,
-    "endSeconds": 7.2740205,
-    "duration": 6.6815454,
+    "sourceSha256": "ac983e9d85fefffd8f80f742fc24a84ee21827cab74053b8e3aa48a278b9e860",
+    "sourceDuration": 7.3202913,
+    "startSeconds": 0.5748951,
+    "endSeconds": 7.2446383,
+    "duration": 6.6697432,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -27,17 +27,17 @@
   "imageCount": 0,
   "recordingProfile": null,
   "captureMetrics": {
-    "wallMilliseconds": 7702.3282,
+    "wallMilliseconds": 7556.4721,
     "outputBytes": 784,
-    "captureAllocatedBytes": 10392,
-    "presentationPreparationMilliseconds": 16.9334
+    "captureAllocatedBytes": 0,
+    "presentationPreparationMilliseconds": 1.2234
   },
   "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Get-TextMateGrammar.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "2b50ae1e921e288686f8173793440947fe842485f0c963f9c972eac1a9869057",
+    "sha256": "a7e2743742acaa8a79564f163526d5e865c1c9649b6813edfb4121f862707f64",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Get-TextMateGrammar.showcase",
@@ -463,7 +463,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 3900,
-        "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
       },
       {
         "role": "example",
@@ -494,14 +494,14 @@
   "outputFiles": [
     {
       "path": "Get-TextMateGrammar.showcase.cast",
-      "sha256": "e26f9e79f0edf38406465d87eaf3f3dee706e128b2e8d4309ca244f8b39d92f4"
+      "sha256": "21ff68a6c058f20e340cdd301df4d303830547d202eb6242bce7daed983108d4"
     },
     {
       "path": "Get-TextMateGrammar.showcase.raw.cast",
-      "sha256": "00403ad0da95c884659f29b7cbe43a577fe7e3ed2d08b78bfb585554963d3438"
+      "sha256": "ac983e9d85fefffd8f80f742fc24a84ee21827cab74053b8e3aa48a278b9e860"
     }
   ],
-  "runId": "6657c2210511447ea38a02f3dfe3fe0f",
+  "runId": "10b97f3f4d064741880530517379047e",
   "sourceCode": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
   "sourceHooks": [
     {

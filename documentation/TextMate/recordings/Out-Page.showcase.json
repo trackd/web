@@ -9,27 +9,35 @@
   "player": "official",
   "bundle": null,
   "cast": "Out-Page.showcase.cast",
-  "sha256": "0e08b0b87814f9bc78f65fefb3749e8ee5fb40884f5099bcb281feb149e4ea59",
+  "sha256": "9608bac89ced9ec9592031429fc4fe9ad88cc6922885546eefa7d758c74bb3ff",
   "playbookSha256": "a61efc2d86ba2b8791c60dacc3db747da5efabe8bd8e3a9b282023b5175f5a8a",
   "exitCode": 0,
-  "duration": 20.2203478,
+  "duration": 20.21969,
   "presentation": {
     "sourceCast": "Out-Page.showcase.raw.cast",
-    "sourceSha256": "7aad07f6386f096ce2a2016e848f39b18e8ae0cec9391be67b92dcf23735b726",
-    "sourceDuration": 20.9000994,
-    "startSeconds": 0.5740543,
-    "endSeconds": 20.7944021,
-    "duration": 20.2203478,
+    "sourceSha256": "d135652bc1efad7859fc5bd30ea0f4c270863bd7c978aae44314218098c5a8f5",
+    "sourceDuration": 20.8996484,
+    "startSeconds": 0.574246,
+    "endSeconds": 20.793936,
+    "duration": 20.21969,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
   "synthetic": true,
   "imageCount": 0,
+  "recordingProfile": null,
+  "captureMetrics": {
+    "wallMilliseconds": 21127.7546,
+    "outputBytes": 8604,
+    "captureAllocatedBytes": 72,
+    "presentationPreparationMilliseconds": 1.8569
+  },
+  "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Out-Page.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "60e57b3a2d9377383163f32963865cc30bfab994bae54113fd6e49c1dbfbaf52",
+    "sha256": "0f6ba87f9bdee957c5b292804b5f6ee5ff2237a5120c537a4f31bf30dcd1f474",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Out-Page.showcase",
@@ -43,12 +51,16 @@
       "enableKitty": true,
       "presentation": true,
       "requiresSixel": false,
+      "requiresAddon": false,
       "dataSource": "synthetic",
       "environment": {
         "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
         "NO_COLOR": null,
         "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
       },
+      "respondToTerminalQueries": true,
+      "recordingProfileSha256": null,
+      "recordingThemeSha256": null,
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
       "platform": "Ubuntu 26.04.1 LTS",
@@ -264,20 +276,14 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.dll",
-        "bytes": 641536,
-        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+        "bytes": 683008,
+        "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
       },
       {
         "role": "artifact",
         "path": "rewind/Rewind.format.ps1xml",
         "bytes": 1526,
         "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
-      },
-      {
-        "role": "artifact",
-        "path": "rewind/Rewind.pdb",
-        "bytes": 188488,
-        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -366,8 +372,8 @@
       {
         "role": "artifact",
         "path": "rewind/en-US/Rewind.dll-Help.xml",
-        "bytes": 292256,
-        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+        "bytes": 316359,
+        "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
       },
       {
         "role": "artifact",
@@ -413,21 +419,27 @@
       },
       {
         "role": "artifact",
+        "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+        "bytes": 960,
+        "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+      },
+      {
+        "role": "artifact",
         "path": "rewind/schemas/docs/example-v1.schema.json",
-        "bytes": 3441,
-        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+        "bytes": 3969,
+        "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/manifest-v1.schema.json",
-        "bytes": 1495,
-        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+        "bytes": 1998,
+        "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/package-v1.schema.json",
-        "bytes": 1815,
-        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+        "bytes": 1931,
+        "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
       },
       {
         "role": "artifact",
@@ -451,13 +463,13 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 3900,
-        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+        "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
       },
       {
         "role": "example",
         "path": "Out-Page.example.json",
-        "bytes": 417,
-        "sha256": "a5f36b93f4238e43b4556812033834a60013dcafc559fabdf38ea538f6847630"
+        "bytes": 332,
+        "sha256": "cdb7f6fc3aa569f31dfbb02cf9266ba3277e5e3e8d06e170a6df2fdea0ccf210"
       },
       {
         "role": "example",
@@ -482,14 +494,14 @@
   "outputFiles": [
     {
       "path": "Out-Page.showcase.cast",
-      "sha256": "0e08b0b87814f9bc78f65fefb3749e8ee5fb40884f5099bcb281feb149e4ea59"
+      "sha256": "9608bac89ced9ec9592031429fc4fe9ad88cc6922885546eefa7d758c74bb3ff"
     },
     {
       "path": "Out-Page.showcase.raw.cast",
-      "sha256": "7aad07f6386f096ce2a2016e848f39b18e8ae0cec9391be67b92dcf23735b726"
+      "sha256": "d135652bc1efad7859fc5bd30ea0f4c270863bd7c978aae44314218098c5a8f5"
     }
   ],
-  "runId": "ece79c1ed5ea4fa586304adc115b8850",
+  "runId": "697306de700745548fbe52e29323051f",
   "sourceCode": "$longMarkdown | Format-Markdown | Out-Page",
   "sourceHooks": [
     {
