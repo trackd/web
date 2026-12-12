@@ -26,7 +26,7 @@ concurrency:
 jobs:
   record:
     name: Record ${{ inputs.module }}${{ inputs.command && format(' / {0}', inputs.command) || '' }}
-    runs-on: windows-latest
+    runs-on: ${{ inputs.module == 'TerminalSessions' && 'windows-latest' || 'ubuntu-latest' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

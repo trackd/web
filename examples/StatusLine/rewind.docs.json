@@ -56,11 +56,12 @@
       ],
       "cast": "Enable-StatusLine.showcase.cast",
       "playbook": "Enable-StatusLine.json",
-      "title": "Start and inspect a colored background status row",
-      "description": "Feed a host-managed status area, then inspect multiple real updates from its background worker.",
+      "title": "Keep release status pinned while command output scrolls",
+      "description": "Enable the real DEC host-writable status line, then watch Ready, Working and Complete independently of scrolling command output.",
       "presentation": true,
       "kind": "cmdlet",
-      "dataSource": "synthetic"
+      "dataSource": "synthetic",
+      "requiresAddon": true
     },
     {
       "id": "Measure-Codepoint.showcase",

@@ -1,4 +1,5 @@
 /* Rewind v1 browser input. Stored ZIP only; never executes or extracts archive paths. */
+import {createImageResources} from './image-resources.js';
 const limit = 128 * 1024 * 1024;
 const utf8 = new TextDecoder("utf-8", {fatal: true});
 
@@ -123,7 +124,7 @@ export async function decodeZstandard(bytes, signal, maxDecodedBytes = limit) {
   return output.subarray(0, length);
 }
 
-export function parseBundle(bytes) {
+export function parseBundle(bytes, {imageCache} = {}) {
   if (bytes.length > limit) throw new Error("Recording exceeds the 128 MiB browser input limit.");
   if (bytes.length < 16 || utf8.decode(bytes.subarray(0, 8)) !== "REWIND1\n") throw new Error("Unsupported Rewind recording version.");
   const rawLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getBigInt64(8, true);
@@ -156,7 +157,7 @@ export function parseBundle(bytes) {
     range(cursor + 46, names + extra + comment);
     const nameBytes = zip.subarray(cursor + 46, cursor + 46 + names), name = utf8.decode(nameBytes);
     if (flags & ~0x808 || method !== 0 || packed !== length || u16(cursor + 34) || entries.has(name) ||
-        !/^(rewind\.json|timeline\.json|assets\/[a-f0-9]{64}\.png)$/.test(name)) throw new Error("Unsupported or duplicate Rewind asset: " + name);
+        !/^(rewind\.json|timeline\.json|presentation\.cast|assets\/[a-f0-9]{64}\.png)$/.test(name)) throw new Error("Unsupported or duplicate Rewind asset: " + name);
     range(local, 30);
     if (local >= directory || u32(local) !== 0x04034b50 || u16(local + 6) !== flags || u16(local + 8) !== method) throw new Error("Invalid Rewind local asset header.");
     const localName = u16(local + 26), localExtra = u16(local + 28), dataOffset = local + 30 + localName + localExtra;
@@ -178,9 +179,10 @@ export function parseBundle(bytes) {
   const manifest = json("rewind.json");
   if (manifest.format !== "rewind" || manifest.version !== 1 || manifest.timeline !== "timeline.json" || manifest.raw !== "embedded-asciicast") throw new Error("Unsupported Rewind manifest.");
   const recording = json("timeline.json"), urls = [], assetUrls = new Set();
+  let imageResources;
   if (recording.format !== 'rewind-enhanced' || recording.version !== 2 || !Array.isArray(recording.frames) || !recording.frames.length)
     throw new Error('Unsupported bundled timeline.');
-  function dispose() { for (const url of urls) URL.revokeObjectURL(url); urls.length = 0; assetUrls.clear(); }
+  function dispose() { imageResources?.dispose(); for (const url of urls) URL.revokeObjectURL(url); urls.length = 0; assetUrls.clear(); }
   try {
     for (const asset of Object.values(recording.assets ?? {})) {
       if (!entries.has(asset.url) || !asset.url.startsWith("assets/")) throw new Error("Missing or external Rewind image asset.");
@@ -190,22 +192,31 @@ export function parseBundle(bytes) {
       const width = header.getUint32(16), height = header.getUint32(20);
       if (!width || !height || width > 32768 || height > 32768 || width * height > 33554432 || width !== asset.width || height !== asset.height) throw new Error('Invalid or oversized bundled PNG geometry.');
     }
-    const shared = new Map();
-    for (const asset of Object.values(recording.assets ?? {})) {
-      const name = asset.url;
-      if (!shared.has(name)) {
-        const url = URL.createObjectURL(new Blob([entries.get(name)], {type: "image/png"}));
-        urls.push(url); assetUrls.add(url); shared.set(name, url);
+    if (imageCache !== undefined) imageResources = createImageResources(recording.assets ?? {}, entries, imageCache);
+    else {
+      const shared = new Map();
+      for (const asset of Object.values(recording.assets ?? {})) {
+        const name = asset.url;
+        if (!shared.has(name)) {
+          const url = URL.createObjectURL(new Blob([entries.get(name)], {type: "image/png"}));
+          urls.push(url); assetUrls.add(url); shared.set(name, url);
+        }
+        asset.url = shared.get(name);
       }
-      asset.url = shared.get(name);
     }
     const rawUrl = URL.createObjectURL(new Blob([bytes.subarray(16, start)], {type: "application/x-asciicast"}));
     urls.push(rawUrl);
-    return {recording, rawUrl, assetUrls, dispose};
+    let presentationUrl;
+    if (recording.presentationCast !== undefined) {
+      if (recording.presentationCast !== 'presentation.cast' || !entries.has('presentation.cast')) throw new Error('Missing or invalid presentation cast.');
+      presentationUrl = URL.createObjectURL(new Blob([entries.get('presentation.cast')], {type:'application/x-asciicast'}));
+      urls.push(presentationUrl);
+    }
+    return {recording, rawUrl, presentationUrl, assetUrls:imageResources?.assetUrls ?? assetUrls, imageResources, dispose};
   } catch (error) { dispose(); throw error; }
 }
 
-export async function loadBundle(source, {signal, maxDecodedBytes = limit} = {}) {
+export async function loadBundle(source, {signal, maxDecodedBytes = limit, imageCache} = {}) {
   const response = await fetch(source, {signal});
   if (!response.ok) throw new Error("Could not load recording: HTTP " + response.status);
   let bytes = await bounded(response.body);
@@ -214,5 +225,5 @@ export async function loadBundle(source, {signal, maxDecodedBytes = limit} = {})
     if (magic === 0xfd2fb528 || (magic & 0xfffffff0) >>> 0 === 0x184d2a50) bytes = await decodeZstandard(bytes, signal, maxDecodedBytes);
   }
   signal?.throwIfAborted();
-  return parseBundle(bytes);
+  return parseBundle(bytes, {imageCache});
 }

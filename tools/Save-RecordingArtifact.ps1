@@ -11,6 +11,8 @@ Downloaded documentation-recording-source artifact directory.
 Commit from which the recording job ran.
 .PARAMETER RepositoryPath
 Clean site checkout. Defaults to this script's repository root.
+.PARAMETER ModuleName
+Persist only this module and allow independent module commits to advance main.
 .PARAMETER Branch
 Destination branch. Defaults to main.
 .EXAMPLE

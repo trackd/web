@@ -12,6 +12,8 @@ Root containing the exact demonstrated module artifacts and dependencies.
 Manifest of the built Rewind recorder.
 .PARAMETER Destination
 New output directory containing packages and coverage.json.
+.PARAMETER CommandName
+Optional exported command to refresh; requires a populated recording cache.
 .PARAMETER RecordingPath
 Reusable recording cache, separate from the output directory.
 .EXAMPLE
@@ -174,6 +176,26 @@ try {
         }
         else {
             [void][IO.Directory]::CreateDirectory($cache)
+        }
+        foreach ($example in $definition.examples) {
+            if (-not $example.requiresAddon -or ($CommandName -and $CommandName -notin $example.commands)) {
+                continue
+            }
+            $metadataPath = Join-Path $cache ([IO.Path]::ChangeExtension($example.cast, '.json'))
+            $metadata = Get-Content -LiteralPath $metadataPath -Raw | ConvertFrom-Json
+            $bundleName = [IO.Path]::GetFileNameWithoutExtension($example.cast) + '.rewind.zst'
+            $bundlePath = Join-Path $cache $bundleName
+            if (Test-Path -LiteralPath $bundlePath) {
+                Remove-Item -LiteralPath $bundlePath
+            }
+            Export-TerminalRecording -Path (Join-Path $cache $example.cast) -Destination $bundlePath -Format RewindV1 -Compression Zstandard
+            $metadata | Add-Member bundle $bundleName -Force
+            $metadata.player = 'addon'
+            $metadata.outputFiles = @($metadata.outputFiles | Where-Object path -CNE $bundleName) + @([pscustomobject]@{
+                path = $bundleName
+                sha256 = (Get-FileHash -LiteralPath $bundlePath).Hash.ToLowerInvariant()
+            })
+            $metadata | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $metadataPath
         }
         $packagePath = Join-Path $moduleOutput package
         Export-RewindDocumentation -ManifestPath $catalog -HelpPath $helpPath -RecordingPath $cache -Destination $packagePath

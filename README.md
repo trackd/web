@@ -42,7 +42,8 @@ can send a `module-release` repository event with a `module` payload, for exampl
 `{"module":"Fullscreen"}`. Update the reviewed version/hash lock with the release
 before dispatching; the recorder installs the locked Gallery version.
 
-Each module run uses a Windows runner, restores its SHA-256 locked package and
+TerminalSessions runs on Windows; the other eight modules run on Ubuntu. Each
+module run restores its SHA-256 locked package and
 required fixtures, records and validates its selected examples, builds the site,
 and uploads review evidence. A separate job commits that module's validated
 package. Independent module commits can advance main without overwriting each
@@ -76,7 +77,7 @@ Astro/SVGO accept a patched version themselves.
 
 `assets/player/3.19.0/` is the unmodified upstream asciinema player.
 `assets/player/addon/` contains all our player behavior: initialization, image
-and shell integration, glyph corrections, fonts and the vendored Zstandard
+and host-writable status integration, glyph corrections, fonts and the vendored Zstandard
 reader. There is no separate enhanced player. Recording pages load the addon
 entry point; only graphics recordings load the image overlay and bundle reader.
 Home, blog and module overview pages do not load a player.

@@ -8,6 +8,8 @@ validated packages into this site. No publishing is performed.
 Extracted bundle with powershell, Rewind, modules, examples and plan.json.
 .PARAMETER Destination
 New directory for package outputs and coverage evidence.
+.PARAMETER CommandName
+Optional command to refresh while retaining the other captured examples.
 .PARAMETER RecordingPath
 Optional root for reusable per-module recording caches.
 .PARAMETER Module
@@ -20,7 +22,7 @@ Re-run with a new destination to retain the previous review outputs.
 .OUTPUTS
 Rewind coverage objects and native process output.
 .NOTES
-Use a Windows runner. Bundle archives must be verified before extraction.
+Use Linux or Windows; TerminalSessions requires Windows. Verify bundles before extraction.
 #>
 [CmdletBinding()]
 param(
@@ -48,11 +50,14 @@ foreach ($resource in $inputIndex) {
         throw "Recording input integrity failed: $($resource.path)"
     }
 }
-if (-not $IsWindows) {
-    throw 'Recording refresh requires Windows; TerminalSessions is Windows-only and the pinned capture runtime is Windows.'
+if (-not $IsWindows -and -not $IsLinux) {
+    throw 'Recording refresh requires Windows or Linux.'
+}
+if ($Module -eq 'TerminalSessions' -and -not $IsWindows) {
+    throw 'TerminalSessions requires a Windows recording runner.'
 }
 $siteRoot = Split-Path $PSScriptRoot -Parent
-$runtime = Join-Path $bundle powershell/pwsh.exe
+$runtime = Join-Path $bundle $(if ($IsWindows) { 'powershell/pwsh.exe' } else { 'powershell/pwsh' })
 $runner = Join-Path $PSScriptRoot Invoke-SiteDocumentation.ps1
 $outputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 $planFile = Join-Path $bundle plan.json

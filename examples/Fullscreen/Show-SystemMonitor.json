@@ -11,13 +11,14 @@
     {
       "interactions": [
         {
-          "text": "pwsh.exe",
+          "text": "pwsh",
           "action": "WaitForText",
           "timeoutSeconds": 30
         },
         {
           "action": "Delay",
-          "milliseconds": 115000
+          "milliseconds": 115000,
+          "timeoutSeconds": 130
         },
         {
           "text": "Showcase start",

@@ -5,9 +5,7 @@ export function imageLayer(image) {
   return image.z < -1073741824 ? 'deep' : image.z < 0 ? 'middle' : 'front';
 }
 
-export function attachImages(player, recording, base, onFrame) {
-  if (recording.frames.some(frame => frame.images.some(image => image.status)))
-    throw new Error("This experiment does not accept status images.");
+export function attachImages(player, recording, base, onFrame, resources) {
   const term = player.el.querySelector('.ap-term');
   if (!term) throw new Error('Pinned official terminal geometry is unavailable.');
   const layers = [];
@@ -58,8 +56,14 @@ export function attachImages(player, recording, base, onFrame) {
     return rectangles;
   }
   const nodes = new Map(), urls = new Map(), failedAssets = new Set();
-  for (const [id, asset] of Object.entries(recording.assets)) urls.set(id, new URL(asset.url, base).href);
+  if (!resources) for (const [id, asset] of Object.entries(recording.assets)) urls.set(id, new URL(asset.url, base).href);
   let frameIndex = -1, request = 0, disposed = false, running = false, unsupported = 0;
+  function releaseNode(node) {
+    node.bitmap.removeEventListener('error', node.onError);
+    node.bitmap.removeEventListener('load', node.onLoad);
+    node.bitmap.removeAttribute('src');
+    node.element.remove();
+  }
   function render() {
     if (disposed) return;
     const time = player.getCurrentTime() ?? 0;
@@ -75,33 +79,47 @@ export function attachImages(player, recording, base, onFrame) {
     for (const node of nodes.values()) node.seen = false;
     unsupported = 0;
     const sourceImages = next < 0 ? [] : recording.frames[next].images;
-    const images = sourceImages.slice();
+    const images = sourceImages.filter(image => !image.status);
+    unsupported = sourceImages.length - images.length;
     // Preserve other protocols' paint order. Within Kitty slots, the spec orders
     // equal-z overlapping images by image ID, independently of upload order.
-    const kittyOrder = sourceImages.filter(image => image.protocol === 'kitty')
+    const kittyOrder = images.filter(image => image.protocol === 'kitty')
       .sort((a, b) => a.z - b.z || a.imageId - b.imageId);
     let kittyIndex = 0;
     for (let index = 0; index < images.length; index++)
       if (images[index].protocol === 'kitty') images[index] = kittyOrder[kittyIndex++];
+    resources?.selectFrame(images.filter(image => imageLayer(image) !== 'unsupported'));
     for (let index = 0; index < images.length; index++) {
       const image = images[index];
       const plane = imageLayer(image);
       if (plane === 'unsupported') { unsupported++; continue; }
+      let url;
+      try { url = resources ? resources.url(image.asset) : urls.get(image.asset); }
+      catch { failedAssets.add(image.asset); continue; }
+      if (!url) { unsupported++; continue; }
       const key = `${image.asset}:${image.imageId}:${image.placementId}:${index}`;
       let node = nodes.get(key);
       if (!node) {
         const element = document.createElement('div'), bitmap = document.createElement('img');
-        bitmap.alt = 'Rewind image'; bitmap.draggable = false; bitmap.src = urls.get(image.asset);
-        bitmap.addEventListener('error', () => {
+        bitmap.alt = 'Rewind image'; bitmap.draggable = false; bitmap.src = url;
+        const onError = () => {
           if (disposed) return;
           failedAssets.add(image.asset);
           element.style.visibility = 'hidden';
           onFrame?.(frameIndex < 0 ? null : recording.frames[frameIndex], unsupported + failedAssets.size);
-        });
+        };
+        const onLoad = () => {
+          if (disposed) return;
+          element.style.visibility = '';
+          if (failedAssets.delete(image.asset))
+            onFrame?.(frameIndex < 0 ? null : recording.frames[frameIndex], unsupported + failedAssets.size);
+        };
+        bitmap.addEventListener('error', onError);
+        bitmap.addEventListener('load', onLoad);
         Object.assign(element.style, {position:'absolute',overflow:'hidden'});
         Object.assign(bitmap.style, {width:'100%',height:'100%',display:'block',maxWidth:'none'});
         element.appendChild(bitmap);
-        node = {element, bitmap, seen: true}; nodes.set(key, node);
+        node = {element, bitmap, onError, onLoad, seen: true}; nodes.set(key, node);
       }
       node.seen = true;
       const layer = plane === 'deep' ? deep : layers[plane === 'middle' ? 0 : 1];
@@ -129,7 +147,8 @@ export function attachImages(player, recording, base, onFrame) {
         objectFit: cropped ? 'fill' : image.preserveAspect ? 'contain' : 'fill'
       });
     }
-    for (const [key, node] of nodes) if (!node.seen) { node.element.remove(); nodes.delete(key); }
+    for (const [key, node] of nodes) if (!node.seen) { releaseNode(node); nodes.delete(key); }
+    resources?.trim();
     if (images.some(image => imageLayer(image) === 'deep')) {
       backgroundRects = explicitBackgrounds(recording.frames[next]);
       const holes = backgroundRects.map(rect => `<rect x="${rect.x}" y="${rect.y}" width="${rect.width}" height="${rect.height}" fill="black"/>`).join('');
@@ -155,9 +174,13 @@ export function attachImages(player, recording, base, onFrame) {
     dispose() {
       if (disposed) return;
       disposed = true; running = false; cancelAnimationFrame(request);
-      for (const layer of layers) layer.remove();
+      for (const node of nodes.values()) releaseNode(node);
+      for (const layer of layers) { layer.replaceChildren(); layer.remove(); }
+      deep.replaceChildren(); deep.style.maskImage = '';
       deep.remove();
       nodes.clear(); urls.clear(); rowMasks.clear(); failedAssets.clear(); backgroundRects = [];
+      template.innerHTML = '';
+      recording = null; onFrame = null; resources = null;
       // The public API lacks removeEventListener. Dispose the owned player too;
       // callbacks then become unreachable. Do not repeatedly attach to one player.
     }

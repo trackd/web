@@ -1,34 +1,35 @@
 {
-  "steps": [
-    {
-      "title": "Start an explicitly colored background status row",
-      "command": "$statusPath = Join-Path $env:REWIND_DOCS_WORKSPACE status.txt\nEnable-StatusLine -Left $projectBlock,$directoryBlock -Right $clockBlock -StartColor $promptStart -EndColor $promptEnd -Target File -OutputPath $statusPath -IntervalMilliseconds 250\nif (-not [Threading.SpinWait]::SpinUntil({ (Test-Path $statusPath) -and [IO.File]::ReadAllText($statusPath).Contains('Atlas release') }, 8000)) {\n    throw 'The status worker did not render the configured block.'\n}\nGet-Content -LiteralPath $statusPath -Raw",
-      "timeoutSeconds": 60,
-      "holdMilliseconds": 8000
-    },
-    {
-      "title": "Inspect a later background update",
-      "command": "Get-Content -LiteralPath $statusPath -Raw",
-      "timeoutSeconds": 60,
-      "holdMilliseconds": 8000
-    },
-    {
-      "title": "Preview the active row with its native renderer",
-      "postScriptPath": "cmdlet.post.ps1",
-      "command": "Show-StatusLine -Configuration $statusPreview -Width 110",
-      "timeoutSeconds": 60,
-      "holdMilliseconds": 8000
-    }
-  ],
-  "rows": 32,
+  "version": 1,
   "module": "StatusLine",
-  "inputPaths": [
-    "Enable-StatusLine.example.json"
-  ],
-  "columns": 120,
   "commands": [
     "Enable-StatusLine"
   ],
-  "version": 1,
-  "setupScriptPath": "use-case.pre.ps1"
+  "columns": 120,
+  "rows": 26,
+  "setupScriptPath": "Enable-StatusLine.pre.ps1",
+  "inputPaths": [
+    "Enable-StatusLine.example.json",
+    "use-case.pre.ps1"
+  ],
+  "steps": [
+    {
+      "command": "Enable-StatusLine -Target HostWritable -Force -Left $phaseBlock,$projectBlock -Right $clockBlock -StartColor $promptStart -EndColor $promptEnd -Style Plain -IntervalMilliseconds 1000 -UpdateDuringCommand\nGet-Location",
+      "timeoutSeconds": 60,
+      "title": "Ready: enable the terminal host-writable status area",
+      "holdMilliseconds": 5000
+    },
+    {
+      "command": "[IO.File]::WriteAllText($env:REWIND_STATUS_PHASE, 'Working')\nforeach ($step in 1..36) {\n    [pscustomobject]@{\n        Step = $step\n        Task = @('Compile', 'Test', 'Package', 'Verify')[(($step - 1) % 4)]\n        Result = 'Passed'\n    }\n    Start-Sleep -Milliseconds 300\n}",
+      "timeoutSeconds": 60,
+      "title": "Working: keep status visible while output scrolls",
+      "holdMilliseconds": 4000
+    },
+    {
+      "command": "[IO.File]::WriteAllText($env:REWIND_STATUS_PHASE, 'Complete')\n[pscustomobject]@{\n    Release = 'Atlas 1.4.0'\n    Checks = 36\n    Result = 'Ready to publish'\n}",
+      "timeoutSeconds": 60,
+      "title": "Complete: final status stays pinned below the output",
+      "holdMilliseconds": 7000
+    }
+  ],
+  "teardownScriptPath": "cmdlet.post.ps1"
 }

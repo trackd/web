@@ -1,6 +1,6 @@
 import {attachTerminalGlyphs} from './terminal-glyphs.js';
 
-const verification=new URL(document.URL).searchParams.has('verify')?await import('../../verification.js'):null;
+const verification=new URL(document.URL).searchParams.has('verify')?await import('./verification.js'):null;
 for(const root of document.querySelectorAll('[data-official-player]')) {
   const player=AsciinemaPlayer.create(root.dataset.cast,root,{
     preload:true,speed:1,idleTimeLimit:Infinity,adaptivePalette:false

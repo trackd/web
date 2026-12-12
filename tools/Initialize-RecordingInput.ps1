@@ -1,10 +1,12 @@
 <#
 .SYNOPSIS
-Restores the site's pinned inputs for recording on a clean Windows runner.
+Restores the site's pinned inputs for recording on a clean Linux or Windows runner.
 .DESCRIPTION
 Downloads SHA-256 locked Gallery packages and the official PowerShell runtime,
 extracts the reviewed recorder, builds API fixtures, and fetches the pinned
 PowerShell/PowerShell snapshot. All outputs stay in a new destination directory.
+.PARAMETER Module
+One configured module, or all. TerminalSessions requires Windows.
 .PARAMETER Destination
 New directory for runtime, modules, plans, examples and integrity evidence.
 .EXAMPLE
@@ -14,7 +16,7 @@ pwsh.exe -NoProfile -File ./tools/Initialize-RecordingInput.ps1 -Destination D:/
 .OUTPUTS
 The full path to the restored input directory.
 .NOTES
-Requires Windows, PowerShell 7, Git, .NET SDK 10 and outbound HTTPS.
+Requires Linux or Windows, PowerShell 7, Git, .NET SDK 10 and outbound HTTPS.
 Does not upload, publish or modify module repositories.
 #>
 [CmdletBinding()]
@@ -25,8 +27,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not $IsWindows) {
-    throw 'Recording inputs require a Windows runner.'
+if (-not $IsWindows -and -not $IsLinux) {
+    throw 'Recording inputs require a Windows or Linux runner.'
+}
+if ($Module -eq 'TerminalSessions' -and -not $IsWindows) {
+    throw 'TerminalSessions requires a Windows recording runner.'
 }
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
@@ -60,10 +65,11 @@ $downloadRoot = Join-Path $destinationPath downloads
 [void][IO.Directory]::CreateDirectory($downloadRoot)
 $moduleRoot = Join-Path $destinationPath modules
 [void][IO.Directory]::CreateDirectory($moduleRoot)
+$runtimeInput = if ($IsLinux) { $lock.linuxRuntime } else { $lock.runtime }
 $downloads = @([pscustomobject]@{
     Name = 'powershell'
-    Url = $lock.runtime.url
-    Sha256 = $lock.runtime.sha256
+    Url = $runtimeInput.url
+    Sha256 = $runtimeInput.sha256
     Output = (Join-Path $destinationPath powershell)
 })
 foreach ($package in $lock.packages) {
@@ -91,12 +97,27 @@ foreach ($download in $downloads) {
     if ($downloadUri.Scheme -ne 'https' -or $download.Sha256 -notmatch '^[a-f0-9]{64}$') {
         throw 'Expected an HTTPS URL and SHA-256 digest in the input lock.'
     }
-    $archivePath = Join-Path $downloadRoot "$($download.Name).zip"
+    $tarArchive = $download.Url.EndsWith('.tar.gz', [StringComparison]::Ordinal)
+    $archivePath = Join-Path $downloadRoot ($download.Name + $(if ($tarArchive) { '.tar.gz' } else { '.zip' }))
     Invoke-WebRequest -Uri $downloadUri -OutFile $archivePath
     if ((Get-FileHash -LiteralPath $archivePath).Hash -ine $download.Sha256) {
         throw "Input integrity failed: $($download.Name)"
     }
-    [IO.Compression.ZipFile]::ExtractToDirectory($archivePath, $download.Output)
+    if ($tarArchive) {
+        [void][IO.Directory]::CreateDirectory($download.Output)
+        $archiveStream = [IO.File]::OpenRead($archivePath)
+        $gzipStream = [IO.Compression.GZipStream]::new($archiveStream, [IO.Compression.CompressionMode]::Decompress)
+        try {
+            [System.Formats.Tar.TarFile]::ExtractToDirectory($gzipStream, $download.Output, $false)
+        }
+        finally {
+            $gzipStream.Dispose()
+            $archiveStream.Dispose()
+        }
+    }
+    else {
+        [IO.Compression.ZipFile]::ExtractToDirectory($archivePath, $download.Output)
+    }
 }
 # The published ISpy manifest selects a binary by edition. Rewind reads manifest
 # data without evaluating expressions; freeze the existing Core branch only.
