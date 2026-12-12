@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Sync-SftpFolder",
-  "title": "Synchronize a local report folder upward",
-  "useCase": "Bring a remote staging folder up to date from local source files.",
-  "whatToNotice": "The example uploads into its own server root and does not request removal of unrelated files.",
+  "title": "Sync a report folder",
+  "useCase": "Upload a local report folder to a remote staging directory.",
+  "whatToNotice": "The example uses its own test server and leaves unrelated remote files in place.",
   "mode": "execution"
 }

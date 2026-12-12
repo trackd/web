@@ -24,6 +24,15 @@ A site build reads saved packages; it never runs the recorded commands.
 `site.json` supplies the public URL and module catalog. Blog posts are in
 `content/posts/`; draft posts are excluded from public pages and the RSS feed.
 
+Edit site copy in the page templates, `site.json`, `content/posts/`, and
+`examples/<module>/<command>.example.json`. Current documentation pages read
+example descriptions from those authored files. They do not require new recordings
+for wording changes. Archived packages keep their captured descriptions.
+
+The blog page loads GitHub releases when opened. `/blog/feed.xml` combines posts
+and release notes at build time. Release notifications and a six-hour schedule
+publish a fresh RSS feed, including later edits to GitHub release notes.
+
 ## Refresh recordings
 
 Run **Record module** on main. Select a module and leave `command` empty to

@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Get-TerminalInfo",
-  "title": "Inspect activity for the current session",
-  "useCase": "Inspect the current Windows session, then read a traffic counter without querying other users.",
-  "whatToNotice": "Inspect the native session view, then read IncomingBytes. Account and domain strings are replaced after retrieval; this local console may report zero remote-client traffic.",
+  "title": "Read session activity",
+  "useCase": "Read information and a traffic counter for the current Windows session.",
+  "whatToNotice": "The example prints the session object, then IncomingBytes. Account and domain names are replaced with sample values. A local console may report no remote-client traffic.",
   "mode": "execution"
 }

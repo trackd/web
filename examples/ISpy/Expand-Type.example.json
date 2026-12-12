@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Expand-Type",
-  "title": "Decompile a type method and a framework method",
-  "useCase": "Inspect a .NET method when the signature alone does not explain its behavior.",
-  "whatToNotice": "Find Calculator as a native ISpy type, decompile only Add, then inspect Math.Truncate directly. These are different input forms and targets, rather than duplicate recordings.",
+  "title": "Decompile a type and a method",
+  "useCase": "Read a method implementation when its signature does not tell you enough.",
+  "whatToNotice": "The example finds the sample Calculator type, decompiles Add, then reads Math.Truncate. These show type lookup and direct method input.",
   "mode": "execution"
 }

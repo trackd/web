@@ -12,12 +12,12 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
   <div class="crumb"><a href={`${base}/`}>Modules</a> / <a href={`${base}${module.path}/`}>{module.name}</a> / <a href={`${base}${module.path}/#examples`}>Command reference</a></div>
   <h1 id="overview">{help.name}</h1><HelpText text={help.synopsis} lead/>
   <div class="meta">{help.aliases?.length>0&&<span>Aliases: {help.aliases.join(', ')}</span>}{primary&&<span>Recorded example available</span>}</div>
-  <h2 id="examples">See it in action</h2>
-  {primary?<Recording recording={primary} module={module} primary/>:<p>No reviewed recording yet. The help examples below remain available.</p>}
+  <h2 id="examples">Recorded examples</h2>
+  {primary?<Recording recording={primary} module={module} primary/>:<p>No recording yet. See the help examples below.</p>}
   {additional.map(recording=><Recording recording={recording} module={module}/>)}
   <h2 id="description">About this command</h2><HelpText text={help.description}/>
   <h2>Help examples</h2>{help.examples?.map(example=><><h3>{example.title}</h3><pre><code>{example.code}</code></pre><HelpText text={example.remarks}/></>)}
   <h2 id="syntax">Syntax</h2><pre><code>{help.syntax}</code></pre>
   <h2 id="parameters">Parameters</h2>{help.parameters?.map(parameter=><section class="param" id={`parameter-${parameter.name}`}><h3>-{parameter.name}</h3><div class="meta">{parameter.type?.trim()&&<span>{parameter.type}</span>}<span>Required: {parameter.required}</span><span>Pipeline: {parameter.pipeline}</span></div><HelpText text={parameter.description}/></section>)}
-  <h2>Keep exploring</h2><a class="button secondary" href={`${base}${module.path}/`}>All {module.name} commands</a>
+  <h2>More commands</h2><a class="button secondary" href={`${base}${module.path}/`}>All {module.name} commands</a>
 </SiteLayout>

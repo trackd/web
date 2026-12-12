@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "ConvertTo-Sixel",
-  "title": "Render a release diagram at two sizes",
-  "useCase": "Read a local build, test and package diagram directly in the terminal.",
-  "whatToNotice": "The original 640-pixel image first uses a sixty-column budget, then fits inside eight terminal rows while preserving its aspect ratio. Clear-Host separates the views. The fixture generator is included so the image can be recreated without a download.",
+  "title": "Display an image at two sizes",
+  "useCase": "Display a local build diagram at two sizes in the terminal.",
+  "whatToNotice": "The image first fits within 60 columns, then within eight rows. Its proportions stay the same. The source includes the script that creates the diagram.",
   "mode": "execution"
 }

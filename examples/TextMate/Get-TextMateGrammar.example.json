@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Get-TextMateGrammar",
-  "title": "Discover the grammar catalog",
-  "useCase": "Find supported language names before building a formatting pipeline.",
-  "whatToNotice": "The native grammar objects retain their registered view. Filter by language ID to compare only the five grammars relevant to this project.",
+  "title": "Find available grammars",
+  "useCase": "Find the language IDs available for syntax highlighting.",
+  "whatToNotice": "The example prints grammar objects, then filters by ID to show five languages used in the sample project.",
   "mode": "execution"
 }

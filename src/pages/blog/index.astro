@@ -5,9 +5,16 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const posts=site.posts.filter(post=>!post.draft);
 ---
 <SiteLayout title="Blog">
-  <div class="eyebrow">From the workbench</div>
-  <h1>Notes from the terminal.</h1>
-  <p class="lead">Practical examples, module updates, and how these tools fit into everyday PowerShell work.</p>
-  <div class="cards">{posts.map(post=><article class="card"><time datetime={post.date}>{post.date}</time><h2><a href={`${base}/blog/${post.slug}/`}>{post.title}</a></h2><p>{post.summary}</p><a class="card-link" href={`${base}/blog/${post.slug}/`}>Read the post</a></article>)}</div>
-  {!posts.length&&<p>New posts are on their way. In the meantime, explore the module examples.</p>}
+  <div class="eyebrow">Updates</div>
+  <h1>What's new</h1>
+  <p class="lead">Module releases, changes and the occasional post.</p>
+  <section data-updates data-modules={JSON.stringify(site.modules.map(({name,repository})=>({name,repository})))}>
+    <p><a href={`${base}/blog/feed.xml`}>RSS feed</a> · <button class="copy" data-update-refresh>Refresh releases</button></p>
+    <p data-update-status role="status">Checking GitHub releases…</p>
+    <div class="cards" data-update-list>{posts.map(post=><article class="card" data-date={post.date}><time datetime={post.date}>{post.date} · Post</time><h2><a href={`${base}/blog/${post.slug}/`}>{post.title}</a></h2><p>{post.summary}</p><a class="card-link" href={`${base}/blog/${post.slug}/`}>Read the post</a></article>)}</div>
+  </section>
+  <noscript><p>Enable JavaScript to see current releases here, or use the links below.</p></noscript>
+  <details><summary>Release notes by module</summary><ul>{site.modules.map(module=><li><a href={`${module.repository}/releases`}>{module.name}</a> · <a href={`${module.repository}/releases.atom`}>Atom feed</a></li>)}</ul></details>
+  <script is:inline type="module" src={`${base}/assets/updates.js`}></script>
+  {!posts.length&&<p>No posts yet.</p>}
 </SiteLayout>

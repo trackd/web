@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Set-SftpPermission",
-  "title": "Set a deployment script mode",
-  "useCase": "Express a remote access policy using a Unix permission string.",
-  "whatToNotice": "The server is a fixture and may emulate Unix modes on Windows. The mode is inspected after the change.",
+  "title": "Set script permissions",
+  "useCase": "Set a remote script mode with a Unix permission string.",
+  "whatToNotice": "The result is read back after the change. The local test server may emulate Unix modes when running on Windows.",
   "mode": "execution"
 }

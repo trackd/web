@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Connect-SftpServer",
-  "title": "Connect, upload, download and verify a report",
-  "useCase": "Complete a real SFTP round trip against an isolated loopback server, with host-key pinning and byte verification.",
-  "whatToNotice": "The session pins the server identity, browses reports, uploads sales.csv, downloads it again and compares SHA-256 digests. The final synchronization preserves unrelated remote files. All files and the server belong to this disposable fixture.",
+  "title": "Upload and download a report",
+  "useCase": "Connect to a local test server, upload a report and download it again.",
+  "whatToNotice": "The session pins the server host key. After the transfer, SHA-256 hashes check that the files match. The final sync leaves unrelated remote files in place.",
   "mode": "execution"
 }

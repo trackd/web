@@ -64,7 +64,8 @@ export function loadCatalog(directory) {
       const source=meta.sourceCode??(book.scriptPath?readFileSync(sourcePath(book.scriptPath),'utf8'):'');
       const hooks=meta.sourceHooks??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readFileSync(sourcePath(book[key]),'utf8')}));
       const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';
-      const information=indexed.has(informationPath)?readIndexed(informationPath):null;
+      const authoredInformationPath=join(directory,'examples',index.id,(command??entry.commands[0])+'.example.json');
+      const information=documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):indexed.has(informationPath)?readIndexed(informationPath):null;
       return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataFile:entry.metadata.split('/').pop()};
     }
     const commands=index.commands.map(command=>{

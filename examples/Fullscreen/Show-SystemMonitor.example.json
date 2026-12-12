@@ -1,9 +1,9 @@
 {
-  "title": "Tour every ftop tab with live runner telemetry",
+  "title": "ftop: all seven tabs",
   "version": 1,
   "command": "Show-SystemMonitor",
-  "whatToNotice": "The tour opens on populated SIXEL history graphs and visits all seven tabs at the original elapsed speed. Watch process sorting and the process tree, actual runner services, interface rates, available GPU support, disk activity and account-grouped processes. Hosted runners may have no supported GPU or interactive login sessions; those views show their actual availability. No external machines are contacted and no process or service actions are performed. The raw capture retains the history warm-up.",
-  "useCase": "Explore Dashboard, Processes, Services, Network, GPU, Disks and Users in one continuous monitoring session.",
+  "whatToNotice": "The graphs have some history when the recording starts. The other tabs show processes, services, network rates, disks and users. GPU data depends on the runner hardware. The full capture includes the time spent collecting graph history.",
+  "useCase": "Browse Dashboard, Processes, Services, Network, GPU, Disks and Users on the CI runner.",
   "mode": "execution",
   "format": "rewind-example-information"
 }

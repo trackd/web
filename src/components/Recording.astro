@@ -5,19 +5,19 @@ const {meta,source,playbookName,hooks,information}=recording;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const records=`${base}${module.assetPath}/recordings`;
 const examples=`${base}${module.assetPath}/${recording.sourceRoot}`;
-const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame replay · fictional data':meta.kind==='guarded-example'?'Guarded code example · protected operation not sent':meta.dataSource==='public-github-readonly'?'Read-only public GitHub data':meta.dataSource==='local-repository'?'Read-only local repository':'Recorded execution · data source described above');
+const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame replay · fictional data':meta.kind==='guarded-example'?'Guarded code example · protected operation not sent':meta.dataSource==='public-github-readonly'?'Read-only public GitHub data':meta.dataSource==='local-repository'?'Read-only local repository':'Recorded example');
 ---
 <section class="recorded-example" id={embed||!showHeading?recordingAnchor(recording):undefined}>
 {!embed&&showHeading&&<><h3 id={recordingAnchor(recording)}>{recording.title??recording.id}</h3>{!information&&recording.description&&<p>{recording.description}</p>}</>}
-{!embed&&information&&<div class="example-information"><p>{information.useCase}</p><p><strong>What to notice:</strong> {information.whatToNotice}</p>{information.links?.map(link=><p><a href={link.url}>{link.label}</a></p>)}</div>}
+  {!embed&&information&&<div class="example-information"><p>{information.useCase}</p><p>{information.whatToNotice}</p>{information.links?.map(link=><p><a href={link.url}>{link.label}</a></p>)}</div>}
 {!embed&&information?.followAlongCode&&<details><summary>Try the public-data example</summary><p>{information.prerequisites}</p><pre><code>{information.followAlongCode}</code></pre></details>}
-{meta.kind==='guarded-example'&&<p class="notice">Guarded code example. The protected operation is deliberately not executed; no session is disconnected and no notification is sent.</p>}
-{meta.kind==='seeded-ui-replay'&&<p class="notice">This preview replays deterministic UI frames from the module’s documentation fixtures. It does not connect to a real machine or service. This is not a live cmdlet execution.</p>}
+{meta.kind==='guarded-example'&&<p class="notice">The action is skipped in this example. No session is disconnected and no notification is sent.</p>}
+{meta.kind==='seeded-ui-replay'&&<p class="notice">This preview uses deterministic UI frames with sample data. It does not run the cmdlet or connect to a service.</p>}
 <div class="example">
-  {!embed&&<details><summary>{recording.sourceState==='legacy-current'?'Example source · legacy capture provenance':'Commands and fixtures executed'}</summary><pre><code>{source}</code></pre></details>}
+  {!embed&&<details><summary>{recording.sourceState==='legacy-current'?'Example source · saved separately from the recording':'Commands and setup'}</summary><pre><code>{source}</code></pre></details>}
   {meta.player==='addon'?<div data-rewind-addon data-preview={preview||undefined} data-start-at={preview?startAt:undefined} data-verification={JSON.stringify(recording.checks)} data-metadata={`${records}/${recording.metadataFile}`} data-bundle={`${records}/${meta.bundle}`}><div class="recording" data-player-host></div><p data-health></p><p data-shell-details></p></div>:<div class="recording" data-official-player data-preview={preview||undefined} data-start-at={preview?startAt:undefined} data-verification={JSON.stringify(recording.checks)} data-metadata={`${records}/${recording.metadataFile}`} data-cast={`${records}/${meta.cast}`}></div>}
-  {!embed&&<div class="caption"><a href={`${base}${recordingPath(module,recording)}/#${recordingAnchor(recording)}`}>Link to this example</a><span>{kind}</span>{meta.presentation&&<><span>Presentation clip · opens on content and ends before cleanup</span><a href={`${records}/${meta.presentation.sourceCast}`} download>Full raw capture</a></>}<a href={`${records}/${meta.cast}`} download>Download cast</a><a href={`${records}/${recording.metadataFile}`}>Provenance</a><a href={`${examples}/${playbookName}`}>Interaction playbook</a></div>}
+  {!embed&&<div class="caption"><a href={`${base}${recordingPath(module,recording)}/#${recordingAnchor(recording)}`}>Link to this example</a><span>{kind}</span>{meta.presentation&&<><span>Trimmed recording</span><a href={`${records}/${meta.presentation.sourceCast}`} download>Full recording</a></>}<a href={`${records}/${meta.cast}`} download>Download cast</a><a href={`${records}/${recording.metadataFile}`}>Recording details</a><a href={`${examples}/${playbookName}`}>Recording script</a></div>}
 </div>
-{primary&&!embed&&hooks.map(hook=><details><summary>{hook.name} · fixture lifecycle</summary><pre><code>{hook.source}</code></pre></details>)}
+{primary&&!embed&&hooks.map(hook=><details><summary>{hook.name} · setup and cleanup</summary><pre><code>{hook.source}</code></pre></details>)}
 </section>
 

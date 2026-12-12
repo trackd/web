@@ -1,26 +1,44 @@
 {
   "slug": "objects-to-terminal",
-  "title": "Give your PowerShell objects a place to work",
+  "title": "A process table with fullscreen",
   "date": "2026-12-11",
   "draft": false,
-  "summary": "Start with an interactive process table, then explore the recorded fullscreen examples.",
+  "summary": "Sort, filter and inspect PowerShell objects with Show-ObjectTable.",
   "paragraphs": [
-    "A list of objects is often the beginning of a task. You want to find an entry, sort the results, or keep an eye on a value while it changes. fullscreen gives that work a terminal interface.",
-    "The shortest starting point is a process table. Run the example in PowerShell with fullscreen installed, and use the command reference for the available controls and parameters."
+    "I often want to sort or filter a list of objects and have a look at the details. Show-ObjectTable gives me a table for that in the terminal.",
+    "Processes are an easy place to start. Install fullscreen, then pipe Get-Process into Show-ObjectTable."
   ],
   "sections": [
     {
       "id": "try-a-table",
-      "title": "Start with a table",
+      "title": "Try it",
       "code": "Import-Module fullscreen\nGet-Process | Show-ObjectTable",
-      "paragraphs": ["This example reads processes on your own machine. The documentation recordings use fictional data so that the same demonstration can run again without exposing a developer's process list."],
-      "links": [{"path": "/fullscreen/cmdlets/show-objecttable/", "label": "Watch the table examples and read the command help"}]
+      "paragraphs": [
+        "This lists processes on your machine. The recording uses sample worker data, including nested health information to inspect."
+      ],
+      "links": [
+        {
+          "path": "/fullscreen/cmdlets/show-objecttable/",
+          "label": "Show-ObjectTable help and recordings"
+        }
+      ]
     },
     {
       "id": "read-the-source",
-      "title": "Take the example with you",
-      "paragraphs": ["Recording pages include the source used to make each example. Use it as a starting point for your own data, or inspect the setup to understand what the recording demonstrates."],
-      "links": [{"path": "/fullscreen/", "label": "Explore fullscreen"}, {"path": "/TextMate/", "label": "Explore readable code and Markdown with TextMate"}]
+      "title": "Example source",
+      "paragraphs": [
+        "The command page includes the script and setup used for the recording. You can use the same commands with your own objects."
+      ],
+      "links": [
+        {
+          "path": "/fullscreen/",
+          "label": "fullscreen docs"
+        },
+        {
+          "path": "/TextMate/",
+          "label": "TextMate docs"
+        }
+      ]
     }
   ]
 }

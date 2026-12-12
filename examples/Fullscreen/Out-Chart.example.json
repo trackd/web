@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Out-Chart",
-  "title": "Investigate service latency and inspect the underlying objects",
-  "useCase": "Compare six fictional services, then inspect the same rows for throughput, error rates and ownership without leaving the SIXEL chart.",
-  "whatToNotice": "The service-latency tour follows the object inspection and graph-style patterns in Fullscreen examples. Samples update once per second and vary by elapsed time, not by render callbacks. The detail view retains every property of the original PowerShell objects.",
+  "title": "Compare service latency",
+  "useCase": "Compare latency across six sample services, then inspect their other fields in the chart.",
+  "whatToNotice": "Samples update once per second. The detail view also shows throughput, error rates and ownership from the same objects.",
   "mode": "execution"
 }

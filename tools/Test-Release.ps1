@@ -78,13 +78,26 @@ if ($pageCount -eq 0) {
 if (-not ([IO.File]::ReadAllText((Join-Path $buildRoot robots.txt))).Contains('Sitemap: https://x64.se/sitemap.xml')) {
     throw 'robots.txt must advertise the production sitemap.'
 }
-$urls = @($sitemap.urlset.url.loc) + @($feed.rss.channel.link) + @($feed.rss.channel.item.link)
+$urls = @($sitemap.urlset.url.loc) + @($feed.rss.channel.link)
 foreach ($address in $urls) {
     $publicUri = [uri]$address
     if ($publicUri.Scheme -ne 'https' -or $publicUri.Host -ne 'x64.se' -or $publicUri.AbsolutePath.StartsWith('/testdummy')) {
         throw "Wrong public release URL: $address"
     }
 }
+$feedUrls = @($feed.rss.channel.item.link)
+foreach ($address in $feedUrls) {
+    $feedUri = [uri]$address
+    $releaseRepository = @($config.modules | Where-Object {
+        $address.StartsWith($_.repository.TrimEnd('/') + '/releases/tag/', [StringComparison]::OrdinalIgnoreCase)
+    })
+    if ($feedUri.Scheme -ne 'https' -or $feedUri.UserInfo -or
+        ($feedUri.Host -ne 'x64.se' -and ($feedUri.Host -ne 'github.com' -or $releaseRepository.Count -ne 1)) -or
+        $feedUri.AbsolutePath.StartsWith('/testdummy')) {
+        throw "Wrong feed item URL: $address"
+    }
+}
+$urls += $feedUrls
 [ordered]@{
     origin = $config.url
     basePath = $config.basePath

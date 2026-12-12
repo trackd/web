@@ -10,8 +10,8 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <SiteLayout title={`${module.name} help comparison`} module={module} headingLinks>
   <div class="crumb"><a href={`${base}/`}>Modules</a> / <a href={`${base}/${module.slug}/`}>{module.name}</a></div>
-  <h1>Compare command help</h1><p class="lead">Review syntax, descriptions and parameter contracts across saved module versions.</p>
-  {snapshots.length===1?<p class="notice">Only v{module.version} has been saved so far. Older help will appear here when an authentic documentation package is added.</p>:null}
+  <h1>Compare command help</h1><p class="lead">Compare syntax, descriptions and parameters between versions.</p>
+  {snapshots.length===1?<p class="notice">Only v{module.version} is available here so far.</p>:null}
   <label for="compare-command">Command</label><select id="compare-command" data-compare-command>{commands.map(name=><option>{name}</option>)}</select>
   <div class="help-comparison">{['Left','Right'].map((side,i)=><section data-compare-side><label for={`version-${side}`}>{side} version</label><select id={`version-${side}`} data-compare-version>{snapshots.map((snapshot,j)=><option value={snapshot.version} selected={j===Math.min(i,snapshots.length-1)}>v{snapshot.version}{snapshot.isLatest?' (latest)':''}</option>)}</select>{snapshots.flatMap(snapshot=>commands.map(name=>{
     const command=snapshot.commands.find(item=>item.help.name===name);

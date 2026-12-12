@@ -1,12 +1,12 @@
 {
-  "slug":"documentation-preview",
-  "title":"Documentation you can watch.",
-  "date":"2026-12-09",
-  "draft":true,
-  "summary":"Help-driven reference pages meet reproducible terminal recordings.",
-  "paragraphs":[
-    "This is a design preview of a shared home for PowerShell module documentation.",
-    "The fullscreen reference combines built-in help with recordings using synthetic data. Text-only examples use the unmodified asciinema player. Graphics recordings use the separate Rewind addon.",
-    "Reference snapshots, example scripts and playbooks are separate inputs, so content and recordings can be refreshed on a release pipeline."
+  "slug": "documentation-preview",
+  "title": "Module docs and recordings",
+  "date": "2026-12-09",
+  "draft": true,
+  "summary": "A shared site for command help, example scripts and recordings.",
+  "paragraphs": [
+    "I am putting the module docs in one place, with recordings next to the command help.",
+    "Examples include their scripts and setup. Some use sample data; others query the machine or a public service. The notes explain what each one does.",
+    "CI runs the examples and publishes the updated docs. Release notes are loaded from GitHub."
   ]
 }

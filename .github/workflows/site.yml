@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  repository_dispatch:
+    types: [module-release, release-notes]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_run:
     workflows: ['Record module']
     types: [completed]
@@ -17,8 +21,8 @@ permissions:
   contents: read
 concurrency:
   # Publishing must not cancel the push/PR checks for the same commit.
-  group: docs-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'workflow_run') && 'publish' || 'check' }}
-  cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'workflow_run') }}
+  group: docs-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || github.event_name == 'workflow_run') && 'publish' || 'check' }}
+  cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || github.event_name == 'workflow_run') }}
 jobs:
   build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
@@ -50,6 +54,8 @@ jobs:
           ./tools/Test-DemoHarness.ps1
           ./tests/Test-RecordingPersistence.ps1
       - name: Build Astro static site
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh -NoProfile -File {0}
         run: |
           npm run build
@@ -66,7 +72,7 @@ jobs:
           name: documentation-preview
           path: dist
       - name: Prepare Pages artifact
-        if: (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: dist
@@ -74,7 +80,7 @@ jobs:
     concurrency:
       group: github-pages
       cancel-in-progress: false
-    if: (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') && github.ref == 'refs/heads/main'
     needs: build
     permissions:
       pages: write

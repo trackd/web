@@ -30,6 +30,17 @@ function fixture() {
   }
   return {root,write};
 }
+
+test('authored example copy updates current pages without changing the recording package',()=>{
+  const {root,write}=fixture();
+  const before=loadCatalog(root).modules.find(module=>module.slug==='OtherTools');
+  write('examples/OtherTools/Get-OtherTools.example.json',{command:'Get-OtherTools',title:'Read the report',useCase:'Inspect the report fields.',whatToNotice:'The original recording remains unchanged.'});
+  const after=loadCatalog(root).modules.find(module=>module.slug==='OtherTools');
+  assert.equal(after.commands[0].primary.title,'Read the report');
+  assert.equal(after.commands[0].primary.information.useCase,'Inspect the report fields.');
+  assert.deepEqual(after.packageIndex,before.packageIndex);
+  assert.deepEqual(after.commands[0].primary.meta,before.commands[0].primary.meta);
+});
 test('IndependentModulesAndNestedPlaybooks',()=>{
   const {root}=fixture(),catalog=loadCatalog(root);
   assert.equal(catalog.modules.length,2);assert.equal(catalog.modules[0].commands[0].primary,null);
