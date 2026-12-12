@@ -19,8 +19,10 @@
   ],
   "rows": 40,
   "inputPaths": [
-    "Export-TuiDefinition.example.json"
+    "Export-TuiDefinition.example.json",
+    "presentation"
   ],
   "columns": 120,
-  "version": 1
+  "version": 1,
+  "setupScriptPath": "presentation/Initialize.ps1"
 }

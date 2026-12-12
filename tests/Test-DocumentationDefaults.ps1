@@ -112,4 +112,12 @@ foreach ($beforeRecording in $index.recordings) {
 if (-not (Test-RewindDocumentation -Path $refreshed.PackagePath -RequireComplete)) {
     throw 'Partial refresh did not retain a complete package.'
 }
+$plan.modules[0] | Add-Member -NotePropertyName manifestPath -NotePropertyValue $refreshed.CatalogPath
+$plan.modules[0].slug = 'DocsDemo'
+$plan | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $planPath
+$catalogHash = (Get-FileHash -LiteralPath $refreshed.CatalogPath).Hash
+$curated = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot curated)
+if ($curated.Recordings -ne 3 -or (Get-FileHash -LiteralPath $refreshed.CatalogPath).Hash -cne $catalogHash -or (Test-Path (Join-Path $testRoot curated/DocsDemo/authored))) {
+    throw 'The curated path must consume the portable catalog without rewriting it.'
+}
 Write-Host "PASS registration, help discovery, numbered override, fixture and validated capture: $testRoot"

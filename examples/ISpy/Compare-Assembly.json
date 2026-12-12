@@ -28,11 +28,12 @@
   "rows": 40,
   "module": "ISpy",
   "inputPaths": [
-    "Compare-Assembly.example.json",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
     "assemblies/before/DemoLibrary.csproj",
-    "assemblies/after/Calculator.cs",
-    "assemblies/after/DemoLibrary.csproj"
+    "Compare-Assembly.example.json",
+    "presentation"
   ],
   "columns": 120,
   "commands": [

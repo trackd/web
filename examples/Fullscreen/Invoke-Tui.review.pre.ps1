@@ -1,5 +1,6 @@
 [CmdletBinding()]
 param()
+. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
 $ErrorActionPreference = 'Stop'
 Import-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop
 $folder = Join-Path $PSScriptRoot '.fixtures/long'

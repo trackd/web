@@ -22,11 +22,12 @@
   "rows": 40,
   "module": "ISpy",
   "inputPaths": [
-    "Expand-Type.example.json",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
     "assemblies/before/DemoLibrary.csproj",
-    "assemblies/after/Calculator.cs",
-    "assemblies/after/DemoLibrary.csproj"
+    "Expand-Type.example.json",
+    "presentation"
   ],
   "columns": 120,
   "commands": [

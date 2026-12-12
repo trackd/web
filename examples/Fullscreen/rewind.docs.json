@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "Fullscreen",
-  "themePath": "theme.json",
+  "themePath": "presentation/theme.json",
   "enableSixel": true,
   "primary": {
     "Export-TuiDefinition": "Export-TuiDefinition.showcase.cast",
@@ -271,5 +271,8 @@
       "presentation": true
     }
   ],
-  "enableKitty": true
+  "enableKitty": true,
+  "inputPaths": [
+    "presentation"
+  ]
 }

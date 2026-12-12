@@ -28,11 +28,12 @@
   "rows": 40,
   "module": "ISpy",
   "inputPaths": [
-    "New-Decompiler.example.json",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
     "assemblies/before/DemoLibrary.csproj",
-    "assemblies/after/Calculator.cs",
-    "assemblies/after/DemoLibrary.csproj"
+    "New-Decompiler.example.json",
+    "presentation"
   ],
   "columns": 120,
   "commands": [

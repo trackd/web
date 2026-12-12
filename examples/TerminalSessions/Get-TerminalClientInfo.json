@@ -13,8 +13,10 @@
   ],
   "rows": 36,
   "inputPaths": [
-    "Get-TerminalClientInfo.example.json"
+    "Get-TerminalClientInfo.example.json",
+    "presentation"
   ],
   "columns": 100,
-  "version": 1
+  "version": 1,
+  "setupScriptPath": "presentation/Initialize.ps1"
 }

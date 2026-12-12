@@ -31,8 +31,10 @@
   ],
   "rows": 40,
   "inputPaths": [
-    "New-TuiControl.example.json"
+    "New-TuiControl.example.json",
+    "presentation"
   ],
   "columns": 120,
-  "version": 1
+  "version": 1,
+  "setupScriptPath": "presentation/Initialize.ps1"
 }

@@ -1,3 +1,4 @@
+. (Join-Path $PSScriptRoot '../../presentation/Initialize.ps1')
 $ErrorActionPreference = 'Stop'
 $escape = [char]27
 foreach ($name in @('azure-devops')) {

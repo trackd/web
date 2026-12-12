@@ -77,7 +77,7 @@ jobs:
           ./tests/Test-RecordingRelease.ps1
           ./tests/Test-ReleasePersistence.ps1
           ./tests/Test-ReleaseNotification.ps1
-          ./tools/Test-DemoHarness.ps1
+            ./tests/Test-ShowcaseInputs.ps1
           ./tests/Test-RecordingPersistence.ps1
       - name: Build Astro static site
         env:

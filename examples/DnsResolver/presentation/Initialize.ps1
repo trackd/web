@@ -5,7 +5,7 @@ Applies the shared demo formatting and interactive input colors.
 Dot-source inside each recorded PowerShell process. The recording catalog supplies
 the Nord terminal palette separately; this script configures PowerShell itself.
 .EXAMPLE
-. ./Initialize-DemoSession.ps1
+. ./presentation/Initialize.ps1
 .OUTPUTS
 None.
 .NOTES

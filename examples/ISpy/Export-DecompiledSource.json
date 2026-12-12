@@ -10,11 +10,12 @@
   "rows": 28,
   "module": "ISpy",
   "inputPaths": [
-    "Export-DecompiledSource.example.json",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
     "assemblies/before/DemoLibrary.csproj",
-    "assemblies/after/Calculator.cs",
-    "assemblies/after/DemoLibrary.csproj"
+    "Export-DecompiledSource.example.json",
+    "presentation"
   ],
   "columns": 100,
   "commands": [

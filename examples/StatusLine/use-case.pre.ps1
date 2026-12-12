@@ -1,3 +1,4 @@
+. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
 $repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE 'demo-project'
 [void][IO.Directory]::CreateDirectory($repositoryPath)
 Set-Content -LiteralPath (Join-Path $repositoryPath README.md) -Value '# Fictional documentation project'

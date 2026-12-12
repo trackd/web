@@ -6,7 +6,7 @@ one primary recording per command. Each example publishes one compressed recordi
 `.cast.zst` for ordinary output, or `.rewind.zst` for prepared graphics/status.
 The module's `rewind-docs.json` contains docs metadata and hashes. Full captures
 and intermediate files stay in CI review evidence, rather than the published site.
-Captured dependencies such as DemoHarness are stored once per exact version in
+Captured dependencies such as presentation fixtures are stored once per exact version in
 each module package under `examples/_shared/`. Example references preserve their
 original input paths; CI reconstructs those paths only in temporary workspaces.
 
@@ -71,7 +71,7 @@ The code is split by responsibility:
 | `tools/Invoke-RecordingRefresh.ps1` | Run capture and replace a selected module package |
 | `tools/Invoke-SiteDocumentation.ps1` | Connect restored inputs to Rewind's docs commands |
 | `tools/Save-RecordingArtifact.ps1` | Validate and commit CI results, removing obsolete outputs |
-| `tools/recording/demo/` | Shared terminal theme and session setup |
+| `examples/<module>/presentation/` | Explicit Rewind theme and PowerShell presentation fixtures |
 | `.github/workflows/` | Recording dispatch, capture, deployment and release notifications |
 
 Recording, compression and package generation belong to Rewind. Its player assets
@@ -141,8 +141,12 @@ Invoke-RewindDocumentation -Module MyModule -ExamplePath ./examples -Destination
 
 Rewind handles help discovery, fixtures, readiness, recording and package export.
 Website registration, release tracking and publishing stay in this repository.
-The convention-based site path calls this same public command directly; it does
-not generate a demo harness or inject code into authored examples.
+The convention-based site path calls this same public command directly. Curated
+showcases use Rewind catalogs and playbooks with explicit fixture scripts. Neither
+path generates a demo harness or injects code into authored examples. A showcase
+folder can be recorded outside the website with `Export-RewindModuleHelp` and
+`Invoke-RewindDocumentation -ManifestPath`, then packaged with
+`Export-RewindDocumentation`. Catalog IDs and cast names preserve existing links.
 
 New modules need a `site.json` registration (including package, documentation
 identity/path and presentation metadata) and one lock command:

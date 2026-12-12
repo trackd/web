@@ -1,5 +1,6 @@
 [CmdletBinding()]
 param()
+. (Join-Path $PSScriptRoot 'presentation/Initialize.ps1')
 $ErrorActionPreference = 'Stop'
 $snapshotRoot = $env:REWIND_DOCS_DEPENDENCY_PUBLICGIT
 $provenance = Get-Content (Join-Path $snapshotRoot provenance.json) -Raw | ConvertFrom-Json

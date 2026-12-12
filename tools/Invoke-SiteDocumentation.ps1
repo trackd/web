@@ -175,9 +175,6 @@ try {
                 $catalog = $discovery.ManifestPath
                 Copy-Item -LiteralPath $discovery.DiscoveryPath -Destination (Join-Path $moduleOutput discovery.json)
             }
-            if ($entry.manifestPath) {
-                $catalog = & (Join-Path $PSScriptRoot 'recording/demo/New-DemoHarness.ps1') -CatalogPath $catalog -Destination (Join-Path $moduleOutput authored)
-            }
             $cache = if ($RecordingPath) {
                 Join-Path $RecordingPath $entry.slug
             }
