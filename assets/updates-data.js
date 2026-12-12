@@ -10,6 +10,7 @@ export async function releaseUpdates(modules, request = fetch) {
       kind: release.prerelease ? 'Prerelease' : 'Release',
       title: `${module.name} ${release.name}`,
       date: release.published, url: release.url,
+      body: release.body,
       summary: release.body.split(/\r?\n/).map(line=>line.trim()).find(line=>line&&!line.startsWith('#'))?.slice(0,240) ?? 'Release notes on GitHub.'
     }));
   }));

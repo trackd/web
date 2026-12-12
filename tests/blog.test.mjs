@@ -32,6 +32,7 @@ test('release updates include edits, prereleases and posts in date order',async(
   assert.deepEqual(first.unavailable,['Unavailable']);
   assert.equal(first.items[0].kind,'Prerelease');
   assert.equal(first.items[1].summary,'Fixed the pager.');
+  assert.equal(first.items[1].body,'# Notes\nFixed the pager.','Keep full notes for the inline release disclosure');
   title='Updated release title';
   assert.equal((await releaseUpdates(modules,request)).items[1].title,'Example Updated release title');
   const merged=newestUpdates([...first.items,{date:'2026-12-11T00:00:00Z',url:'https://example.com/post',kind:'Post'}]);

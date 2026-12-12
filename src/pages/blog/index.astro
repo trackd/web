@@ -18,3 +18,10 @@ const posts=site.posts.filter(post=>!post.draft);
   <script is:inline type="module" src={`${base}/assets/updates.js`}></script>
   {!posts.length&&<p>No posts yet.</p>}
 </SiteLayout>
+<style is:global>
+  .release-update summary { cursor: pointer; }
+  .release-update summary h2 { display: inline; }
+  .release-update pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .release-update:has(details[open]) { grid-column: 1 / -1; }
+  .release-update:has(details[open]) > p { display: none; }
+</style>
