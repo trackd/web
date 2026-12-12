@@ -4,7 +4,7 @@
   "description": [
     "The `ConvertTo-Sixel` converts an image to display in the console."
   ],
-  "syntax": "Sixel\\ConvertTo-Sixel (alias) -> ConvertTo-Sixel\r\n\r\nSixel\\ConvertTo-Sixel [-Path] <string> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-Sixel -InputObject <string> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-Sixel [-Url] <uri> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [-Timeout <timespan>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-Sixel [-Stream] <Stream> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]",
+  "syntax": "Sixel\\ConvertTo-Sixel (alias) -> ConvertTo-Sixel\n\nSixel\\ConvertTo-Sixel [-Path] <string> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]\n\nSixel\\ConvertTo-Sixel -InputObject <string> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]\n\nSixel\\ConvertTo-Sixel [-Url] <uri> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [-Timeout <timespan>] [<CommonParameters>]\n\nSixel\\ConvertTo-Sixel [-Stream] <Stream> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Force",
@@ -49,7 +49,7 @@
     {
       "name": "Protocol",
       "type": "Sixel.Terminal.Models.ImageProtocol",
-      "description": "Select the image protocol to output.\nSupports Sixel, InlineImageProtocol, KittyGraphicsProtocol, Block\r\n\nIt will attempt to autoselect the supported image protocol for your terminal.",
+      "description": "Select the image protocol to output.\nSupports Sixel, InlineImageProtocol, KittyGraphicsProtocol, Block\n\nIt will attempt to autoselect the supported image protocol for your terminal.",
       "required": "false",
       "pipeline": "false",
       "position": "Named"
@@ -81,7 +81,7 @@
     {
       "name": "Width",
       "type": "System.Int32",
-      "description": "Width of the image in character cells, the height will be scaled to maintain aspect ratio.\r\n\nif both Width and Height are given then it will clamp to the smaller.",
+      "description": "Width of the image in character cells, the height will be scaled to maintain aspect ratio.\n\nif both Width and Height are given then it will clamp to the smaller.",
       "required": "false",
       "pipeline": "false",
       "position": "Named"

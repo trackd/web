@@ -9,17 +9,17 @@
   "player": "addon",
   "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
   "cast": "ConvertTo-SixelGif.showcase.cast",
-  "sha256": "548432c919b69b632edc176e21763cd6653492af1ddb358380d452ad6abbd269",
-  "playbookSha256": "89205ca2faf03ae043760c4d2801924a70e84380cbbca75494988fc09c4c74bf",
+  "sha256": "561d685e6a5f3d25609b2e35f1ae67c1bcd71fa1ca972e7a1c03549d4cd5c20f",
+  "playbookSha256": "985c915359ffd2b55f2a45f65f465c1bfd02a6f2a29b0df16cf80a15c86bb59d",
   "exitCode": 0,
-  "duration": 17.415155300000002,
+  "duration": 17.089011999999997,
   "presentation": {
     "sourceCast": "ConvertTo-SixelGif.showcase.raw.cast",
-    "sourceSha256": "7f537a0e75c06e7395d34abab95a3f8d72ef2b7da350d2c8b640cbac763271c4",
-    "sourceDuration": 18.1092596,
-    "startSeconds": 0.6118614,
-    "endSeconds": 18.0270167,
-    "duration": 17.415155300000002,
+    "sourceSha256": "2996578649663aea12cdc5e1a135b2c69e1c53013737f039ce540a1c27a3d77a",
+    "sourceDuration": 17.7412506,
+    "startSeconds": 0.5766753,
+    "endSeconds": 17.6656873,
+    "duration": 17.089011999999997,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "ConvertTo-SixelGif.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "2e91dca8fb068b0c567db0bb0c65eace0e6502c6c79151f4377275a62861b5c2",
+    "sha256": "b21db6d092050ce15617fecca6886dc7b3b38b719166088c2f80d86c4f023d76",
     "policy": {
       "documentationId": "Sixel",
       "exampleId": "ConvertTo-SixelGif.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
@@ -354,20 +354,20 @@
       {
         "role": "example",
         "path": "ConvertTo-SixelGif.example.json",
-        "bytes": 487,
-        "sha256": "a37f72f199b05e4883dfbe4be46c2d930351261a16fd12ed84e88b607c2409fb"
+        "bytes": 478,
+        "sha256": "44ca27f38ba587bf903251fb853a36c2b61becc525387190417d2cf4f595bf0c"
       },
       {
         "role": "example",
         "path": "ConvertTo-SixelGif.json",
-        "bytes": 526,
-        "sha256": "510c9637b9498f47750d26f3c7f2cbb7345d6899196082d4299684d5d79442ac"
+        "bytes": 503,
+        "sha256": "427d95d299a84407c8f5f4ed6e4b8f0e62c4d772168a9d46077f605d2894da4e"
       },
       {
         "role": "example",
         "path": "New-DocumentationImage.ps1",
-        "bytes": 6683,
-        "sha256": "dd4369cc22d948ae8ec2d9a8017fcb2b984334561234807f4e7f4cde306081af"
+        "bytes": 6532,
+        "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
       },
       {
         "role": "example",
@@ -384,26 +384,26 @@
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 121,
-        "sha256": "2d57b110e5c642dc40ea66000c918bf51984e701f426fafbfc45b4f730b3d2eb"
+        "bytes": 114,
+        "sha256": "914e1343b8caf5742aed8daef2b14294c5360f89257dfbeeca46bcb3898aa4a4"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "ConvertTo-SixelGif.showcase.cast",
-      "sha256": "548432c919b69b632edc176e21763cd6653492af1ddb358380d452ad6abbd269"
+      "sha256": "561d685e6a5f3d25609b2e35f1ae67c1bcd71fa1ca972e7a1c03549d4cd5c20f"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.raw.cast",
-      "sha256": "7f537a0e75c06e7395d34abab95a3f8d72ef2b7da350d2c8b640cbac763271c4"
+      "sha256": "2996578649663aea12cdc5e1a135b2c69e1c53013737f039ce540a1c27a3d77a"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.rewind.zst",
-      "sha256": "837bb6433fbcd834936d826af21f4e1df30787ef0e36efc5451e3f31be9ee55b"
+      "sha256": "647ec90ab6fe24000f501a1891b0f638e5c936449c077caf340254bbf80dec43"
     }
   ],
-  "runId": "c4fc3235ffa8403ca375a73572202fa2",
+  "runId": "5097eb4f5399404a8b29bddc30be8da4",
   "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
   "sourceHooks": []
 }

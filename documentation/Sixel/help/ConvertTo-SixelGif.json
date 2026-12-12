@@ -4,7 +4,7 @@
   "description": [
     "The `ConvertTo-SixelGif` takes a gif and converts it to sixel animation"
   ],
-  "syntax": "Sixel\\ConvertTo-SixelGif (alias) -> ConvertTo-SixelGif\r\n\r\nSixel\\ConvertTo-SixelGif [-Path] <string> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-SixelGif -InputObject <string> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-SixelGif [-Url] <uri> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [-Timeout <timespan>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-SixelGif [-Stream] <Stream> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [<CommonParameters>]",
+  "syntax": "Sixel\\ConvertTo-SixelGif (alias) -> ConvertTo-SixelGif\n\nSixel\\ConvertTo-SixelGif [-Path] <string> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [<CommonParameters>]\n\nSixel\\ConvertTo-SixelGif -InputObject <string> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [<CommonParameters>]\n\nSixel\\ConvertTo-SixelGif [-Url] <uri> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [-Timeout <timespan>] [<CommonParameters>]\n\nSixel\\ConvertTo-SixelGif [-Stream] <Stream> [-MaxColors <int>] [-Width <int>] [-Force] [-LoopCount <int>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Force",

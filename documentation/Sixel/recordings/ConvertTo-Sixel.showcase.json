@@ -9,17 +9,17 @@
   "player": "addon",
   "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
   "cast": "ConvertTo-Sixel.showcase.cast",
-  "sha256": "42875fe8891975f9127dc4b93337396728ba5b5b7884d71a6f5ef4b8f2c230e0",
-  "playbookSha256": "ebfb683d2f656727d8fe8f2279e92e92fd24eb28f46caca5732ef414a5ce6d71",
+  "sha256": "5765938f1c731f6aeec728ef58e1f0dbd8d8752ae8428e9d74cd1f922d7662e7",
+  "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
   "exitCode": 0,
-  "duration": 16.9377326,
+  "duration": 16.678145699999998,
   "presentation": {
     "sourceCast": "ConvertTo-Sixel.showcase.raw.cast",
-    "sourceSha256": "2c59214310ddf0d93889f1f6187fa3a7b9bdd4caf801ff26b6a0f5ef6c691db3",
-    "sourceDuration": 17.6527066,
-    "startSeconds": 0.6237314,
-    "endSeconds": 17.561464,
-    "duration": 16.9377326,
+    "sourceSha256": "18c77752df560a86db8b87e62a14d0e08d046cb579d1934253bca6680a8dc65d",
+    "sourceDuration": 17.45501,
+    "startSeconds": 0.7001914,
+    "endSeconds": 17.3783371,
+    "duration": 16.678145699999998,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "ConvertTo-Sixel.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "59ba4e4af0676f4f4857c176938b137adb2d3c25abc3b4e2c51a7adc1a409c60",
+    "sha256": "9b8bf0ccd5217f10af32cdfea916502ca797bbd2271451d03207d0ef61afbca8",
     "policy": {
       "documentationId": "Sixel",
       "exampleId": "ConvertTo-Sixel.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
@@ -354,20 +354,20 @@
       {
         "role": "example",
         "path": "ConvertTo-Sixel.example.json",
-        "bytes": 536,
-        "sha256": "c992a74fa62b3162b608825bcbe97bc5e9ee40e93ee55d5e59399fdf79e2b56f"
+        "bytes": 527,
+        "sha256": "85da03f4867ca10dd27119e7b10cbdfe6770b0652ff438e3227bc9044cd9ecd7"
       },
       {
         "role": "example",
         "path": "ConvertTo-Sixel.json",
-        "bytes": 807,
-        "sha256": "c4cd67790a790b2a7cad0ad1a369c6e8aa83ecc5557d01063c230cf403f76231"
+        "bytes": 778,
+        "sha256": "1ee15beecb1f83a14e9d6662a750b42adeee4c82ac226b7dda4fca13bef149ce"
       },
       {
         "role": "example",
         "path": "New-DocumentationImage.ps1",
-        "bytes": 6683,
-        "sha256": "dd4369cc22d948ae8ec2d9a8017fcb2b984334561234807f4e7f4cde306081af"
+        "bytes": 6532,
+        "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
       },
       {
         "role": "example",
@@ -384,26 +384,26 @@
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 121,
-        "sha256": "2d57b110e5c642dc40ea66000c918bf51984e701f426fafbfc45b4f730b3d2eb"
+        "bytes": 114,
+        "sha256": "914e1343b8caf5742aed8daef2b14294c5360f89257dfbeeca46bcb3898aa4a4"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "ConvertTo-Sixel.showcase.cast",
-      "sha256": "42875fe8891975f9127dc4b93337396728ba5b5b7884d71a6f5ef4b8f2c230e0"
+      "sha256": "5765938f1c731f6aeec728ef58e1f0dbd8d8752ae8428e9d74cd1f922d7662e7"
     },
     {
       "path": "ConvertTo-Sixel.showcase.raw.cast",
-      "sha256": "2c59214310ddf0d93889f1f6187fa3a7b9bdd4caf801ff26b6a0f5ef6c691db3"
+      "sha256": "18c77752df560a86db8b87e62a14d0e08d046cb579d1934253bca6680a8dc65d"
     },
     {
       "path": "ConvertTo-Sixel.showcase.rewind.zst",
-      "sha256": "1f9e633ca55f78668329e19a35c808c45fc275fb5b00b83ebbb19abeba920ae7"
+      "sha256": "6dd2e905d11e2665b3c9b5ae00fa5ba159d41b3a83f4c40ef0af2b3620aa8038"
     }
   ],
-  "runId": "2fe031652f314615a09d9843a75c2fc2",
+  "runId": "6692fee7ff4d422584fd481d46202bfa",
   "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
   "sourceHooks": []
 }
