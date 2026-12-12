@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Disconnect-TerminalSession.showcase.cast",
-  "sha256": "605ac75c29a0bb85ed0fdfd06d8069889168dd2fc4371bf6317069330ed9ce34",
+  "sha256": "71467c435218b612977a23f2f5bce2368fb70acae8c2dd5eb656e33aaf5eb8ba",
   "playbookSha256": "6deab469463fd64679090d6e4c2b2321bd2e1a434a8fc87a769d734690b62012",
   "exitCode": 0,
-  "duration": 6.7032182,
+  "duration": 6.577575400000001,
   "presentation": {
     "sourceCast": "Disconnect-TerminalSession.showcase.raw.cast",
-    "sourceSha256": "e46e96e90381e0f4779f4512661bd083668dbf55adf58f1bc18147aba4a268b3",
-    "sourceDuration": 7.1768509,
-    "startSeconds": 0.3879841,
-    "endSeconds": 7.0912023,
-    "duration": 6.7032182,
+    "sourceSha256": "f8c30a1b8b6d5a690ca744c047fceed5aa68ff00d249072b9538dc8163efa2ab",
+    "sourceDuration": 7.0858851,
+    "startSeconds": 0.3886378,
+    "endSeconds": 6.9662132,
+    "duration": 6.577575400000001,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -314,14 +314,14 @@
   "outputFiles": [
     {
       "path": "Disconnect-TerminalSession.showcase.cast",
-      "sha256": "605ac75c29a0bb85ed0fdfd06d8069889168dd2fc4371bf6317069330ed9ce34"
+      "sha256": "71467c435218b612977a23f2f5bce2368fb70acae8c2dd5eb656e33aaf5eb8ba"
     },
     {
       "path": "Disconnect-TerminalSession.showcase.raw.cast",
-      "sha256": "e46e96e90381e0f4779f4512661bd083668dbf55adf58f1bc18147aba4a268b3"
+      "sha256": "f8c30a1b8b6d5a690ca744c047fceed5aa68ff00d249072b9538dc8163efa2ab"
     }
   ],
-  "runId": "edda62ff4b5d4b508a597122ecff822e",
+  "runId": "6cc1d6f77bb245e588c358109b84c50a",
   "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Disconnect-TerminalSession -SessionInfo $selectedSession\n    }\n    else {\n        'No session selected. No disconnect was attempted.'\n    }",
   "sourceHooks": []
 }

@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TerminalInfo.showcase.cast",
-  "sha256": "9af8b8cab408e702d34b777e980fb4dc482065c8d13bf7dae2de5781e15b6246",
+  "sha256": "5d6b201ec6d7688b81e0bee58c6105c4799d27d7c9dd45050ad866f25a6942af",
   "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
   "exitCode": 0,
-  "duration": 14.262550599999999,
+  "duration": 14.269561399999999,
   "presentation": {
     "sourceCast": "Get-TerminalInfo.showcase.raw.cast",
-    "sourceSha256": "97c422df434ebcd273ac6091bbbbb8fd80a4275ff56567c31f0d2811f4e192ab",
-    "sourceDuration": 14.8275325,
-    "startSeconds": 0.4837482,
-    "endSeconds": 14.7462988,
-    "duration": 14.262550599999999,
+    "sourceSha256": "62e2832a318d5192e4a25dbcd1b55a9e4011cc60f1241ab33684d5c9bdc431ba",
+    "sourceDuration": 14.8546467,
+    "startSeconds": 0.4893186,
+    "endSeconds": 14.75888,
+    "duration": 14.269561399999999,
     "preparationCuts": []
   },
   "dataSource": "local-session",
@@ -320,14 +320,14 @@
   "outputFiles": [
     {
       "path": "Get-TerminalInfo.showcase.cast",
-      "sha256": "9af8b8cab408e702d34b777e980fb4dc482065c8d13bf7dae2de5781e15b6246"
+      "sha256": "5d6b201ec6d7688b81e0bee58c6105c4799d27d7c9dd45050ad866f25a6942af"
     },
     {
       "path": "Get-TerminalInfo.showcase.raw.cast",
-      "sha256": "97c422df434ebcd273ac6091bbbbb8fd80a4275ff56567c31f0d2811f4e192ab"
+      "sha256": "62e2832a318d5192e4a25dbcd1b55a9e4011cc60f1241ab33684d5c9bdc431ba"
     }
   ],
-  "runId": "4986f00fe4d4448883c9c5d5fc9a00e6",
+  "runId": "41d5e7fb665a4e6ba7f9ccd65d422bff",
   "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo | Protect-DocumentationIdentity\n$details\n\n$details.IncomingBytes",
   "sourceHooks": [
     {
