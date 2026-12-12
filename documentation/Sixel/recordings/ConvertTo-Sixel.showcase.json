@@ -9,17 +9,17 @@
   "player": "addon",
   "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
   "cast": "ConvertTo-Sixel.showcase.cast",
-  "sha256": "6fe977595174b0c7ee5f828f2d49a75d4944ecbc9dec3da426c4c6d286346cdd",
+  "sha256": "42875fe8891975f9127dc4b93337396728ba5b5b7884d71a6f5ef4b8f2c230e0",
   "playbookSha256": "ebfb683d2f656727d8fe8f2279e92e92fd24eb28f46caca5732ef414a5ce6d71",
   "exitCode": 0,
-  "duration": 16.842586,
+  "duration": 16.9377326,
   "presentation": {
     "sourceCast": "ConvertTo-Sixel.showcase.raw.cast",
-    "sourceSha256": "904b827627f802f8ff288bdece26b882f0fdaff6625dff0eb9f813a6ef62ded0",
-    "sourceDuration": 17.4160235,
-    "startSeconds": 0.4924472,
-    "endSeconds": 17.3350332,
-    "duration": 16.842586,
+    "sourceSha256": "2c59214310ddf0d93889f1f6187fa3a7b9bdd4caf801ff26b6a0f5ef6c691db3",
+    "sourceDuration": 17.6527066,
+    "startSeconds": 0.6237314,
+    "endSeconds": 17.561464,
+    "duration": 16.9377326,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -392,18 +392,18 @@
   "outputFiles": [
     {
       "path": "ConvertTo-Sixel.showcase.cast",
-      "sha256": "6fe977595174b0c7ee5f828f2d49a75d4944ecbc9dec3da426c4c6d286346cdd"
+      "sha256": "42875fe8891975f9127dc4b93337396728ba5b5b7884d71a6f5ef4b8f2c230e0"
     },
     {
       "path": "ConvertTo-Sixel.showcase.raw.cast",
-      "sha256": "904b827627f802f8ff288bdece26b882f0fdaff6625dff0eb9f813a6ef62ded0"
+      "sha256": "2c59214310ddf0d93889f1f6187fa3a7b9bdd4caf801ff26b6a0f5ef6c691db3"
     },
     {
       "path": "ConvertTo-Sixel.showcase.rewind.zst",
-      "sha256": "34a2ba3098708748a6cf93349117a3dee5b00a93a4d0aed159e6ab4ab386a7ac"
+      "sha256": "1f9e633ca55f78668329e19a35c808c45fc275fb5b00b83ebbb19abeba920ae7"
     }
   ],
-  "runId": "1935a607f09a4fa490feaae58751f880",
+  "runId": "2fe031652f314615a09d9843a75c2fc2",
   "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
   "sourceHooks": []
 }

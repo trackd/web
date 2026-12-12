@@ -9,17 +9,17 @@
   "player": "addon",
   "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
   "cast": "ConvertTo-SixelGif.showcase.cast",
-  "sha256": "99d718c9de6e1ae00a80fc9f38604edc14acab480105c57a96e02e61562ca72d",
+  "sha256": "548432c919b69b632edc176e21763cd6653492af1ddb358380d452ad6abbd269",
   "playbookSha256": "89205ca2faf03ae043760c4d2801924a70e84380cbbca75494988fc09c4c74bf",
   "exitCode": 0,
-  "duration": 17.5062652,
+  "duration": 17.415155300000002,
   "presentation": {
     "sourceCast": "ConvertTo-SixelGif.showcase.raw.cast",
-    "sourceSha256": "3d01f2240ce798d7fb548270cf4187fe50f2d78e8b8506deb7c54e60f7fda4b8",
-    "sourceDuration": 18.0796669,
-    "startSeconds": 0.4920118,
-    "endSeconds": 17.998277,
-    "duration": 17.5062652,
+    "sourceSha256": "7f537a0e75c06e7395d34abab95a3f8d72ef2b7da350d2c8b640cbac763271c4",
+    "sourceDuration": 18.1092596,
+    "startSeconds": 0.6118614,
+    "endSeconds": 18.0270167,
+    "duration": 17.415155300000002,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -392,18 +392,18 @@
   "outputFiles": [
     {
       "path": "ConvertTo-SixelGif.showcase.cast",
-      "sha256": "99d718c9de6e1ae00a80fc9f38604edc14acab480105c57a96e02e61562ca72d"
+      "sha256": "548432c919b69b632edc176e21763cd6653492af1ddb358380d452ad6abbd269"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.raw.cast",
-      "sha256": "3d01f2240ce798d7fb548270cf4187fe50f2d78e8b8506deb7c54e60f7fda4b8"
+      "sha256": "7f537a0e75c06e7395d34abab95a3f8d72ef2b7da350d2c8b640cbac763271c4"
     },
     {
       "path": "ConvertTo-SixelGif.showcase.rewind.zst",
-      "sha256": "60c879dab06fe62cdcc820c18b68274c53c31b4ef1b6448402354db1d16f8aff"
+      "sha256": "837bb6433fbcd834936d826af21f4e1df30787ef0e36efc5451e3f31be9ee55b"
     }
   ],
-  "runId": "4d171407cad7423aac725629f2a973a9",
+  "runId": "c4fc3235ffa8403ca375a73572202fa2",
   "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
   "sourceHooks": []
 }
