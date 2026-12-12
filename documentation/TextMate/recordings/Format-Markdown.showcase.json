@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Format-Markdown.showcase.cast",
-  "sha256": "e1415d8dd105d16b8a008da4499e113b7f5505e7686f6bd377bad27df6f88944",
+  "sha256": "0137cb863c50ffb3d6ad253f1671931cb1ad522b3aa3b6702e6a2407a47f185f",
   "playbookSha256": "c0d0f13b8d1eec439beebda9da94030506b698370d6537b104ad707f902f1fae",
   "exitCode": 0,
-  "duration": 10.3804076,
+  "duration": 10.3814794,
   "presentation": {
     "sourceCast": "Format-Markdown.showcase.raw.cast",
-    "sourceSha256": "2ec54de12c23d62e22adc2df36f97980c990f8cc2deeec2a6ff3b91c27b3f898",
-    "sourceDuration": 11.0302964,
-    "startSeconds": 0.5740896,
-    "endSeconds": 10.9544972,
-    "duration": 10.3804076,
+    "sourceSha256": "162bce601a8dede4593c4c2efa043be8363db340aa323d6cbc634f97067fbf68",
+    "sourceDuration": 11.1488239,
+    "startSeconds": 0.6909075,
+    "endSeconds": 11.0723869,
+    "duration": 10.3814794,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Format-Markdown.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "d89efb988a40d629db2a2c36df55dbb6422d4177ae5b470f19093296e5d2cdde",
+    "sha256": "a2675528ee5e3b1d446f630574c83e57bfd8c090b5eabee6d33c43b57e3608a6",
     "policy": {
       "documentationId": "TextMate",
       "exampleId": "Format-Markdown.showcase",
@@ -264,20 +264,14 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.dll",
-        "bytes": 641536,
-        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+        "bytes": 648704,
+        "sha256": "238fcda7a09034e3a38795c26fb46c45ab2fd7b9589765c2e18b9c7e9a79df89"
       },
       {
         "role": "artifact",
         "path": "rewind/Rewind.format.ps1xml",
         "bytes": 1526,
         "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
-      },
-      {
-        "role": "artifact",
-        "path": "rewind/Rewind.pdb",
-        "bytes": 188488,
-        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -366,8 +360,8 @@
       {
         "role": "artifact",
         "path": "rewind/en-US/Rewind.dll-Help.xml",
-        "bytes": 292256,
-        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+        "bytes": 298950,
+        "sha256": "1f41c1d2d05db086e00b699545fa98f2d0255e04dd4dc053c2fae213547ebf5b"
       },
       {
         "role": "artifact",
@@ -414,8 +408,8 @@
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/example-v1.schema.json",
-        "bytes": 3441,
-        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+        "bytes": 3442,
+        "sha256": "f2a78e8aebadc30ff4fd6f72bf09c1e521a731d99c89de01b748097a3a35fcfd"
       },
       {
         "role": "artifact",
@@ -451,7 +445,7 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 3900,
-        "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+        "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
       },
       {
         "role": "example",
@@ -482,14 +476,14 @@
   "outputFiles": [
     {
       "path": "Format-Markdown.showcase.cast",
-      "sha256": "e1415d8dd105d16b8a008da4499e113b7f5505e7686f6bd377bad27df6f88944"
+      "sha256": "0137cb863c50ffb3d6ad253f1671931cb1ad522b3aa3b6702e6a2407a47f185f"
     },
     {
       "path": "Format-Markdown.showcase.raw.cast",
-      "sha256": "2ec54de12c23d62e22adc2df36f97980c990f8cc2deeec2a6ff3b91c27b3f898"
+      "sha256": "162bce601a8dede4593c4c2efa043be8363db340aa323d6cbc634f97067fbf68"
     }
   ],
-  "runId": "4e5c0f23e0bb42fa92325141a579ba61",
+  "runId": "df087e7c1a9a4a718878be1821e73627",
   "sourceCode": "$markdown | Format-Markdown",
   "sourceHooks": [
     {
