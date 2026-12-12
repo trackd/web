@@ -173,7 +173,7 @@ not a committed file. Its checksum matches the package built in Rewind.
 
 Direct embeds and command pages share the cache startup. Preview player URLs stay
 on the preview origin. The terminal font prefers installed full/PostScript names;
-font binaries are loaded through CSS when needed, outside the cache-refresh batch.
+the fallback font is embedded in the compiled stylesheet.
 
 ## Publish
 
