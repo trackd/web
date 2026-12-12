@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Receive-ScpFile.showcase.cast",
-  "sha256": "080734e1f3221ec911a8b4dbe9424e99607e5e373c5b0a13f4a2bd368440c219",
+  "sha256": "26a9114f957635f53a8f95f98a1138fd40a414568b0f97ef8519458460e036df",
   "playbookSha256": "ce1df5aeaef555e9572bd41e19827f5fd39ac292b6c2b3d0aea500731ce46db9",
   "exitCode": 0,
-  "duration": 6.671479,
+  "duration": 6.6703294,
   "presentation": {
     "sourceCast": "Receive-ScpFile.showcase.raw.cast",
-    "sourceSha256": "7d1ca6b6702398c408f7849ab869f0c403a7e13b4af95b1a01a8fa7b3954be68",
-    "sourceDuration": 7.5322257,
-    "startSeconds": 0.7850763,
-    "endSeconds": 7.4565553,
-    "duration": 6.671479,
+    "sourceSha256": "e317a60bfc24dfd583913d88f386715b9b11a0e401a83895a6735e845575cf0e",
+    "sourceDuration": 7.4251968,
+    "startSeconds": 0.6793923,
+    "endSeconds": 7.3497217,
+    "duration": 6.6703294,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Receive-ScpFile.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "af9600acc6e4bbafeb4dcbb11f8ffdee66e04643abdaae0a296c8e345269b9a7",
+    "sha256": "519d609a26ffe8b7e9705ee95f6fda15513d3835f98d99aedea4539a3f13da4c",
     "policy": {
       "documentationId": "sftp",
       "exampleId": "Receive-ScpFile.showcase",
@@ -335,6 +335,24 @@
       },
       {
         "role": "example",
+        "path": "DemoHarness/Initialize-DemoSession.ps1",
+        "bytes": 1327,
+        "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/Nord.json",
+        "bytes": 535,
+        "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      },
+      {
+        "role": "example",
+        "path": "DemoHarness/terminal-theme.json",
+        "bytes": 3900,
+        "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
+      },
+      {
+        "role": "example",
         "path": "Receive-ScpFile.example.json",
         "bytes": 349,
         "sha256": "d7d97ad6cdf5630ed4b30aaad92793377b2c6952355ef4e37298385ba0efe173"
@@ -342,8 +360,8 @@
       {
         "role": "example",
         "path": "Receive-ScpFile.json",
-        "bytes": 533,
-        "sha256": "741975f4fb934a4aaac7d135676b2a0add40f6d3d36a83f7a8f2a5fe217e23fb"
+        "bytes": 686,
+        "sha256": "e9854243635f327c5dc74c6241e74a8e0ec007f8f0cdf19dcec0a5d7ba3f9812"
       },
       {
         "role": "example",
@@ -368,19 +386,19 @@
   "outputFiles": [
     {
       "path": "Receive-ScpFile.showcase.cast",
-      "sha256": "080734e1f3221ec911a8b4dbe9424e99607e5e373c5b0a13f4a2bd368440c219"
+      "sha256": "26a9114f957635f53a8f95f98a1138fd40a414568b0f97ef8519458460e036df"
     },
     {
       "path": "Receive-ScpFile.showcase.raw.cast",
-      "sha256": "7d1ca6b6702398c408f7849ab869f0c403a7e13b4af95b1a01a8fa7b3954be68"
+      "sha256": "e317a60bfc24dfd583913d88f386715b9b11a0e401a83895a6735e845575cf0e"
     }
   ],
-  "runId": "f8d19f3192f4429085c9f496805f193d",
+  "runId": "a794ba8cae774c62a46aa1933db793bf",
   "sourceCode": "Receive-ScpFile -Path /reports/sales.csv -Destination $downloadFolder\n    Get-Content (Join-Path $downloadFolder sales.csv)",
   "sourceHooks": [
     {
-      "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'transfer-fixture'\n$localFolder = Join-Path $fixtureRoot local\n$downloadFolder = Join-Path $fixtureRoot downloaded\n$remoteRoot = Join-Path $fixtureRoot remote\nforeach ($directory in @($localFolder, $downloadFolder, (Join-Path $remoteRoot reports), (Join-Path $remoteRoot upload))) {\n    [void][IO.Directory]::CreateDirectory($directory)\n}\n@'\nRegion,Sales\nnorth,42\nsouth,31\n'@ | Set-Content (Join-Path $localFolder sales.csv)\nSet-Content (Join-Path $remoteRoot reports/status.txt) 'Deployment complete. All checks passed.'\n@'\nRegion,Sales\nnorth,42\n'@ | Set-Content (Join-Path $remoteRoot reports/sales.csv)\nSet-Content (Join-Path $remoteRoot upload/stale.tmp) 'Disposable fixture'\nSet-Content (Join-Path $remoteRoot upload/run.sh) 'echo ready'\n$fixtureServer = Start-SftpTestServer -Root $remoteRoot\n$connectionOptions = @{\n    HostName = $fixtureServer.HostName\n    Port = $fixtureServer.Port\n    Credential = $fixtureServer.Credential\n    HostKeyFingerprint = $fixtureServer.HostKeyFingerprint\n}\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\n$fixtureTunnel = $null\nSet-Location $localFolder\n"
+      "name": "setup",
+      "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
     },
     {
       "name": "Scene1:postScriptPath",
