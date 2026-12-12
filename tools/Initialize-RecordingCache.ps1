@@ -70,6 +70,18 @@ foreach ($recording in $index.recordings) {
             [IO.File]::Copy((Join-Path $packageRoot $resource.path), $target)
         }
     }
+    foreach ($inputFile in $recording.sharedInputs) {
+        $relative = [string]$inputFile.path
+        if ([IO.Path]::IsPathRooted($relative) -or $relative -match '(^|[\\/])\.\.([\\/]|$)' -or
+            -not $inputFile.resource.StartsWith('examples/_shared/', [StringComparison]::Ordinal) -or $inputFile.resource -cnotin $index.files.path) {
+            throw 'Invalid shared captured input reference.'
+        }
+        $target = [IO.Path]::GetFullPath((Join-Path $cacheRoot "$snapshot/$relative"))
+        $snapshotRoot = [IO.Path]::GetFullPath((Join-Path $cacheRoot $snapshot))
+        if (-not $target.StartsWith($snapshotRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Shared input escapes its snapshot.' }
+        [void][IO.Directory]::CreateDirectory((Split-Path $target -Parent))
+        [IO.File]::Copy((Join-Path $packageRoot $inputFile.resource), $target)
+    }
     if ($index.version -eq 2) {
         $metadata = $recording.metadata
         if ($metadata.captureCast -notmatch '^[A-Za-z0-9._-]+\.cast$') { throw 'Invalid cached capture name.' }

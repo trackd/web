@@ -33,6 +33,9 @@ try {
                 if ((Get-FileHash (Join-Path $cache $file.path)).Hash -ine $file.sha256) { throw 'Restored media differs from captured bytes.' }
             }
             if (-not (Test-Path (Join-Path $cache $meta.sourceSnapshot))) { throw 'Captured source snapshot was not restored.' }
+            foreach ($inputFile in $meta.inputFingerprint.files | Where-Object role -EQ example) {
+                if ((Get-FileHash (Join-Path $cache "$($meta.sourceSnapshot)/$($inputFile.path)")).Hash -ine $inputFile.sha256) { throw 'Restored shared input differs from its captured version.' }
+            }
         }
     }
 }

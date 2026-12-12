@@ -47,6 +47,21 @@ test('IndependentModulesAndNestedPlaybooks',()=>{
   const example=catalog.modules[1].commands[0].primary;
   assert.equal(example.source,'Captured source snapshot');assert.equal(example.hooks[0].source,'Captured setup snapshot');
 });
+
+test('shared captured scripts resolve through the package index',()=>{
+  const {root,write}=fixture();
+  const base='documentation/OtherTools';
+  const index=JSON.parse(readFileSync(join(root,base,'rewind-docs.json'),'utf8'));
+  const metadata=JSON.parse(readFileSync(join(root,base,'recordings/demo.json'),'utf8'));
+  delete metadata.sourceCode;
+  const resource='examples/_shared/1/scripts/demo.ps1',source='Get-SharedCapturedItem';
+  write(base+'/'+resource,source);
+  index.files.push({path:resource,role:'source',bytes:Buffer.byteLength(source),sha256:createHash('sha256').update(source).digest('hex')});
+  index.recordings[0].metadata=metadata;
+  index.recordings[0].sharedInputs=[{path:'scripts/demo.ps1',resource}];
+  write(base+'/rewind-docs.json',index);
+  assert.equal(loadCatalog(root).modules[1].commands[0].primary.source,source);
+});
 test('PortablePackagesIgnoreUnrelatedSourcesAndRejectTamperedSnapshots',()=>{
   const {root,write}=fixture();
   write('examples/OtherTools/demo.ps1','Changed unrelated authoring checkout');

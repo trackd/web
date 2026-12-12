@@ -588,7 +588,41 @@
       "sourceState": "captured",
       "playbook": "Compare-Assembly.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Expand-Type.showcase",
@@ -1068,7 +1102,41 @@
       "sourceState": "captured",
       "playbook": "Expand-Type.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Export-DecompiledSource.showcase",
@@ -1548,7 +1616,41 @@
       "sourceState": "captured",
       "playbook": "Export-DecompiledSource.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-AssemblyInfo.showcase",
@@ -2028,7 +2130,41 @@
       "sourceState": "captured",
       "playbook": "Get-AssemblyInfo.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-DecompiledSource.showcase",
@@ -2508,7 +2644,41 @@
       "sourceState": "captured",
       "playbook": "Get-DecompiledSource.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-Dependency.showcase",
@@ -2988,7 +3158,41 @@
       "sourceState": "captured",
       "playbook": "Get-Dependency.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-Type.showcase",
@@ -3468,7 +3672,41 @@
       "sourceState": "captured",
       "playbook": "Get-Type.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "New-Decompiler.showcase",
@@ -3948,7 +4186,41 @@
       "sourceState": "captured",
       "playbook": "New-Decompiler.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "New-DecompilerFormattingOption.showcase",
@@ -4428,7 +4700,41 @@
       "sourceState": "captured",
       "playbook": "New-DecompilerFormattingOption.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "New-DecompilerSetting.showcase",
@@ -4908,7 +5214,41 @@
       "sourceState": "captured",
       "playbook": "New-DecompilerSetting.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Test-AssemblyCompatibility.showcase",
@@ -5388,7 +5728,41 @@
       "sourceState": "captured",
       "playbook": "Test-AssemblyCompatibility.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "assemblies/after/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/after/Calculator.cs"
+        },
+        {
+          "path": "assemblies/after/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/after/DemoLibrary.csproj"
+        },
+        {
+          "path": "assemblies/before/Calculator.cs",
+          "resource": "examples/_shared/1/assemblies/before/Calculator.cs"
+        },
+        {
+          "path": "assemblies/before/DemoLibrary.csproj",
+          "resource": "examples/_shared/1/assemblies/before/DemoLibrary.csproj"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     }
   ],
   "files": [
@@ -5483,76 +5857,10 @@
       "sha256": "5c9ed4bee629f85687fd6efb4c6b37e6a7c63fa17dd733334c3d88cf94a6128e"
     },
     {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
-    },
-    {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Compare-Assembly.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/Expand-Type.showcase.cast.zst",
       "bytes": 1706,
       "sha256": "07e48d6e7b1caaf16eafc97b178a11dd60f816e0866c3f7ae565c019682646d4"
-    },
-    {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -5567,58 +5875,10 @@
       "sha256": "930519749d9dba9994c6e0adff95c17ac47c2bbd6abced3ea3474de52c4684ce"
     },
     {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Expand-Type.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/Export-DecompiledSource.showcase.cast.zst",
       "bytes": 1472,
       "sha256": "832218d9bededd04d63bbf5d4bd03807386f84819a47fe65d145b23cf4e5b020"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -5633,58 +5893,10 @@
       "sha256": "906b667367c314731a030a5cb61607a09c8a3e52e35a797695183b19a656495b"
     },
     {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-DecompiledSource.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-AssemblyInfo.showcase.cast.zst",
       "bytes": 1379,
       "sha256": "b2e5822b3120953b8f32121a5d0997aa92737b1035c5f8749b38318277fc7827"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -5699,58 +5911,10 @@
       "sha256": "09e9d794e8b300bbdab49f55bedd7bcc31f73dd360af6222382416a938938566"
     },
     {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-AssemblyInfo.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-DecompiledSource.showcase.cast.zst",
       "bytes": 1507,
       "sha256": "bed7fbbdcbc2586a1a2b5fc0b6a5d004ede46ca212c9a4e89f63760d9113626b"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -5765,58 +5929,10 @@
       "sha256": "9f1dff2bfba64179d5a2e6c6e5f2262d41542307f4f54986b256da0c6172b6a3"
     },
     {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-DecompiledSource.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-Dependency.showcase.cast.zst",
       "bytes": 1276,
       "sha256": "9a034c26a2c9808befba6afe7de76a1c85984cd4125b191b2f129e76efaa1a15"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -5831,58 +5947,10 @@
       "sha256": "4bd358ef03117b3891a79821e528b0db35271612a3b0604a827a585c3916e6ca"
     },
     {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Dependency.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-Type.showcase.cast.zst",
       "bytes": 1359,
       "sha256": "1c7242e56120e07135a751c34e8f93de26e1cdd5b69052f4347ada0703f04983"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -5897,58 +5965,10 @@
       "sha256": "c394ed88193ab3a9e16cd113a3939d103f26a5e479af3534ff12352a128ba905"
     },
     {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-Type.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/New-Decompiler.showcase.cast.zst",
       "bytes": 2259,
       "sha256": "8a68f3339de3aada2ac291ceac446f1f91aea9713542beadf897dc49c23898f1"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -5963,58 +5983,10 @@
       "sha256": "6e1e4c2f3f930def0d4087d04a7ef74cf74c4cd870572ee8a4dd2727a0bf2341"
     },
     {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-Decompiler.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/New-DecompilerFormattingOption.showcase.cast.zst",
       "bytes": 1401,
       "sha256": "a51b058b337870100cc33eac52335d5283e965d2b5960455d75cca196d5ae6ed"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -6029,58 +6001,10 @@
       "sha256": "ac3855816076dcae9507c3bf992732ce024ba5aceadc561b11811ed8ec5966a2"
     },
     {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerFormattingOption.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/New-DecompilerSetting.showcase.cast.zst",
       "bytes": 1347,
       "sha256": "dce5c1e0f0a024a506d7fae95651eac84cf128a8547ce1a02a4c7bffddc09e92"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -6095,36 +6019,6 @@
       "sha256": "651932735931b2efbc10c4652f66cdfc0f5243492565ade02fc615a5cc6c354c"
     },
     {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/assemblies/after/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/assemblies/before/Calculator.cs",
-      "bytes": 151,
-      "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/assemblies/before/DemoLibrary.csproj",
-      "bytes": 203,
-      "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-DecompilerSetting.showcase/cmdlet.pre.ps1",
-      "bytes": 345,
-      "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
-    },
-    {
       "role": "media",
       "path": "recordings/Test-AssemblyCompatibility.showcase.cast.zst",
       "bytes": 2215,
@@ -6132,21 +6026,21 @@
     },
     {
       "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/DemoHarness/Nord.json",
+      "path": "examples/_shared/1/DemoHarness/Nord.json",
       "bytes": 535,
       "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
     },
     {
       "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/DemoHarness/terminal-theme.json",
+      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
       "bytes": 3900,
       "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/assemblies/after/Calculator.cs",
+      "bytes": 154,
+      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
     },
     {
       "role": "source",
@@ -6162,33 +6056,33 @@
     },
     {
       "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/assemblies/after/Calculator.cs",
-      "bytes": 154,
-      "sha256": "641900eecda5dee2cf94f760f4486fdfc72b9b958bc597c94293ffca1d32101d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/assemblies/after/DemoLibrary.csproj",
+      "path": "examples/_shared/1/assemblies/after/DemoLibrary.csproj",
       "bytes": 203,
       "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
     },
     {
       "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/assemblies/before/Calculator.cs",
+      "path": "examples/_shared/1/assemblies/before/Calculator.cs",
       "bytes": 151,
       "sha256": "3583635ec1995e9187adcdc4d5a2efd33a5edcd695c704ff5e416a11035373a5"
     },
     {
       "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/assemblies/before/DemoLibrary.csproj",
+      "path": "examples/_shared/1/assemblies/before/DemoLibrary.csproj",
       "bytes": 203,
       "sha256": "4fb3478292335ae80ec6ec0b5a206a25ffcdebf09668b6d9d1490bc3a13851f5"
     },
     {
       "role": "source",
-      "path": "examples/Test-AssemblyCompatibility.showcase/cmdlet.pre.ps1",
+      "path": "examples/_shared/1/cmdlet.pre.ps1",
       "bytes": 345,
       "sha256": "4f625bcd05ef22ae786d88ee7dd03cd99b0f8af0cb0280290004310a91566630"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
+      "bytes": 1327,
+      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
     }
   ],
   "captureStatus": "Complete"

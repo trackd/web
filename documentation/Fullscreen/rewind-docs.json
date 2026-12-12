@@ -601,7 +601,21 @@
         "changingImages": true,
         "allowNoMidpointImages": true
       },
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Show-GitManager.history",
@@ -1037,7 +1051,21 @@
       "sourceState": "captured",
       "playbook": "Show-GitManager.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Show-GitHubManager.pullrequests",
@@ -1457,7 +1485,21 @@
       "sourceState": "captured",
       "playbook": "Show-GitHubManager.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Show-Commander.walkthrough",
@@ -1887,7 +1929,29 @@
       "sourceState": "captured",
       "playbook": "Show-Commander.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "Show-Commander.1.pre.ps1",
+          "resource": "examples/_shared/1/Show-Commander.1.pre.ps1"
+        },
+        {
+          "path": "Show-ObjectTable.3.post.ps1",
+          "resource": "examples/_shared/1/Show-ObjectTable.3.post.ps1"
+        }
+      ]
     },
     {
       "id": "Show-LogViewer.walkthrough",
@@ -2323,7 +2387,29 @@
           "Warning+"
         ]
       },
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "Show-Commander.1.pre.ps1",
+          "resource": "examples/_shared/1/Show-Commander.1.pre.ps1"
+        },
+        {
+          "path": "Show-ObjectTable.3.post.ps1",
+          "resource": "examples/_shared/1/Show-ObjectTable.3.post.ps1"
+        }
+      ]
     },
     {
       "id": "Show-FileManager.walkthrough",
@@ -2753,7 +2839,29 @@
       "sourceState": "captured",
       "playbook": "Show-FileManager.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "Show-Commander.1.pre.ps1",
+          "resource": "examples/_shared/1/Show-Commander.1.pre.ps1"
+        },
+        {
+          "path": "Show-ObjectTable.3.post.ps1",
+          "resource": "examples/_shared/1/Show-ObjectTable.3.post.ps1"
+        }
+      ]
     },
     {
       "id": "Fullscreen.layout-workflow",
@@ -3198,7 +3306,25 @@
           "True"
         ]
       },
-      "label": "Shared layout workflow · real cmdlet executions · synthetic data"
+      "label": "Shared layout workflow · real cmdlet executions · synthetic data",
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "Show-ObjectTable.3.post.ps1",
+          "resource": "examples/_shared/1/Show-ObjectTable.3.post.ps1"
+        }
+      ]
     },
     {
       "id": "Show-TuiDesigner.mouse",
@@ -3638,7 +3764,21 @@
       "sourceState": "captured",
       "playbook": "Show-TuiDesigner.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "New-TuiDefinition.showcase",
@@ -4052,7 +4192,21 @@
       "sourceState": "captured",
       "playbook": "New-TuiDefinition.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Show-AzureDevOpsManager",
@@ -4532,7 +4686,21 @@
       "sourceState": "captured",
       "playbook": "Show-AzureDevOpsManager.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Export-TuiDefinition.showcase",
@@ -4946,7 +5114,21 @@
       "sourceState": "captured",
       "playbook": "Export-TuiDefinition.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Get-FullscreenTheme.showcase",
@@ -5360,7 +5542,21 @@
       "sourceState": "captured",
       "playbook": "Get-FullscreenTheme.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Get-TuiControl.showcase",
@@ -5774,7 +5970,21 @@
       "sourceState": "captured",
       "playbook": "Get-TuiControl.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Import-TuiDefinition.showcase",
@@ -6188,7 +6398,21 @@
       "sourceState": "captured",
       "playbook": "Import-TuiDefinition.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "New-TuiControl.showcase",
@@ -6602,7 +6826,21 @@
       "sourceState": "captured",
       "playbook": "New-TuiControl.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Out-Chart.sixel",
@@ -7040,7 +7278,25 @@
         "changingImages": true,
         "allowNoMidpointImages": true
       },
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "Show-ObjectTable.3.post.ps1",
+          "resource": "examples/_shared/1/Show-ObjectTable.3.post.ps1"
+        }
+      ]
     },
     {
       "id": "Show-ObjectTable.help-3",
@@ -7470,7 +7726,25 @@
       "sourceState": "captured",
       "playbook": "Show-ObjectTable.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "Show-ObjectTable.3.post.ps1",
+          "resource": "examples/_shared/1/Show-ObjectTable.3.post.ps1"
+        }
+      ]
     }
   ],
   "files": [
@@ -7590,24 +7864,6 @@
     },
     {
       "role": "source",
-      "path": "examples/Show-SystemMonitor.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-SystemMonitor.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-SystemMonitor.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
       "path": "examples/Show-SystemMonitor.showcase/Show-SystemMonitor.example.json",
       "bytes": 829,
       "sha256": "a0f5cd19d74b4e53630692bf89e28799ba51233683aa89d49f888c1082e3b57f"
@@ -7635,24 +7891,6 @@
       "path": "recordings/Show-GitManager.history.cast.zst",
       "bytes": 8529,
       "sha256": "9c0a86aa059769bf5deca4175e15f5bd6036674c565ea26cdc0754ccf96a1dae"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-GitManager.history/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-GitManager.history/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-GitManager.history/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -7692,24 +7930,6 @@
     },
     {
       "role": "source",
-      "path": "examples/Show-GitHubManager.pullrequests/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-GitHubManager.pullrequests/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-GitHubManager.pullrequests/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
       "path": "examples/Show-GitHubManager.pullrequests/Show-GitHubManager.1.pre.ps1",
       "bytes": 204,
       "sha256": "6c90d777ea0b5a02e78f66fcbf764f498f746911fa21e024cdfda390d3c68ee8"
@@ -7734,30 +7954,6 @@
     },
     {
       "role": "source",
-      "path": "examples/Show-Commander.walkthrough/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-Commander.walkthrough/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-Commander.walkthrough/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-Commander.walkthrough/Show-Commander.1.pre.ps1",
-      "bytes": 1798,
-      "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
-    },
-    {
-      "role": "source",
       "path": "examples/Show-Commander.walkthrough/Show-Commander.example.json",
       "bytes": 450,
       "sha256": "9b2ee4fc2be80776400c0fab49718a8983f5c1c323e4213ac6e5368d7a9583e4"
@@ -7769,40 +7965,10 @@
       "sha256": "230a9d38bb77d6bda5e88341d2cd6c174cb1831c3439ca9794b364306d599c00"
     },
     {
-      "role": "source",
-      "path": "examples/Show-Commander.walkthrough/Show-ObjectTable.3.post.ps1",
-      "bytes": 352,
-      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
-    },
-    {
       "role": "media",
       "path": "recordings/Show-LogViewer.walkthrough.cast.zst",
       "bytes": 4075,
       "sha256": "8bcccc26d9b468e741dd70e79afc3c1201ca979665b9fc0b0cd6be9850fcf190"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-LogViewer.walkthrough/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-LogViewer.walkthrough/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-LogViewer.walkthrough/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-LogViewer.walkthrough/Show-Commander.1.pre.ps1",
-      "bytes": 1798,
-      "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
     },
     {
       "role": "source",
@@ -7817,12 +7983,6 @@
       "sha256": "5b8169287e5233b5d1bdabc4e6f79b65479e5d673bbdaf34d06b5d076db385b8"
     },
     {
-      "role": "source",
-      "path": "examples/Show-LogViewer.walkthrough/Show-ObjectTable.3.post.ps1",
-      "bytes": 352,
-      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
-    },
-    {
       "role": "media",
       "path": "recordings/Show-FileManager.walkthrough.cast.zst",
       "bytes": 3467,
@@ -7830,27 +7990,9 @@
     },
     {
       "role": "source",
-      "path": "examples/Show-FileManager.walkthrough/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-FileManager.walkthrough/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-FileManager.walkthrough/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-FileManager.walkthrough/Show-Commander.1.pre.ps1",
-      "bytes": 1798,
-      "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
+      "path": "examples/_shared/1/Show-ObjectTable.3.post.ps1",
+      "bytes": 352,
+      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
     },
     {
       "role": "source",
@@ -7865,34 +8007,10 @@
       "sha256": "f9af5c12a9c7a0ca7e42965c10250f7712b624022113cc73af5f61e7bb98545e"
     },
     {
-      "role": "source",
-      "path": "examples/Show-FileManager.walkthrough/Show-ObjectTable.3.post.ps1",
-      "bytes": 352,
-      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
-    },
-    {
       "role": "media",
       "path": "recordings/Fullscreen.layout-workflow.cast.zst",
       "bytes": 2229,
       "sha256": "14b361de3b88adf213fb4f010539aaeaaeb52e9b42e175eb0426b45a1f6e1b5d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -7919,34 +8037,10 @@
       "sha256": "0d6ec2805480af3b3255912ae5ee998a06a97bd7ab01f8daef22629951da9bb0"
     },
     {
-      "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/Show-ObjectTable.3.post.ps1",
-      "bytes": 352,
-      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
-    },
-    {
       "role": "media",
       "path": "recordings/Show-TuiDesigner.mouse.cast.zst",
       "bytes": 4945,
       "sha256": "d1132b1e5fd2adf2efcd37327d8bfa2542fa997767e1a03741041390ed90a585"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-TuiDesigner.mouse/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-TuiDesigner.mouse/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-TuiDesigner.mouse/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -7986,24 +8080,6 @@
     },
     {
       "role": "source",
-      "path": "examples/New-TuiDefinition.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-TuiDefinition.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-TuiDefinition.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
       "path": "examples/New-TuiDefinition.showcase/New-TuiDefinition.example.json",
       "bytes": 424,
       "sha256": "96f73f160c9c6c7348eb1641f0fc4c550d05e50cfc47c649c622bf18d1bf1bbb"
@@ -8019,24 +8095,6 @@
       "path": "recordings/Show-AzureDevOpsManager.cast.zst",
       "bytes": 2424,
       "sha256": "fce86a2e8decb44ccd6bb01b4e2efc5938f1a8e7e59db1ba4606bdaf1f337aa6"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-AzureDevOpsManager/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-AzureDevOpsManager/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-AzureDevOpsManager/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -8124,24 +8182,6 @@
     },
     {
       "role": "source",
-      "path": "examples/Export-TuiDefinition.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-TuiDefinition.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Export-TuiDefinition.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
       "path": "examples/Export-TuiDefinition.showcase/Export-TuiDefinition.example.json",
       "bytes": 386,
       "sha256": "c3e9704a6c18818df1e006294a87f44697bb2acd2b057ed03927e60cb747017e"
@@ -8157,24 +8197,6 @@
       "path": "recordings/Get-FullscreenTheme.showcase.cast.zst",
       "bytes": 1465,
       "sha256": "fbf28220088601c4e42080f787cd69c46cc20d922fed8d2e2eae16e62aa9e934"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-FullscreenTheme.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-FullscreenTheme.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-FullscreenTheme.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -8196,24 +8218,6 @@
     },
     {
       "role": "source",
-      "path": "examples/Get-TuiControl.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TuiControl.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TuiControl.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
       "path": "examples/Get-TuiControl.showcase/Get-TuiControl.example.json",
       "bytes": 366,
       "sha256": "7f53054bbb9121c938cdc076bb1ad0e182908064a6494e00816ec3c8918ae933"
@@ -8229,24 +8233,6 @@
       "path": "recordings/Import-TuiDefinition.showcase.cast.zst",
       "bytes": 1544,
       "sha256": "f827464a51eaf64d1e44f0787ff0abce8037cbc2c50d720fe3b3fe1c8ea7137d"
-    },
-    {
-      "role": "source",
-      "path": "examples/Import-TuiDefinition.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Import-TuiDefinition.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Import-TuiDefinition.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -8268,24 +8254,6 @@
     },
     {
       "role": "source",
-      "path": "examples/New-TuiControl.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-TuiControl.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-TuiControl.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
       "path": "examples/New-TuiControl.showcase/New-TuiControl.example.json",
       "bytes": 425,
       "sha256": "48ced9fc5dd863fcddd81d83d51f7c38b6ef444d8b9a950a690d3b2752c47685"
@@ -8301,24 +8269,6 @@
       "path": "recordings/Out-Chart.sixel.rewind.zst",
       "bytes": 197439,
       "sha256": "0b8f8b5e130996561f406aabf63ed39f7abbe9913080f7bf61ff757dbd4fdc46"
-    },
-    {
-      "role": "source",
-      "path": "examples/Out-Chart.sixel/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Out-Chart.sixel/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Out-Chart.sixel/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -8339,12 +8289,6 @@
       "sha256": "ec85a4b3b0eafe069d48d5e90af86f8805b110847b1f787a23f4810d65e0ca2c"
     },
     {
-      "role": "source",
-      "path": "examples/Out-Chart.sixel/Show-ObjectTable.3.post.ps1",
-      "bytes": 352,
-      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
-    },
-    {
       "role": "media",
       "path": "recordings/Show-ObjectTable.help-3.cast.zst",
       "bytes": 3659,
@@ -8352,27 +8296,21 @@
     },
     {
       "role": "source",
-      "path": "examples/Show-ObjectTable.help-3/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-ObjectTable.help-3/DemoHarness/Nord.json",
+      "path": "examples/_shared/1/DemoHarness/Nord.json",
       "bytes": 535,
       "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
     },
     {
       "role": "source",
-      "path": "examples/Show-ObjectTable.help-3/DemoHarness/terminal-theme.json",
+      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
       "bytes": 3900,
       "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
-      "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.3.post.ps1",
-      "bytes": 352,
-      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
+      "path": "examples/_shared/1/Show-Commander.1.pre.ps1",
+      "bytes": 1798,
+      "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
     },
     {
       "role": "source",
@@ -8391,6 +8329,12 @@
       "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.json",
       "bytes": 2860,
       "sha256": "99fcf3d0eb7eb89945ab892b9760f4ff85ccf7e75984c313bae409d6ac092ad4"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
+      "bytes": 1327,
+      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
     }
   ],
   "captureStatus": "Complete"

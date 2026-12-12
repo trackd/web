@@ -612,7 +612,25 @@
       "sourceState": "captured",
       "playbook": "Add-TextMateLanguage.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Add-TextMateTheme.showcase",
@@ -1134,7 +1152,25 @@
       "sourceState": "captured",
       "playbook": "Add-TextMateTheme.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Format-CSharp.showcase",
@@ -1656,7 +1692,25 @@
       "sourceState": "captured",
       "playbook": "Format-CSharp.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Format-Markdown.showcase",
@@ -2178,7 +2232,25 @@
       "sourceState": "captured",
       "playbook": "Format-Markdown.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Format-PowerShell.showcase",
@@ -2700,7 +2772,25 @@
       "sourceState": "captured",
       "playbook": "Format-PowerShell.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Format-TextMate.showcase",
@@ -3222,7 +3312,25 @@
       "sourceState": "captured",
       "playbook": "Format-TextMate.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-TextMateGrammar.showcase",
@@ -3744,7 +3852,25 @@
       "sourceState": "captured",
       "playbook": "Get-TextMateGrammar.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Out-Page.showcase",
@@ -4266,7 +4392,25 @@
       "sourceState": "captured",
       "playbook": "Out-Page.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Test-TextMate.showcase",
@@ -4788,7 +4932,25 @@
       "sourceState": "captured",
       "playbook": "Test-TextMate.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     }
   ],
   "files": [
@@ -4871,30 +5033,6 @@
       "sha256": "88b9d6399f714d5bd96b7d8f1882d4d6ad077484beae4b14478d3cfd194f8c71"
     },
     {
-      "role": "source",
-      "path": "examples/Add-TextMateLanguage.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Add-TextMateLanguage.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Add-TextMateLanguage.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
-      "path": "examples/Add-TextMateLanguage.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Add-TextMateTheme.showcase.cast.zst",
       "bytes": 1490,
@@ -4913,52 +5051,10 @@
       "sha256": "d3ad666bc9b6c7a4e73fd13305dfee34448d1cb5b89157e0500f4a646af432cd"
     },
     {
-      "role": "source",
-      "path": "examples/Add-TextMateTheme.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Add-TextMateTheme.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Add-TextMateTheme.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
-      "path": "examples/Add-TextMateTheme.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Format-CSharp.showcase.cast.zst",
       "bytes": 1642,
       "sha256": "e23d69ddebbd35b9284f82e4019300bef5c34e4a173963678c6c49a2e2995b64"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-CSharp.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-CSharp.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-CSharp.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -4973,34 +5069,10 @@
       "sha256": "043d2b6c354d1015955247b304a2e27c98fd934561fe684de62f0a8318ad3fcb"
     },
     {
-      "role": "source",
-      "path": "examples/Format-CSharp.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Format-Markdown.showcase.cast.zst",
       "bytes": 1942,
       "sha256": "72a9ea7175dd766bf3d45c8aee664dcc6d598c50357cac62ba90742abf55706a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-Markdown.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-Markdown.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-Markdown.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -5015,34 +5087,10 @@
       "sha256": "0dd8adfb730a6fa5c67072248b9e198327fea2d254fce506fde09632a6ab0799"
     },
     {
-      "role": "source",
-      "path": "examples/Format-Markdown.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Format-PowerShell.showcase.cast.zst",
       "bytes": 1549,
       "sha256": "891fc972ff32eccc3592088dc040af666217c827905d9f36c820267d32031964"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-PowerShell.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-PowerShell.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-PowerShell.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -5057,34 +5105,10 @@
       "sha256": "069156c061e0b64021cf8418f4b911cbbefe80f7e6ad1859050c8af2d4bcee53"
     },
     {
-      "role": "source",
-      "path": "examples/Format-PowerShell.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Format-TextMate.showcase.cast.zst",
       "bytes": 1457,
       "sha256": "19fe2419566b48fd7b61acb24af8f3c0fc6c10858146cb03013dbf1925ba1e64"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-TextMate.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-TextMate.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Format-TextMate.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -5099,34 +5123,10 @@
       "sha256": "3c58b8fd3f189dca5633fb756a575d8ae03529e2fedb772b1adc0bce9319d990"
     },
     {
-      "role": "source",
-      "path": "examples/Format-TextMate.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-TextMateGrammar.showcase.cast.zst",
       "bytes": 1525,
       "sha256": "842d3a81b524dd152fec7abacbb463b37c4ffdc2879a08861214b6ee5b61164b"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TextMateGrammar.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TextMateGrammar.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-TextMateGrammar.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -5141,34 +5141,10 @@
       "sha256": "d7500e972e0424349dacd2cbf99fe091d628de0c6017a67e41e8ff002c0ee05e"
     },
     {
-      "role": "source",
-      "path": "examples/Get-TextMateGrammar.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Out-Page.showcase.cast.zst",
       "bytes": 2037,
       "sha256": "c1f8cfe40b2e0cd4f63ac8b38073e8df56e99cc54127b47ced947a8a7d43066c"
-    },
-    {
-      "role": "source",
-      "path": "examples/Out-Page.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Out-Page.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Out-Page.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
     {
       "role": "source",
@@ -5183,12 +5159,6 @@
       "sha256": "a18149f88335fba1f3adc88c72ccc12cc7bc25e05b9f93b65ef6c91d68947331"
     },
     {
-      "role": "source",
-      "path": "examples/Out-Page.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
-    },
-    {
       "role": "media",
       "path": "recordings/Test-TextMate.showcase.cast.zst",
       "bytes": 1170,
@@ -5196,21 +5166,21 @@
     },
     {
       "role": "source",
-      "path": "examples/Test-TextMate.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Test-TextMate.showcase/DemoHarness/Nord.json",
+      "path": "examples/_shared/1/DemoHarness/Nord.json",
       "bytes": 535,
       "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
     },
     {
       "role": "source",
-      "path": "examples/Test-TextMate.showcase/DemoHarness/terminal-theme.json",
+      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
       "bytes": 3900,
       "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
     },
     {
       "role": "source",
@@ -5226,9 +5196,9 @@
     },
     {
       "role": "source",
-      "path": "examples/Test-TextMate.showcase/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
+      "bytes": 1327,
+      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
     }
   ],
   "captureStatus": "Complete"

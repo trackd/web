@@ -6,6 +6,9 @@ one primary recording per command. Each example publishes one compressed recordi
 `.cast.zst` for ordinary output, or `.rewind.zst` for prepared graphics/status.
 The module's `rewind-docs.json` contains docs metadata and hashes. Full captures
 and intermediate files stay in CI review evidence, rather than the published site.
+Captured dependencies such as DemoHarness are stored once per exact version in
+each module package under `examples/_shared/`. Example references preserve their
+original input paths; CI reconstructs those paths only in temporary workspaces.
 
 ## Build
 

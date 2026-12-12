@@ -652,7 +652,29 @@
       "sourceState": "captured",
       "playbook": "Connect-SftpServer.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Disconnect-SftpServer.showcase",
@@ -1070,7 +1092,29 @@
       "sourceState": "captured",
       "playbook": "Disconnect-SftpServer.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-SftpContent.showcase",
@@ -1488,7 +1532,29 @@
       "sourceState": "captured",
       "playbook": "Get-SftpContent.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-SftpDiskSpace.showcase",
@@ -1906,7 +1972,29 @@
       "sourceState": "captured",
       "playbook": "Get-SftpDiskSpace.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-SftpFile.showcase",
@@ -2324,7 +2412,29 @@
       "sourceState": "captured",
       "playbook": "Get-SftpFile.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-SftpPermission.showcase",
@@ -2742,7 +2852,29 @@
       "sourceState": "captured",
       "playbook": "Get-SftpPermission.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-SftpSession.showcase",
@@ -3160,7 +3292,29 @@
       "sourceState": "captured",
       "playbook": "Get-SftpSession.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-SshHostKey.showcase",
@@ -3578,7 +3732,29 @@
       "sourceState": "captured",
       "playbook": "Get-SshHostKey.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Get-SshTunnel.showcase",
@@ -3996,7 +4172,29 @@
       "sourceState": "captured",
       "playbook": "Get-SshTunnel.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Invoke-SshCommand.showcase",
@@ -4414,7 +4612,29 @@
       "sourceState": "captured",
       "playbook": "Invoke-SshCommand.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Move-SftpFile.showcase",
@@ -4832,7 +5052,29 @@
       "sourceState": "captured",
       "playbook": "Move-SftpFile.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "New-SftpDirectory.showcase",
@@ -5250,7 +5492,29 @@
       "sourceState": "captured",
       "playbook": "New-SftpDirectory.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "New-SshTunnel.showcase",
@@ -5668,7 +5932,29 @@
       "sourceState": "captured",
       "playbook": "New-SshTunnel.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Receive-ScpFile.showcase",
@@ -6086,7 +6372,29 @@
       "sourceState": "captured",
       "playbook": "Receive-ScpFile.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Receive-SftpFile.showcase",
@@ -6504,7 +6812,29 @@
       "sourceState": "captured",
       "playbook": "Receive-SftpFile.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Remove-SftpFile.showcase",
@@ -6922,7 +7252,29 @@
       "sourceState": "captured",
       "playbook": "Remove-SftpFile.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Remove-SshTunnel.showcase",
@@ -7340,7 +7692,29 @@
       "sourceState": "captured",
       "playbook": "Remove-SshTunnel.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Send-ScpFile.showcase",
@@ -7758,7 +8132,29 @@
       "sourceState": "captured",
       "playbook": "Send-ScpFile.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Send-SftpFile.showcase",
@@ -8176,7 +8572,29 @@
       "sourceState": "captured",
       "playbook": "Send-SftpFile.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Set-SftpContent.showcase",
@@ -8594,7 +9012,29 @@
       "sourceState": "captured",
       "playbook": "Set-SftpContent.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Set-SftpPermission.showcase",
@@ -9012,7 +9452,29 @@
       "sourceState": "captured",
       "playbook": "Set-SftpPermission.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Start-SftpTestServer.showcase",
@@ -9430,7 +9892,29 @@
       "sourceState": "captured",
       "playbook": "Start-SftpTestServer.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Stop-SftpTestServer.showcase",
@@ -9848,7 +10332,29 @@
       "sourceState": "captured",
       "playbook": "Stop-SftpTestServer.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Sync-SftpFolder.showcase",
@@ -10266,7 +10772,29 @@
       "sourceState": "captured",
       "playbook": "Sync-SftpFolder.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     },
     {
       "id": "Test-SftpPath.showcase",
@@ -10684,7 +11212,29 @@
       "sourceState": "captured",
       "playbook": "Test-SftpPath.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
+          "path": "cmdlet.post.ps1",
+          "resource": "examples/_shared/1/cmdlet.post.ps1"
+        },
+        {
+          "path": "cmdlet.pre.ps1",
+          "resource": "examples/_shared/1/cmdlet.pre.ps1"
+        }
+      ]
     }
   ],
   "files": [
@@ -10863,58 +11413,10 @@
       "sha256": "efc0759146d4b381557d2be3a7135146b562d088b4d1c5604c075c458f658871"
     },
     {
-      "role": "source",
-      "path": "examples/Connect-SftpServer.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Connect-SftpServer.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Connect-SftpServer.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
-    },
-    {
-      "role": "source",
-      "path": "examples/Connect-SftpServer.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Connect-SftpServer.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Disconnect-SftpServer.showcase.cast.zst",
       "bytes": 1275,
       "sha256": "ad469ae5c3fa373140d3cbbf04100d77c9396f22e5e4d8a95e50a9556afc4fd5"
-    },
-    {
-      "role": "source",
-      "path": "examples/Disconnect-SftpServer.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Disconnect-SftpServer.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Disconnect-SftpServer.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -10929,40 +11431,10 @@
       "sha256": "973a3987683e72476ee8435902761fe0f5dece602410bcb5ea8fd6f17bf78ab5"
     },
     {
-      "role": "source",
-      "path": "examples/Disconnect-SftpServer.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Disconnect-SftpServer.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-SftpContent.showcase.cast.zst",
       "bytes": 1149,
       "sha256": "0a66847578f509fd7c240c1515c76e38af4a6437927e56aebbc5bd36f794a2ce"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpContent.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpContent.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpContent.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -10977,40 +11449,10 @@
       "sha256": "acb7aa8b39f881cf9c96addd592322fd2fbcd7c497ac0ef83e2f710ecadeb278"
     },
     {
-      "role": "source",
-      "path": "examples/Get-SftpContent.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpContent.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-SftpDiskSpace.showcase.cast.zst",
       "bytes": 1409,
       "sha256": "1493e559024fce78a1f066a7894926750f5e759a0f05ebcf52d6176c07ab0367"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpDiskSpace.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpDiskSpace.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpDiskSpace.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11025,40 +11467,10 @@
       "sha256": "7b5f66c0d302c5345007b47e13585ae32ae1137e5515e6178ebe48d2fdd182e3"
     },
     {
-      "role": "source",
-      "path": "examples/Get-SftpDiskSpace.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpDiskSpace.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-SftpFile.showcase.cast.zst",
       "bytes": 1299,
       "sha256": "d5bf09a76dea9c0cb55d33e8dc050497b4b8b5ca50ea74ed3ce992fdb6b446c7"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpFile.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpFile.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpFile.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11073,40 +11485,10 @@
       "sha256": "1872a43cec37990d52e82de68acb150dba5c22b71b6356ecb79a08b20bec6137"
     },
     {
-      "role": "source",
-      "path": "examples/Get-SftpFile.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpFile.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-SftpPermission.showcase.cast.zst",
       "bytes": 1275,
       "sha256": "932fe3c057e4c712511d25115a5d84fa64d38022dfea7d3a1963d4c01a1b8d4c"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpPermission.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpPermission.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpPermission.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11121,40 +11503,10 @@
       "sha256": "ea15b4e0509c7ae7a517f6df190b9a1bfb190d4e9a898780871878e0c2e8b4a7"
     },
     {
-      "role": "source",
-      "path": "examples/Get-SftpPermission.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpPermission.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-SftpSession.showcase.cast.zst",
       "bytes": 1290,
       "sha256": "fb15957f98073b5e75ad436580b0991828cc3c4f97bbf070f78f2b80cbdf4e7e"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpSession.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpSession.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpSession.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11169,40 +11521,10 @@
       "sha256": "2e2eab29fb30da5e701c38565508743d952de9d3b3a9f1ff70d3552fdc3bce9c"
     },
     {
-      "role": "source",
-      "path": "examples/Get-SftpSession.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SftpSession.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-SshHostKey.showcase.cast.zst",
       "bytes": 1430,
       "sha256": "ea982318c7e1c658febd04956840a17aca3bbf9f8fa3eba37f6197709648bdb0"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshHostKey.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshHostKey.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshHostKey.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11217,40 +11539,10 @@
       "sha256": "d296c7a92082ad4a045874033130ec4efddb73671de251028360a06781c70981"
     },
     {
-      "role": "source",
-      "path": "examples/Get-SshHostKey.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshHostKey.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Get-SshTunnel.showcase.cast.zst",
       "bytes": 1333,
       "sha256": "ad6fae079bf3143bb01d960592b24632c27617ab2bdf13bca0f0f40aeb16c3cc"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshTunnel.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshTunnel.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshTunnel.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11265,40 +11557,10 @@
       "sha256": "b57bf23a40adad73401db82aef817aa903455e847e5c6aa8464cebd59b650a00"
     },
     {
-      "role": "source",
-      "path": "examples/Get-SshTunnel.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-SshTunnel.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Invoke-SshCommand.showcase.cast.zst",
       "bytes": 1329,
       "sha256": "140855e563ecea9141e0d410d6971ff191ca47bd31fbfcc51d4d85041bc48411"
-    },
-    {
-      "role": "source",
-      "path": "examples/Invoke-SshCommand.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Invoke-SshCommand.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Invoke-SshCommand.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11313,40 +11575,10 @@
       "sha256": "3e393bdf025fbf7612ba48b26d269cd2e5753e93e4bd6cd76b86803668e300d8"
     },
     {
-      "role": "source",
-      "path": "examples/Invoke-SshCommand.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Invoke-SshCommand.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Move-SftpFile.showcase.cast.zst",
       "bytes": 1366,
       "sha256": "7290c407c7a52e04fb6ab2daaaef5b04e3d53e360a0c99cea6ddc8e4ee458464"
-    },
-    {
-      "role": "source",
-      "path": "examples/Move-SftpFile.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Move-SftpFile.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Move-SftpFile.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11361,40 +11593,10 @@
       "sha256": "bf1ca0506b4ae7f07eb350fc2a4d6198a3a5efd9a49d916a0e1f1f9da50284c2"
     },
     {
-      "role": "source",
-      "path": "examples/Move-SftpFile.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Move-SftpFile.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/New-SftpDirectory.showcase.cast.zst",
       "bytes": 1348,
       "sha256": "bb35c2a5a00c26fad9c88d062b2fde51e975e62fd2e95883b039ee5b18a3f66b"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SftpDirectory.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SftpDirectory.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SftpDirectory.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11409,40 +11611,10 @@
       "sha256": "dd992f465d8cd5a0320da95a315ec0d5956ee113d7e233f032e00dbadebb4231"
     },
     {
-      "role": "source",
-      "path": "examples/New-SftpDirectory.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SftpDirectory.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/New-SshTunnel.showcase.cast.zst",
       "bytes": 1335,
       "sha256": "07d2330bd8e54e9208a67efb655207881ad77bad1bd3ef98e8bdb2fa447a289a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SshTunnel.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SshTunnel.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SshTunnel.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11457,40 +11629,10 @@
       "sha256": "67d0c644fff5f21e7ea0e78d092d771408a1f13b98731022d335232d3f364dac"
     },
     {
-      "role": "source",
-      "path": "examples/New-SshTunnel.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/New-SshTunnel.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Receive-ScpFile.showcase.cast.zst",
       "bytes": 1405,
       "sha256": "43f2a4db8e85d264103914330d710cb382536124e0308171c77ed29d7ef7be54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-ScpFile.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-ScpFile.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-ScpFile.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11505,40 +11647,10 @@
       "sha256": "e9854243635f327c5dc74c6241e74a8e0ec007f8f0cdf19dcec0a5d7ba3f9812"
     },
     {
-      "role": "source",
-      "path": "examples/Receive-ScpFile.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-ScpFile.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Receive-SftpFile.showcase.cast.zst",
       "bytes": 1727,
       "sha256": "7c29d4dd1e2bef748ca12016db2069f30e4c536a8fc531a119108af08bd163d9"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-SftpFile.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-SftpFile.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-SftpFile.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11553,40 +11665,10 @@
       "sha256": "483638f432dbb1d4a357cf59a3c807902031cb16991d54a58f445faab370cb36"
     },
     {
-      "role": "source",
-      "path": "examples/Receive-SftpFile.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Receive-SftpFile.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Remove-SftpFile.showcase.cast.zst",
       "bytes": 1246,
       "sha256": "57e25892a668442a3e27ff56d3f821179e9c9dfaa7fc0ad7e55aee81fb1c9905"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SftpFile.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SftpFile.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SftpFile.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11601,40 +11683,10 @@
       "sha256": "84917569efa21978e3c7f975200db5b84965442e0a64cba4058338fbb812e3c3"
     },
     {
-      "role": "source",
-      "path": "examples/Remove-SftpFile.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SftpFile.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Remove-SshTunnel.showcase.cast.zst",
       "bytes": 1284,
       "sha256": "33a90627af2f420506451a069cbaac9f479d560429e215c7fdf92bbe50308ccb"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SshTunnel.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SshTunnel.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SshTunnel.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11649,40 +11701,10 @@
       "sha256": "fb5089b931c99df211a78dbda9f43b023ac8260013f414d05ddf24b6a917cd50"
     },
     {
-      "role": "source",
-      "path": "examples/Remove-SshTunnel.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Remove-SshTunnel.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Send-ScpFile.showcase.cast.zst",
       "bytes": 1419,
       "sha256": "7ecc2d1732043f04ff1c76bd0a981d71ee3efa7932cccc112890be8ff1b0fc01"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-ScpFile.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-ScpFile.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-ScpFile.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11697,40 +11719,10 @@
       "sha256": "e71d0f2b4a4688085243fbaedc7643b495ea32f4bd858e8ac80d875e6aec93a9"
     },
     {
-      "role": "source",
-      "path": "examples/Send-ScpFile.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-ScpFile.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Send-SftpFile.showcase.cast.zst",
       "bytes": 1587,
       "sha256": "a609f45381f41a55503d6ddd05de6324bd44c6434fcc6077c9ace609cb392a33"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-SftpFile.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-SftpFile.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-SftpFile.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11745,40 +11737,10 @@
       "sha256": "35c919effbf432f6a048774b638fe5b6b548dc8fbe017d59bc774fd20d70a4d8"
     },
     {
-      "role": "source",
-      "path": "examples/Send-SftpFile.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Send-SftpFile.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Set-SftpContent.showcase.cast.zst",
       "bytes": 1174,
       "sha256": "05eaa48179b279939bbbf0b5ea5b5328ba648f89d6105ac7abad9fa23d7667f2"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpContent.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpContent.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpContent.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11793,40 +11755,10 @@
       "sha256": "a074e4723727300bf74cc384aa054cb763597d018f5b961bde5a019da71a4355"
     },
     {
-      "role": "source",
-      "path": "examples/Set-SftpContent.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpContent.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Set-SftpPermission.showcase.cast.zst",
       "bytes": 1301,
       "sha256": "81d732b5b3f342b46bb3a0e3e5b4e62d4156274daff6b8ba3bd4060e84b44d0e"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpPermission.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpPermission.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpPermission.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11841,40 +11773,10 @@
       "sha256": "feefed105a83be5119244548d04684a2397f850120bec09122690b7da582527f"
     },
     {
-      "role": "source",
-      "path": "examples/Set-SftpPermission.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Set-SftpPermission.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Start-SftpTestServer.showcase.cast.zst",
       "bytes": 1562,
       "sha256": "c2e929909ec6dd219b1e838a030133bc25803b277408eac673d36221f35ab768"
-    },
-    {
-      "role": "source",
-      "path": "examples/Start-SftpTestServer.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Start-SftpTestServer.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Start-SftpTestServer.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11889,40 +11791,10 @@
       "sha256": "e4b631f86766d3e3bbb7c25c7645aea02c114dcda93d689f68b530945eac4363"
     },
     {
-      "role": "source",
-      "path": "examples/Start-SftpTestServer.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Start-SftpTestServer.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Stop-SftpTestServer.showcase.cast.zst",
       "bytes": 1212,
       "sha256": "92d31ff1beb8a1595313584aab45a7eb58bf4114a9a007048b4c555fda3cc5b8"
-    },
-    {
-      "role": "source",
-      "path": "examples/Stop-SftpTestServer.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Stop-SftpTestServer.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Stop-SftpTestServer.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11937,40 +11809,10 @@
       "sha256": "5d9098e2a9f73bdcfce388bd35eddb020f4f7261654eadb376ed148b2a19a424"
     },
     {
-      "role": "source",
-      "path": "examples/Stop-SftpTestServer.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Stop-SftpTestServer.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Sync-SftpFolder.showcase.cast.zst",
       "bytes": 1602,
       "sha256": "30137d5c18197ebe859a58549369d2868b93c76544470fd18dfb7e544cb44159"
-    },
-    {
-      "role": "source",
-      "path": "examples/Sync-SftpFolder.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Sync-SftpFolder.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Sync-SftpFolder.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
     },
     {
       "role": "source",
@@ -11985,18 +11827,6 @@
       "sha256": "903d4a569910bee90db152e939a051956697ef7cef3803da72f2a01308e7fa29"
     },
     {
-      "role": "source",
-      "path": "examples/Sync-SftpFolder.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
-    },
-    {
-      "role": "source",
-      "path": "examples/Sync-SftpFolder.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
-    },
-    {
       "role": "media",
       "path": "recordings/Test-SftpPath.showcase.cast.zst",
       "bytes": 1295,
@@ -12004,21 +11834,21 @@
     },
     {
       "role": "source",
-      "path": "examples/Test-SftpPath.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Test-SftpPath.showcase/DemoHarness/Nord.json",
+      "path": "examples/_shared/1/DemoHarness/Nord.json",
       "bytes": 535,
       "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
     },
     {
       "role": "source",
-      "path": "examples/Test-SftpPath.showcase/DemoHarness/terminal-theme.json",
+      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
       "bytes": 3900,
       "sha256": "627612bb41b1549ded9ae3df44f8e92bf4bc50c7a51fecc1bbe8519791ded185"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/cmdlet.post.ps1",
+      "bytes": 281,
+      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
     },
     {
       "role": "source",
@@ -12034,15 +11864,15 @@
     },
     {
       "role": "source",
-      "path": "examples/Test-SftpPath.showcase/cmdlet.post.ps1",
-      "bytes": 281,
-      "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
+      "path": "examples/_shared/1/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
     },
     {
       "role": "source",
-      "path": "examples/Test-SftpPath.showcase/cmdlet.pre.ps1",
-      "bytes": 1165,
-      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
+      "bytes": 1327,
+      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
     }
   ],
   "captureStatus": "Complete"

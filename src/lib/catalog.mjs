@@ -60,7 +60,12 @@ export function loadCatalog(directory) {
       if(!['official','addon'].includes(meta.player))throw Error('Unknown recording player');
       for(const path of [meta.cast,meta.bundle,meta.presentation?.sourceCast].filter(Boolean))if(!indexed.has('recordings/'+path))throw Error('Missing recording resource: '+path);
       const exampleRoot=within(packageRoot,entry.sourceRoot),bookPath=within(exampleRoot,entry.playbook),book=readIndexed(entry.sourceRoot+'/'+entry.playbook);
-      const sourcePath=path=>within(exampleRoot,relative(exampleRoot,resolve(dirname(bookPath),path)));
+      const sourcePath=path=>{
+        const logical=relative(exampleRoot,resolve(dirname(bookPath),path)).replaceAll('\\','/');
+        const shared=entry.sharedInputs?.find(input=>input.path===logical);
+        if(shared&&!indexed.has(shared.resource))throw Error('Unindexed shared captured input');
+        return shared?within(packageRoot,shared.resource):within(exampleRoot,logical);
+      };
       const source=meta.sourceCode??(book.scriptPath?readFileSync(sourcePath(book.scriptPath),'utf8'):'');
       const hooks=meta.sourceHooks??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readFileSync(sourcePath(book[key]),'utf8')}));
       const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';

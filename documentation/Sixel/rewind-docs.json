@@ -479,7 +479,29 @@
       "sourceState": "captured",
       "playbook": "ConvertTo-Sixel.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "New-DocumentationImage.ps1",
+          "resource": "examples/_shared/1/New-DocumentationImage.ps1"
+        },
+        {
+          "path": "motion.gif",
+          "resource": "examples/_shared/1/motion.gif"
+        },
+        {
+          "path": "sample.png",
+          "resource": "examples/_shared/1/sample.png"
+        }
+      ]
     },
     {
       "id": "ConvertTo-SixelGif.showcase",
@@ -931,7 +953,29 @@
       "sourceState": "captured",
       "playbook": "ConvertTo-SixelGif.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "New-DocumentationImage.ps1",
+          "resource": "examples/_shared/1/New-DocumentationImage.ps1"
+        },
+        {
+          "path": "motion.gif",
+          "resource": "examples/_shared/1/motion.gif"
+        },
+        {
+          "path": "sample.png",
+          "resource": "examples/_shared/1/sample.png"
+        }
+      ]
     }
   ],
   "files": [
@@ -973,39 +1017,9 @@
     },
     {
       "role": "source",
-      "path": "examples/ConvertTo-Sixel.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/ConvertTo-Sixel.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
       "path": "examples/ConvertTo-Sixel.showcase/DemoHarness/terminal-theme.json",
       "bytes": 3900,
       "sha256": "8dd4f7d2572c23aafe42558b594c366a0d0219af631c2231362021aaf0b99185"
-    },
-    {
-      "role": "source",
-      "path": "examples/ConvertTo-Sixel.showcase/New-DocumentationImage.ps1",
-      "bytes": 6532,
-      "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
-    },
-    {
-      "role": "source",
-      "path": "examples/ConvertTo-Sixel.showcase/motion.gif",
-      "bytes": 4272728,
-      "sha256": "8f5b9e029ba1b05500f9e29fca689a8b14072c3a6ccb1fa5c613150247791c64"
-    },
-    {
-      "role": "source",
-      "path": "examples/ConvertTo-Sixel.showcase/sample.png",
-      "bytes": 7441,
-      "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
     },
     {
       "role": "media",
@@ -1027,15 +1041,15 @@
     },
     {
       "role": "source",
-      "path": "examples/ConvertTo-SixelGif.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      "path": "examples/_shared/1/DemoHarness/Nord.json",
+      "bytes": 535,
+      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
     },
     {
       "role": "source",
-      "path": "examples/ConvertTo-SixelGif.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+      "path": "examples/_shared/1/New-DocumentationImage.ps1",
+      "bytes": 6532,
+      "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
     },
     {
       "role": "source",
@@ -1045,21 +1059,21 @@
     },
     {
       "role": "source",
-      "path": "examples/ConvertTo-SixelGif.showcase/New-DocumentationImage.ps1",
-      "bytes": 6532,
-      "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
-    },
-    {
-      "role": "source",
-      "path": "examples/ConvertTo-SixelGif.showcase/motion.gif",
+      "path": "examples/_shared/1/motion.gif",
       "bytes": 4272728,
       "sha256": "8f5b9e029ba1b05500f9e29fca689a8b14072c3a6ccb1fa5c613150247791c64"
     },
     {
       "role": "source",
-      "path": "examples/ConvertTo-SixelGif.showcase/sample.png",
+      "path": "examples/_shared/1/sample.png",
       "bytes": 7441,
       "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
+      "bytes": 1327,
+      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
     }
   ],
   "captureStatus": "Complete"

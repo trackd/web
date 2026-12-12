@@ -509,7 +509,21 @@
       "sourceState": "captured",
       "playbook": "Get-xkcd.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Search-xkcd.showcase",
@@ -989,7 +1003,21 @@
       "sourceState": "captured",
       "playbook": "Search-xkcd.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     }
   ],
   "files": [
@@ -1019,24 +1047,6 @@
     },
     {
       "role": "source",
-      "path": "examples/Get-xkcd.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-xkcd.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Get-xkcd.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "8dd4f7d2572c23aafe42558b594c366a0d0219af631c2231362021aaf0b99185"
-    },
-    {
-      "role": "source",
       "path": "examples/Get-xkcd.showcase/Get-xkcd.example.json",
       "bytes": 592,
       "sha256": "4d56c23a32d711560c1910cc21e1625a8458d0971ba99f4147fd19a0b66a40f9"
@@ -1055,19 +1065,13 @@
     },
     {
       "role": "source",
-      "path": "examples/Search-xkcd.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Search-xkcd.showcase/DemoHarness/Nord.json",
+      "path": "examples/_shared/1/DemoHarness/Nord.json",
       "bytes": 535,
       "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
     },
     {
       "role": "source",
-      "path": "examples/Search-xkcd.showcase/DemoHarness/terminal-theme.json",
+      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
       "bytes": 3900,
       "sha256": "8dd4f7d2572c23aafe42558b594c366a0d0219af631c2231362021aaf0b99185"
     },
@@ -1082,6 +1086,12 @@
       "path": "examples/Search-xkcd.showcase/Search-xkcd.json",
       "bytes": 660,
       "sha256": "b14022e6079459e4efac3dacafe8b182ff2d641288aeaf09e96f6834f68c3d3a"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
+      "bytes": 1327,
+      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
     }
   ],
   "captureStatus": "Complete"

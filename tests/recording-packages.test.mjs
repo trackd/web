@@ -6,6 +6,24 @@ import {createHash} from 'node:crypto';
 import {zstdDecompressSync} from 'node:zlib';
 import {site} from '../src/lib/catalog.mjs';
 
+test('captured dependencies share one resource per logical path and exact version',()=>{
+  for(const module of site.modules) {
+    const resources=new Map(module.packageIndex.files.map(file=>[file.path,file]));
+    const versions=new Map();
+    for(const entry of module.packageIndex.recordings) {
+      for(const input of entry.metadata.inputFingerprint.files.filter(file=>file.role==='example')) {
+        const shared=entry.sharedInputs?.find(reference=>reference.path===input.path);
+        const resource=shared?.resource??`${entry.sourceRoot}/${input.path}`;
+        assert.equal(resources.get(resource)?.sha256,input.sha256,resource+' lost its captured bytes');
+        if(input.path===entry.playbook||input.path.endsWith('.example.json'))continue;
+        const key=input.path+'\0'+input.sha256;
+        if(versions.has(key))assert.equal(resource,versions.get(key),'Duplicated captured dependency: '+input.path);
+        versions.set(key,resource);
+      }
+    }
+  }
+});
+
 test('every published example has one compressed recording with unchanged cast bytes and timing',()=>{
   for(const module of site.modules) {
     const index=module.packageIndex;

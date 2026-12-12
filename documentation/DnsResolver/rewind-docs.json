@@ -393,7 +393,21 @@
       "sourceState": "captured",
       "playbook": "Resolve-DnsRecord.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     },
     {
       "id": "Test-DnsRecord.showcase",
@@ -759,7 +773,21 @@
       "sourceState": "captured",
       "playbook": "Test-DnsRecord.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "DemoHarness/Initialize-DemoSession.ps1",
+          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
+        },
+        {
+          "path": "DemoHarness/Nord.json",
+          "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        }
+      ]
     }
   ],
   "files": [
@@ -789,24 +817,6 @@
     },
     {
       "role": "source",
-      "path": "examples/Resolve-DnsRecord.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Resolve-DnsRecord.showcase/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/Resolve-DnsRecord.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
       "path": "examples/Resolve-DnsRecord.showcase/Resolve-DnsRecord.example.json",
       "bytes": 358,
       "sha256": "0fac6b6535c0a67ae921bd613e288d9f307b5e4391c4fcbac081ba3b72c6307f"
@@ -825,19 +835,13 @@
     },
     {
       "role": "source",
-      "path": "examples/Test-DnsRecord.showcase/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-    },
-    {
-      "role": "source",
-      "path": "examples/Test-DnsRecord.showcase/DemoHarness/Nord.json",
+      "path": "examples/_shared/1/DemoHarness/Nord.json",
       "bytes": 535,
       "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
     },
     {
       "role": "source",
-      "path": "examples/Test-DnsRecord.showcase/DemoHarness/terminal-theme.json",
+      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
       "bytes": 3900,
       "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
     },
@@ -852,6 +856,12 @@
       "path": "examples/Test-DnsRecord.showcase/Test-DnsRecord.json",
       "bytes": 515,
       "sha256": "ad6db62804f368ee319d17011aa49557df3b0d7e0a3b863487507b0cf332aa9a"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
+      "bytes": 1327,
+      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
     }
   ],
   "captureStatus": "Complete"
