@@ -142,6 +142,10 @@ try {
             }
             $discovery = Export-RewindExample @discoveryParameters
             $catalog = $discovery.ManifestPath
+            # Route/package identity can differ from the PowerShell module name.
+            $generatedCatalog = Get-Content -LiteralPath $catalog -Raw | ConvertFrom-Json
+            $generatedCatalog.id = $entry.slug
+            $generatedCatalog | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $catalog -Encoding utf8NoBOM
             Copy-Item -LiteralPath $discovery.DiscoveryPath -Destination (Join-Path $moduleOutput discovery.json)
         }
         $catalog = & (Join-Path $PSScriptRoot 'recording/demo/New-DemoHarness.ps1') -CatalogPath $catalog -Destination (Join-Path $moduleOutput authored)

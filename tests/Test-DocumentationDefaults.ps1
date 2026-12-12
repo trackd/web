@@ -20,8 +20,8 @@ param([Parameter(Mandatory)][string]$RewindModule)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $testRoot = Join-Path $siteRoot ('.local/defaults-' + [guid]::NewGuid().ToString('N'))
-$moduleRoot = Join-Path $testRoot modules/DocsDemo
-$authorRoot = Join-Path $testRoot examples/DocsDemo
+$moduleRoot = Join-Path $testRoot modules/docs-demo
+$authorRoot = Join-Path $testRoot examples/docs-demo
 [void][IO.Directory]::CreateDirectory($moduleRoot)
 [void][IO.Directory]::CreateDirectory($authorRoot)
 @'
@@ -41,7 +41,7 @@ Export-ModuleMember -Function Get-DemoItem
 '@ | Set-Content -LiteralPath (Join-Path $moduleRoot DocsDemo.psm1)
 "@{ RootModule = 'DocsDemo.psm1'; ModuleVersion = '1.0.0'; FunctionsToExport = @('Get-DemoItem') }" |
     Set-Content -LiteralPath (Join-Path $moduleRoot DocsDemo.psd1)
-@{ modules = @(@{ slug = 'docs-demo'; documentationId = 'DocsDemo'; package = 'DocsDemo' }) } |
+@{ modules = @(@{ slug = 'docs-demo'; package = 'DocsDemo' }) } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $testRoot site.json)
 '$demoName = ''Fixture value''' | Set-Content -LiteralPath (Join-Path $authorRoot prepare.ps1)
 @{
@@ -49,7 +49,7 @@ Export-ModuleMember -Function Get-DemoItem
     steps = @(@{ command = 'Get-DemoItem -Name $demoName'; holdMilliseconds = 50 })
 } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $authorRoot Get-DemoItem.2.json)
 $plan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module docs-demo -SiteRoot $testRoot
-if ($plan.modules[0].slug -cne 'DocsDemo' -or $plan.modules[0].modulePath -cne 'DocsDemo/DocsDemo.psd1') {
+if ($plan.modules[0].slug -cne 'docs-demo' -or $plan.modules[0].modulePath -cne 'docs-demo/DocsDemo.psd1') {
     throw 'Registration was not resolved to its documentation identity.'
 }
 $planPath = Join-Path $testRoot plan.json
@@ -58,11 +58,11 @@ $coverage = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath
 if ($coverage.Recordings -ne 2 -or $coverage.CommandsWithRecordings -ne 1) {
     throw 'The default and override were not both recorded.'
 }
-$discovery = Get-Content -LiteralPath (Join-Path $testRoot output/DocsDemo/discovery.json) -Raw | ConvertFrom-Json
+$discovery = Get-Content -LiteralPath (Join-Path $testRoot output/docs-demo/discovery.json) -Raw | ConvertFrom-Json
 if (@($discovery.examples | Where-Object state -EQ Authored).Count -ne 1) {
     throw 'Numbered override was not selected.'
 }
-$castPath = Join-Path $testRoot output/DocsDemo/recordings/Get-DemoItem.2.cast
+$castPath = Join-Path $testRoot output/docs-demo/recordings/Get-DemoItem.2.cast
 $events = Get-TerminalRecording -Path $castPath -AsEvent
 if (($events.Data -join '') -notmatch 'Demo: Fixture value') {
     throw 'Fixture setup did not run in the recorded session.'
