@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Search-xkcd.showcase.cast",
-  "sha256": "397110e9203af88f4b0831891e7e67568eb11314cb237a04b346e51b1e7577ec",
+  "sha256": "d9bcfdbabeeb9e9133ea79b7e161e9bd0edc263aa25dd700d1699f0517dbd633",
   "playbookSha256": "82b22dd8477e5ccdeb3c336c741e52af7a20b075ed9b1fe4023598eefaeda0d8",
   "exitCode": 0,
-  "duration": 16.2665682,
+  "duration": 16.2905553,
   "presentation": {
     "sourceCast": "Search-xkcd.showcase.raw.cast",
-    "sourceSha256": "478774b13b46fa142f3dd85588d2c09b55927335418e21829713314815e9fcf1",
-    "sourceDuration": 17.1727994,
-    "startSeconds": 0.8245374,
-    "endSeconds": 17.0911056,
-    "duration": 16.2665682,
+    "sourceSha256": "88e1f9f2d2ce0e368114eec4c0e4b862d8265c04f24c20d44a3d2f14525f1e82",
+    "sourceDuration": 17.1964852,
+    "startSeconds": 0.8250674,
+    "endSeconds": 17.1156227,
+    "duration": 16.2905553,
     "preparationCuts": []
   },
   "dataSource": "public-network",
@@ -29,7 +29,7 @@
   "playbook": "Search-xkcd.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "3b2e3155a475f636c0e3172a2260aa95fe769b7a9897d4e37ba95cd500e43cf2",
+    "sha256": "7baa2f048c577e92887637cafe1841024545c98848301171bf7adfbc2a4e1ca9",
     "policy": {
       "documentationId": "sixkcd",
       "exampleId": "Search-xkcd.showcase",
@@ -198,8 +198,8 @@
       {
         "role": "artifact",
         "path": "module/sixkcd.json",
-        "bytes": 1044292,
-        "sha256": "dc7d338e7fe3bad2b29b8326608d077cf0b35a4409ab40882dd28232a7d858b1"
+        "bytes": 1044290,
+        "sha256": "e236b1bc93d195464fa8236126a24395e2236d20411232d22c0a85928189bb12"
       },
       {
         "role": "artifact",
@@ -422,14 +422,14 @@
   "outputFiles": [
     {
       "path": "Search-xkcd.showcase.cast",
-      "sha256": "397110e9203af88f4b0831891e7e67568eb11314cb237a04b346e51b1e7577ec"
+      "sha256": "d9bcfdbabeeb9e9133ea79b7e161e9bd0edc263aa25dd700d1699f0517dbd633"
     },
     {
       "path": "Search-xkcd.showcase.raw.cast",
-      "sha256": "478774b13b46fa142f3dd85588d2c09b55927335418e21829713314815e9fcf1"
+      "sha256": "88e1f9f2d2ce0e368114eec4c0e4b862d8265c04f24c20d44a3d2f14525f1e82"
     }
   ],
-  "runId": "a935f11218f84c268867f1e03c48c1af",
+  "runId": "31c2e6836f0545a195d83cf93a896b4a",
   "sourceCode": "$comic = Search-xkcd -Title '^Python$' -List -MaxResults 1\n$comic\n\n$comic.Alt",
   "sourceHooks": []
 }
