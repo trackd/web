@@ -9,27 +9,35 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TerminalSession.showcase.cast",
-  "sha256": "4c844d9e61687559bd1ea95cb2de9379e55808c5d9999ecd84645dd865186880",
+  "sha256": "9999e2a01b038b1c34b332b228e6b9af4669bfbd43b42963c270544717fa5887",
   "playbookSha256": "fb71c2a1ef78eed021d0ad6678d3c679e6fc3763eaa16c20257f603bb8e4bfb6",
   "exitCode": 0,
-  "duration": 9.197649,
+  "duration": 9.1918425,
   "presentation": {
     "sourceCast": "Get-TerminalSession.showcase.raw.cast",
-    "sourceSha256": "ed418128571a712ad8e3918dc1cbf11a03333608192a4fba6ce14ed58fcd533a",
-    "sourceDuration": 9.8822075,
-    "startSeconds": 0.6031853,
-    "endSeconds": 9.8008343,
-    "duration": 9.197649,
+    "sourceSha256": "56df17adf95917c99a6144741d7c6a961939ec35f428da3ef18b250a7db8f046",
+    "sourceDuration": 9.8898554,
+    "startSeconds": 0.6171558,
+    "endSeconds": 9.8089983,
+    "duration": 9.1918425,
     "preparationCuts": []
   },
   "dataSource": "local-session",
   "synthetic": false,
   "imageCount": 0,
+  "recordingProfile": null,
+  "captureMetrics": {
+    "wallMilliseconds": 10238.194,
+    "outputBytes": 570,
+    "captureAllocatedBytes": 0,
+    "presentationPreparationMilliseconds": 3.7407
+  },
+  "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Get-TerminalSession.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "c4d7dbb5e9c98603b041276fa71443c430340b50d2db62b2b6d4efd198934cef",
+    "sha256": "673fb585a89a5e09c1a72d076e4f8e04e404d456342d9fd971e0860f270e583f",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Get-TerminalSession.showcase",
@@ -43,12 +51,16 @@
       "enableKitty": false,
       "presentation": true,
       "requiresSixel": false,
+      "requiresAddon": false,
       "dataSource": "local-session",
       "environment": {
         "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
         "NO_COLOR": null,
         "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
       },
+      "respondToTerminalQueries": true,
+      "recordingProfileSha256": null,
+      "recordingThemeSha256": null,
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
       "platform": "Microsoft Windows 10.0.26100",
@@ -120,20 +132,14 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.dll",
-        "bytes": 641536,
-        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+        "bytes": 683008,
+        "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
       },
       {
         "role": "artifact",
         "path": "rewind/Rewind.format.ps1xml",
         "bytes": 1526,
         "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
-      },
-      {
-        "role": "artifact",
-        "path": "rewind/Rewind.pdb",
-        "bytes": 188488,
-        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -222,8 +228,8 @@
       {
         "role": "artifact",
         "path": "rewind/en-US/Rewind.dll-Help.xml",
-        "bytes": 292256,
-        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+        "bytes": 316359,
+        "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
       },
       {
         "role": "artifact",
@@ -269,21 +275,27 @@
       },
       {
         "role": "artifact",
+        "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+        "bytes": 960,
+        "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+      },
+      {
+        "role": "artifact",
         "path": "rewind/schemas/docs/example-v1.schema.json",
-        "bytes": 3441,
-        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+        "bytes": 3969,
+        "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/manifest-v1.schema.json",
-        "bytes": 1495,
-        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+        "bytes": 1998,
+        "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/package-v1.schema.json",
-        "bytes": 1815,
-        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+        "bytes": 1931,
+        "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
       },
       {
         "role": "artifact",
@@ -307,13 +319,13 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 4162,
-        "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
       },
       {
         "role": "example",
         "path": "Get-TerminalSession.example.json",
-        "bytes": 516,
-        "sha256": "f35c9c72268b8152483f6951aaa9988a28b67de87481d1d82b5aeb6fc09537a2"
+        "bytes": 411,
+        "sha256": "d86c5d3eb60c510a6c66fecf56f892263749a7fd1ff0cff88dc468cc0b1beb0d"
       },
       {
         "role": "example",
@@ -338,14 +350,14 @@
   "outputFiles": [
     {
       "path": "Get-TerminalSession.showcase.cast",
-      "sha256": "4c844d9e61687559bd1ea95cb2de9379e55808c5d9999ecd84645dd865186880"
+      "sha256": "9999e2a01b038b1c34b332b228e6b9af4669bfbd43b42963c270544717fa5887"
     },
     {
       "path": "Get-TerminalSession.showcase.raw.cast",
-      "sha256": "ed418128571a712ad8e3918dc1cbf11a03333608192a4fba6ce14ed58fcd533a"
+      "sha256": "56df17adf95917c99a6144741d7c6a961939ec35f428da3ef18b250a7db8f046"
     }
   ],
-  "runId": "100dac3583164911b8d2ffef34252be4",
+  "runId": "f89390fc20274ff7b667c5a5dfcb74e7",
   "sourceCode": "Get-TerminalSession | Protect-DocumentationIdentity",
   "sourceHooks": [
     {

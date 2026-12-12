@@ -9,27 +9,35 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-TerminalInfo.showcase.cast",
-  "sha256": "a78dbd8d2602022e38f8bf04307c3519a75a3accb6f54352e4d62487e1266ffe",
+  "sha256": "baca7433287d80e8f97338abd8decd9dab32813ebf8d0cfb2d7e77f0b7c28fe8",
   "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
   "exitCode": 0,
-  "duration": 14.2775991,
+  "duration": 14.2688668,
   "presentation": {
     "sourceCast": "Get-TerminalInfo.showcase.raw.cast",
-    "sourceSha256": "3982fba84bd32fb283a6750c2f47b9e64bfafe795b697737976a13fef6bea2e3",
-    "sourceDuration": 14.9626678,
-    "startSeconds": 0.6031529,
-    "endSeconds": 14.880752,
-    "duration": 14.2775991,
+    "sourceSha256": "1519d28bdfb83bf999ce74f8b55c3f91ddfb357862f4666202a55c580a1bb1a7",
+    "sourceDuration": 15.0570402,
+    "startSeconds": 0.7058696,
+    "endSeconds": 14.9747364,
+    "duration": 14.2688668,
     "preparationCuts": []
   },
   "dataSource": "local-session",
   "synthetic": false,
   "imageCount": 0,
+  "recordingProfile": null,
+  "captureMetrics": {
+    "wallMilliseconds": 15424.9227,
+    "outputBytes": 956,
+    "captureAllocatedBytes": 0,
+    "presentationPreparationMilliseconds": 3.4513
+  },
+  "presentationFeatures": [],
   "scriptPath": null,
   "playbook": "Get-TerminalInfo.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "87024a159bcb51f4ff8f523d32e89018df2d3f3e69787f29d948e1f4555ceb14",
+    "sha256": "5871064ba76966cf13174e53c0fb794d85760e0e6af4ef6f6a5e88550b83bfba",
     "policy": {
       "documentationId": "TerminalSessions",
       "exampleId": "Get-TerminalInfo.showcase",
@@ -43,12 +51,16 @@
       "enableKitty": false,
       "presentation": true,
       "requiresSixel": false,
+      "requiresAddon": false,
       "dataSource": "local-session",
       "environment": {
         "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
         "NO_COLOR": null,
         "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
       },
+      "respondToTerminalQueries": true,
+      "recordingProfileSha256": null,
+      "recordingThemeSha256": null,
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
       "platform": "Microsoft Windows 10.0.26100",
@@ -120,20 +132,14 @@
       {
         "role": "artifact",
         "path": "rewind/Rewind.dll",
-        "bytes": 641536,
-        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+        "bytes": 683008,
+        "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
       },
       {
         "role": "artifact",
         "path": "rewind/Rewind.format.ps1xml",
         "bytes": 1526,
         "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
-      },
-      {
-        "role": "artifact",
-        "path": "rewind/Rewind.pdb",
-        "bytes": 188488,
-        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
       },
       {
         "role": "artifact",
@@ -222,8 +228,8 @@
       {
         "role": "artifact",
         "path": "rewind/en-US/Rewind.dll-Help.xml",
-        "bytes": 292256,
-        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+        "bytes": 316359,
+        "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
       },
       {
         "role": "artifact",
@@ -269,21 +275,27 @@
       },
       {
         "role": "artifact",
+        "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+        "bytes": 960,
+        "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+      },
+      {
+        "role": "artifact",
         "path": "rewind/schemas/docs/example-v1.schema.json",
-        "bytes": 3441,
-        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+        "bytes": 3969,
+        "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/manifest-v1.schema.json",
-        "bytes": 1495,
-        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+        "bytes": 1998,
+        "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
       },
       {
         "role": "artifact",
         "path": "rewind/schemas/docs/package-v1.schema.json",
-        "bytes": 1815,
-        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+        "bytes": 1931,
+        "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
       },
       {
         "role": "artifact",
@@ -307,13 +319,13 @@
         "role": "example",
         "path": "DemoHarness/terminal-theme.json",
         "bytes": 4162,
-        "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        "sha256": "0225c498c9f291057419700d80064f6b410b4d0d6661416fcb1da63d76928148"
       },
       {
         "role": "example",
         "path": "Get-TerminalInfo.example.json",
-        "bytes": 486,
-        "sha256": "23259b5a44ffa676c0b56f903dea087c64d497a97a59d5d2259e20f29db23fb5"
+        "bytes": 441,
+        "sha256": "d8e8a86fc34dca9ab3ebff1cf13eec96f78106b7203fc4ce770d67ad1a211bae"
       },
       {
         "role": "example",
@@ -338,14 +350,14 @@
   "outputFiles": [
     {
       "path": "Get-TerminalInfo.showcase.cast",
-      "sha256": "a78dbd8d2602022e38f8bf04307c3519a75a3accb6f54352e4d62487e1266ffe"
+      "sha256": "baca7433287d80e8f97338abd8decd9dab32813ebf8d0cfb2d7e77f0b7c28fe8"
     },
     {
       "path": "Get-TerminalInfo.showcase.raw.cast",
-      "sha256": "3982fba84bd32fb283a6750c2f47b9e64bfafe795b697737976a13fef6bea2e3"
+      "sha256": "1519d28bdfb83bf999ce74f8b55c3f91ddfb357862f4666202a55c580a1bb1a7"
     }
   ],
-  "runId": "5159c144a8fa4492b1c382b7486a0878",
+  "runId": "f52a994f9cb74c338c4cf8e0046c1659",
   "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo | Protect-DocumentationIdentity\n$details\n\n$details.IncomingBytes",
   "sourceHooks": [
     {
