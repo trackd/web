@@ -1,11 +1,11 @@
 ---
 import {site} from '../../lib/catalog.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ReleaseAssets from '../../components/ReleaseAssets.astro';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const posts=site.posts.filter(post=>!post.draft);
 ---
 <SiteLayout title="Blog">
-  <link rel="stylesheet" href={`${base}/assets/release-markdown.css`}/>
   <div class="eyebrow">Updates</div>
   <h1>What's new</h1>
   <p class="lead">Module releases, changes and the occasional post.</p>
@@ -16,7 +16,7 @@ const posts=site.posts.filter(post=>!post.draft);
   </section>
   <noscript><p>Enable JavaScript to see current releases here, or use the links below.</p></noscript>
   <details><summary>Release notes by module</summary><ul>{site.modules.map(module=><li><a href={`${module.repository}/releases`}>{module.name}</a> · <a href={`${module.repository}/releases.atom`}>Atom feed</a></li>)}</ul></details>
-  <script is:inline type="module" src={`${base}/assets/updates.js`}></script>
+  <ReleaseAssets entry="updates.js"/>
   {!posts.length&&<p>No posts yet.</p>}
 </SiteLayout>
 <style is:global>

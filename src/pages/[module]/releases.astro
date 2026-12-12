@@ -1,12 +1,12 @@
 ---
 import {site} from '../../lib/catalog.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ReleaseAssets from '../../components/ReleaseAssets.astro';
 export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
 const {module}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <SiteLayout title={`${module.name} releases`} module={module}>
-  <link rel="stylesheet" href={`${base}/assets/release-markdown.css`}/>
   <div class="eyebrow">Module history</div>
   <h1>Release notes</h1>
   <p class="lead">Current releases from {module.name} on GitHub. The command reference documents v{module.version}.</p>
@@ -18,7 +18,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
     <button class="button secondary" data-release-more hidden>Older releases</button>
   </section>
   <noscript><p>JavaScript is required to load current release notes here. Browse releases on GitHub using the link above.</p></noscript>
-  <script is:inline type="module" src={`${base}/assets/releases.js`}></script>
+  <ReleaseAssets entry="releases.js"/>
 </SiteLayout>
 <style>
   [data-releases] [hidden] { display: none; }
