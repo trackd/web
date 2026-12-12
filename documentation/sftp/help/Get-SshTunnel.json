@@ -4,7 +4,7 @@
   "description": [
     "Returns the tunnels opened with New-SshTunnel that are still open, on all sessions or on one session."
   ],
-  "syntax": "sftp\\Get-SshTunnel (alias) -> Get-SshTunnel\r\n\r\nsftp\\Get-SshTunnel [[-Id] <int[]>] [-Session <SftpSession>] [<CommonParameters>]",
+  "syntax": "sftp\\Get-SshTunnel (alias) -> Get-SshTunnel\n\nsftp\\Get-SshTunnel [[-Id] <int[]>] [-Session <SftpSession>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Id",

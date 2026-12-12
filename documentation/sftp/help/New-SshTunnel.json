@@ -4,7 +4,7 @@
   "description": [
     "Opens a tunnel (like ssh -L): programs on this computer connect to LocalAddress:LocalPort, and the connection comes out at RemoteHost:RemotePort as seen from the server. Use it to reach a database or web service that only the server can see. The tunnel stays open until you close it with Remove-SshTunnel or disconnect the session."
   ],
-  "syntax": "sftp\\New-SshTunnel (alias) -> New-SshTunnel\r\n\r\nsftp\\New-SshTunnel [-RemoteHost] <string> [-RemotePort] <int> [-LocalPort <int>] [-LocalAddress <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\New-SshTunnel (alias) -> New-SshTunnel\n\nsftp\\New-SshTunnel [-RemoteHost] <string> [-RemotePort] <int> [-LocalPort <int>] [-LocalAddress <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "LocalAddress",

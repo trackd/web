@@ -4,7 +4,7 @@
   "description": [
     "Returns the total, free and available space of the file system that holds each path. Available space is what you can use; free space can include space reserved for the administrator. The server must support the statvfs@openssh.com extension, as OpenSSH does; other servers report an error."
   ],
-  "syntax": "sftp\\Get-SftpDiskSpace (alias) -> Get-SftpDiskSpace\r\n\r\nsftp\\Get-SftpDiskSpace [[-Path] <string[]>] [-Session <SftpSession>] [<CommonParameters>]",
+  "syntax": "sftp\\Get-SftpDiskSpace (alias) -> Get-SftpDiskSpace\n\nsftp\\Get-SftpDiskSpace [[-Path] <string[]>] [-Session <SftpSession>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Path",

@@ -4,7 +4,7 @@
   "description": [
     "Deletes files on the server. Folders are only deleted if they are empty, unless you add -Recurse to delete everything in them. Use -WhatIf to see what would be deleted first."
   ],
-  "syntax": "sftp\\Remove-SftpFile (alias) -> Remove-SftpFile\r\n\r\nsftp\\Remove-SftpFile [-Path] <string[]> [-Recurse] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Remove-SftpFile -LiteralPath <string[]> [-SessionName <string>] [-Recurse] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Remove-SftpFile (alias) -> Remove-SftpFile\n\nsftp\\Remove-SftpFile [-Path] <string[]> [-Recurse] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\n\nsftp\\Remove-SftpFile -LiteralPath <string[]> [-SessionName <string>] [-Recurse] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "LiteralPath",

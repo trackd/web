@@ -4,7 +4,7 @@
   "description": [
     "Closes a session opened with Connect-SftpServer. Without -Session it closes the current session, and the previously opened session becomes current again."
   ],
-  "syntax": "sftp\\Disconnect-SftpServer (alias) -> Disconnect-SftpServer\r\n\r\nsftp\\Disconnect-SftpServer [[-Session] <SftpSession[]>] [<CommonParameters>]",
+  "syntax": "sftp\\Disconnect-SftpServer (alias) -> Disconnect-SftpServer\n\nsftp\\Disconnect-SftpServer [[-Session] <SftpSession[]>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Session",

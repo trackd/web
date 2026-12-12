@@ -2,10 +2,10 @@
   "name": "Get-SshHostKey",
   "synopsis": "Shows a server's host key fingerprint.",
   "description": [
-    "Shows the host key fingerprint of an SSH server, without logging in. Connect-SftpServer needs this fingerprint.\r\n",
+    "Shows the host key fingerprint of an SSH server, without logging in. Connect-SftpServer needs this fingerprint.\n",
     "Check the fingerprint with whoever runs the server before you use it, for example by phone or email. That is how you know you reached the real server."
   ],
-  "syntax": "sftp\\Get-SshHostKey (alias) -> Get-SshHostKey\r\n\r\nsftp\\Get-SshHostKey [-HostName] <string[]> [-Port <int>] [-ConnectTimeout <int>] [<CommonParameters>]",
+  "syntax": "sftp\\Get-SshHostKey (alias) -> Get-SshHostKey\n\nsftp\\Get-SshHostKey [-HostName] <string[]> [-Port <int>] [-ConnectTimeout <int>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "ConnectTimeout",

@@ -4,7 +4,7 @@
   "description": [
     "Creates a folder on the server. Add -Force to also create any missing parent folders, and to not fail if the folder already exists."
   ],
-  "syntax": "sftp\\New-SftpDirectory (alias) -> New-SftpDirectory\r\n\r\nsftp\\New-SftpDirectory [-Path] <string[]> [-Force] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\New-SftpDirectory (alias) -> New-SftpDirectory\n\nsftp\\New-SftpDirectory [-Path] <string[]> [-Force] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Force",

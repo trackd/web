@@ -4,7 +4,7 @@
   "description": [
     "Returns $true when the path exists on the server, otherwise $false. With wildcards it returns $true when anything matches. Use -PathType to only count files or folders."
   ],
-  "syntax": "sftp\\Test-SftpPath (alias) -> Test-SftpPath\r\n\r\nsftp\\Test-SftpPath [-Path] <string[]> [-PathType <SftpPathType>] [-Session <SftpSession>] [<CommonParameters>]\r\n\r\nsftp\\Test-SftpPath -LiteralPath <string[]> [-SessionName <string>] [-PathType <SftpPathType>] [-Session <SftpSession>] [<CommonParameters>]",
+  "syntax": "sftp\\Test-SftpPath (alias) -> Test-SftpPath\n\nsftp\\Test-SftpPath [-Path] <string[]> [-PathType <SftpPathType>] [-Session <SftpSession>] [<CommonParameters>]\n\nsftp\\Test-SftpPath -LiteralPath <string[]> [-SessionName <string>] [-PathType <SftpPathType>] [-Session <SftpSession>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "LiteralPath",

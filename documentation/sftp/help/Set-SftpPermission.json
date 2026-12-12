@@ -4,7 +4,7 @@
   "description": [
     "Sets permissions from an octal mode (0644, 755) or a symbolic mode like chmod uses (u+x, go-w, u=rw,go=r). In symbolic modes, u is the owner, g the group, o everyone else and a all three; leaving out who means all three. Use -Recurse to change folders and everything in them, and -WhatIf to see what would change."
   ],
-  "syntax": "sftp\\Set-SftpPermission (alias) -> Set-SftpPermission\r\n\r\nsftp\\Set-SftpPermission [-Path] <string[]> [-Mode] <string> [-Recurse] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Set-SftpPermission [-Mode] <string> -LiteralPath <string[]> [-SessionName <string>] [-Recurse] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Set-SftpPermission (alias) -> Set-SftpPermission\n\nsftp\\Set-SftpPermission [-Path] <string[]> [-Mode] <string> [-Recurse] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\n\nsftp\\Set-SftpPermission [-Mode] <string> -LiteralPath <string[]> [-SessionName <string>] [-Recurse] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "LiteralPath",

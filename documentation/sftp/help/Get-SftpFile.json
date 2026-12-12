@@ -4,7 +4,7 @@
   "description": [
     "Lists the files and folders in a folder on the server. Pipe the results to Receive-SftpFile, Move-SftpFile or Remove-SftpFile to work with them."
   ],
-  "syntax": "sftp\\Get-SftpFile (alias) -> Get-SftpFile\r\n\r\nsftp\\Get-SftpFile [[-Path] <string[]>] [-Filter <string>] [-CaseSensitive] [-Recurse] [-File] [-Directory] [-Session <SftpSession>] [<CommonParameters>]\r\n\r\nsftp\\Get-SftpFile -LiteralPath <string[]> [-SessionName <string>] [-Filter <string>] [-CaseSensitive] [-Recurse] [-File] [-Directory] [-Session <SftpSession>] [<CommonParameters>]",
+  "syntax": "sftp\\Get-SftpFile (alias) -> Get-SftpFile\n\nsftp\\Get-SftpFile [[-Path] <string[]>] [-Filter <string>] [-CaseSensitive] [-Recurse] [-File] [-Directory] [-Session <SftpSession>] [<CommonParameters>]\n\nsftp\\Get-SftpFile -LiteralPath <string[]> [-SessionName <string>] [-Filter <string>] [-CaseSensitive] [-Recurse] [-File] [-Directory] [-Session <SftpSession>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "CaseSensitive",

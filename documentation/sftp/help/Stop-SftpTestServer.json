@@ -4,7 +4,7 @@
   "description": [
     "Stops a server returned by Start-SftpTestServer, closes its listener and disconnects its clients. Repeated stops are harmless. Root contents are preserved. No objects are returned."
   ],
-  "syntax": "sftp\\Stop-SftpTestServer (alias) -> Stop-SftpTestServer\r\n\r\nsftp\\Stop-SftpTestServer [-Server] <SftpTestServer[]> [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Stop-SftpTestServer (alias) -> Stop-SftpTestServer\n\nsftp\\Stop-SftpTestServer [-Server] <SftpTestServer[]> [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Server",

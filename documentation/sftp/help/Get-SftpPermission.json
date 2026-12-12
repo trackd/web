@@ -4,7 +4,7 @@
   "description": [
     "Returns the permissions of each item in ls -l form (-rw-r--r--) and in octal (0644), with the numeric owner and group."
   ],
-  "syntax": "sftp\\Get-SftpPermission (alias) -> Get-SftpPermission\r\n\r\nsftp\\Get-SftpPermission [-Path] <string[]> [-Session <SftpSession>] [<CommonParameters>]\r\n\r\nsftp\\Get-SftpPermission -LiteralPath <string[]> [-SessionName <string>] [-Session <SftpSession>] [<CommonParameters>]",
+  "syntax": "sftp\\Get-SftpPermission (alias) -> Get-SftpPermission\n\nsftp\\Get-SftpPermission [-Path] <string[]> [-Session <SftpSession>] [<CommonParameters>]\n\nsftp\\Get-SftpPermission -LiteralPath <string[]> [-SessionName <string>] [-Session <SftpSession>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "LiteralPath",

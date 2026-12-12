@@ -4,7 +4,7 @@
   "description": [
     "Lists the sessions opened with Connect-SftpServer that are still open. The current session, used when a command is run without -Session, is marked in the Current column."
   ],
-  "syntax": "sftp\\Get-SftpSession (alias) -> Get-SftpSession\r\n\r\nsftp\\Get-SftpSession [[-Name] <string[]>] [<CommonParameters>]",
+  "syntax": "sftp\\Get-SftpSession (alias) -> Get-SftpSession\n\nsftp\\Get-SftpSession [[-Name] <string[]>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Name",

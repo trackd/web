@@ -2,10 +2,10 @@
   "name": "Send-ScpFile",
   "synopsis": "Uploads files with SCP.",
   "description": [
-    "Uploads files with SCP instead of SFTP, for servers that only support SCP. Use Send-SftpFile when the server supports SFTP.\r\n",
+    "Uploads files with SCP instead of SFTP, for servers that only support SCP. Use Send-SftpFile when the server supports SFTP.\n",
     "SCP always replaces files that already exist on the server."
   ],
-  "syntax": "sftp\\Send-ScpFile (alias) -> Send-ScpFile\r\n\r\nsftp\\Send-ScpFile [-Path] <string[]> [[-Destination] <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Send-ScpFile [[-Destination] <string>] -LiteralPath <string[]> [-SessionName <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Send-ScpFile (alias) -> Send-ScpFile\n\nsftp\\Send-ScpFile [-Path] <string[]> [[-Destination] <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\n\nsftp\\Send-ScpFile [[-Destination] <string>] -LiteralPath <string[]> [-SessionName <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Destination",

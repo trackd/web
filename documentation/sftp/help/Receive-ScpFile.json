@@ -4,7 +4,7 @@
   "description": [
     "Downloads files with SCP instead of SFTP, for servers that only support SCP. Use Receive-SftpFile when the server supports SFTP. Files that already exist on your computer are not replaced unless you add -Force."
   ],
-  "syntax": "sftp\\Receive-ScpFile (alias) -> Receive-ScpFile\r\n\r\nsftp\\Receive-ScpFile [-Path] <string[]> [[-Destination] <string>] [-SessionName <string>] [-Force] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Receive-ScpFile (alias) -> Receive-ScpFile\n\nsftp\\Receive-ScpFile [-Path] <string[]> [[-Destination] <string>] [-SessionName <string>] [-Force] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Destination",

@@ -4,7 +4,7 @@
   "description": [
     "Stops tunnels opened with New-SshTunnel. Programs can no longer connect to their local ports. Tunnels also close when their session is disconnected."
   ],
-  "syntax": "sftp\\Remove-SshTunnel (alias) -> Remove-SshTunnel\r\n\r\nsftp\\Remove-SshTunnel [-Tunnel] <SshTunnel[]> [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Remove-SshTunnel -Id <int[]> [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Remove-SshTunnel (alias) -> Remove-SshTunnel\n\nsftp\\Remove-SshTunnel [-Tunnel] <SshTunnel[]> [-WhatIf] [-Confirm] [<CommonParameters>]\n\nsftp\\Remove-SshTunnel -Id <int[]> [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Id",

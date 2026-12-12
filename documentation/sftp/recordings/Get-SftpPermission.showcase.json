@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Get-SftpPermission.showcase.cast",
-  "sha256": "b37a40c4aba6708de5c6ea1c48fcdd8c3d52dca3096bf535198d7aece61f62eb",
-  "playbookSha256": "5f8210f122bfb029e1f4ab26c5e84f9dbf7cf29c7bf0e7f50e91b7170382aa0f",
+  "sha256": "ea725ae007ebbe648b429a7093421e07292811e5f49bc3878de96e7c7de82280",
+  "playbookSha256": "980a67217b61f23916fa43009b321f6474886b4c9136778f38a91a92c7bd7f18",
   "exitCode": 0,
-  "duration": 6.6899743,
+  "duration": 6.672559,
   "presentation": {
     "sourceCast": "Get-SftpPermission.showcase.raw.cast",
-    "sourceSha256": "2d5a388cc4ee9c6a9aaf87400060afeb2eb12192026ef55507bc9d998e78c010",
-    "sourceDuration": 7.6006863,
-    "startSeconds": 0.8285211,
-    "endSeconds": 7.5184954,
-    "duration": 6.6899743,
+    "sourceSha256": "25ed446caaa1aa6e7e8b37246407386797363c0ad9195b827c6dc6842266ca1c",
+    "sourceDuration": 7.533415,
+    "startSeconds": 0.7853446,
+    "endSeconds": 7.4579036,
+    "duration": 6.672559,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -29,7 +29,7 @@
   "playbook": "Get-SftpPermission.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "ec941a9a7b2a553164c1edbc07210f3d5a532870a1111e746fd32b8db3de7cf5",
+    "sha256": "2aeddff832360bbd0a4e98b318d38a944307052eb367edc8817a64ab7cda5f64",
     "policy": {
       "documentationId": "sftp",
       "exampleId": "Get-SftpPermission.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
@@ -336,55 +336,55 @@
       {
         "role": "example",
         "path": "Get-SftpPermission.example.json",
-        "bytes": 387,
-        "sha256": "eb1ac6136b1b5da83ebf0191e773bd9df9b5899149386e1cc912da7fda00099f"
+        "bytes": 378,
+        "sha256": "c1ee02309cfc29b8bf3c5f33de3df395744420c7fd6af260fc778daf23048e52"
       },
       {
         "role": "example",
         "path": "Get-SftpPermission.json",
-        "bytes": 478,
-        "sha256": "4c2e1d04737f08b8ecf308bfdf5a246e14cd818d45eb1d40756f31c74ea683c1"
+        "bytes": 456,
+        "sha256": "4d2862bd1f9600ba425a10ad16eaf06ec80b9a2ac67b586d7e3f852b6cccca92"
       },
       {
         "role": "example",
         "path": "cmdlet.post.ps1",
-        "bytes": 293,
-        "sha256": "de7f0bd865905663832cc681aef4fbff125c22eeb522d98f5da2a73e0b6d09da"
+        "bytes": 281,
+        "sha256": "a33d110d0e3471e10a6dde1b3561c0bee8eca9e63b39c60cf56c3bda74ea6dad"
       },
       {
         "role": "example",
         "path": "cmdlet.pre.ps1",
-        "bytes": 1194,
-        "sha256": "f73dd06a1ad6d7233a6a3f6e33cb8527a0f9fbf51aa4521ebbdf34c93c5d7e5a"
+        "bytes": 1165,
+        "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 684,
-        "sha256": "87e2bd486a624b220de60fae5b1ab6efe854d3bb8968e4e26db2fb7039f308d9"
+        "bytes": 654,
+        "sha256": "600448380b9ee873463e572f3926915e15039eb18abd3cb0eea7309c88b83097"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Get-SftpPermission.showcase.cast",
-      "sha256": "b37a40c4aba6708de5c6ea1c48fcdd8c3d52dca3096bf535198d7aece61f62eb"
+      "sha256": "ea725ae007ebbe648b429a7093421e07292811e5f49bc3878de96e7c7de82280"
     },
     {
       "path": "Get-SftpPermission.showcase.raw.cast",
-      "sha256": "2d5a388cc4ee9c6a9aaf87400060afeb2eb12192026ef55507bc9d998e78c010"
+      "sha256": "25ed446caaa1aa6e7e8b37246407386797363c0ad9195b827c6dc6842266ca1c"
     }
   ],
-  "runId": "87c02e08e3394191b34ebb99189a3f45",
+  "runId": "e55cc9c1189e4bec8b91b0f428d59a94",
   "sourceCode": "Get-SftpPermission -Path /upload/run.sh",
   "sourceHooks": [
     {
       "name": "setupScriptPath",
-      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'transfer-fixture'\r\n$localFolder = Join-Path $fixtureRoot local\r\n$downloadFolder = Join-Path $fixtureRoot downloaded\r\n$remoteRoot = Join-Path $fixtureRoot remote\r\nforeach ($directory in @($localFolder, $downloadFolder, (Join-Path $remoteRoot reports), (Join-Path $remoteRoot upload))) {\r\n    [void][IO.Directory]::CreateDirectory($directory)\r\n}\r\n@'\r\nRegion,Sales\r\nnorth,42\r\nsouth,31\r\n'@ | Set-Content (Join-Path $localFolder sales.csv)\r\nSet-Content (Join-Path $remoteRoot reports/status.txt) 'Deployment complete. All checks passed.'\r\n@'\r\nRegion,Sales\r\nnorth,42\r\n'@ | Set-Content (Join-Path $remoteRoot reports/sales.csv)\r\nSet-Content (Join-Path $remoteRoot upload/stale.tmp) 'Disposable fixture'\r\nSet-Content (Join-Path $remoteRoot upload/run.sh) 'echo ready'\r\n$fixtureServer = Start-SftpTestServer -Root $remoteRoot\r\n$connectionOptions = @{\r\n    HostName = $fixtureServer.HostName\r\n    Port = $fixtureServer.Port\r\n    Credential = $fixtureServer.Credential\r\n    HostKeyFingerprint = $fixtureServer.HostKeyFingerprint\r\n}\r\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\r\n$fixtureTunnel = $null\r\nSet-Location $localFolder\r\n"
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'transfer-fixture'\n$localFolder = Join-Path $fixtureRoot local\n$downloadFolder = Join-Path $fixtureRoot downloaded\n$remoteRoot = Join-Path $fixtureRoot remote\nforeach ($directory in @($localFolder, $downloadFolder, (Join-Path $remoteRoot reports), (Join-Path $remoteRoot upload))) {\n    [void][IO.Directory]::CreateDirectory($directory)\n}\n@'\nRegion,Sales\nnorth,42\nsouth,31\n'@ | Set-Content (Join-Path $localFolder sales.csv)\nSet-Content (Join-Path $remoteRoot reports/status.txt) 'Deployment complete. All checks passed.'\n@'\nRegion,Sales\nnorth,42\n'@ | Set-Content (Join-Path $remoteRoot reports/sales.csv)\nSet-Content (Join-Path $remoteRoot upload/stale.tmp) 'Disposable fixture'\nSet-Content (Join-Path $remoteRoot upload/run.sh) 'echo ready'\n$fixtureServer = Start-SftpTestServer -Root $remoteRoot\n$connectionOptions = @{\n    HostName = $fixtureServer.HostName\n    Port = $fixtureServer.Port\n    Credential = $fixtureServer.Credential\n    HostKeyFingerprint = $fixtureServer.HostKeyFingerprint\n}\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\n$fixtureTunnel = $null\nSet-Location $localFolder\n"
     },
     {
       "name": "Scene1:postScriptPath",
-      "source": "try {\r\n    if ($fixtureTunnel) {\r\n        Remove-SshTunnel -Tunnel $fixtureTunnel -ErrorAction SilentlyContinue\r\n    }\r\n    Get-SftpSession | Where-Object Name -EQ docs | Disconnect-SftpServer\r\n}\r\nfinally {\r\n    if ($fixtureServer) {\r\n        $fixtureServer | Stop-SftpTestServer\r\n    }\r\n}\r\n\r\n"
+      "source": "try {\n    if ($fixtureTunnel) {\n        Remove-SshTunnel -Tunnel $fixtureTunnel -ErrorAction SilentlyContinue\n    }\n    Get-SftpSession | Where-Object Name -EQ docs | Disconnect-SftpServer\n}\nfinally {\n    if ($fixtureServer) {\n        $fixtureServer | Stop-SftpTestServer\n    }\n}\n\n"
     }
   ]
 }

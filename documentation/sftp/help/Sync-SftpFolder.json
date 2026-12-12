@@ -4,7 +4,7 @@
   "description": [
     "Compares two folder trees and copies only the files that are missing or different: a file counts as unchanged when its size and modification time match. With -Direction Upload the server folder is updated from the local folder; with Download the local folder is updated from the server. Copied files get the source's modification time, so the next run skips them. Files that are only in the destination are kept unless you add -Remove. Use -WhatIf to see what would happen first."
   ],
-  "syntax": "sftp\\Sync-SftpFolder (alias) -> Sync-SftpFolder\r\n\r\nsftp\\Sync-SftpFolder [-LocalPath] <string> [-RemotePath] <string> -Direction <SyncDirection> [-Remove] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Sync-SftpFolder (alias) -> Sync-SftpFolder\n\nsftp\\Sync-SftpFolder [-LocalPath] <string> [-RemotePath] <string> -Direction <SyncDirection> [-Remove] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Direction",

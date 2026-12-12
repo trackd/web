@@ -4,7 +4,7 @@
   "description": [
     "Starts an in-process, loopback-only SSH/SFTP v3 test fixture. No Docker, SSH service, ssh-keygen or .NET SDK is required by module consumers. By default it creates a temporary root directory, a random password for tester, an ephemeral host key and an available port. The returned object exposes HostName, Port, Root, Credential, HostKeyFingerprint and IsRunning. Stop it in a finally block with Stop-SftpTestServer or Dispose(). Files are preserved after stopping, including files in an automatically created root."
   ],
-  "syntax": "sftp\\Start-SftpTestServer (alias) -> Start-SftpTestServer\r\n\r\nsftp\\Start-SftpTestServer [[-Root] <string>] [-Port <int>] [-Credential <pscredential>] [-AuthorizedKeyFile <string[]>] [-NoPosixRename] [-NoStatVfs] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Start-SftpTestServer (alias) -> Start-SftpTestServer\n\nsftp\\Start-SftpTestServer [[-Root] <string>] [-Port <int>] [-Credential <pscredential>] [-AuthorizedKeyFile <string[]>] [-NoPosixRename] [-NoStatVfs] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "AuthorizedKeyFile",

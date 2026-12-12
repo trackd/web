@@ -4,7 +4,7 @@
   "description": [
     "Renames a file or folder on the server, or moves it into another folder. A file that already exists at the destination is not replaced unless you add -Force."
   ],
-  "syntax": "sftp\\Move-SftpFile (alias) -> Move-SftpFile\r\n\r\nsftp\\Move-SftpFile [-Path] <string[]> [-Destination] <string> [-Force] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Move-SftpFile [-Destination] <string> -LiteralPath <string[]> [-SessionName <string>] [-Force] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Move-SftpFile (alias) -> Move-SftpFile\n\nsftp\\Move-SftpFile [-Path] <string[]> [-Destination] <string> [-Force] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\n\nsftp\\Move-SftpFile [-Destination] <string> -LiteralPath <string[]> [-SessionName <string>] [-Force] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Destination",

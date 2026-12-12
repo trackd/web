@@ -2,10 +2,10 @@
   "name": "Invoke-SshCommand",
   "synopsis": "Runs a command on the server over SSH.",
   "description": [
-    "Runs a command on the server, using the same login and host key check as the session, and returns what it printed, any error text and its exit code. A command that fails (exit code outside -SuccessExitCode, which defaults to 0) also writes an error, so -ErrorAction Stop works as usual. The command runs in the user's login shell on the server, as if typed after ssh user@host.\r\n",
+    "Runs a command on the server, using the same login and host key check as the session, and returns what it printed, any error text and its exit code. A command that fails (exit code outside -SuccessExitCode, which defaults to 0) also writes an error, so -ErrorAction Stop works as usual. The command runs in the user's login shell on the server, as if typed after ssh user@host.\n",
     "Supply -HostName to connect for this invocation without first calling Connect-SftpServer. The temporary SSH connection is reused for every command in the pipeline and closed on completion, failure or cancellation. It does not require the server's SFTP subsystem, and it does not change your current session. Without -HostName, the existing explicit or current session is used as before. Use either -HostName or -Session."
   ],
-  "syntax": "sftp\\Invoke-SshCommand (alias) -> Invoke-SshCommand\r\n\r\nsftp\\Invoke-SshCommand [-Command] <string[]> [-Timeout <int>] [-Stream] [-SuccessExitCode <int[]>] [-HostName <string>] [-Port <int>] [-Credential <pscredential>] [-UserName <string>] [-KeyFile <string[]>] [-PrivateKey <securestring[]>] [-KeyPassphrase <securestring>] [-HostKeyFingerprint <string[]>] [-KnownHostsFile <string>] [-SkipHostKeyCheck] [-ConfigFile <string>] [-IgnoreSshConfig] [-ConnectTimeout <int>] [-KeepAliveInterval <int>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Invoke-SshCommand (alias) -> Invoke-SshCommand\n\nsftp\\Invoke-SshCommand [-Command] <string[]> [-Timeout <int>] [-Stream] [-SuccessExitCode <int[]>] [-HostName <string>] [-Port <int>] [-Credential <pscredential>] [-UserName <string>] [-KeyFile <string[]>] [-PrivateKey <securestring[]>] [-KeyPassphrase <securestring>] [-HostKeyFingerprint <string[]>] [-KnownHostsFile <string>] [-SkipHostKeyCheck] [-ConfigFile <string>] [-IgnoreSshConfig] [-ConnectTimeout <int>] [-KeepAliveInterval <int>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Command",

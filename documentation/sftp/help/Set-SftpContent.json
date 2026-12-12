@@ -4,7 +4,7 @@
   "description": [
     "Writes text to a file on the server, replacing what was there, or adding to the end with -Append. Each value becomes one line; lines end with a Unix line break."
   ],
-  "syntax": "sftp\\Set-SftpContent (alias) -> Set-SftpContent\r\n\r\nsftp\\Set-SftpContent [-Path] <string> [-Value] <Object[]> [-Append] [-NoNewline] [-Encoding <string>] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "syntax": "sftp\\Set-SftpContent (alias) -> Set-SftpContent\n\nsftp\\Set-SftpContent [-Path] <string> [-Value] <Object[]> [-Append] [-NoNewline] [-Encoding <string>] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Append",
