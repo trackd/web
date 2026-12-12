@@ -2,8 +2,10 @@
 
 Astro source for [x64.se](https://x64.se), published from `trackd/web`.
 The site contains nine PowerShell Gallery modules, 82 command references and
-one primary recording per command. Generated packages retain executed source,
-original captures and provenance alongside the presentation recording.
+one primary recording per command. Each example publishes one compressed recording:
+`.cast.zst` for ordinary output, or `.rewind.zst` for prepared graphics/status.
+The module's `rewind-docs.json` contains docs metadata and hashes. Full captures
+and intermediate files stay in CI review evidence, rather than the published site.
 
 ## Build
 
@@ -54,6 +56,26 @@ created with `GITHUB_TOKEN` should call the notifier from their publishing workf
 because GitHub suppresses follow-up release events. Polling covers missed events.
 
 ## Refresh recordings
+
+The code is split by responsibility:
+
+| Location | Purpose |
+| --- | --- |
+| `src/`, `assets/` | Astro pages, site styles and browser interactions |
+| `examples/` | Authored recording commands, fixtures and descriptions |
+| `documentation/` | Generated help, captured source and compressed recordings |
+| `tools/Initialize-RecordingInput.ps1` | Restore locked runtime, modules and fixtures |
+| `tools/Invoke-RecordingRefresh.ps1` | Run capture and replace a selected module package |
+| `tools/Invoke-SiteDocumentation.ps1` | Connect restored inputs to Rewind's docs commands |
+| `tools/Save-RecordingArtifact.ps1` | Validate and commit CI results, removing obsolete outputs |
+| `tools/recording/demo/` | Shared terminal theme and session setup |
+| `.github/workflows/` | Recording dispatch, capture, deployment and release notifications |
+
+Recording, compression and package generation belong to Rewind. Its player assets
+are restored from the release lock; this repo contains no player implementation.
+`tools/save-docs-version.mjs <module-slug>` archives the current package before
+replacing a documentation version. `tests/` and the `Test-*.ps1` tools validate
+content, recording workflows and the built site.
 
 Run **Record module** on main. Select a module and leave `command` empty to
 refresh its whole package, or enter an exported command such as

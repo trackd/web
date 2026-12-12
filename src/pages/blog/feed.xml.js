@@ -1,5 +1,5 @@
 import {site} from '../../lib/catalog.mjs';
-import {newestUpdates,releaseSummary} from '../../../assets/updates-data.js';
+import {newestUpdates,releaseSummary} from '../../lib/update-feed.mjs';
 import {releasePagePath} from '../../../assets/releases-api.js';
 import {releasePages} from '../../lib/release-pages.mjs';
 

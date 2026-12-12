@@ -2,7 +2,7 @@
 import {site} from '../../lib/catalog.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import {releasePages} from '../../lib/release-pages.mjs';
-import {releaseSummary} from '../../../assets/updates-data.js';
+import {releaseSummary} from '../../lib/update-feed.mjs';
 import {releasePagePath} from '../../../assets/releases-api.js';
 export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
 const {module}=Astro.props;

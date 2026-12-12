@@ -14,12 +14,6 @@ on:
       version:
         description: Optional exact Gallery release version; empty uses the lock
         type: string
-      bundle_url:
-        description: Optional reviewed input ZIP URL
-        type: string
-      bundle_sha256:
-        description: Optional reviewed input ZIP SHA256
-        type: string
 permissions:
   contents: read
 concurrency:
@@ -42,24 +36,11 @@ jobs:
           DOCS_MODULE: ${{ inputs.module }}
           DOCS_VERSION: ${{ inputs.version }}
         run: ./tools/Update-RecordingModule.ps1 -Module $env:DOCS_MODULE -Version $env:DOCS_VERSION
-      - name: Restore pinned inputs or verify supplied bundle
+      - name: Restore pinned recording inputs
         shell: pwsh -NoProfile -File {0}
         env:
           DOCS_MODULE: ${{ inputs.module }}
-          BUNDLE_URL: ${{ inputs.bundle_url || github.event.client_payload.bundle_url }}
-          BUNDLE_SHA256: ${{ inputs.bundle_sha256 || github.event.client_payload.bundle_sha256 }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          if (-not $env:BUNDLE_URL -and -not $env:BUNDLE_SHA256) {
-            ./tools/Initialize-RecordingInput.ps1 -Destination ./inputs -Module $env:DOCS_MODULE
-            exit 0
-          }
-          if ($env:BUNDLE_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Expected a SHA256 digest.' }
-          $bundleUri = [uri]$env:BUNDLE_URL
-          if ($bundleUri.Scheme -ne 'https') { throw 'Bundle URL must use HTTPS.' }
-          Invoke-WebRequest -Uri $bundleUri -OutFile inputs.zip
-          if ((Get-FileHash inputs.zip).Hash -ne $env:BUNDLE_SHA256) { throw 'Bundle hash mismatch.' }
-          Expand-Archive -LiteralPath inputs.zip -DestinationPath inputs
+        run: ./tools/Initialize-RecordingInput.ps1 -Destination ./inputs -Module $env:DOCS_MODULE
       - name: Record and validate module packages
         shell: pwsh -NoProfile -File {0}
         env:

@@ -38,7 +38,7 @@ export function loadCatalog(directory) {
     const paths=[...new Set([module.documentationPath,...(module.documentationVersions??[])])];
     const loaded=paths.map(documentationPath=>{
     const packageRoot=within(directory,documentationPath),index=json(join(packageRoot,'rewind-docs.json'));
-    if(index.format!=='rewind-docs'||index.version!==1)throw Error('Unsupported Rewind.Docs package');
+    if(index.format!=='rewind-docs'||![1,2].includes(index.version))throw Error('Unsupported Rewind.Docs package');
     versionParts(index.module.version);
     if(index.id!==(module.documentationId??module.slug))throw Error('Documentation package module identity mismatch');
     const indexed=new Set();
@@ -56,7 +56,7 @@ export function loadCatalog(directory) {
     function recording(id,command) {
       const entry=byId.get(id);
       if(!entry)throw Error('Unknown recording association: '+id);
-      const meta=readIndexed(entry.metadata);
+      const meta=typeof entry.metadata==='string'?readIndexed(entry.metadata):entry.metadata;
       if(!['official','addon'].includes(meta.player))throw Error('Unknown recording player');
       for(const path of [meta.cast,meta.bundle,meta.presentation?.sourceCast].filter(Boolean))if(!indexed.has('recordings/'+path))throw Error('Missing recording resource: '+path);
       const exampleRoot=within(packageRoot,entry.sourceRoot),bookPath=within(exampleRoot,entry.playbook),book=readIndexed(entry.sourceRoot+'/'+entry.playbook);
@@ -66,7 +66,7 @@ export function loadCatalog(directory) {
       const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';
       const authoredInformationPath=join(directory,'examples',index.id,(command??entry.commands[0])+'.example.json');
       const information=documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):indexed.has(informationPath)?readIndexed(informationPath):null;
-      return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataFile:entry.metadata.split('/').pop()};
+      return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataPath:typeof entry.metadata==='string'?entry.metadata:'rewind-docs.json'};
     }
     const commands=index.commands.map(command=>{
       const help=readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;

@@ -2,7 +2,7 @@
 import {site} from '../../lib/catalog.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import {releasePages} from '../../lib/release-pages.mjs';
-import {newestUpdates,releaseSummary} from '../../../assets/updates-data.js';
+import {newestUpdates,releaseSummary} from '../../lib/update-feed.mjs';
 import {releasePagePath} from '../../../assets/releases-api.js';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const posts=site.posts.filter(post=>!post.draft);

@@ -1,6 +1,6 @@
 {
   "format": "rewind-docs",
-  "version": 1,
+  "version": 2,
   "id": "Sixel",
   "module": {
     "module": "Sixel",
@@ -36,7 +36,445 @@
       ],
       "title": "Render a release diagram at two sizes",
       "description": "Read a local build, test and package diagram directly in the terminal.",
-      "metadata": "recordings/ConvertTo-Sixel.showcase.json",
+      "metadata": {
+        "exampleId": "ConvertTo-Sixel.showcase",
+        "commands": [
+          "ConvertTo-Sixel"
+        ],
+        "command": "ConvertTo-Sixel",
+        "moduleVersion": "0.7.1",
+        "kind": "cmdlet",
+        "player": "addon",
+        "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
+        "cast": "ConvertTo-Sixel.showcase.rewind.zst",
+        "sha256": "34cc66b1ea29374fa608d613142acff6e0655938a3de0829a85db607197978a9",
+        "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
+        "exitCode": 0,
+        "duration": 16.783935800000002,
+        "presentation": {
+          "sourceSha256": "062982624499230298a8740e36068a710d83c2a96f93f8e465edc2f6dbf1c44a",
+          "sourceDuration": 17.6648028,
+          "startSeconds": 0.8041596000000001,
+          "endSeconds": 17.5880954,
+          "duration": 16.783935800000002,
+          "preparationCuts": []
+        },
+        "dataSource": "synthetic",
+        "synthetic": true,
+        "imageCount": 2,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 18147.1508,
+          "outputBytes": 222780,
+          "captureAllocatedBytes": 280,
+          "presentationPreparationMilliseconds": 305.1762
+        },
+        "presentationFeatures": [
+          "images"
+        ],
+        "scriptPath": null,
+        "playbook": "ConvertTo-Sixel.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "2769ea8f527fb503c3d7b31cc8c97d63c898dccbb35bda40215ab03b4f612db5",
+          "policy": {
+            "documentationId": "Sixel",
+            "exampleId": "ConvertTo-Sixel.showcase",
+            "commands": [
+              "ConvertTo-Sixel"
+            ],
+            "module": "Sixel",
+            "moduleVersion": "0.7.1",
+            "moduleArtifactVerified": true,
+            "enableSixel": true,
+            "enableKitty": true,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "synthetic",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Ubuntu 26.04.1 LTS",
+            "architecture": "X64",
+            "culture": "",
+            "timeZone": "Etc/UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/Sixel.format.ps1xml",
+              "bytes": 1023,
+              "sha256": "caf7d25148e12374cc4d8698bb2eecf85cdc8de1c56a97c5f6fc94814411d0c6"
+            },
+            {
+              "role": "artifact",
+              "path": "module/Sixel.nuspec",
+              "bytes": 2136,
+              "sha256": "6cc6ac88d606a2ae5fa2e06fb4d0ed1bf007ef25782d82d2845d5df3a6c00c98"
+            },
+            {
+              "role": "artifact",
+              "path": "module/Sixel.psd1",
+              "bytes": 2986,
+              "sha256": "223da43d2b05b12708a46f163d3c2e178d9e5c7707391470ca3258c5d2897212"
+            },
+            {
+              "role": "artifact",
+              "path": "module/Sixel.psm1",
+              "bytes": 1798,
+              "sha256": "c236de7379c5d20e50ccfce48d5d6e5e817b65528a590df3dad4d92ee26fb8a3"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 722,
+              "sha256": "ffea88e2132d1268721979599b2296b43b667dd0da8dc45393d6884e61999ac8"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 499,
+              "sha256": "d1280fe7cd677be16d454a647f669c9fccdd1c55655f209d6b5fb83dacea0391"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/Sixel.dll-Help.xml",
+              "bytes": 38447,
+              "sha256": "a80ec56b4b6ff718a4bc20034454d5f175dd8ee0df3ef9477bc6859e03b36f15"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/SixLabors.ImageSharp.dll",
+              "bytes": 1729536,
+              "sha256": "4c4e10e4ec27de7bff5b3f4da3cb95f616db6d6eb6570267e004cd0650ee1c8e"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/Sixel.dll",
+              "bytes": 46592,
+              "sha256": "c1ad457e2a1998579eb4dd39bad01f202dc4da3bfa4a8319fd9f908c2af48366"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Buffers.dll",
+              "bytes": 23816,
+              "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Memory.dll",
+              "bytes": 145200,
+              "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Numerics.Vectors.dll",
+              "bytes": 110344,
+              "sha256": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Runtime.CompilerServices.Unsafe.dll",
+              "bytes": 19256,
+              "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Text.Encoding.CodePages.dll",
+              "bytes": 769320,
+              "sha256": "e41da4f366aa11608ff3a8a8eb499d84e0fb66844e3d72098458d15c8a9b69b4"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/SixLabors.ImageSharp.dll",
+              "bytes": 2566656,
+              "sha256": "2506fa61260f83e11f020226dee85623ea1812f45dc0f975e5fa0874820fec41"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/Sixel.Shared.dll",
+              "bytes": 5632,
+              "sha256": "7414f8280c2dbc2b1b7dcb663ed3658b7d0d0670da5b2198b179ad2c223f4f0b"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/Sixel.dll",
+              "bytes": 46592,
+              "sha256": "71d6c2dfb2d480e18adf601d963449d63880611e69ce410f038f261fb07361ed"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/System.IO.Hashing.dll",
+              "bytes": 55560,
+              "sha256": "53726755857b538b3676cabc39989874be072028fd5b39360a7580d73a14e562"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/67fdd3727b364123a68b38abad0a0966.psmdcp",
+              "bytes": 1341,
+              "sha256": "737f974a7eefa4c63add6d100a2b889d5855e62e083749d3a5cdfbad26f1eb60"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "ConvertTo-Sixel.example.json",
+              "bytes": 409,
+              "sha256": "c38a2465ed0d7dd7a9834d487c7cd5cc81cf42620ecb0ad004c167240246e9ca"
+            },
+            {
+              "role": "example",
+              "path": "ConvertTo-Sixel.json",
+              "bytes": 891,
+              "sha256": "931d405245a88a4ada1ae9f653078dc73dcf22b98bfa5934399283c7d5106b8b"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1327,
+              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 535,
+              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 3900,
+              "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+            },
+            {
+              "role": "example",
+              "path": "New-DocumentationImage.ps1",
+              "bytes": 6532,
+              "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
+            },
+            {
+              "role": "example",
+              "path": "motion.gif",
+              "bytes": 4272728,
+              "sha256": "8f5b9e029ba1b05500f9e29fca689a8b14072c3a6ccb1fa5c613150247791c64"
+            },
+            {
+              "role": "example",
+              "path": "sample.png",
+              "bytes": 7441,
+              "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 114,
+              "sha256": "914e1343b8caf5742aed8daef2b14294c5360f89257dfbeeca46bcb3898aa4a4"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "ConvertTo-Sixel.showcase.rewind.zst",
+            "sha256": "34cc66b1ea29374fa608d613142acff6e0655938a3de0829a85db607197978a9"
+          }
+        ],
+        "runId": "d8d56e22372a493d8a9cf689b0e4a4f2",
+        "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "ConvertTo-Sixel.showcase.cast",
+        "captureSha256": "6ff4f8f95743993fe172f49c8003cdb11014e7125ca287936a3aeca9e793b0ba"
+      },
       "sourceRoot": "examples/ConvertTo-Sixel.showcase",
       "sourceState": "captured",
       "playbook": "ConvertTo-Sixel.json",
@@ -50,7 +488,445 @@
       ],
       "title": "Watch a local release pipeline progress",
       "description": "Show a bounded pipeline-progress animation inside the terminal.",
-      "metadata": "recordings/ConvertTo-SixelGif.showcase.json",
+      "metadata": {
+        "exampleId": "ConvertTo-SixelGif.showcase",
+        "commands": [
+          "ConvertTo-SixelGif"
+        ],
+        "command": "ConvertTo-SixelGif",
+        "moduleVersion": "0.7.1",
+        "kind": "cmdlet",
+        "player": "addon",
+        "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
+        "cast": "ConvertTo-SixelGif.showcase.rewind.zst",
+        "sha256": "20ccfbafd5d7cba1f820a54969bd079e9a4334cc38cdfbbc75b949c71a21fda5",
+        "playbookSha256": "985c915359ffd2b55f2a45f65f465c1bfd02a6f2a29b0df16cf80a15c86bb59d",
+        "exitCode": 0,
+        "duration": 17.4065214,
+        "presentation": {
+          "sourceSha256": "0e8424f040b4f02935bd7141d4844eadd8f07810d3d1cb3f37a63c7d827a2d73",
+          "sourceDuration": 18.2686198,
+          "startSeconds": 0.7864335,
+          "endSeconds": 18.1929549,
+          "duration": 17.4065214,
+          "preparationCuts": []
+        },
+        "dataSource": "synthetic",
+        "synthetic": true,
+        "imageCount": 42,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 18598.466,
+          "outputBytes": 2976507,
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 1181.4579
+        },
+        "presentationFeatures": [
+          "images"
+        ],
+        "scriptPath": null,
+        "playbook": "ConvertTo-SixelGif.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "c07c86e3c124e4d1416582846fcab4eb405b2aca3fdacfa5c48223bc63512eae",
+          "policy": {
+            "documentationId": "Sixel",
+            "exampleId": "ConvertTo-SixelGif.showcase",
+            "commands": [
+              "ConvertTo-SixelGif"
+            ],
+            "module": "Sixel",
+            "moduleVersion": "0.7.1",
+            "moduleArtifactVerified": true,
+            "enableSixel": true,
+            "enableKitty": true,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "synthetic",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Ubuntu 26.04.1 LTS",
+            "architecture": "X64",
+            "culture": "",
+            "timeZone": "Etc/UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/Sixel.format.ps1xml",
+              "bytes": 1023,
+              "sha256": "caf7d25148e12374cc4d8698bb2eecf85cdc8de1c56a97c5f6fc94814411d0c6"
+            },
+            {
+              "role": "artifact",
+              "path": "module/Sixel.nuspec",
+              "bytes": 2136,
+              "sha256": "6cc6ac88d606a2ae5fa2e06fb4d0ed1bf007ef25782d82d2845d5df3a6c00c98"
+            },
+            {
+              "role": "artifact",
+              "path": "module/Sixel.psd1",
+              "bytes": 2986,
+              "sha256": "223da43d2b05b12708a46f163d3c2e178d9e5c7707391470ca3258c5d2897212"
+            },
+            {
+              "role": "artifact",
+              "path": "module/Sixel.psm1",
+              "bytes": 1798,
+              "sha256": "c236de7379c5d20e50ccfce48d5d6e5e817b65528a590df3dad4d92ee26fb8a3"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 722,
+              "sha256": "ffea88e2132d1268721979599b2296b43b667dd0da8dc45393d6884e61999ac8"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 499,
+              "sha256": "d1280fe7cd677be16d454a647f669c9fccdd1c55655f209d6b5fb83dacea0391"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/Sixel.dll-Help.xml",
+              "bytes": 38447,
+              "sha256": "a80ec56b4b6ff718a4bc20034454d5f175dd8ee0df3ef9477bc6859e03b36f15"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/SixLabors.ImageSharp.dll",
+              "bytes": 1729536,
+              "sha256": "4c4e10e4ec27de7bff5b3f4da3cb95f616db6d6eb6570267e004cd0650ee1c8e"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/Sixel.dll",
+              "bytes": 46592,
+              "sha256": "c1ad457e2a1998579eb4dd39bad01f202dc4da3bfa4a8319fd9f908c2af48366"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Buffers.dll",
+              "bytes": 23816,
+              "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Memory.dll",
+              "bytes": 145200,
+              "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Numerics.Vectors.dll",
+              "bytes": 110344,
+              "sha256": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Runtime.CompilerServices.Unsafe.dll",
+              "bytes": 19256,
+              "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net472/System.Text.Encoding.CodePages.dll",
+              "bytes": 769320,
+              "sha256": "e41da4f366aa11608ff3a8a8eb499d84e0fb66844e3d72098458d15c8a9b69b4"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/SixLabors.ImageSharp.dll",
+              "bytes": 2566656,
+              "sha256": "2506fa61260f83e11f020226dee85623ea1812f45dc0f975e5fa0874820fec41"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/Sixel.Shared.dll",
+              "bytes": 5632,
+              "sha256": "7414f8280c2dbc2b1b7dcb663ed3658b7d0d0670da5b2198b179ad2c223f4f0b"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/Sixel.dll",
+              "bytes": 46592,
+              "sha256": "71d6c2dfb2d480e18adf601d963449d63880611e69ce410f038f261fb07361ed"
+            },
+            {
+              "role": "artifact",
+              "path": "module/lib/net8.0/System.IO.Hashing.dll",
+              "bytes": 55560,
+              "sha256": "53726755857b538b3676cabc39989874be072028fd5b39360a7580d73a14e562"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/67fdd3727b364123a68b38abad0a0966.psmdcp",
+              "bytes": 1341,
+              "sha256": "737f974a7eefa4c63add6d100a2b889d5855e62e083749d3a5cdfbad26f1eb60"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "ConvertTo-SixelGif.example.json",
+              "bytes": 375,
+              "sha256": "056c4aaadd7bd47828c7b8be475bced29f4837758cab9adcce84c6a63eaf3bb4"
+            },
+            {
+              "role": "example",
+              "path": "ConvertTo-SixelGif.json",
+              "bytes": 616,
+              "sha256": "b08f5eb3722650eaa77c856133776d609f1375b9ffef4aeb2a6a6b899f450bff"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1327,
+              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 535,
+              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 3900,
+              "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+            },
+            {
+              "role": "example",
+              "path": "New-DocumentationImage.ps1",
+              "bytes": 6532,
+              "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
+            },
+            {
+              "role": "example",
+              "path": "motion.gif",
+              "bytes": 4272728,
+              "sha256": "8f5b9e029ba1b05500f9e29fca689a8b14072c3a6ccb1fa5c613150247791c64"
+            },
+            {
+              "role": "example",
+              "path": "sample.png",
+              "bytes": 7441,
+              "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 114,
+              "sha256": "914e1343b8caf5742aed8daef2b14294c5360f89257dfbeeca46bcb3898aa4a4"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "ConvertTo-SixelGif.showcase.rewind.zst",
+            "sha256": "20ccfbafd5d7cba1f820a54969bd079e9a4334cc38cdfbbc75b949c71a21fda5"
+          }
+        ],
+        "runId": "b5479f6403d24776a0772678169a5cd0",
+        "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "ConvertTo-SixelGif.showcase.cast",
+        "captureSha256": "fbff96b6d854b7ba20445aea9f393c5361e3585825cda9fff67839df7332edde"
+      },
       "sourceRoot": "examples/ConvertTo-SixelGif.showcase",
       "sourceState": "captured",
       "playbook": "ConvertTo-SixelGif.json",
@@ -76,18 +952,6 @@
       "path": "help/ConvertTo-SixelGif.json",
       "bytes": 3064,
       "sha256": "51aa71236723c00e51a6cc18d2aedf147860b7fd7e8a5970bf89dff82f147735"
-    },
-    {
-      "role": "media",
-      "path": "recordings/ConvertTo-Sixel.showcase.cast",
-      "bytes": 230323,
-      "sha256": "6ff4f8f95743993fe172f49c8003cdb11014e7125ca287936a3aeca9e793b0ba"
-    },
-    {
-      "role": "media",
-      "path": "recordings/ConvertTo-Sixel.showcase.raw.cast",
-      "bytes": 231223,
-      "sha256": "062982624499230298a8740e36068a710d83c2a96f93f8e465edc2f6dbf1c44a"
     },
     {
       "role": "media",
@@ -144,24 +1008,6 @@
       "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
     },
     {
-      "role": "provenance",
-      "path": "recordings/ConvertTo-Sixel.showcase.json",
-      "bytes": 15199,
-      "sha256": "6c9a5c2c136f1c5109e27a3828f3823c6f8fb65ef96bc7c337afa0dbaa78ff44"
-    },
-    {
-      "role": "media",
-      "path": "recordings/ConvertTo-SixelGif.showcase.cast",
-      "bytes": 2994029,
-      "sha256": "fbff96b6d854b7ba20445aea9f393c5361e3585825cda9fff67839df7332edde"
-    },
-    {
-      "role": "media",
-      "path": "recordings/ConvertTo-SixelGif.showcase.raw.cast",
-      "bytes": 3001210,
-      "sha256": "0e8424f040b4f02935bd7141d4844eadd8f07810d3d1cb3f37a63c7d827a2d73"
-    },
-    {
       "role": "media",
       "path": "recordings/ConvertTo-SixelGif.showcase.rewind.zst",
       "bytes": 763961,
@@ -214,12 +1060,6 @@
       "path": "examples/ConvertTo-SixelGif.showcase/sample.png",
       "bytes": 7441,
       "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
-    },
-    {
-      "role": "provenance",
-      "path": "recordings/ConvertTo-SixelGif.showcase.json",
-      "bytes": 15096,
-      "sha256": "600329363797c651142afc015f204f8cda9f0ca72fbaa8262badcedf6325792c"
     }
   ],
   "captureStatus": "Complete"

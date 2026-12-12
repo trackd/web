@@ -18,7 +18,7 @@ foreach ($module in $config.modules) {
     }
     $packageRoot = Join-Path $siteRoot "documentation/$($module.slug)"
     $package = Get-Content (Join-Path $packageRoot rewind-docs.json) -Raw | ConvertFrom-Json
-    if ($package.format -ne 'rewind-docs' -or $package.version -ne 1) { throw 'Unsupported documentation package.' }
+    if ($package.format -ne 'rewind-docs' -or $package.version -notin @(1, 2)) { throw 'Unsupported documentation package.' }
     foreach ($file in $package.files) {
         $target = [IO.Path]::GetFullPath($file.path, $packageRoot)
         $relative = [IO.Path]::GetRelativePath($packageRoot, $target)
@@ -53,7 +53,7 @@ foreach ($module in $config.modules) {
         $associated = @($package.recordings | Where-Object { $_.id -in $command.examples })
         $needsAddon = $false
         foreach ($example in $associated) {
-            $meta = Get-Content (Join-Path $packageRoot $example.metadata) -Raw | ConvertFrom-Json
+            $meta = if ($example.metadata -is [string]) { Get-Content (Join-Path $packageRoot $example.metadata) -Raw | ConvertFrom-Json } else { $example.metadata }
             $graphics = $meta.imageCount -gt 0
             if ($graphics -and $meta.player -ne 'addon') { throw 'Graphics assigned to a plain player.' }
             if ($meta.player -eq 'addon') { $needsAddon = $true }
@@ -63,9 +63,13 @@ foreach ($module in $config.modules) {
         $checks.Add(@{name="ReferenceAndPackage_$($module.slug)_$name";passed=$true})
     }
     foreach ($example in $package.recordings) {
-        $meta = Get-Content (Join-Path $packageRoot $example.metadata) -Raw | ConvertFrom-Json
+        $meta = if ($example.metadata -is [string]) { Get-Content (Join-Path $packageRoot $example.metadata) -Raw | ConvertFrom-Json } else { $example.metadata }
         $cast = Join-Path $packageRoot ('recordings/' + $meta.cast)
         if ($meta.exitCode -ne 0 -or (Get-FileHash $cast).Hash.ToLowerInvariant() -ne $meta.sha256) { throw 'Recording integrity failed.' }
+        if ($package.version -eq 2) {
+            if ($meta.cast -notmatch '\.(cast|rewind)\.zst$') { throw 'Published recordings must be compressed.' }
+            continue
+        }
         if ($meta.presentation) {
             $raw = Join-Path $packageRoot ('recordings/' + $meta.presentation.sourceCast)
             if ((Get-FileHash $raw).Hash.ToLowerInvariant() -ne $meta.presentation.sourceSha256) { throw 'Raw recording changed.' }

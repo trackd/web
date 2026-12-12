@@ -83,7 +83,7 @@ if ($CommandName) {
         throw "Command is not in the module plan: $CommandName"
     }
     $RecordingPath = Join-Path (Split-Path $outputDirectory -Parent) ('command-cache-' + [guid]::NewGuid().ToString('N'))
-    & (Join-Path $PSScriptRoot Initialize-RecordingCache.ps1) -PackagePath (Join-Path $siteRoot "documentation/$Module") -Destination (Join-Path $RecordingPath $Module)
+    & (Join-Path $PSScriptRoot Initialize-RecordingCache.ps1) -PackagePath (Join-Path $siteRoot "documentation/$Module") -Destination (Join-Path $RecordingPath $Module) -DecoderPath (Join-Path $bundle Rewind/ZstdSharp.dll)
     $arguments += @('-CommandName', $CommandName)
 }
 if ($RecordingPath) {
@@ -116,8 +116,10 @@ foreach ($entry in $coverage) {
         }
         $original = Get-Content -LiteralPath (Join-Path $siteRoot "documentation/$Module/rewind-docs.json") -Raw | ConvertFrom-Json
         foreach ($recording in $original.recordings) {
-            $before = Get-Content -LiteralPath (Join-Path $siteRoot "documentation/$Module/$($recording.metadata)") -Raw | ConvertFrom-Json
-            $after = Get-Content -LiteralPath (Join-Path $package $recording.metadata) -Raw | ConvertFrom-Json
+            $before = if ($recording.metadata -is [string]) { Get-Content -LiteralPath (Join-Path $siteRoot "documentation/$Module/$($recording.metadata)") -Raw | ConvertFrom-Json } else { $recording.metadata }
+            $updated = @($index.recordings | Where-Object id -CEQ $recording.id)
+            if ($updated.Count -ne 1) { throw 'A recording association was lost during command refresh.' }
+            $after = if ($updated[0].metadata -is [string]) { Get-Content -LiteralPath (Join-Path $package $updated[0].metadata) -Raw | ConvertFrom-Json } else { $updated[0].metadata }
             if ($recording.id -in $selectedIds) {
                 if ($before.runId -eq $after.runId) {
                     throw 'The selected recording was not refreshed.'
@@ -154,6 +156,14 @@ foreach ($entry in $coverage) {
         }
     }
     [IO.File]::WriteAllBytes((Join-Path $target rewind-docs.json), [IO.File]::ReadAllBytes((Join-Path $package rewind-docs.json)))
+    $targetRoot = [IO.Path]::GetFullPath($target)
+    if ([IO.Path]::GetDirectoryName($targetRoot) -ne [IO.Path]::GetFullPath((Join-Path $siteRoot documentation))) { throw 'Unexpected generated documentation path.' }
+    $kept = @($index.files.path) + 'rewind-docs.json'
+    foreach ($file in Get-ChildItem -LiteralPath $targetRoot -File -Recurse) {
+        $relative = [IO.Path]::GetRelativePath($targetRoot, $file.FullName).Replace('\', '/')
+        if ($relative -eq '..' -or $relative.StartsWith('../') -or [IO.Path]::IsPathRooted($relative)) { throw 'Generated file escapes the module package.' }
+        if ($relative -cnotin $kept) { Remove-Item -LiteralPath $file.FullName }
+    }
     $siteModule.version = $index.module.version
     # Current packages already supply their version routes. Retain older versions.
     $siteModule.documentationVersions = @($siteModule.documentationVersions | Where-Object {

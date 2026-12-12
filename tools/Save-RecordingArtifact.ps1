@@ -96,6 +96,7 @@ if ((($config.modules.slug | Sort-Object) -join ',') -cne (($existing.modules.sl
     throw 'Recording artifact changes the configured module set.'
 }
 $copies = [Collections.Generic.List[object]]::new()
+$obsolete = [Collections.Generic.List[string]]::new()
 if ($ModuleName -and -not @($config.modules | Where-Object { $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName }).Count) {
     throw 'Recording artifact does not contain the selected module.'
 }
@@ -112,7 +113,7 @@ foreach ($module in $config.modules) {
     $packageRoot = Join-Path $artifactRoot $module.documentationPath
     $indexPath = Join-Path $packageRoot rewind-docs.json
     $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json
-    if ($index.format -ne 'rewind-docs' -or $index.version -ne 1 -or $index.id -cne $documentationId -or $index.module.version -cne $module.version) {
+    if ($index.format -ne 'rewind-docs' -or $index.version -notin @(1, 2) -or $index.id -cne $documentationId -or $index.module.version -cne $module.version) {
         throw 'Recording package identity differs from site configuration.'
     }
     foreach ($resource in $index.files) {
@@ -127,6 +128,13 @@ foreach ($module in $config.modules) {
         $copies.Add(@{ Source = $source; Target = Join-Path $repositoryRoot "$($module.documentationPath)/$($resource.path)" })
     }
     $copies.Add(@{ Source = $indexPath; Target = Join-Path $repositoryRoot "$($module.documentationPath)/rewind-docs.json" })
+    $kept = @($index.files.path) + 'rewind-docs.json'
+    $tracked = & git -C $repositoryRoot ls-files -- "$($module.documentationPath)/"
+    if ($LASTEXITCODE -ne 0) { throw 'Could not inspect previous generated package files.' }
+    foreach ($path in $tracked) {
+        if (-not $path.StartsWith($module.documentationPath + '/', [StringComparison]::Ordinal)) { throw 'Unexpected generated package path.' }
+        if ($path.Substring($module.documentationPath.Length + 1) -cnotin $kept) { $obsolete.Add($path) }
+    }
 }
 $copies.Add(@{ Source = Join-Path $artifactRoot site.json; Target = Join-Path $repositoryRoot site.json })
 $artifactLock = Join-Path $artifactRoot recording-inputs.lock.json
@@ -183,6 +191,10 @@ if ($remoteHead -ine $ExpectedCommit) {
 foreach ($copy in $copies) {
     [void][IO.Directory]::CreateDirectory((Split-Path $copy.Target -Parent))
     [IO.File]::Copy($copy.Source, $copy.Target, $true)
+}
+foreach ($path in $obsolete) {
+    & git -C $repositoryRoot rm --quiet -- $path
+    if ($LASTEXITCODE -ne 0) { throw 'Could not remove obsolete generated package file.' }
 }
 for ($offset = 0; $offset -lt $copies.Count; $offset += 16) {
     $paths = @($copies | Select-Object -Skip $offset -First 16 | ForEach-Object { [IO.Path]::GetRelativePath($repositoryRoot, $_.Target).Replace('\', '/') })

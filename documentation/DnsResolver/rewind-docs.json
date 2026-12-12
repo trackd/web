@@ -1,6 +1,6 @@
 {
   "format": "rewind-docs",
-  "version": 1,
+  "version": 2,
   "id": "DnsResolver",
   "module": {
     "module": "DnsResolver",
@@ -36,7 +36,359 @@
       ],
       "title": "Look up address records explicitly",
       "description": "Inspect the A records returned by the runner system resolver.",
-      "metadata": "recordings/Resolve-DnsRecord.showcase.json",
+      "metadata": {
+        "exampleId": "Resolve-DnsRecord.showcase",
+        "commands": [
+          "Resolve-DnsRecord"
+        ],
+        "command": "Resolve-DnsRecord",
+        "moduleVersion": "0.1",
+        "kind": "cmdlet",
+        "player": "official",
+        "bundle": null,
+        "cast": "Resolve-DnsRecord.showcase.cast.zst",
+        "sha256": "c1de70828aac9f03f0389da50a36b7fce393874a22479b96ae1065aaba9d1347",
+        "playbookSha256": "3bff7bb92723873c5ea299e2fc0bef8e56772c4cb84c11df3381e5039ab10e11",
+        "exitCode": 0,
+        "duration": 22.327086700000002,
+        "presentation": {
+          "sourceSha256": "751a9f9c0fc481de3aba28e1e411e95bf2ff30fc04050957796f0da7c0173574",
+          "sourceDuration": 23.1028391,
+          "startSeconds": 0.6993281,
+          "endSeconds": 23.0264148,
+          "duration": 22.327086700000002,
+          "preparationCuts": []
+        },
+        "dataSource": "public-network",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 23556.9147,
+          "outputBytes": 1058,
+          "captureAllocatedBytes": 208,
+          "presentationPreparationMilliseconds": 23.311
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Resolve-DnsRecord.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "6f2099453072e672613080b26778a847ae4d2d7d6cf58fff1b01e46bcc925a28",
+          "policy": {
+            "documentationId": "DnsResolver",
+            "exampleId": "Resolve-DnsRecord.showcase",
+            "commands": [
+              "Resolve-DnsRecord"
+            ],
+            "module": "DnsResolver",
+            "moduleVersion": "0.1",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "public-network",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Ubuntu 26.04.1 LTS",
+            "architecture": "X64",
+            "culture": "",
+            "timeZone": "Etc/UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.dll",
+              "bytes": 30208,
+              "sha256": "72ef6801b83954148c2d74b06a4c429dff6af54e7a47cd7d9cf8dc70684549f6"
+            },
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.format.ps1xml",
+              "bytes": 2132,
+              "sha256": "1d70251039831b959e3d90be6754b7b09f29e7f438511bf7f0711bc94ba33b37"
+            },
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.nuspec",
+              "bytes": 784,
+              "sha256": "574d6d77cedaf80ad8c6eb10c0a825c4c16c63b68849092a9d2f28729f70235c"
+            },
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.psd1",
+              "bytes": 1137,
+              "sha256": "d78354ab4909b45a240a89522e9b02a504e7e614ca8919d4cceeda18126237e8"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 505,
+              "sha256": "2ae880afce75daf397b7d91df967a1e6aa109f42820b20f93abd24421fb49e3d"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/DnsResolver.dll-Help.xml",
+              "bytes": 25318,
+              "sha256": "0b7dad7db6c587b10b7751e302919a3108fd47d7242e88f3497bfa14e3b8f3c9"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/bf76bbd8f5264f46bf898f14dca4c15a.psmdcp",
+              "bytes": 818,
+              "sha256": "c03798a282d056e57f6a7f621fb0750949e00db86887c1ecefb6809550affa0e"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1327,
+              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 535,
+              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 3900,
+              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+            },
+            {
+              "role": "example",
+              "path": "Resolve-DnsRecord.example.json",
+              "bytes": 358,
+              "sha256": "0fac6b6535c0a67ae921bd613e288d9f307b5e4391c4fcbac081ba3b72c6307f"
+            },
+            {
+              "role": "example",
+              "path": "Resolve-DnsRecord.json",
+              "bytes": 908,
+              "sha256": "22dff96e97b37924ee30ae5df1398928c5a1a0e9535cf7e3fdc84036d4e0a957"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 116,
+              "sha256": "877aaab913056451607a86a38980065b32abb65d7ac7c3f08e0df6046a2441a7"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Resolve-DnsRecord.showcase.cast.zst",
+            "sha256": "c1de70828aac9f03f0389da50a36b7fce393874a22479b96ae1065aaba9d1347"
+          }
+        ],
+        "runId": "20cfc4ed58c04ec4ac27c0e2aae731f9",
+        "sourceCode": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records\n\n$records | Group-Object Type\n\n$records | Where-Object Type -EQ A",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Resolve-DnsRecord.showcase.cast",
+        "captureSha256": "3464d6c18587e185884a069d4bcf3d7c6cb6d342d0b418cd72ec502ac3c73967"
+      },
       "sourceRoot": "examples/Resolve-DnsRecord.showcase",
       "sourceState": "captured",
       "playbook": "Resolve-DnsRecord.json",
@@ -50,7 +402,359 @@
       ],
       "title": "Test DNS availability before another task",
       "description": "Use a small DNS check as a condition before starting a dependent operation.",
-      "metadata": "recordings/Test-DnsRecord.showcase.json",
+      "metadata": {
+        "exampleId": "Test-DnsRecord.showcase",
+        "commands": [
+          "Test-DnsRecord"
+        ],
+        "command": "Test-DnsRecord",
+        "moduleVersion": "0.1",
+        "kind": "cmdlet",
+        "player": "official",
+        "bundle": null,
+        "cast": "Test-DnsRecord.showcase.cast.zst",
+        "sha256": "b7c78f430911af43cdc6ecd4d49193ccaf661ef6079671d9e0a9ae1660e73cd3",
+        "playbookSha256": "5ce467babf4bb658e57e2f9c377abf02842d3c91813ee0ea9c988f91525c8a2f",
+        "exitCode": 0,
+        "duration": 6.6713704,
+        "presentation": {
+          "sourceSha256": "4b7702f17e06349eb9d617c68162246658803307e81a84da2d84e0151a7127aa",
+          "sourceDuration": 7.5332244,
+          "startSeconds": 0.6805886,
+          "endSeconds": 7.351959,
+          "duration": 6.6713704,
+          "preparationCuts": []
+        },
+        "dataSource": "public-network",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 7826.0676,
+          "outputBytes": 82,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 1.8706
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Test-DnsRecord.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "a62bcb2ef46d8992dee175eca1bd64380ab1c7dedd58b35c55448b1956d56bb0",
+          "policy": {
+            "documentationId": "DnsResolver",
+            "exampleId": "Test-DnsRecord.showcase",
+            "commands": [
+              "Test-DnsRecord"
+            ],
+            "module": "DnsResolver",
+            "moduleVersion": "0.1",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "public-network",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Ubuntu 26.04.1 LTS",
+            "architecture": "X64",
+            "culture": "",
+            "timeZone": "Etc/UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.dll",
+              "bytes": 30208,
+              "sha256": "72ef6801b83954148c2d74b06a4c429dff6af54e7a47cd7d9cf8dc70684549f6"
+            },
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.format.ps1xml",
+              "bytes": 2132,
+              "sha256": "1d70251039831b959e3d90be6754b7b09f29e7f438511bf7f0711bc94ba33b37"
+            },
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.nuspec",
+              "bytes": 784,
+              "sha256": "574d6d77cedaf80ad8c6eb10c0a825c4c16c63b68849092a9d2f28729f70235c"
+            },
+            {
+              "role": "artifact",
+              "path": "module/DnsResolver.psd1",
+              "bytes": 1137,
+              "sha256": "d78354ab4909b45a240a89522e9b02a504e7e614ca8919d4cceeda18126237e8"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 505,
+              "sha256": "2ae880afce75daf397b7d91df967a1e6aa109f42820b20f93abd24421fb49e3d"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/DnsResolver.dll-Help.xml",
+              "bytes": 25318,
+              "sha256": "0b7dad7db6c587b10b7751e302919a3108fd47d7242e88f3497bfa14e3b8f3c9"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/bf76bbd8f5264f46bf898f14dca4c15a.psmdcp",
+              "bytes": 818,
+              "sha256": "c03798a282d056e57f6a7f621fb0750949e00db86887c1ecefb6809550affa0e"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1327,
+              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 535,
+              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 3900,
+              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+            },
+            {
+              "role": "example",
+              "path": "Test-DnsRecord.example.json",
+              "bytes": 396,
+              "sha256": "ce41abdcde4eeab6e5eb13d511f804045aeacd451dfe518caa1dc8b6da6681c0"
+            },
+            {
+              "role": "example",
+              "path": "Test-DnsRecord.json",
+              "bytes": 515,
+              "sha256": "ad6db62804f368ee319d17011aa49557df3b0d7e0a3b863487507b0cf332aa9a"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 116,
+              "sha256": "877aaab913056451607a86a38980065b32abb65d7ac7c3f08e0df6046a2441a7"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Test-DnsRecord.showcase.cast.zst",
+            "sha256": "b7c78f430911af43cdc6ecd4d49193ccaf661ef6079671d9e0a9ae1660e73cd3"
+          }
+        ],
+        "runId": "328d771076074c7aba39add5550c6d5f",
+        "sourceCode": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Test-DnsRecord.showcase.cast",
+        "captureSha256": "aa1b340b3603f72068d8982404cc185709202ca18f9b69aa7392b697e23b440f"
+      },
       "sourceRoot": "examples/Test-DnsRecord.showcase",
       "sourceState": "captured",
       "playbook": "Test-DnsRecord.json",
@@ -79,15 +783,9 @@
     },
     {
       "role": "media",
-      "path": "recordings/Resolve-DnsRecord.showcase.cast",
-      "bytes": 8088,
-      "sha256": "3464d6c18587e185884a069d4bcf3d7c6cb6d342d0b418cd72ec502ac3c73967"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Resolve-DnsRecord.showcase.raw.cast",
-      "bytes": 8475,
-      "sha256": "751a9f9c0fc481de3aba28e1e411e95bf2ff30fc04050957796f0da7c0173574"
+      "path": "recordings/Resolve-DnsRecord.showcase.cast.zst",
+      "bytes": 1625,
+      "sha256": "c1de70828aac9f03f0389da50a36b7fce393874a22479b96ae1065aaba9d1347"
     },
     {
       "role": "source",
@@ -120,22 +818,10 @@
       "sha256": "22dff96e97b37924ee30ae5df1398928c5a1a0e9535cf7e3fdc84036d4e0a957"
     },
     {
-      "role": "provenance",
-      "path": "recordings/Resolve-DnsRecord.showcase.json",
-      "bytes": 12078,
-      "sha256": "5490d2df4fd5b754c98fc63cc75e84b43817358213b9962721fa83a5f5c51001"
-    },
-    {
       "role": "media",
-      "path": "recordings/Test-DnsRecord.showcase.cast",
-      "bytes": 6323,
-      "sha256": "aa1b340b3603f72068d8982404cc185709202ca18f9b69aa7392b697e23b440f"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Test-DnsRecord.showcase.raw.cast",
-      "bytes": 6500,
-      "sha256": "4b7702f17e06349eb9d617c68162246658803307e81a84da2d84e0151a7127aa"
+      "path": "recordings/Test-DnsRecord.showcase.cast.zst",
+      "bytes": 1149,
+      "sha256": "b7c78f430911af43cdc6ecd4d49193ccaf661ef6079671d9e0a9ae1660e73cd3"
     },
     {
       "role": "source",
@@ -166,12 +852,6 @@
       "path": "examples/Test-DnsRecord.showcase/Test-DnsRecord.json",
       "bytes": 515,
       "sha256": "ad6db62804f368ee319d17011aa49557df3b0d7e0a3b863487507b0cf332aa9a"
-    },
-    {
-      "role": "provenance",
-      "path": "recordings/Test-DnsRecord.showcase.json",
-      "bytes": 11917,
-      "sha256": "f61884f1fc1bad8423d92e8b39c9aad346efca64cfd682b3ed99c3ac653eb6e6"
     }
   ],
   "captureStatus": "Complete"

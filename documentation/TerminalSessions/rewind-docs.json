@@ -1,6 +1,6 @@
 {
   "format": "rewind-docs",
-  "version": 1,
+  "version": 2,
   "id": "TerminalSessions",
   "module": {
     "module": "TerminalSessions",
@@ -72,7 +72,365 @@
       ],
       "title": "Guard a disconnect when nothing is selected",
       "description": "Keep an empty selection from becoming an unintended session-management action.",
-      "metadata": "recordings/Disconnect-TerminalSession.showcase.json",
+      "metadata": {
+        "exampleId": "Disconnect-TerminalSession.showcase",
+        "commands": [
+          "Disconnect-TerminalSession"
+        ],
+        "command": "Disconnect-TerminalSession",
+        "moduleVersion": "0.2.0",
+        "kind": "guarded-example",
+        "player": "official",
+        "bundle": null,
+        "cast": "Disconnect-TerminalSession.showcase.cast.zst",
+        "sha256": "c939919f7456b00bd92414737332e1cded689fa3c04a3f8870d2aaf3af4bbf17",
+        "playbookSha256": "6deab469463fd64679090d6e4c2b2321bd2e1a434a8fc87a769d734690b62012",
+        "exitCode": 0,
+        "duration": 6.5726252,
+        "presentation": {
+          "sourceSha256": "35bc821361b0cb1b853c5f396d9dd410983fc549fa7685855ec454bfe21d45cf",
+          "sourceDuration": 7.295637,
+          "startSeconds": 0.6231908,
+          "endSeconds": 7.195816,
+          "duration": 6.5726252,
+          "preparationCuts": []
+        },
+        "dataSource": "local-session",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 7705.0947,
+          "outputBytes": 396,
+          "captureAllocatedBytes": 264,
+          "presentationPreparationMilliseconds": 23.3612
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Disconnect-TerminalSession.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "521a416442565bc9666faaff82fa2aa0b1726c5fdedb4423e090afdd9035d9cc",
+          "policy": {
+            "documentationId": "TerminalSessions",
+            "exampleId": "Disconnect-TerminalSession.showcase",
+            "commands": [
+              "Disconnect-TerminalSession"
+            ],
+            "module": "TerminalSessions",
+            "moduleVersion": "0.2.0",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "local-session",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Microsoft Windows 10.0.26100",
+            "architecture": "X64",
+            "culture": "en-US",
+            "timeZone": "UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Format.ps1xml",
+              "bytes": 16614,
+              "sha256": "e80a0c2b475838dfa2d2efaacde03877b3450e1d2a6544af7d35a859c7b7522a"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Types.ps1xml",
+              "bytes": 678,
+              "sha256": "c9899da58df8a813bb3c49c24dad3eb3277ef7ad373f4a0bf54166d003a17c19"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.dll",
+              "bytes": 32768,
+              "sha256": "fd59cd213799978c18b472b185c8194c47840a327926964f3a2f6a15c3bfeecb"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.nuspec",
+              "bytes": 648,
+              "sha256": "6a43389fdb45aeaa1b54b819a6b18d79042da84badb05978c93d476789797877"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.psd1",
+              "bytes": 2079,
+              "sha256": "6527b0a3318a71a11e9798b10d676c842138646994c951ca1ad9d38d9b1bb5df"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 510,
+              "sha256": "19ee1a4104022b36aa1d3cf5ee534682e7daf1b5eb0b02217093f772446b7c9f"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/TerminalSessions.dll-Help.xml",
+              "bytes": 60650,
+              "sha256": "6dcdc82d3a0a421e8bbf8e66ba865b1848695328f0c453af73f7a1b1098261b7"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/60949cd8f54c4412aea49459cd068f5f.psmdcp",
+              "bytes": 763,
+              "sha256": "3c6e515ebc18608cba6ddfce4672857fe4489d4a2ae07c44b72ccc454eeedd17"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1362,
+              "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 558,
+              "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 4162,
+              "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
+            },
+            {
+              "role": "example",
+              "path": "Disconnect-TerminalSession.example.json",
+              "bytes": 444,
+              "sha256": "aed3f4feeb4faf20377c8a9afbebce811f6379edeb1ff974bedcd1601738ee44"
+            },
+            {
+              "role": "example",
+              "path": "Disconnect-TerminalSession.json",
+              "bytes": 719,
+              "sha256": "31c818fcbd672ea9c919f3ef430fd52428ae1f3305bd392e77e640d6110e5d75"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 260,
+              "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Disconnect-TerminalSession.showcase.cast.zst",
+            "sha256": "c939919f7456b00bd92414737332e1cded689fa3c04a3f8870d2aaf3af4bbf17"
+          }
+        ],
+        "runId": "58330fc72acd45708d7aeaf63199672f",
+        "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Disconnect-TerminalSession -SessionInfo $selectedSession\n    }\n    else {\n        'No session selected. No disconnect was attempted.'\n    }",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Disconnect-TerminalSession.showcase.cast",
+        "captureSha256": "cc1025d010df885de488d9fbcbc3128f1b4c21d7f141d5dc77ce037f8ff1b90c"
+      },
       "sourceRoot": "examples/Disconnect-TerminalSession.showcase",
       "sourceState": "captured",
       "playbook": "Disconnect-TerminalSession.json",
@@ -86,7 +444,365 @@
       ],
       "title": "Inspect remote-display characteristics",
       "description": "Check the resolution and color depth reported for a Windows session client.",
-      "metadata": "recordings/Get-TerminalClientInfo.showcase.json",
+      "metadata": {
+        "exampleId": "Get-TerminalClientInfo.showcase",
+        "commands": [
+          "Get-TerminalClientInfo"
+        ],
+        "command": "Get-TerminalClientInfo",
+        "moduleVersion": "0.2.0",
+        "kind": "cmdlet",
+        "player": "official",
+        "bundle": null,
+        "cast": "Get-TerminalClientInfo.showcase.cast.zst",
+        "sha256": "ab3a917b774178013b66bbcd8dfbf96fe09e6e46261182e0a766148c5820bf2e",
+        "playbookSha256": "cbbcf72ab2343be969de90cd9436cab5f08172521b09520ceef18cad0716aa43",
+        "exitCode": 0,
+        "duration": 9.181268800000002,
+        "presentation": {
+          "sourceSha256": "ebc4fb4cbe2484a5583c2feb14025182134031caaac3d88afd744f62994c91d7",
+          "sourceDuration": 9.8623854,
+          "startSeconds": 0.6003166,
+          "endSeconds": 9.7815854,
+          "duration": 9.181268800000002,
+          "preparationCuts": []
+        },
+        "dataSource": "local-session",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 10196.3891,
+          "outputBytes": 736,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 3.7918
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Get-TerminalClientInfo.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "f3829cf25f6ef7272dedbb00c0cf469c1bda3eb1c7a579963abc4d84cb3f7449",
+          "policy": {
+            "documentationId": "TerminalSessions",
+            "exampleId": "Get-TerminalClientInfo.showcase",
+            "commands": [
+              "Get-TerminalClientInfo"
+            ],
+            "module": "TerminalSessions",
+            "moduleVersion": "0.2.0",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "local-session",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Microsoft Windows 10.0.26100",
+            "architecture": "X64",
+            "culture": "en-US",
+            "timeZone": "UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Format.ps1xml",
+              "bytes": 16614,
+              "sha256": "e80a0c2b475838dfa2d2efaacde03877b3450e1d2a6544af7d35a859c7b7522a"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Types.ps1xml",
+              "bytes": 678,
+              "sha256": "c9899da58df8a813bb3c49c24dad3eb3277ef7ad373f4a0bf54166d003a17c19"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.dll",
+              "bytes": 32768,
+              "sha256": "fd59cd213799978c18b472b185c8194c47840a327926964f3a2f6a15c3bfeecb"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.nuspec",
+              "bytes": 648,
+              "sha256": "6a43389fdb45aeaa1b54b819a6b18d79042da84badb05978c93d476789797877"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.psd1",
+              "bytes": 2079,
+              "sha256": "6527b0a3318a71a11e9798b10d676c842138646994c951ca1ad9d38d9b1bb5df"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 510,
+              "sha256": "19ee1a4104022b36aa1d3cf5ee534682e7daf1b5eb0b02217093f772446b7c9f"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/TerminalSessions.dll-Help.xml",
+              "bytes": 60650,
+              "sha256": "6dcdc82d3a0a421e8bbf8e66ba865b1848695328f0c453af73f7a1b1098261b7"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/60949cd8f54c4412aea49459cd068f5f.psmdcp",
+              "bytes": 763,
+              "sha256": "3c6e515ebc18608cba6ddfce4672857fe4489d4a2ae07c44b72ccc454eeedd17"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1362,
+              "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 558,
+              "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 4162,
+              "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
+            },
+            {
+              "role": "example",
+              "path": "Get-TerminalClientInfo.example.json",
+              "bytes": 391,
+              "sha256": "e4ec90cfe216e43cb8ab3008f53a370ed9c826efc40fe5dba7db3e4841173345"
+            },
+            {
+              "role": "example",
+              "path": "Get-TerminalClientInfo.json",
+              "bytes": 646,
+              "sha256": "98fe0e23ac8406b02aadaeb9a3dee3cd421e7f68b95781f9848eb5a6c3a9aee5"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 260,
+              "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Get-TerminalClientInfo.showcase.cast.zst",
+            "sha256": "ab3a917b774178013b66bbcd8dfbf96fe09e6e46261182e0a766148c5820bf2e"
+          }
+        ],
+        "runId": "324463abf1a64951ac6d8f0436ff4458",
+        "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Get-TerminalClientInfo",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Get-TerminalClientInfo.showcase.cast",
+        "captureSha256": "1465326bc6e3eed365d8cc89dd53e5b64ca58c15197effeb00bd67f8962ed380"
+      },
       "sourceRoot": "examples/Get-TerminalClientInfo.showcase",
       "sourceState": "captured",
       "playbook": "Get-TerminalClientInfo.json",
@@ -100,7 +816,365 @@
       ],
       "title": "Inspect activity for the current session",
       "description": "Inspect the current Windows session, then read a traffic counter without querying other users.",
-      "metadata": "recordings/Get-TerminalInfo.showcase.json",
+      "metadata": {
+        "exampleId": "Get-TerminalInfo.showcase",
+        "commands": [
+          "Get-TerminalInfo"
+        ],
+        "command": "Get-TerminalInfo",
+        "moduleVersion": "0.2.0",
+        "kind": "cmdlet",
+        "player": "official",
+        "bundle": null,
+        "cast": "Get-TerminalInfo.showcase.cast.zst",
+        "sha256": "8361d67c8fc979541364875bb408c436c71627b1821f96799f6a81df448d35b2",
+        "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
+        "exitCode": 0,
+        "duration": 14.2651523,
+        "presentation": {
+          "sourceSha256": "09fa7577cf8bdcfa363ef572120f87f279274184836bf46fa41870e09165ccd2",
+          "sourceDuration": 14.9568012,
+          "startSeconds": 0.6088211,
+          "endSeconds": 14.8739734,
+          "duration": 14.2651523,
+          "preparationCuts": []
+        },
+        "dataSource": "local-session",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 15297.6499,
+          "outputBytes": 957,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 3.1243
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Get-TerminalInfo.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "af12859af942d6b68a8d7f7c655bcf004ac09e0daf079bc4b68f8c874a0c3b6d",
+          "policy": {
+            "documentationId": "TerminalSessions",
+            "exampleId": "Get-TerminalInfo.showcase",
+            "commands": [
+              "Get-TerminalInfo"
+            ],
+            "module": "TerminalSessions",
+            "moduleVersion": "0.2.0",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "local-session",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Microsoft Windows 10.0.26100",
+            "architecture": "X64",
+            "culture": "en-US",
+            "timeZone": "UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Format.ps1xml",
+              "bytes": 16614,
+              "sha256": "e80a0c2b475838dfa2d2efaacde03877b3450e1d2a6544af7d35a859c7b7522a"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Types.ps1xml",
+              "bytes": 678,
+              "sha256": "c9899da58df8a813bb3c49c24dad3eb3277ef7ad373f4a0bf54166d003a17c19"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.dll",
+              "bytes": 32768,
+              "sha256": "fd59cd213799978c18b472b185c8194c47840a327926964f3a2f6a15c3bfeecb"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.nuspec",
+              "bytes": 648,
+              "sha256": "6a43389fdb45aeaa1b54b819a6b18d79042da84badb05978c93d476789797877"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.psd1",
+              "bytes": 2079,
+              "sha256": "6527b0a3318a71a11e9798b10d676c842138646994c951ca1ad9d38d9b1bb5df"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 510,
+              "sha256": "19ee1a4104022b36aa1d3cf5ee534682e7daf1b5eb0b02217093f772446b7c9f"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/TerminalSessions.dll-Help.xml",
+              "bytes": 60650,
+              "sha256": "6dcdc82d3a0a421e8bbf8e66ba865b1848695328f0c453af73f7a1b1098261b7"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/60949cd8f54c4412aea49459cd068f5f.psmdcp",
+              "bytes": 763,
+              "sha256": "3c6e515ebc18608cba6ddfce4672857fe4489d4a2ae07c44b72ccc454eeedd17"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1362,
+              "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 558,
+              "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 4162,
+              "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
+            },
+            {
+              "role": "example",
+              "path": "Get-TerminalInfo.example.json",
+              "bytes": 402,
+              "sha256": "9cfc4aeb4334e1a9b8f3a28ebfe7ab8370bf7dcd1a0ffbb511c632a7cf05de95"
+            },
+            {
+              "role": "example",
+              "path": "Get-TerminalInfo.json",
+              "bytes": 844,
+              "sha256": "4047cf2d7b9538c5887796f5e976814070c71b02afd57922723a54ca92ddbcf8"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 260,
+              "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Get-TerminalInfo.showcase.cast.zst",
+            "sha256": "8361d67c8fc979541364875bb408c436c71627b1821f96799f6a81df448d35b2"
+          }
+        ],
+        "runId": "66e8f1edb761435480638fa084f80bf5",
+        "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo\n$details\n\n$details.IncomingBytes",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Get-TerminalInfo.showcase.cast",
+        "captureSha256": "344da9b1edc32ef334dbfa2e4273a54274f3ae587b6f91428aa85109e730a3f7"
+      },
       "sourceRoot": "examples/Get-TerminalInfo.showcase",
       "sourceState": "captured",
       "playbook": "Get-TerminalInfo.json",
@@ -114,7 +1188,365 @@
       ],
       "title": "Inspect Windows session states",
       "description": "Find active and disconnected Windows sessions before choosing a management action.",
-      "metadata": "recordings/Get-TerminalSession.showcase.json",
+      "metadata": {
+        "exampleId": "Get-TerminalSession.showcase",
+        "commands": [
+          "Get-TerminalSession"
+        ],
+        "command": "Get-TerminalSession",
+        "moduleVersion": "0.2.0",
+        "kind": "cmdlet",
+        "player": "official",
+        "bundle": null,
+        "cast": "Get-TerminalSession.showcase.cast.zst",
+        "sha256": "3c8e1046b1fc0db704bb1550e0b80940afc40a2cb108d986276041a7964c0053",
+        "playbookSha256": "67370247f7a023d72c877bdb447771d39341606b113062a84c7ffb7ffc0482c4",
+        "exitCode": 0,
+        "duration": 9.1783126,
+        "presentation": {
+          "sourceSha256": "64eb9424cd0620a6eb7f1cb504bdda386768de76bffe3f76bddeb2167d322b2d",
+          "sourceDuration": 9.8931578,
+          "startSeconds": 0.6168143,
+          "endSeconds": 9.7951269,
+          "duration": 9.1783126,
+          "preparationCuts": []
+        },
+        "dataSource": "local-session",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 10246.6005,
+          "outputBytes": 563,
+          "captureAllocatedBytes": 8016,
+          "presentationPreparationMilliseconds": 3.9463
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Get-TerminalSession.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "03c81c5a4d436b661ea4f605969406646a3b683ffd1c45601f32cd76fc33d8cd",
+          "policy": {
+            "documentationId": "TerminalSessions",
+            "exampleId": "Get-TerminalSession.showcase",
+            "commands": [
+              "Get-TerminalSession"
+            ],
+            "module": "TerminalSessions",
+            "moduleVersion": "0.2.0",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "local-session",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Microsoft Windows 10.0.26100",
+            "architecture": "X64",
+            "culture": "en-US",
+            "timeZone": "UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Format.ps1xml",
+              "bytes": 16614,
+              "sha256": "e80a0c2b475838dfa2d2efaacde03877b3450e1d2a6544af7d35a859c7b7522a"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Types.ps1xml",
+              "bytes": 678,
+              "sha256": "c9899da58df8a813bb3c49c24dad3eb3277ef7ad373f4a0bf54166d003a17c19"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.dll",
+              "bytes": 32768,
+              "sha256": "fd59cd213799978c18b472b185c8194c47840a327926964f3a2f6a15c3bfeecb"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.nuspec",
+              "bytes": 648,
+              "sha256": "6a43389fdb45aeaa1b54b819a6b18d79042da84badb05978c93d476789797877"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.psd1",
+              "bytes": 2079,
+              "sha256": "6527b0a3318a71a11e9798b10d676c842138646994c951ca1ad9d38d9b1bb5df"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 510,
+              "sha256": "19ee1a4104022b36aa1d3cf5ee534682e7daf1b5eb0b02217093f772446b7c9f"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/TerminalSessions.dll-Help.xml",
+              "bytes": 60650,
+              "sha256": "6dcdc82d3a0a421e8bbf8e66ba865b1848695328f0c453af73f7a1b1098261b7"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/60949cd8f54c4412aea49459cd068f5f.psmdcp",
+              "bytes": 763,
+              "sha256": "3c6e515ebc18608cba6ddfce4672857fe4489d4a2ae07c44b72ccc454eeedd17"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1362,
+              "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 558,
+              "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 4162,
+              "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
+            },
+            {
+              "role": "example",
+              "path": "Get-TerminalSession.example.json",
+              "bytes": 422,
+              "sha256": "4b0f8afeefabd487cd851999c39540f58a3d7c0d0cdd94f75576c4c81eda0f7f"
+            },
+            {
+              "role": "example",
+              "path": "Get-TerminalSession.json",
+              "bytes": 505,
+              "sha256": "64dfac12c9a06ce05ec1cba5f14fd4e6e3520044da87b856958b600e709442a3"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 260,
+              "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Get-TerminalSession.showcase.cast.zst",
+            "sha256": "3c8e1046b1fc0db704bb1550e0b80940afc40a2cb108d986276041a7964c0053"
+          }
+        ],
+        "runId": "d0e761d23a37491d8206cf1680ada297",
+        "sourceCode": "Get-TerminalSession",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Get-TerminalSession.showcase.cast",
+        "captureSha256": "4131a4d33bf2dc546d0a0a11c3b01df6490f1dd8f170211fa07a907f92f9445e"
+      },
       "sourceRoot": "examples/Get-TerminalSession.showcase",
       "sourceState": "captured",
       "playbook": "Get-TerminalSession.json",
@@ -128,7 +1560,365 @@
       ],
       "title": "Preview a logoff target",
       "description": "Review the selected session before applying a logoff operation.",
-      "metadata": "recordings/Remove-TerminalSession.showcase.json",
+      "metadata": {
+        "exampleId": "Remove-TerminalSession.showcase",
+        "commands": [
+          "Remove-TerminalSession"
+        ],
+        "command": "Remove-TerminalSession",
+        "moduleVersion": "0.2.0",
+        "kind": "cmdlet",
+        "player": "official",
+        "bundle": null,
+        "cast": "Remove-TerminalSession.showcase.cast.zst",
+        "sha256": "ae7452d3000bdf21b1937a3d6f72d0fd545f3b4c4005b208266d1f7a7b632467",
+        "playbookSha256": "19bf26d53dd0501d46c96b8cbd8047d2dc8e4e60eb7b054f369333955ec43def",
+        "exitCode": 0,
+        "duration": 6.688239599999999,
+        "presentation": {
+          "sourceSha256": "a80a0d52d163a1f9e668f5d05a8b4b195efce2ee31bcc7a82d6c7613cc2b20ba",
+          "sourceDuration": 7.4988055,
+          "startSeconds": 0.7290638,
+          "endSeconds": 7.4173034,
+          "duration": 6.688239599999999,
+          "preparationCuts": []
+        },
+        "dataSource": "local-session",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 7920.7999,
+          "outputBytes": 425,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 3.4888
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Remove-TerminalSession.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "158e43269c097ba76293c635c7b48ed0f282e7b5168cb102f3d10c4a04f3bf0e",
+          "policy": {
+            "documentationId": "TerminalSessions",
+            "exampleId": "Remove-TerminalSession.showcase",
+            "commands": [
+              "Remove-TerminalSession"
+            ],
+            "module": "TerminalSessions",
+            "moduleVersion": "0.2.0",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "local-session",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Microsoft Windows 10.0.26100",
+            "architecture": "X64",
+            "culture": "en-US",
+            "timeZone": "UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Format.ps1xml",
+              "bytes": 16614,
+              "sha256": "e80a0c2b475838dfa2d2efaacde03877b3450e1d2a6544af7d35a859c7b7522a"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Types.ps1xml",
+              "bytes": 678,
+              "sha256": "c9899da58df8a813bb3c49c24dad3eb3277ef7ad373f4a0bf54166d003a17c19"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.dll",
+              "bytes": 32768,
+              "sha256": "fd59cd213799978c18b472b185c8194c47840a327926964f3a2f6a15c3bfeecb"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.nuspec",
+              "bytes": 648,
+              "sha256": "6a43389fdb45aeaa1b54b819a6b18d79042da84badb05978c93d476789797877"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.psd1",
+              "bytes": 2079,
+              "sha256": "6527b0a3318a71a11e9798b10d676c842138646994c951ca1ad9d38d9b1bb5df"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 510,
+              "sha256": "19ee1a4104022b36aa1d3cf5ee534682e7daf1b5eb0b02217093f772446b7c9f"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/TerminalSessions.dll-Help.xml",
+              "bytes": 60650,
+              "sha256": "6dcdc82d3a0a421e8bbf8e66ba865b1848695328f0c453af73f7a1b1098261b7"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/60949cd8f54c4412aea49459cd068f5f.psmdcp",
+              "bytes": 763,
+              "sha256": "3c6e515ebc18608cba6ddfce4672857fe4489d4a2ae07c44b72ccc454eeedd17"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1362,
+              "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 558,
+              "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 4162,
+              "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
+            },
+            {
+              "role": "example",
+              "path": "Remove-TerminalSession.example.json",
+              "bytes": 364,
+              "sha256": "a06b558690c015b60b87183f2c078784a651c589037849b96ba4bc1ac149b8d5"
+            },
+            {
+              "role": "example",
+              "path": "Remove-TerminalSession.json",
+              "bytes": 639,
+              "sha256": "d7898a4a4bddfe730c687db4243d43bed60b22418871752bcec8cc1a10395a37"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 260,
+              "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Remove-TerminalSession.showcase.cast.zst",
+            "sha256": "ae7452d3000bdf21b1937a3d6f72d0fd545f3b4c4005b208266d1f7a7b632467"
+          }
+        ],
+        "runId": "22199a79ace7452d88fded8421549903",
+        "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Remove-TerminalSession -WhatIf",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Remove-TerminalSession.showcase.cast",
+        "captureSha256": "51cb597bc1b1fbea51bcd6880a09e15bbfd3bc84ec0b23cffbff4b981837caad"
+      },
       "sourceRoot": "examples/Remove-TerminalSession.showcase",
       "sourceState": "captured",
       "playbook": "Remove-TerminalSession.json",
@@ -142,7 +1932,365 @@
       ],
       "title": "Guard a notification when nothing is selected",
       "description": "Require an explicit session selection before sending a maintenance notification.",
-      "metadata": "recordings/Send-TerminalMessage.showcase.json",
+      "metadata": {
+        "exampleId": "Send-TerminalMessage.showcase",
+        "commands": [
+          "Send-TerminalMessage"
+        ],
+        "command": "Send-TerminalMessage",
+        "moduleVersion": "0.2.0",
+        "kind": "guarded-example",
+        "player": "official",
+        "bundle": null,
+        "cast": "Send-TerminalMessage.showcase.cast.zst",
+        "sha256": "d9db064fa9b7e0d55b43abb46e3b578bcc55553a378c2e5f2cb533a297f88e95",
+        "playbookSha256": "12a5c4dc37307516cb558bc2bd3adb9eb26ccad5520e4bff446a4cf46f375c89",
+        "exitCode": 0,
+        "duration": 6.5722536,
+        "presentation": {
+          "sourceSha256": "699bd3065c79b8732a9e029a0cd4ac143d9c94eb1927facc7d269d1dfa9d2312",
+          "sourceDuration": 7.2534703,
+          "startSeconds": 0.5994351,
+          "endSeconds": 7.1716887,
+          "duration": 6.5722536,
+          "preparationCuts": []
+        },
+        "dataSource": "local-session",
+        "synthetic": false,
+        "imageCount": 0,
+        "recordingProfile": null,
+        "captureMetrics": {
+          "wallMilliseconds": 7587.3253,
+          "outputBytes": 474,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 3.1801
+        },
+        "presentationFeatures": [],
+        "scriptPath": null,
+        "playbook": "Send-TerminalMessage.json",
+        "inputFingerprint": {
+          "version": 1,
+          "sha256": "32f8fd06051f0b0dd5083f7bb200a70d52b32fa915bd0105f9ae1b19a51c8823",
+          "policy": {
+            "documentationId": "TerminalSessions",
+            "exampleId": "Send-TerminalMessage.showcase",
+            "commands": [
+              "Send-TerminalMessage"
+            ],
+            "module": "TerminalSessions",
+            "moduleVersion": "0.2.0",
+            "moduleArtifactVerified": true,
+            "enableSixel": false,
+            "enableKitty": false,
+            "presentation": true,
+            "requiresSixel": false,
+            "requiresAddon": false,
+            "dataSource": "local-session",
+            "environment": {
+              "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+              "NO_COLOR": null,
+              "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+            },
+            "respondToTerminalQueries": true,
+            "recordingProfileSha256": null,
+            "recordingThemeSha256": null,
+            "powerShell": "7.7.0",
+            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "platform": "Microsoft Windows 10.0.26100",
+            "architecture": "X64",
+            "culture": "en-US",
+            "timeZone": "UTC"
+          },
+          "files": [
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Format.ps1xml",
+              "bytes": 16614,
+              "sha256": "e80a0c2b475838dfa2d2efaacde03877b3450e1d2a6544af7d35a859c7b7522a"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.Types.ps1xml",
+              "bytes": 678,
+              "sha256": "c9899da58df8a813bb3c49c24dad3eb3277ef7ad373f4a0bf54166d003a17c19"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.dll",
+              "bytes": 32768,
+              "sha256": "fd59cd213799978c18b472b185c8194c47840a327926964f3a2f6a15c3bfeecb"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.nuspec",
+              "bytes": 648,
+              "sha256": "6a43389fdb45aeaa1b54b819a6b18d79042da84badb05978c93d476789797877"
+            },
+            {
+              "role": "artifact",
+              "path": "module/TerminalSessions.psd1",
+              "bytes": 2079,
+              "sha256": "6527b0a3318a71a11e9798b10d676c842138646994c951ca1ad9d38d9b1bb5df"
+            },
+            {
+              "role": "artifact",
+              "path": "module/[Content_Types].xml",
+              "bytes": 658,
+              "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+            },
+            {
+              "role": "artifact",
+              "path": "module/_rels/.rels",
+              "bytes": 510,
+              "sha256": "19ee1a4104022b36aa1d3cf5ee534682e7daf1b5eb0b02217093f772446b7c9f"
+            },
+            {
+              "role": "artifact",
+              "path": "module/en-US/TerminalSessions.dll-Help.xml",
+              "bytes": 60650,
+              "sha256": "6dcdc82d3a0a421e8bbf8e66ba865b1848695328f0c453af73f7a1b1098261b7"
+            },
+            {
+              "role": "artifact",
+              "path": "module/package/services/metadata/core-properties/60949cd8f54c4412aea49459cd068f5f.psmdcp",
+              "bytes": 763,
+              "sha256": "3c6e515ebc18608cba6ddfce4672857fe4489d4a2ae07c44b72ccc454eeedd17"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.deps.json",
+              "bytes": 1002,
+              "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.dll",
+              "bytes": 683008,
+              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.format.ps1xml",
+              "bytes": 1526,
+              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/Rewind.psd1",
+              "bytes": 814,
+              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/ZstdSharp.dll",
+              "bytes": 400384,
+              "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/conpty.dll",
+              "bytes": 116024,
+              "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/conpty.dll",
+              "bytes": 119608,
+              "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+              "bytes": 1151288,
+              "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/conpty.dll",
+              "bytes": 98616,
+              "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+              "bytes": 1089336,
+              "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+              "bytes": 1046328,
+              "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/en-US/Rewind.dll-Help.xml",
+              "bytes": 316359,
+              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.MIT.txt",
+              "bytes": 1116,
+              "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ConPTY.source.json",
+              "bytes": 291,
+              "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/Contour.Apache-2.0.txt",
+              "bytes": 11357,
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.MIT.txt",
+              "bytes": 1063,
+              "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.Unicode.txt",
+              "bytes": 1353,
+              "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/TextMate.source.json",
+              "bytes": 1458,
+              "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/licenses/ZstdSharp.Port.txt",
+              "bytes": 1133,
+              "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/example-v1.schema.json",
+              "bytes": 3969,
+              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind/vt/contour-sequences.json",
+              "bytes": 73808,
+              "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Initialize-DemoSession.ps1",
+              "bytes": 1362,
+              "sha256": "ab42dcd2a756b52028ce024548a3f1b4932adf13cc54ac786cc8d6b9aab2b06a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/Nord.json",
+              "bytes": 558,
+              "sha256": "e3123427390f39a3422ce9b33cbceff1ed9e3d809390cfc582874d3e21f6764a"
+            },
+            {
+              "role": "example",
+              "path": "DemoHarness/terminal-theme.json",
+              "bytes": 4162,
+              "sha256": "2726f4f00c184ec937f591a630f2651a4ee0f256eb151029e40a9aba097732a6"
+            },
+            {
+              "role": "example",
+              "path": "Send-TerminalMessage.example.json",
+              "bytes": 395,
+              "sha256": "9bd69f140c4bf84fdd661c36a72bf398341b1644788c6e7a25b5e7e494b2e792"
+            },
+            {
+              "role": "example",
+              "path": "Send-TerminalMessage.json",
+              "bytes": 790,
+              "sha256": "5a77231028be48634dc5b9c4aa3c6803fb441a34972ad6626ba0e040cd6766bb"
+            },
+            {
+              "role": "help",
+              "path": "source.json",
+              "bytes": 260,
+              "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+            }
+          ]
+        },
+        "outputFiles": [
+          {
+            "path": "Send-TerminalMessage.showcase.cast.zst",
+            "sha256": "d9db064fa9b7e0d55b43abb46e3b578bcc55553a378c2e5f2cb533a297f88e95"
+          }
+        ],
+        "runId": "c485a26708354c52be7cfa5f0b497951",
+        "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
+        "sourceHooks": [
+          {
+            "name": "setup",
+            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+          }
+        ],
+        "captureCast": "Send-TerminalMessage.showcase.cast",
+        "captureSha256": "3d377bc14d5f2236d1dcfa726c1ceeba6109fe47b8a9cf0459ea87cf13b09fb9"
+      },
       "sourceRoot": "examples/Send-TerminalMessage.showcase",
       "sourceState": "captured",
       "playbook": "Send-TerminalMessage.json",
@@ -195,15 +2343,9 @@
     },
     {
       "role": "media",
-      "path": "recordings/Disconnect-TerminalSession.showcase.cast",
-      "bytes": 6801,
-      "sha256": "cc1025d010df885de488d9fbcbc3128f1b4c21d7f141d5dc77ce037f8ff1b90c"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Disconnect-TerminalSession.showcase.raw.cast",
-      "bytes": 7171,
-      "sha256": "35bc821361b0cb1b853c5f396d9dd410983fc549fa7685855ec454bfe21d45cf"
+      "path": "recordings/Disconnect-TerminalSession.showcase.cast.zst",
+      "bytes": 1355,
+      "sha256": "c939919f7456b00bd92414737332e1cded689fa3c04a3f8870d2aaf3af4bbf17"
     },
     {
       "role": "source",
@@ -236,22 +2378,10 @@
       "sha256": "31c818fcbd672ea9c919f3ef430fd52428ae1f3305bd392e77e640d6110e5d75"
     },
     {
-      "role": "provenance",
-      "path": "recordings/Disconnect-TerminalSession.showcase.json",
-      "bytes": 12842,
-      "sha256": "25fda5525a1d13ca80660a126c7bb8cc1a056f139fa16e7f1d20d89a517d4f53"
-    },
-    {
       "role": "media",
-      "path": "recordings/Get-TerminalClientInfo.showcase.cast",
-      "bytes": 7419,
-      "sha256": "1465326bc6e3eed365d8cc89dd53e5b64ca58c15197effeb00bd67f8962ed380"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Get-TerminalClientInfo.showcase.raw.cast",
-      "bytes": 7842,
-      "sha256": "ebc4fb4cbe2484a5583c2feb14025182134031caaac3d88afd744f62994c91d7"
+      "path": "recordings/Get-TerminalClientInfo.showcase.cast.zst",
+      "bytes": 1520,
+      "sha256": "ab3a917b774178013b66bbcd8dfbf96fe09e6e46261182e0a766148c5820bf2e"
     },
     {
       "role": "source",
@@ -284,22 +2414,10 @@
       "sha256": "98fe0e23ac8406b02aadaeb9a3dee3cd421e7f68b95781f9848eb5a6c3a9aee5"
     },
     {
-      "role": "provenance",
-      "path": "recordings/Get-TerminalClientInfo.showcase.json",
-      "bytes": 12741,
-      "sha256": "d4cc1e5dba9bb70ad52fc362fbd17fd1b975c72e034679056f0009dcd49c54d3"
-    },
-    {
       "role": "media",
-      "path": "recordings/Get-TerminalInfo.showcase.cast",
-      "bytes": 7881,
-      "sha256": "344da9b1edc32ef334dbfa2e4273a54274f3ae587b6f91428aa85109e730a3f7"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Get-TerminalInfo.showcase.raw.cast",
-      "bytes": 8382,
-      "sha256": "09fa7577cf8bdcfa363ef572120f87f279274184836bf46fa41870e09165ccd2"
+      "path": "recordings/Get-TerminalInfo.showcase.cast.zst",
+      "bytes": 1692,
+      "sha256": "8361d67c8fc979541364875bb408c436c71627b1821f96799f6a81df448d35b2"
     },
     {
       "role": "source",
@@ -332,22 +2450,10 @@
       "sha256": "4047cf2d7b9538c5887796f5e976814070c71b02afd57922723a54ca92ddbcf8"
     },
     {
-      "role": "provenance",
-      "path": "recordings/Get-TerminalInfo.showcase.json",
-      "bytes": 12709,
-      "sha256": "56c25904086808be19da657a3ce36b744f9ae2ac017c817c08f6d42dcffebfa6"
-    },
-    {
       "role": "media",
-      "path": "recordings/Get-TerminalSession.showcase.cast",
-      "bytes": 7225,
-      "sha256": "4131a4d33bf2dc546d0a0a11c3b01df6490f1dd8f170211fa07a907f92f9445e"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Get-TerminalSession.showcase.raw.cast",
-      "bytes": 7652,
-      "sha256": "64eb9424cd0620a6eb7f1cb504bdda386768de76bffe3f76bddeb2167d322b2d"
+      "path": "recordings/Get-TerminalSession.showcase.cast.zst",
+      "bytes": 1437,
+      "sha256": "3c8e1046b1fc0db704bb1550e0b80940afc40a2cb108d986276041a7964c0053"
     },
     {
       "role": "source",
@@ -380,22 +2486,10 @@
       "sha256": "64dfac12c9a06ce05ec1cba5f14fd4e6e3520044da87b856958b600e709442a3"
     },
     {
-      "role": "provenance",
-      "path": "recordings/Get-TerminalSession.showcase.json",
-      "bytes": 12565,
-      "sha256": "3ba478a7eea1010c5ae8977120c1b9125fbe2fee95798cbb11f8979799fd74a2"
-    },
-    {
       "role": "media",
-      "path": "recordings/Remove-TerminalSession.showcase.cast",
-      "bytes": 6808,
-      "sha256": "51cb597bc1b1fbea51bcd6880a09e15bbfd3bc84ec0b23cffbff4b981837caad"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Remove-TerminalSession.showcase.raw.cast",
-      "bytes": 7179,
-      "sha256": "a80a0d52d163a1f9e668f5d05a8b4b195efce2ee31bcc7a82d6c7613cc2b20ba"
+      "path": "recordings/Remove-TerminalSession.showcase.cast.zst",
+      "bytes": 1414,
+      "sha256": "ae7452d3000bdf21b1937a3d6f72d0fd545f3b4c4005b208266d1f7a7b632467"
     },
     {
       "role": "source",
@@ -428,22 +2522,10 @@
       "sha256": "d7898a4a4bddfe730c687db4243d43bed60b22418871752bcec8cc1a10395a37"
     },
     {
-      "role": "provenance",
-      "path": "recordings/Remove-TerminalSession.showcase.json",
-      "bytes": 12748,
-      "sha256": "2982bc96b9c2a82cd4d0c1d439293f39fe6a445994a8a47bfea1540abeacfd56"
-    },
-    {
       "role": "media",
-      "path": "recordings/Send-TerminalMessage.showcase.cast",
-      "bytes": 6899,
-      "sha256": "3d377bc14d5f2236d1dcfa726c1ceeba6109fe47b8a9cf0459ea87cf13b09fb9"
-    },
-    {
-      "role": "media",
-      "path": "recordings/Send-TerminalMessage.showcase.raw.cast",
-      "bytes": 7295,
-      "sha256": "699bd3065c79b8732a9e029a0cd4ac143d9c94eb1927facc7d269d1dfa9d2312"
+      "path": "recordings/Send-TerminalMessage.showcase.cast.zst",
+      "bytes": 1430,
+      "sha256": "d9db064fa9b7e0d55b43abb46e3b578bcc55553a378c2e5f2cb533a297f88e95"
     },
     {
       "role": "source",
@@ -474,12 +2556,6 @@
       "path": "examples/Send-TerminalMessage.showcase/Send-TerminalMessage.json",
       "bytes": 790,
       "sha256": "5a77231028be48634dc5b9c4aa3c6803fb441a34972ad6626ba0e040cd6766bb"
-    },
-    {
-      "role": "provenance",
-      "path": "recordings/Send-TerminalMessage.showcase.json",
-      "bytes": 12850,
-      "sha256": "a9c4af380b0217ff3b0a4e403fdcd9ac3e31bfe8bd7129c9845719c3dd5e94e0"
     }
   ],
   "captureStatus": "Complete"

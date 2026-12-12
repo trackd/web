@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['examples/**', '!examples/**/*.example.json', '!examples/**/README.md', 'recording-plan.json', 'recording-inputs.lock.json', 'tools/recording/**', 'tools/*Recording*.ps1', 'tools/Invoke-SiteDocumentation.ps1']
   repository_dispatch:
-    types: [module-release, recording-inputs-ready]
+    types: [module-release]
   workflow_dispatch:
     inputs:
       module:

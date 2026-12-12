@@ -57,8 +57,9 @@ try {
     $config | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $checkout site.json)
     [void][IO.Directory]::CreateDirectory((Join-Path $checkout documentation/Alpha))
     Set-Content -LiteralPath (Join-Path $checkout documentation/Alpha/content.txt) -Value before
+    Set-Content -LiteralPath (Join-Path $checkout documentation/Alpha/obsolete.raw.cast) -Value 'Old unindexed recording'
     Set-Content -LiteralPath (Join-Path $checkout README.md) -Value 'Authored source must be preserved.'
-    Invoke-TestGit $checkout @('add', '--force', '--', '.gitattributes', 'README.md', 'site.json', 'documentation/Alpha/content.txt') | Out-Null
+    Invoke-TestGit $checkout @('add', '--force', '--', '.gitattributes', 'README.md', 'site.json', 'documentation/Alpha/content.txt', 'documentation/Alpha/obsolete.raw.cast') | Out-Null
     Invoke-TestGit $checkout @('-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '--quiet', '-m', 'Initial source') | Out-Null
     Invoke-TestGit $checkout @('remote', 'add', 'origin', $remote) | Out-Null
     Invoke-TestGit $checkout @('push', '--quiet', 'origin', 'main') | Out-Null
@@ -67,7 +68,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $checkout site.json) -Destination (Join-Path $artifact site.json)
     $content = Join-Path $artifact documentation/Alpha/content.txt
     [IO.File]::WriteAllText($content, "after`r`n")
-    $index = @{ format = 'rewind-docs'; version = 1; id = 'Alpha'; module = @{ version = '1.0' }; files = @(@{ path = 'content.txt'; sha256 = (Get-FileHash -LiteralPath $content).Hash.ToLowerInvariant() }) }
+    $index = @{ format = 'rewind-docs'; version = 2; id = 'Alpha'; module = @{ version = '1.0' }; files = @(@{ path = 'content.txt'; sha256 = (Get-FileHash -LiteralPath $content).Hash.ToLowerInvariant() }) }
     $indexPath = Join-Path $artifact documentation/Alpha/rewind-docs.json
 
     $goodHash = $index.files[0].sha256
@@ -90,11 +91,13 @@ try {
     if ((Invoke-TestGit $checkout @('rev-parse', 'HEAD')) -ne $baseCommit -or (Invoke-TestGit $checkout @('status', '--porcelain'))) {
         throw 'WhatIf changed source or committed output.'
     }
+    if (-not (Test-Path (Join-Path $checkout documentation/Alpha/obsolete.raw.cast))) { throw 'WhatIf removed an obsolete recording.' }
 
     $result = & $saveScript -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $baseCommit
     if ($result[-1].Changed -ne $true) {
         throw 'Expected a recording commit.'
     }
+    if (Test-Path (Join-Path $checkout documentation/Alpha/obsolete.raw.cast)) { throw 'Obsolete recording was not removed.' }
     $savedCommit = Invoke-TestGit $checkout @('rev-parse', 'HEAD')
     $remoteContent = Invoke-TestGit $remote @('show', 'refs/heads/main:documentation/Alpha/content.txt')
     if ($remoteContent -ne 'after') {
