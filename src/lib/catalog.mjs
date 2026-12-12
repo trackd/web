@@ -86,13 +86,15 @@ export function loadCatalog(directory) {
   return {...config,modules,snapshots,posts};
 }
 export const site=loadCatalog(root);
-export function stageAssets(directory=root,catalog=loadCatalog(directory)) {
+export function stageAssets(directory=root,catalog=loadCatalog(directory),player=null) {
   const target=within(directory,'.generated/public');
   rmSync(target,{recursive:true,force:true});
   mkdirSync(target,{recursive:true});
   cpSync(join(directory,'assets'),join(target,'assets'),{recursive:true});
-  const cacheWorker=join(directory,'assets/player/addon/cache-worker.js');
-  if(existsSync(cacheWorker))cpSync(cacheWorker,join(target,'player-cache-worker.js'));
+  if(player) {
+    cpSync(player.root,join(target,'assets/player'),{recursive:true});
+    writeFileSync(join(target,'player-cache-worker.js'),player.cacheWorkerSource);
+  }
   for(const module of [...catalog.modules,...catalog.snapshots]) {
     const publicRoot=within(target,'.'+module.assetPath);
     mkdirSync(publicRoot,{recursive:true});

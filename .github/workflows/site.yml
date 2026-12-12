@@ -70,6 +70,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dependency audit failed.' }
           npm test
           if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
+          ./tests/Test-PlayerAssets.ps1
           ./tests/Test-RecordingInput.ps1
           ./tests/Test-CaptureRetry.ps1
           ./tests/Test-RecordingRelease.ps1

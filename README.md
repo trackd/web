@@ -152,13 +152,24 @@ rendering use local code. Dependabot checks npm and Actions weekly; CI checks
 vulnerabilities before deployment. Keep the css-what security override until
 Astro/SVGO accept a patched version themselves.
 
-`assets/player/3.19.0/` is the unmodified upstream asciinema player.
-`assets/player/addon/` contains all our player behavior: initialization, image
-and host-writable status integration, glyph corrections, fonts and the vendored Zstandard
-reader. There is no separate enhanced player. Recording pages load the addon
-entry point; graphics and host-written status recordings load the overlay and
-bundle reader. Plain recordings use the ordinary official renderer.
-Home, blog and module overview pages do not load a player.
+`player-assets.lock.json` pins the upstream asciinema release and the compiled
+Rewind addon by version, URL and SHA-256. Astro runs
+`tools/Restore-PlayerAssets.ps1` before building or starting the dev server.
+Downloads stay in ignored `.local/player/`; CI restores them from scratch.
+The deployed site gets the original upstream player and one minified addon JS
+file and CSS file. The addon includes its decoder, font and cache support.
+Public asset URLs stay fixed, and the loader revalidates addon and recording
+files. No player source or generated player assets are checked into this repo.
+
+Make addon changes and run its tests in Rewind. Publish a new addon version,
+then update the addon URL, archive SHA-256 and manifest SHA-256 in the lock file.
+`npm run build` verifies downloads and stages the selected version. Re-running
+a recording does not require rebuilding the addon.
+
+While Rewind is private, compiled packages are also distributed as
+`rewind-addon-v<version>` release assets in this public repo. This gives CI
+read access without a cross-repository token. The ZIP is a release attachment,
+not a committed file. Its checksum matches the package built in Rewind.
 
 Direct embeds and command pages share the cache startup. Preview player URLs stay
 on the preview origin. The terminal font prefers installed full/PostScript names;

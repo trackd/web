@@ -1,19 +1,13 @@
 ---
-import {root} from '../lib/catalog.mjs';
-import {readdirSync} from 'node:fs';
-import {join} from 'node:path';
-import {loadFreshPlayer} from '../../assets/player/addon/cache-bootstrap.js';
+import {loadPlayerPackage} from '../lib/player-assets.mjs';
+const {loadFreshPlayer,officialVersion}=await loadPlayerPackage();
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const href=(path)=>base+path;
-const config={
-  worker:href('/player-cache-worker.js'),scope:href('/'),
-  entry:href('/assets/player/addon/index.js'),
-  style:href('/assets/player/addon/player.css'),
-  // CSS chooses installed fonts first. Do not fetch fallback font binaries here.
-  files:readdirSync(join(root,'assets/player/addon'),{recursive:true}).map(path=>path.replaceAll('\\','/')).filter(path=>/\.(js|css)$/.test(path)).map(path=>href('/assets/player/addon/'+path))
-};
+const href=path=>base+path;
+const entry=href('/assets/player/addon/rewind-addon.min.js');
+const style=href('/assets/player/addon/rewind-addon.min.css');
+const config={worker:href('/player-cache-worker.js'),scope:href('/'),entry,style,files:[entry,style]};
 const bootstrap=`(${loadFreshPlayer.toString()})(${JSON.stringify(config).replaceAll('<','\\u003c')}).catch(error=>{for(const root of document.querySelectorAll('[data-metadata]'))root.textContent=error.message;});`;
 ---
-<link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>
-<script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>
+<link rel="stylesheet" href={href(`/assets/player/${officialVersion}/asciinema-player.css`)}/>
+<script is:inline defer src={href(`/assets/player/${officialVersion}/asciinema-player.min.js`)}></script>
 <script is:inline type="module" set:html={bootstrap}></script>
