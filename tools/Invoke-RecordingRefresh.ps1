@@ -28,7 +28,8 @@ param(
     [string]$BundleRoot,
     [string]$Destination = './.local/recording-refresh',
     [string]$RecordingPath,
-    [string]$Module = 'all'
+    [string]$Module = 'all',
+    [string]$CommandName
 )
 
 $ErrorActionPreference = 'Stop'
@@ -55,6 +56,9 @@ $runtime = Join-Path $bundle powershell/pwsh.exe
 $runner = Join-Path $PSScriptRoot Invoke-SiteDocumentation.ps1
 $outputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 $planFile = Join-Path $bundle plan.json
+if ($CommandName -and $Module -eq 'all') {
+    throw 'Select one module when refreshing a command.'
+}
 if ($Module -ne 'all') {
     $siteConfig = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
     if ($Module -notin $siteConfig.modules.slug) {
@@ -63,6 +67,18 @@ if ($Module -ne 'all') {
     $planFile = Join-Path $bundle "examples/$Module/plan.json"
 }
 $arguments = @('-NoProfile', '-File', $runner, '-PlanPath', $planFile, '-ArtifactRoot', (Join-Path $bundle modules), '-RewindModule', (Join-Path $bundle Rewind/Rewind.psd1), '-Destination', $outputDirectory)
+if ($CommandName) {
+    if ($RecordingPath) {
+        throw 'Command refresh restores its cache from the committed package; do not supply RecordingPath.'
+    }
+    $modulePlan = Get-Content -LiteralPath $planFile -Raw | ConvertFrom-Json
+    if ($CommandName -notin $modulePlan.modules[0].cmdlets.name) {
+        throw "Command is not in the module plan: $CommandName"
+    }
+    $RecordingPath = Join-Path (Split-Path $outputDirectory -Parent) ('command-cache-' + [guid]::NewGuid().ToString('N'))
+    & (Join-Path $PSScriptRoot Initialize-RecordingCache.ps1) -PackagePath (Join-Path $siteRoot "documentation/$Module") -Destination (Join-Path $RecordingPath $Module)
+    $arguments += @('-CommandName', $CommandName)
+}
 if ($RecordingPath) {
     $arguments += @('-RecordingPath', $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RecordingPath))
 }
@@ -79,6 +95,27 @@ foreach ($entry in $coverage) {
     }
     $package = Join-Path $outputDirectory "$($entry.slug)/package"
     $index = Get-Content -LiteralPath (Join-Path $package rewind-docs.json) -Raw | ConvertFrom-Json
+    if ($CommandName) {
+        $catalogPath = Join-Path (Split-Path $planFile -Parent) $modulePlan.modules[0].manifestPath
+        $catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json
+        $selectedIds = @($catalog.examples | Where-Object { $CommandName -in $_.commands } | ForEach-Object id)
+        if ($selectedIds.Count -eq 0) {
+            throw 'The requested command has no dedicated example.'
+        }
+        $original = Get-Content -LiteralPath (Join-Path $siteRoot "documentation/$Module/rewind-docs.json") -Raw | ConvertFrom-Json
+        foreach ($recording in $original.recordings) {
+            $before = Get-Content -LiteralPath (Join-Path $siteRoot "documentation/$Module/$($recording.metadata)") -Raw | ConvertFrom-Json
+            $after = Get-Content -LiteralPath (Join-Path $package $recording.metadata) -Raw | ConvertFrom-Json
+            if ($recording.id -in $selectedIds) {
+                if ($before.runId -eq $after.runId) {
+                    throw 'The selected recording was not refreshed.'
+                }
+            }
+            elseif ($before.sha256 -cne $after.sha256 -or $before.runId -cne $after.runId) {
+                throw 'An unselected recording changed during command refresh.'
+            }
+        }
+    }
     $siteModule = $config.modules | Where-Object slug -EQ $entry.slug
     $target = Join-Path $siteRoot $siteModule.documentationPath
     [void][IO.Directory]::CreateDirectory($target)

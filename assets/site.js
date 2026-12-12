@@ -19,23 +19,8 @@ function revealHeadingTarget(){
 window.addEventListener('hashchange',revealHeadingTarget);
 revealHeadingTarget();
 const filter=document.querySelector('[data-search]');
-const verification=new URL(document.URL).searchParams.has('verify') ? await import('./verification.js') : null;
 filter?.addEventListener('input',()=>{let visible=0;for(const link of document.querySelectorAll('[data-command-link]')){link.hidden=!link.textContent.toLowerCase().includes(filter.value.toLowerCase());if(!link.hidden)visible++;}const empty=document.querySelector('[data-search-empty]');if(empty)empty.hidden=visible>0;});
 for(const button of document.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{await navigator.clipboard.writeText(button.closest('.example').querySelector('pre').textContent);button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1500);});
-const officialPlayers=document.querySelectorAll('[data-official-player]');
-const attachTerminalGlyphs=officialPlayers.length?(await import('./player/terminal-glyphs.js')).attachTerminalGlyphs:null;
-for(const root of officialPlayers) {
-  const player=AsciinemaPlayer.create(root.dataset.cast,root,{preload:true,idleTimeLimit:Infinity,adaptivePalette:false});
-  player.addEventListener('error',error=>{root.textContent='Recording could not be loaded: '+error.message;});
-  let glyphs;
-  player.addEventListener('ready',async()=>{const duration=await player.getDuration();await player.seek(Math.min(1,duration/2));glyphs=attachTerminalGlyphs(player);if(verification)verification.verify(player,root,'official');});
-  window.addEventListener('pagehide',event=>{if(!event.persisted){glyphs?.dispose();player.dispose();}});
-}
-// Plain asciinema pages never import or load the Rewind addon.
-if(document.querySelector('[data-rewind-addon]')) {
-  if(verification)document.addEventListener('rewind-ready',event=>verification.verify(event.detail.player,event.target,'addon'));
-  await import('./player/addon/player.js');
-}
 const moduleFilter=document.querySelector('[data-module-filter]');
 moduleFilter?.addEventListener('input',()=>{
   const query=moduleFilter.value.trim().toLocaleLowerCase();

@@ -18,7 +18,7 @@ public static class RecordingWorkload
     private static void Pulse()
     {
         var clock = Stopwatch.StartNew();
-        while (!Stop.IsCancellationRequested && clock.Elapsed.TotalSeconds < 90)
+        while (!Stop.IsCancellationRequested && clock.Elapsed.TotalSeconds < 240)
         {
             double sum = 0;
             for (int i = 1; i < 8000000 && !Stop.IsCancellationRequested; i++)

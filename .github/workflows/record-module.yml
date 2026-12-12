@@ -1,0 +1,125 @@
+name: Record module
+run-name: Record ${{ inputs.module }}${{ inputs.command && format(' / {0}', inputs.command) || '' }}
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Published module to refresh
+        required: true
+        type: choice
+        options: [Fullscreen, TextMate, DnsResolver, ISpy, sftp, Sixel, sixkcd, StatusLine, TerminalSessions]
+      command:
+        description: Optional exported command; empty refreshes the whole module
+        type: string
+        required: false
+      bundle_url:
+        description: Optional reviewed input ZIP URL
+        type: string
+      bundle_sha256:
+        description: Optional reviewed input ZIP SHA256
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: recording-${{ inputs.module }}
+  cancel-in-progress: false
+jobs:
+  record:
+    name: Record ${{ inputs.module }}${{ inputs.command && format(' / {0}', inputs.command) || '' }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.405'
+      - name: Restore pinned inputs or verify supplied bundle
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_MODULE: ${{ inputs.module }}
+          BUNDLE_URL: ${{ inputs.bundle_url || github.event.client_payload.bundle_url }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 || github.event.client_payload.bundle_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:BUNDLE_URL -and -not $env:BUNDLE_SHA256) {
+            ./tools/Initialize-RecordingInput.ps1 -Destination ./inputs -Module $env:DOCS_MODULE
+            exit 0
+          }
+          if ($env:BUNDLE_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Expected a SHA256 digest.' }
+          $bundleUri = [uri]$env:BUNDLE_URL
+          if ($bundleUri.Scheme -ne 'https') { throw 'Bundle URL must use HTTPS.' }
+          Invoke-WebRequest -Uri $bundleUri -OutFile inputs.zip
+          if ((Get-FileHash inputs.zip).Hash -ne $env:BUNDLE_SHA256) { throw 'Bundle hash mismatch.' }
+          Expand-Archive -LiteralPath inputs.zip -DestinationPath inputs
+      - name: Record and validate module packages
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_MODULE: ${{ inputs.module }}
+          DOCS_COMMAND: ${{ inputs.command }}
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/Invoke-RecordingRefresh.ps1 -BundleRoot ./inputs -Destination ./.local/recording-refresh -Module $env:DOCS_MODULE -CommandName $env:DOCS_COMMAND
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - name: Build and verify Astro preview
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed.' }
+          npm audit --audit-level=moderate
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency audit failed.' }
+          npm test
+          if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
+          ./tests/Test-RecordingInput.ps1
+          ./tests/Test-CaptureRetry.ps1
+          ./tests/Test-RecordingPersistence.ps1
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }
+          ./tools/Test-Site.ps1 -Path ./dist
+          ./tools/Test-AllPages.ps1 -Path ./dist
+          ./tools/Test-Release.ps1 -Path ./dist
+      - name: Retain preview and recording evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: documentation-recording-review-${{ inputs.module }}
+          path: |
+            dist
+            documentation
+            site.json
+            recording-inputs.lock.json
+            inputs/inputs.sha256.json
+            inputs/restoration.json
+            inputs/modules/PublicGit/provenance.json
+            .local/recording-refresh
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Save validated source for repository persistence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: documentation-recording-source-${{ inputs.module }}
+          path: |
+            documentation
+            site.json
+          if-no-files-found: error
+  persist:
+    if: github.ref == 'refs/heads/main'
+    needs: record
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: documentation-recording-source-${{ inputs.module }}
+          path: .local/recording-source
+      - name: Commit validated recordings and generated help
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_MODULE: ${{ inputs.module }}
+          RECORDING_BASE_COMMIT: ${{ github.sha }}
+        run: ./tools/Save-RecordingArtifact.ps1 -ArtifactPath ./.local/recording-source -ExpectedCommit $env:RECORDING_BASE_COMMIT -ModuleName $env:DOCS_MODULE

@@ -17,7 +17,7 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 700
+          "milliseconds": 115000
         },
         {
           "text": "Showcase start",
@@ -28,7 +28,7 @@
           "action": "Marker"
         },
         {
-          "milliseconds": 6000,
+          "milliseconds": 8000,
           "action": "Delay"
         },
         {
@@ -68,7 +68,7 @@
           "milliseconds": 300
         },
         {
-          "milliseconds": 7000,
+          "milliseconds": 8000,
           "action": "Delay"
         },
         {
@@ -76,7 +76,7 @@
           "action": "SendText"
         },
         {
-          "milliseconds": 4000,
+          "milliseconds": 8000,
           "action": "Delay"
         },
         {
@@ -88,19 +88,11 @@
           "action": "SendText"
         },
         {
-          "milliseconds": 7000,
+          "milliseconds": 8000,
           "action": "Delay"
         },
         {
-          "text": "GPU: device telemetry when supported by the runner",
-          "action": "Marker"
-        },
-        {
-          "text": "4",
-          "action": "SendText"
-        },
-        {
-          "milliseconds": 6000,
+          "milliseconds": 8000,
           "action": "Delay"
         },
         {
@@ -112,7 +104,7 @@
           "action": "SendText"
         },
         {
-          "milliseconds": 6000,
+          "milliseconds": 8000,
           "action": "Delay"
         },
         {
@@ -136,7 +128,7 @@
           "action": "SendText"
         },
         {
-          "milliseconds": 4000,
+          "milliseconds": 8000,
           "action": "Delay"
         },
         {
@@ -148,9 +140,9 @@
           "action": "SendText"
         }
       ],
-      "command": "Show-SystemMonitor -View Processes -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 250 -ChartRenderer Native",
+      "command": "Show-SystemMonitor -View Processes -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
       "displayCommand": false,
-      "timeoutSeconds": 120,
+      "timeoutSeconds": 260,
       "postScriptPath": "Show-SystemMonitor.post.ps1"
     }
   ],

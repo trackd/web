@@ -14,21 +14,25 @@
     {
       "command": [
         "Out-Chart -Refresh {",
-        "    $global:fullscreenDocsTick++",
-        "    foreach ($index in 1..12) {",
+        "    $elapsedSeconds = $global:fullscreenDocsClock.Elapsed.TotalSeconds",
+        "    $services = @('Gateway', 'Catalog', 'Search', 'Checkout', 'Payments', 'Notifications')",
+        "    for ($index = 0; $index -lt $services.Count; $index++) {",
         "        [pscustomobject]@{",
-        "            Worker = 'worker-{0:00}' -f $index",
-        "            Load = 30 + 20 * [Math]::Sin(($global:fullscreenDocsTick + $index) * 0.45)",
+        "            Service = $services[$index]",
+        "            LatencyMs = [math]::Round(35 + 18 * $index + 12 * [math]::Sin($elapsedSeconds / 10 + $index), 1)",
+        "            RequestsPerSecond = 1200 - 150 * $index",
+        "            ErrorPercent = @(0.02, 0.04, 0.18, 0.08, 0.03, 0.01)[$index]",
+        "            Owner = @('Platform', 'Commerce', 'Discovery', 'Commerce', 'Billing', 'Platform')[$index]",
         "        }",
         "    }",
-        "} -RefreshInterval 500 -XProperty Worker -YProperty Load -GraphType Bars -Title 'Live SIXEL worker load' -ChartRenderer Sixel -ShowTooltips"
+        "} -RefreshInterval 1000 -XProperty Service -YProperty LatencyMs -GraphType Bars -Title 'Service latency' -ChartRenderer Sixel -ShowTooltips"
       ],
       "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
         {
-          "text": "Live SIXEL worker load",
+          "text": "Service latency",
           "timeoutSeconds": 30,
           "action": "WaitForText"
         },
@@ -46,7 +50,7 @@
         },
         {
           "action": "Marker",
-          "text": "Watch the synthetic load change every half second"
+          "text": "Simulated latency: one sample per second, gradual changes"
         },
         {
           "action": "Delay",
@@ -54,7 +58,7 @@
         },
         {
           "action": "Marker",
-          "text": "Select workers and inspect their values"
+          "text": "Inspect service ownership, error rates and throughput"
         },
         {
           "action": "SendKey",

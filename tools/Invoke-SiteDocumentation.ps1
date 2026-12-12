@@ -34,7 +34,8 @@ param(
     [string]$RewindModule,
     [Parameter(Mandatory)]
     [string]$Destination,
-    [string]$RecordingPath
+    [string]$RecordingPath,
+    [string]$CommandName
 )
 
 $ErrorActionPreference = 'Stop'
@@ -100,13 +101,13 @@ try {
         $helpPath = Join-Path $moduleOutput help
         Export-RewindModuleHelp -ModulePath $moduleFile -Destination $helpPath
         $exportedIdentity = Get-Content -LiteralPath (Join-Path $helpPath source.json) -Raw | ConvertFrom-Json
-        foreach ($commandName in $exportedIdentity.commands) {
-            $commandMetadata = Get-Command -Name "$($exportedIdentity.module)\$commandName"
-            $commandHelp = Get-Content -LiteralPath (Join-Path $helpPath "$commandName.json") -Raw | ConvertFrom-Json
+        foreach ($exportedCommandName in $exportedIdentity.commands) {
+            $commandMetadata = Get-Command -Name "$($exportedIdentity.module)\$exportedCommandName"
+            $commandHelp = Get-Content -LiteralPath (Join-Path $helpPath "$exportedCommandName.json") -Raw | ConvertFrom-Json
             foreach ($parameter in $commandHelp.parameters) {
                 $expectedType = $commandMetadata.Parameters[$parameter.name].ParameterType.FullName
                 if (-not $parameter.type -or $parameter.type -cne $expectedType) {
-                    throw "Exported parameter type differs from command metadata: $commandName/$($parameter.name)"
+                    throw "Exported parameter type differs from command metadata: $exportedCommandName/$($parameter.name)"
                 }
             }
         }
@@ -141,6 +142,13 @@ try {
                 DependencyPath = $dependencies
                 Destination = $cache
                 Only = $entry.only
+            }
+            if ($CommandName) {
+                if ($CommandName -notin $entry.cmdlets.name) {
+                    throw "Command is not in the module plan: $CommandName"
+                }
+                $captureParameters.Only = @($CommandName)
+                $captureParameters.Force = $true
             }
             for ($attempt = 1; $attempt -le 3; $attempt++) {
                 try {

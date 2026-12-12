@@ -31,7 +31,9 @@ param(
     [string]$ExpectedCommit,
     [string]$RepositoryPath = (Split-Path $PSScriptRoot -Parent),
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9/_-]*$')]
-    [string]$Branch = 'main'
+    [string]$Branch = 'main',
+    [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]*$')]
+    [string]$ModuleName
 )
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path -LiteralPath $RepositoryPath).Path
@@ -53,7 +55,21 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Could not inspect the destination branch.'
 }
 $remoteHead = & git -C $repositoryRoot rev-parse FETCH_HEAD
-if ($LASTEXITCODE -ne 0 -or $remoteHead -ine $ExpectedCommit) {
+if ($LASTEXITCODE -ne 0) {
+    throw 'Could not resolve the destination branch.'
+}
+if ($remoteHead -ine $ExpectedCommit -and $ModuleName) {
+    $changedPaths = & git -C $repositoryRoot diff --name-only $ExpectedCommit $remoteHead
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Could not compare the recording source to the destination branch.'
+    }
+    foreach ($changedPath in $changedPaths) {
+        if (-not $changedPath.StartsWith('documentation/', [StringComparison]::Ordinal) -or $changedPath.StartsWith("documentation/$ModuleName/", [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Destination branch changed recording inputs or this module during recording. Rerun from its latest commit.'
+        }
+    }
+}
+elseif ($remoteHead -ine $ExpectedCommit) {
     throw 'Destination branch changed during recording. Rerun the refresh against its latest commit.'
 }
 foreach ($item in Get-ChildItem -LiteralPath $artifactRoot -Force) {
@@ -67,7 +83,13 @@ if ((($config.modules.slug | Sort-Object) -join ',') -cne (($existing.modules.sl
     throw 'Recording artifact changes the configured module set.'
 }
 $copies = [Collections.Generic.List[object]]::new()
+if ($ModuleName -and $ModuleName -notin $config.modules.slug) {
+    throw 'Recording artifact does not contain the selected module.'
+}
 foreach ($module in $config.modules) {
+    if ($ModuleName -and $module.slug -ine $ModuleName) {
+        continue
+    }
     $current = $existing.modules | Where-Object slug -CEQ $module.slug
     if ($module.documentationPath -cne $current.documentationPath -or $module.documentationPath -cne "documentation/$($module.slug)") {
         throw 'Recording package destination is not an owned module directory.'
@@ -95,6 +117,13 @@ $copies.Add(@{ Source = Join-Path $artifactRoot site.json; Target = Join-Path $r
 if (-not $PSCmdlet.ShouldProcess("$repositoryRoot -> origin/$Branch", 'Commit and push validated documentation recordings')) {
     return
 }
+if ($remoteHead -ine $ExpectedCommit) {
+    & git -C $repositoryRoot checkout --quiet --detach $remoteHead
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Could not advance the clean checkout to the verified destination commit.'
+    }
+    $head = $remoteHead
+}
 foreach ($copy in $copies) {
     [void][IO.Directory]::CreateDirectory((Split-Path $copy.Target -Parent))
     [IO.File]::Copy($copy.Source, $copy.Target, $true)
@@ -118,9 +147,33 @@ if ($LASTEXITCODE -ne 1) {
 if ($LASTEXITCODE -ne 0) {
     throw 'Could not commit recording artifacts.'
 }
-& git -C $repositoryRoot push origin "HEAD:refs/heads/$Branch"
-if ($LASTEXITCODE -ne 0) {
-    throw 'Recording commit was not pushed. No force push was attempted; retain the review artifact and rerun from the current branch head.'
+for ($attempt = 1; $attempt -le 5; $attempt++) {
+    & git -C $repositoryRoot push origin "HEAD:refs/heads/$Branch"
+    if ($LASTEXITCODE -eq 0) {
+        break
+    }
+    if (-not $ModuleName -or $attempt -eq 5) {
+        throw 'Recording commit was not pushed. Retain the review artifact and rerun from the current branch head.'
+    }
+    & git -C $repositoryRoot fetch --no-tags origin $Branch
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Could not inspect a concurrent recording commit.'
+    }
+    $nextHead = & git -C $repositoryRoot rev-parse FETCH_HEAD
+    $changedPaths = & git -C $repositoryRoot diff --name-only $remoteHead $nextHead
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Could not compare concurrent recording changes.'
+    }
+    foreach ($changedPath in $changedPaths) {
+        if (-not $changedPath.StartsWith('documentation/', [StringComparison]::Ordinal) -or $changedPath.StartsWith("documentation/$ModuleName/", [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Concurrent changes affect recording inputs or this module. Rerun from the current branch head.'
+        }
+    }
+    & git -C $repositoryRoot rebase $nextHead
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Concurrent recording changes could not be rebased. Retain the review artifact.'
+    }
+    $remoteHead = $nextHead
 }
 $savedCommit = & git -C $repositoryRoot rev-parse HEAD
 [pscustomobject]@{ Changed = $true; Commit = $savedCommit }

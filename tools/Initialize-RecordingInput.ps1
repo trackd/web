@@ -20,7 +20,8 @@ Does not upload, publish or modify module repositories.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [string]$Destination
+    [string]$Destination,
+    [string]$Module = 'all'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,6 +41,9 @@ $config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | Conver
 if (@($lock.packages).Count -ne @($config.modules).Count) {
     throw 'Gallery input lock does not match the site module set.'
 }
+if ($Module -ne 'all' -and $Module -notin $config.modules.slug) {
+    throw 'Choose a configured Gallery module.'
+}
 [void][IO.Directory]::CreateDirectory($destinationPath)
 $downloadRoot = Join-Path $destinationPath downloads
 [void][IO.Directory]::CreateDirectory($downloadRoot)
@@ -52,6 +56,9 @@ $downloads = @([pscustomobject]@{
     Output = (Join-Path $destinationPath powershell)
 })
 foreach ($package in $lock.packages) {
+    if ($Module -ne 'all' -and $package.slug -ine $Module) {
+        continue
+    }
     $siteModule = $config.modules | Where-Object slug -EQ $package.slug
     if (-not $siteModule -or $siteModule.package -ine $package.name -or $siteModule.version -ne $package.version -or $package.slug -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$') {
         throw 'A locked package does not match its configured Gallery module.'
@@ -82,20 +89,22 @@ foreach ($download in $downloads) {
 }
 # The published ISpy manifest selects a binary by edition. Rewind reads manifest
 # data without evaluating expressions; freeze the existing Core branch only.
-$ispyManifest = Join-Path $moduleRoot ISpy/ISpy.psd1
-$originalManifestHash = (Get-FileHash -LiteralPath $ispyManifest).Hash.ToLowerInvariant()
-$manifestText = [IO.File]::ReadAllText($ispyManifest)
-$rootSelection = 'RootModule\s*=\s*if\s*\(\$PSEdition\s*-eq\s*''Core''\)\s*\{\s*''net10\.0/ISpy\.dll''\s*\}\s*else\s*\{\s*''netstandard2\.0/ISpy\.dll''\s*\}'
-if ([regex]::Matches($manifestText, $rootSelection).Count -ne 1) {
-    throw 'The reviewed ISpy edition-selection manifest changed; review its normalization.'
+if ($Module -in @('all', 'ISpy')) {
+    $ispyManifest = Join-Path $moduleRoot ISpy/ISpy.psd1
+    $originalManifestHash = (Get-FileHash -LiteralPath $ispyManifest).Hash.ToLowerInvariant()
+    $manifestText = [IO.File]::ReadAllText($ispyManifest)
+    $rootSelection = 'RootModule\s*=\s*if\s*\(\$PSEdition\s*-eq\s*''Core''\)\s*\{\s*''net10\.0/ISpy\.dll''\s*\}\s*else\s*\{\s*''netstandard2\.0/ISpy\.dll''\s*\}'
+    if ([regex]::Matches($manifestText, $rootSelection).Count -ne 1) {
+        throw 'The reviewed ISpy edition-selection manifest changed; review its normalization.'
+    }
+    [IO.File]::WriteAllText($ispyManifest, [regex]::Replace($manifestText, $rootSelection, "RootModule = 'net10.0/ISpy.dll'"))
+    [ordered]@{
+        module = 'ISpy'
+        transformation = 'Freeze the published PSEdition Core RootModule branch for the PowerShell 7 recorder; binaries are unchanged.'
+        originalManifestSha256 = $originalManifestHash
+        recordingManifestSha256 = (Get-FileHash -LiteralPath $ispyManifest).Hash.ToLowerInvariant()
+    } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $destinationPath restoration.json)
 }
-[IO.File]::WriteAllText($ispyManifest, [regex]::Replace($manifestText, $rootSelection, "RootModule = 'net10.0/ISpy.dll'"))
-[ordered]@{
-    module = 'ISpy'
-    transformation = 'Freeze the published PSEdition Core RootModule branch for the PowerShell 7 recorder; binaries are unchanged.'
-    originalManifestSha256 = $originalManifestHash
-    recordingManifestSha256 = (Get-FileHash -LiteralPath $ispyManifest).Hash.ToLowerInvariant()
-} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $destinationPath restoration.json)
 $recorderPath = Join-Path $siteRoot $lock.recorder.path
 if ((Get-FileHash -LiteralPath $recorderPath).Hash -ine $lock.recorder.sha256) {
     throw 'Recorder integrity failed.'
@@ -104,19 +113,24 @@ if ((Get-FileHash -LiteralPath $recorderPath).Hash -ine $lock.recorder.sha256) {
 Copy-Item -LiteralPath (Join-Path $siteRoot examples) -Destination (Join-Path $destinationPath examples) -Recurse
 Copy-Item -LiteralPath (Join-Path $siteRoot recording-plan.json) -Destination (Join-Path $destinationPath plan.json)
 Copy-Item -LiteralPath (Join-Path $siteRoot recording-inputs.lock.json) -Destination $destinationPath
-foreach ($variant in 'before', 'after') {
+foreach ($variant in $(if ($Module -in @('all', 'ISpy')) { 'before', 'after' })) {
     $projectPath = Join-Path $destinationPath "examples/ISpy/assemblies/$variant/DemoLibrary.csproj"
     & dotnet build $projectPath --configuration Release --output (Join-Path $moduleRoot "ApiFixture/$variant")
     if ($LASTEXITCODE -ne 0) {
         throw "API fixture build failed: $variant"
     }
 }
-$provenance = Get-Content -LiteralPath (Join-Path $siteRoot examples/Fullscreen/PowerShell.repository.json) -Raw | ConvertFrom-Json
-& (Join-Path $PSScriptRoot New-PowerShellRepositorySnapshot.ps1) -Commit $provenance.commit -Branch master -HistoryDepth $provenance.historyDepth -Destination (Join-Path $moduleRoot PublicGit)
+if ($Module -in @('all', 'Fullscreen')) {
+    $provenance = Get-Content -LiteralPath (Join-Path $siteRoot examples/Fullscreen/PowerShell.repository.json) -Raw | ConvertFrom-Json
+    & (Join-Path $PSScriptRoot New-PowerShellRepositorySnapshot.ps1) -Commit $provenance.commit -Branch master -HistoryDepth $provenance.historyDepth -Destination (Join-Path $moduleRoot PublicGit)
+}
 $planIndex = Get-Content -LiteralPath (Join-Path $destinationPath plan.json) -Raw | ConvertFrom-Json
 foreach ($modulePlanPath in $planIndex.modulePlans) {
     $modulePlan = Get-Content -LiteralPath (Join-Path $destinationPath $modulePlanPath) -Raw | ConvertFrom-Json
     foreach ($entry in $modulePlan.modules) {
+        if ($Module -ne 'all' -and $entry.slug -ine $Module) {
+            continue
+        }
         if (-not (Test-Path -LiteralPath (Join-Path $moduleRoot $entry.modulePath))) {
             throw "Restored module artifact is missing: $($entry.slug)"
         }

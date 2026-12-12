@@ -1,6 +1,6 @@
 import {attachImages} from './images.js';
 import {loadBundle} from './bundle.js';
-import {attachTerminalGlyphs} from '../terminal-glyphs.js';
+import {attachTerminalGlyphs} from './terminal-glyphs.js';
 
 export const addonVersion = 'official-addon-1';
 
@@ -63,7 +63,7 @@ export async function createAddon(root) {
     const resourceSummary = `${assetCount} image resource${assetCount === 1 ? '' : 's'}`;
     let lastUnsupported = -1, lastCwd, lastCommand, lastProgress;
     player = AsciinemaPlayer.create(cast, host, {
-      preload:true, adaptivePalette:false,
+      preload:true, speed:1, adaptivePalette:false,
       // Sidecar and official clock use source time; do not compress idle time on one side only.
       idleTimeLimit:Infinity
     });

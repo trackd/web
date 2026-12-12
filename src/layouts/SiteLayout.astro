@@ -1,7 +1,7 @@
 ---
 import {site} from '../lib/catalog.mjs';
 import ShareMetadata from '../components/ShareMetadata.astro';
-const {title,module,current,hasAddon=false,sections=[],shareRecording,description,headingLinks=false}=Astro.props;
+const {title,module,current,sections=[],shareRecording,description,headingLinks=false}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=(path)=>base+path;
 const versionHref=(version)=>{
@@ -25,8 +25,9 @@ const versionHref=(version)=>{
   </script>
   <link rel="stylesheet" href={href('/assets/site.css')}/>
   {shareRecording&&<link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>}
-  {hasAddon&&<link rel="stylesheet" href={href('/assets/player/addon/player.css')}/>}
+  {shareRecording&&<link rel="stylesheet" href={href('/assets/player/addon/player.css')}/>}
   {shareRecording&&<script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>}
+  {shareRecording&&<script is:inline type="module" src={href('/assets/player/addon/index.js')}></script>}
   <script is:inline type="module" src={href('/assets/site.js')}></script>
 </head>
 <body>

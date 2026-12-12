@@ -20,7 +20,9 @@ test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
   }
   const monitor=json(resolve(root,'examples/Fullscreen/Show-SystemMonitor.json'));
   const tabs=monitor.steps[0].interactions.filter(action=>action.action==='SendText').map(action=>action.text);
-  for(const tab of ['1','3','4','5','7'])assert.ok(tabs.includes(tab));
+  for(const tab of ['1','3','5','7'])assert.ok(tabs.includes(tab));
+  assert.match(monitor.steps[0].command,/-ChartRenderer Sixel/);
+  assert.match(monitor.steps[0].command,/-SampleInterval 1000/);
   assert.ok(monitor.steps[0].interactions.filter(action=>action.action==='Delay').reduce((total,action)=>total+action.milliseconds,0)>=40000);
   assert.ok(!json(resolve(root,'examples/Fullscreen/rewind.docs.json')).examples.some(example=>example.kind==='seeded-ui-replay'&&example.commands.includes('Show-SystemMonitor')));
 });

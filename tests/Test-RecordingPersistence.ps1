@@ -115,6 +115,20 @@ try {
     if ((Get-FileHash -LiteralPath (Join-Path $writer documentation/Alpha/content.txt)).Hash -cne (Get-FileHash -LiteralPath $content).Hash) {
         throw 'Fresh checkout changed indexed recording bytes.'
     }
+    [void][IO.Directory]::CreateDirectory((Join-Path $writer documentation/Beta))
+    Set-Content -LiteralPath (Join-Path $writer documentation/Beta/content.txt) -Value 'Independent module recording'
+    Invoke-TestGit $writer @('add', '--force', 'documentation/Beta/content.txt') | Out-Null
+    Invoke-TestGit $writer @('-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '--quiet', '-m', 'Refresh Beta') | Out-Null
+    Invoke-TestGit $writer @('push', '--quiet', 'origin', 'main') | Out-Null
+    [IO.File]::WriteAllText($content, "second Alpha recording`r`n")
+    $index.files[0].sha256 = (Get-FileHash -LiteralPath $content).Hash.ToLowerInvariant()
+    $index | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $indexPath
+    $parallel = & $saveScript -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $savedCommit -ModuleName Alpha
+    if (-not $parallel[-1].Changed -or (Get-Content -LiteralPath (Join-Path $checkout documentation/Beta/content.txt)) -ne 'Independent module recording') {
+        throw 'Module persistence lost an independent concurrent module update.'
+    }
+    $savedCommit = Invoke-TestGit $checkout @('rev-parse', 'HEAD')
+    Invoke-TestGit $writer @('pull', '--quiet', '--ff-only', 'origin', 'main') | Out-Null
     Set-Content -LiteralPath (Join-Path $writer README.md) -Value 'A newer authored change.'
     Invoke-TestGit $writer @('add', 'README.md') | Out-Null
     Invoke-TestGit $writer @('-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '--quiet', '-m', 'Newer source') | Out-Null
@@ -132,7 +146,7 @@ try {
     if ((Invoke-TestGit $remote @('show', 'refs/heads/main:README.md')) -ne 'A newer authored change.') {
         throw 'Concurrent source was not preserved.'
     }
-    Write-Output 'PASS 8 recording persistence checks against an independent local Git remote'
+    Write-Output 'PASS 9 recording persistence checks against an independent local Git remote'
 }
 finally {
     $resolvedRoot = [IO.Path]::GetFullPath($testRoot)

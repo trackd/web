@@ -44,6 +44,16 @@
       ],
       "changingImages": true,
       "allowNoMidpointImages": true
+    },
+    "Show-SystemMonitor.showcase.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        17,
+        25,
+        32
+      ],
+      "changingImages": true,
+      "allowNoMidpointImages": true
     }
   },
   "labels": {
@@ -57,7 +67,7 @@
       ],
       "cast": "Show-SystemMonitor.showcase.cast",
       "playbook": "Show-SystemMonitor.json",
-      "title": "Follow a live workload across five monitor tabs",
+      "title": "Follow a live workload across four views with SIXEL graphs",
       "description": "Start with PowerShell CPU and memory, then follow the same machine through Dashboard, Network, GPU and Disks without leaving ftop.",
       "presentation": true,
       "kind": "cmdlet",
@@ -244,7 +254,7 @@
       ],
       "cast": "Out-Chart.sixel.cast",
       "playbook": "Out-Chart.json",
-      "title": "Explore worker metrics with terminal graphics",
+      "title": "Investigate service latency and inspect the underlying objects",
       "description": "Compare several fictional worker measurements in a chart without leaving PowerShell.",
       "presentation": true,
       "requiresSixel": true
