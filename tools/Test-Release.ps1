@@ -32,7 +32,8 @@ if (@($lock.packages).Count -ne @($config.modules).Count) {
     throw 'Recording lock does not cover every module.'
 }
 foreach ($module in $config.modules) {
-    $package = @($lock.packages | Where-Object slug -EQ $module.slug)
+    $identity = if ($module.documentationId) { $module.documentationId } else { $module.slug }
+    $package = @($lock.packages | Where-Object slug -EQ $identity)
     if ($package.Count -ne 1 -or $package[0].name -ine $module.package -or $package[0].version -ne $module.version -or $package[0].sha256 -notmatch '^[a-f0-9]{64}$') {
         throw "Release package lock mismatch: $($module.slug)"
     }

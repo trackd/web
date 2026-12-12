@@ -1,0 +1,42 @@
+name: Notify module documentation
+on:
+  workflow_call:
+    inputs:
+      module:
+        description: Registered documentation module
+        required: true
+        type: string
+      version:
+        description: Exact Gallery version available after publication
+        required: true
+        type: string
+    secrets:
+      docs_update_token:
+        description: Token scoped to trackd/web with Contents write for repository dispatch
+        required: true
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request documentation refresh
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_UPDATE_TOKEN: ${{ secrets.docs_update_token }}
+          DOCS_MODULE: ${{ inputs.module }}
+          DOCS_VERSION: ${{ inputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:DOCS_MODULE -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$' -or $env:DOCS_VERSION -notmatch '^\d+\.\d+(?:\.\d+){0,2}(?:-[A-Za-z0-9][A-Za-z0-9.-]*)?$') {
+              throw 'Supply a registered module and exact Gallery version.'
+          }
+          $payload = @{
+              event_type = 'module-release'
+              client_payload = @{ module = $env:DOCS_MODULE; version = $env:DOCS_VERSION }
+          } | ConvertTo-Json -Depth 4
+          Invoke-RestMethod -Method Post -Uri https://api.github.com/repos/trackd/web/dispatches -Headers @{
+              Authorization = "Bearer $env:DOCS_UPDATE_TOKEN"
+              Accept = 'application/vnd.github+json'
+              'X-GitHub-Api-Version' = '2022-11-28'
+          } -ContentType application/json -Body $payload | Out-Null

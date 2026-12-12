@@ -1,9 +1,8 @@
 <#
 .SYNOPSIS
-Checks the documentation controller's bounded filesystem retry behavior.
+Checks that recording errors do not repeat example execution.
 .DESCRIPTION
-Exercises the production retry loop with a local capture stub. Checks recovery,
-the three-attempt limit, and immediate propagation of non-filesystem failures.
+Checks the capture call has no retry loop, then exercises it with a failing stub.
 .EXAMPLE
 pwsh.exe -NoProfile -File ./tests/Test-CaptureRetry.ps1
 .EXAMPLE
@@ -24,15 +23,21 @@ $ast = [Management.Automation.Language.Parser]::ParseFile($controllerPath, [ref]
 if ($parseErrors) {
     throw 'Controller parse failed.'
 }
-$loop = $ast.Find({
+$call = $ast.Find({
     param($node)
-    $node -is [Management.Automation.Language.ForStatementAst] -and $node.Extent.Text.Contains('Invoke-RewindDocumentation @captureParameters')
+    $node -is [Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'Invoke-RewindDocumentation'
 }, $true)
-if ($null -eq $loop) {
-    throw 'Capture retry loop not found.'
+if ($null -eq $call) {
+    throw 'Capture call not found.'
 }
-$retry = [scriptblock]::Create($loop.Extent.Text)
-$entry = [pscustomobject]@{ slug = 'Fixture' }
+$parent = $call.Parent
+while ($parent) {
+    if ($parent -is [Management.Automation.Language.ForStatementAst] -or $parent -is [Management.Automation.Language.WhileStatementAst]) {
+        throw 'Controller must not retry example execution.'
+    }
+    $parent = $parent.Parent
+}
+$retry = [scriptblock]::Create("param(`$captureParameters)`n" + $call.Extent.Text)
 $captureParameters = @{}
 function Invoke-RewindDocumentation {
     # Isolated capture stub; it is never imported into the production recorder.
@@ -57,16 +62,16 @@ function Invoke-RewindDocumentation {
     }
 }
 foreach ($case in @(
-    @{ Name = 'Recover'; Calls = 2; Fails = $false }
-    @{ Name = 'Access'; Calls = 2; Fails = $false }
-    @{ Name = 'Exhaust'; Calls = 3; Fails = $true }
+    @{ Name = 'Recover'; Calls = 1; Fails = $true }
+    @{ Name = 'Access'; Calls = 1; Fails = $true }
+    @{ Name = 'Exhaust'; Calls = 1; Fails = $true }
     @{ Name = 'Permanent'; Calls = 1; Fails = $true }
 )) {
     $script:retryCase = $case.Name
     $script:retryCalls = 0
     $failed = $false
     try {
-        & $retry
+        & $retry $captureParameters
     }
     catch {
         $failed = $true
@@ -75,4 +80,4 @@ foreach ($case in @(
         throw "Unexpected capture retry behavior: $($case.Name) ($script:retryCalls attempts, failed=$failed)"
     }
 }
-Write-Host 'PASS 4 capture retry checks'
+Write-Host 'PASS 4 capture errors propagate without repeating examples'

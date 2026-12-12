@@ -46,13 +46,14 @@ $config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | Conver
 if (@($lock.packages).Count -ne @($config.modules).Count) {
     throw 'Gallery input lock does not match the site module set.'
 }
-if ($Module -ne 'all' -and $Module -notin $config.modules.slug) {
-    throw 'Choose a configured Gallery module.'
+if ($Module -ne 'all') {
+    $resolvedPlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module
+    $Module = $resolvedPlan.modules[0].slug
 }
 $requiredPackages = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
 if ($Module -ne 'all') {
     [void]$requiredPackages.Add($Module)
-    $selectedPlan = Get-Content -LiteralPath (Join-Path $siteRoot "examples/$Module/plan.json") -Raw | ConvertFrom-Json
+    $selectedPlan = $resolvedPlan
     foreach ($dependencyPath in $selectedPlan.modules[0].dependencies.PSObject.Properties.Value) {
         $dependencyName = ($dependencyPath -split '[/\\]')[0]
         if ($dependencyName -in $config.modules.slug) {
@@ -76,11 +77,11 @@ foreach ($package in $lock.packages) {
     if ($Module -ne 'all' -and -not $requiredPackages.Contains($package.slug)) {
         continue
     }
-    $siteModule = $config.modules | Where-Object slug -EQ $package.slug
+    $siteModule = $config.modules | Where-Object { $_.slug -ieq $package.slug -or $_.documentationId -ieq $package.slug }
     if (-not $siteModule -or $siteModule.package -ine $package.name -or $siteModule.version -ne $package.version -or $package.slug -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$') {
         throw 'A locked package does not match its configured Gallery module.'
     }
-    $modulePlan = Get-Content -LiteralPath (Join-Path $siteRoot "examples/$($package.slug)/plan.json") -Raw | ConvertFrom-Json
+    $modulePlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $package.slug
     $manifestPath = [IO.Path]::GetFullPath((Join-Path $moduleRoot $modulePlan.modules[0].modulePath))
     if (-not $manifestPath.StartsWith($moduleRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
         throw 'A module plan escapes the restored artifact root.'
@@ -143,7 +144,22 @@ if ((Get-FileHash -LiteralPath $recorderPath).Hash -ine $lock.recorder.sha256) {
 }
 [IO.Compression.ZipFile]::ExtractToDirectory($recorderPath, (Join-Path $destinationPath Rewind))
 Copy-Item -LiteralPath (Join-Path $siteRoot examples) -Destination (Join-Path $destinationPath examples) -Recurse
-Copy-Item -LiteralPath (Join-Path $siteRoot recording-plan.json) -Destination (Join-Path $destinationPath plan.json)
+$modulePlans = foreach ($registration in $config.modules) {
+    $modulePlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $registration.slug
+    $entry = $modulePlan.modules[0]
+    $relativePlan = "examples/$($entry.slug)/plan.json"
+    $planDirectory = Join-Path $destinationPath "examples/$($entry.slug)"
+    [void][IO.Directory]::CreateDirectory($planDirectory)
+    if ($entry.manifestPath) {
+        $entry.manifestPath = [IO.Path]::GetRelativePath((Join-Path $siteRoot "examples/$($entry.slug)"), $entry.manifestPath).Replace('\', '/')
+    }
+    else {
+        $entry.examplesPath = '.'
+    }
+    $modulePlan | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $destinationPath $relativePlan) -Encoding utf8NoBOM
+    $relativePlan
+}
+@{ version = 1; modulePlans = @($modulePlans) } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $destinationPath plan.json) -Encoding utf8NoBOM
 Copy-Item -LiteralPath (Join-Path $siteRoot recording-inputs.lock.json) -Destination $destinationPath
 foreach ($variant in $(if ($Module -in @('all', 'ISpy')) { 'before', 'after' })) {
     $projectPath = Join-Path $destinationPath "examples/ISpy/assemblies/$variant/DemoLibrary.csproj"

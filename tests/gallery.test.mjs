@@ -11,7 +11,7 @@ test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
   for(const module of site.modules){
     assert.ok(verified.packages.some(item=>item.name.toLowerCase()===module.package.toLowerCase()&&item.version===module.version),`Verify ${module.name} ${module.version} on PowerShell Gallery before including it`);
   }
-  assert.deepEqual(entries.map(module=>module.slug).sort(),site.modules.map(module=>module.documentationId??module.slug).sort());
+  for(const entry of entries)assert.ok(site.modules.some(module=>(module.documentationId??module.slug)===entry.slug),'Curated plans must belong to registered modules');
   assert.equal(verified.packages.length,site.modules.length);
 });
 

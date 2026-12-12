@@ -70,6 +70,13 @@ $startup = ". (Join-Path `$env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoS
 foreach ($bookFile in Get-ChildItem -LiteralPath $stageDirectory -Filter '*.json' -Recurse -File) {
     $book = Get-Content $bookFile.FullName -Raw | ConvertFrom-Json -AsHashtable
     if ($book.module -and $book.steps) {
+        # Each authoring file owns its input root, including discovered examples.
+        if ($bookFile.DirectoryName -ne $stageDirectory) {
+            $localHarness = Join-Path $bookFile.DirectoryName DemoHarness
+            if (-not (Test-Path -LiteralPath $localHarness)) {
+                Copy-Item -LiteralPath $harnessDirectory -Destination $localHarness -Recurse
+            }
+        }
         $previousSetup = $book.setup
         if ($book.setupScriptPath) {
             $setupRelative = [string]$book.setupScriptPath
