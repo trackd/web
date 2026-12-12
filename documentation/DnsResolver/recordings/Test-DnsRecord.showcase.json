@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Test-DnsRecord.showcase.cast",
-  "sha256": "a87854657b8f6954823235c6b9fc50693aa0f1e17bb954174b4d1ba1aa422434",
-  "playbookSha256": "500db44a8dd8447e63f8c6e1c846ebec27b43a0b433f7fd40ed41ef1abd989fb",
+  "sha256": "e7964331573b4ed7f1d7e8920f21cdb50c9dbeffc95887c6ce99aad6634b2137",
+  "playbookSha256": "5ce467babf4bb658e57e2f9c377abf02842d3c91813ee0ea9c988f91525c8a2f",
   "exitCode": 0,
-  "duration": 6.6752619,
+  "duration": 6.6677488,
   "presentation": {
     "sourceCast": "Test-DnsRecord.showcase.raw.cast",
-    "sourceSha256": "d3629d984e2493c89602c145166fce82be7c02320b0687128ebae10e9dfaace1",
-    "sourceDuration": 7.3390241,
-    "startSeconds": 0.5135753,
-    "endSeconds": 7.1888372,
-    "duration": 6.6752619,
+    "sourceSha256": "865cb4afb46a96fb348a0930ace5526e606d9f9901ea2d2de6d80d591359ed70",
+    "sourceDuration": 7.3195819,
+    "startSeconds": 0.5761589,
+    "endSeconds": 7.2439077,
+    "duration": 6.6677488,
     "preparationCuts": []
   },
   "dataSource": "public-network",
@@ -29,7 +29,7 @@
   "playbook": "Test-DnsRecord.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "0b6b4b835930ef5ac6f736ea3a71718a006f142193c55bda8f4c2bb47c98102b",
+    "sha256": "98fab81b670856ea92f51863b9f0405f5609932f1604010727b17673b30efb5b",
     "policy": {
       "documentationId": "DnsResolver",
       "exampleId": "Test-DnsRecord.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
@@ -288,34 +288,34 @@
       {
         "role": "example",
         "path": "Test-DnsRecord.example.json",
-        "bytes": 405,
-        "sha256": "538be515e48dc5fd83b1bccade77094380168056b01e1ed25310a7cfedbf231e"
+        "bytes": 396,
+        "sha256": "ce41abdcde4eeab6e5eb13d511f804045aeacd451dfe518caa1dc8b6da6681c0"
       },
       {
         "role": "example",
         "path": "Test-DnsRecord.json",
-        "bytes": 422,
-        "sha256": "5223936bb1799e89fe3f19e46aece9bac926c8478049c7bda4a5c9bdab084334"
+        "bytes": 402,
+        "sha256": "e5fb2f27a515c87f42539e2d796aeb28561dffc5b91db191a3f276f74e94b325"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 123,
-        "sha256": "164f3611ece0da650c88edefe4d06b8538c466eadce63c72295e425365f8f630"
+        "bytes": 116,
+        "sha256": "877aaab913056451607a86a38980065b32abb65d7ac7c3f08e0df6046a2441a7"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Test-DnsRecord.showcase.cast",
-      "sha256": "a87854657b8f6954823235c6b9fc50693aa0f1e17bb954174b4d1ba1aa422434"
+      "sha256": "e7964331573b4ed7f1d7e8920f21cdb50c9dbeffc95887c6ce99aad6634b2137"
     },
     {
       "path": "Test-DnsRecord.showcase.raw.cast",
-      "sha256": "d3629d984e2493c89602c145166fce82be7c02320b0687128ebae10e9dfaace1"
+      "sha256": "865cb4afb46a96fb348a0930ace5526e606d9f9901ea2d2de6d80d591359ed70"
     }
   ],
-  "runId": "d316164836784deda6109d53617f921f",
+  "runId": "484176c004554b9abbbaa09e6ee415d8",
   "sourceCode": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
   "sourceHooks": []
 }

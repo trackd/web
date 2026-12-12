@@ -2,10 +2,10 @@
   "name": "Test-DnsRecord",
   "synopsis": "Tests whether DNS names resolve to at least one record.",
   "description": [
-    "The `Test-DnsRecord` cmdlet returns `$true` for each name that resolves with a NOERROR response and at least one record of the requested type, and `$false` otherwise.\r\n",
+    "The `Test-DnsRecord` cmdlet returns `$true` for each name that resolves with a NOERROR response and at least one record of the requested type, and `$false` otherwise.\n",
     "DNS failures and timeouts return `$false` instead of writing errors. Use `-Verbose` to see the response code or failure reason. An invalid `-Server` value still causes a terminating error."
   ],
-  "syntax": "DnsResolver\\Test-DnsRecord (alias) -> Test-DnsRecord\r\n\r\nDnsResolver\\Test-DnsRecord [-Name] <string[]> [[-Type] <DnsRecordType>] [-Server <string[]>] [-TimeoutSec <int>] [-ThrottleLimit <int>] [<CommonParameters>]",
+  "syntax": "DnsResolver\\Test-DnsRecord (alias) -> Test-DnsRecord\n\nDnsResolver\\Test-DnsRecord [-Name] <string[]> [[-Type] <DnsRecordType>] [-Server <string[]>] [-TimeoutSec <int>] [-ThrottleLimit <int>] [<CommonParameters>]",
   "parameters": [
     {
       "name": "Name",
@@ -18,7 +18,7 @@
     {
       "name": "Server",
       "type": "System.String[]",
-      "description": "The DNS servers to query instead of the system-configured servers. Accepts an IP address\n(`1.1.1.1`), an IP address and port (`1.1.1.1:53`, `[2606:4700::1111]:53`), or a host name\n(`dns.google`), which is resolved with the system resolver. The default port is 53.\r\n\nOn Windows, only port 53 is supported. Specifying another port causes a terminating error.",
+      "description": "The DNS servers to query instead of the system-configured servers. Accepts an IP address\n(`1.1.1.1`), an IP address and port (`1.1.1.1:53`, `[2606:4700::1111]:53`), or a host name\n(`dns.google`), which is resolved with the system resolver. The default port is 53.\n\nOn Windows, only port 53 is supported. Specifying another port causes a terminating error.",
       "required": "false",
       "pipeline": "false",
       "position": "Named"

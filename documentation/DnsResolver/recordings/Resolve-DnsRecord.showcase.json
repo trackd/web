@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Resolve-DnsRecord.showcase.cast",
-  "sha256": "0f5edd9838fbfc3ddcf42953c851ab8be3ae789a7927b91bc43780a90f9c728c",
-  "playbookSha256": "83124f24548628d2934d1516864373170f614a35207914e36dd8a73ac90062df",
+  "sha256": "883b2fd622de93b439ae0ac3f13487e9d728493d3c278e0a6cb9b015d23256d7",
+  "playbookSha256": "3bff7bb92723873c5ea299e2fc0bef8e56772c4cb84c11df3381e5039ab10e11",
   "exitCode": 0,
-  "duration": 22.7202474,
+  "duration": 22.440284400000003,
   "presentation": {
     "sourceCast": "Resolve-DnsRecord.showcase.raw.cast",
-    "sourceSha256": "7f55b83c8a01aecfe293cc84e563c680522d5a61147a6a1571464641a23a7a66",
-    "sourceDuration": 23.3347942,
-    "startSeconds": 0.5195504,
-    "endSeconds": 23.2397978,
-    "duration": 22.7202474,
+    "sourceSha256": "afac3c2b54cf08dc3b132d22ece7111e7fb3ae71522570c3b85cb5e10de572fa",
+    "sourceDuration": 23.2295457,
+    "startSeconds": 0.6974961,
+    "endSeconds": 23.1377805,
+    "duration": 22.440284400000003,
     "preparationCuts": []
   },
   "dataSource": "public-network",
@@ -29,7 +29,7 @@
   "playbook": "Resolve-DnsRecord.json",
   "inputFingerprint": {
     "version": 1,
-    "sha256": "1d4af6cd2e6cc8a52772b4bcc4fcc1d008e9b71851b5d12310ff1125ec3e9ab5",
+    "sha256": "d71a4dbd302b5ebb9ffaf9270773617a93b193eef6e890f2a2f566df015edc2d",
     "policy": {
       "documentationId": "DnsResolver",
       "exampleId": "Resolve-DnsRecord.showcase",
@@ -51,10 +51,10 @@
       },
       "powerShell": "7.7.0",
       "runtime": ".NET 11.0.0-rc.3.26522.148",
-      "platform": "Microsoft Windows 10.0.26100",
+      "platform": "Ubuntu 26.04.1 LTS",
       "architecture": "X64",
-      "culture": "en-US",
-      "timeZone": "UTC"
+      "culture": "",
+      "timeZone": "Etc/UTC"
     },
     "files": [
       {
@@ -288,34 +288,34 @@
       {
         "role": "example",
         "path": "Resolve-DnsRecord.example.json",
-        "bytes": 367,
-        "sha256": "3fefc4457aef8586764aeb17b2e7512626f9bf10137915bcf4c33cca093429f6"
+        "bytes": 358,
+        "sha256": "0fac6b6535c0a67ae921bd613e288d9f307b5e4391c4fcbac081ba3b72c6307f"
       },
       {
         "role": "example",
         "path": "Resolve-DnsRecord.json",
-        "bytes": 827,
-        "sha256": "f897786495ca931deb1816d82ae0dcff9883d49325535270ba649df714b47488"
+        "bytes": 795,
+        "sha256": "ce8498139c18d4c886ef53718dd5b5c6078326304a383bcb77c77016aca756b3"
       },
       {
         "role": "help",
         "path": "source.json",
-        "bytes": 123,
-        "sha256": "164f3611ece0da650c88edefe4d06b8538c466eadce63c72295e425365f8f630"
+        "bytes": 116,
+        "sha256": "877aaab913056451607a86a38980065b32abb65d7ac7c3f08e0df6046a2441a7"
       }
     ]
   },
   "outputFiles": [
     {
       "path": "Resolve-DnsRecord.showcase.cast",
-      "sha256": "0f5edd9838fbfc3ddcf42953c851ab8be3ae789a7927b91bc43780a90f9c728c"
+      "sha256": "883b2fd622de93b439ae0ac3f13487e9d728493d3c278e0a6cb9b015d23256d7"
     },
     {
       "path": "Resolve-DnsRecord.showcase.raw.cast",
-      "sha256": "7f55b83c8a01aecfe293cc84e563c680522d5a61147a6a1571464641a23a7a66"
+      "sha256": "afac3c2b54cf08dc3b132d22ece7111e7fb3ae71522570c3b85cb5e10de572fa"
     }
   ],
-  "runId": "ffb0869b38364818927e9d0ad086ce8c",
+  "runId": "2f0af027463e4212adc0ee992f7a448a",
   "sourceCode": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records\n\n$records | Group-Object Type\n\n$records | Where-Object Type -EQ A",
   "sourceHooks": []
 }
