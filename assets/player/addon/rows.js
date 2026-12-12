@@ -1,5 +1,21 @@
 // Rebuild inert snapshot rows. Preserve the producer's UTF-16 grapheme lengths
 // and terminal cell advances instead of asking the browser to guess their width.
+export function recordedCells(text,map,width){
+  if(typeof text!=='string'||typeof map!=='string'||text.length>262144||map.length>262144||!Number.isFinite(width)||width<=0||width>4000)throw new Error('Invalid recorded cell run.');
+  const cells=[];
+  let offset=0,advance=0;
+  for(const entry of map.split(',')){
+    const match=/^(\d+):([12])$/.exec(entry);
+    if(!match)throw new Error('Invalid recorded cell.');
+    const length=Number(match[1]),columns=Number(match[2]);
+    if(length<1||length>258||offset+length>text.length)throw new Error('Invalid recorded grapheme.');
+    cells.push({text:text.slice(offset,offset+length),columns});
+    offset+=length;advance+=columns;
+  }
+  if(offset!==text.length||advance*10!==width)throw new Error('Incomplete recorded cell geometry.');
+  return cells;
+}
+
 export function recordedRow(html, {backgrounds=true}={}) {
   if(typeof html!=='string'||html.length>262144)throw new Error('Invalid recording row.');
   const parsed=document.createElement('template');
@@ -22,19 +38,11 @@ export function recordedRow(html, {backgrounds=true}={}) {
       }
       const cells=child.getAttribute('data-cells');
       if(cells!==null){
-        const text=child.textContent;
-        let offset=0,advance=0;
-        for(const entry of cells.split(',')){
-          const match=/^(\d+):([12])$/.exec(entry);
-          if(!match)throw new Error('Invalid recorded cell.');
-          const length=Number(match[1]),columns=Number(match[2]);
-          if(length<1||length>258||offset+length>text.length)throw new Error('Invalid recorded grapheme.');
+        for(const value of recordedCells(child.textContent,cells,width)){
           const cell=document.createElement('span');
-          cell.className='rewind-cell';cell.style.width=`${columns}ch`;
-          cell.textContent=text.slice(offset,offset+length);span.append(cell);
-          offset+=length;advance+=columns;
+          cell.className='rewind-cell';cell.style.width=`${value.columns}ch`;
+          cell.textContent=value.text;span.append(cell);
         }
-        if(offset!==text.length||advance*10!==width)throw new Error('Incomplete recorded cell geometry.');
       }else copy(child,span,depth+1);
       parent.append(span);
     }
