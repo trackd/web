@@ -171,6 +171,11 @@ export function attachImages(player, recording, base, onFrame, resources) {
   function tick() { request = 0; render(); if (running && !disposed) request = requestAnimationFrame(tick); }
   function schedule() { if (!request && !disposed) request = requestAnimationFrame(tick); }
   player.addEventListener('playing', () => { running = true; schedule(); });
+  // The official renderer can seek internally after a resize. Resuming that
+  // seek emits timing/seeked rather than another playing event. Follow its
+  // clock rate and output as well so the overlay cannot remain on an old frame.
+  player.addEventListener('timing', timing => { running = timing.rate > 0; render(); schedule(); });
+  player.addEventListener('output', render);
   for (const event of ['pause','ended']) player.addEventListener(event, () => { running = false; schedule(); });
   for (const event of ['seeked','reset','resize']) player.addEventListener(event, schedule);
   schedule();
