@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {fetchReleases, releaseEndpoint} from '../assets/releases-api.js';
+
+test('release requests use current public GitHub data without a stored cache or credentials', async () => {
+  let count = 0;
+  const request = async (url, options) => {
+    assert.equal(url, 'https://api.github.com/repos/trackd/TextMate/releases?per_page=30&page=1');
+    assert.equal(options.cache, 'no-store');
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.headers.Authorization, undefined);
+    return new Response(JSON.stringify([{name: `Edited ${++count}`, tag_name: 'v1', body: 'Notes', html_url: 'https://github.com/trackd/TextMate/releases/tag/v1', published_at: '2026-12-12T12:00:00Z'}]), {headers: {Link: '<https://api.github.com/repos/trackd/TextMate/releases?page=2>; rel="next"'}});
+  };
+  assert.equal((await fetchReleases('https://github.com/trackd/TextMate', 1, request)).releases[0].name, 'Edited 1');
+  const edited = await fetchReleases('https://github.com/trackd/TextMate', 1, request);
+  assert.equal(edited.releases[0].name, 'Edited 2');
+  assert.equal(edited.hasMore, true);
+});
+
+test('release pagination, empty repositories, prereleases and missing notes are supported', async () => {
+  assert.match(releaseEndpoint('https://github.com/trackd/fullscreen/', 2), /page=2$/);
+  assert.deepEqual(await fetchReleases('https://github.com/trackd/fullscreen', 1, async () => new Response('[]')), {releases: [], hasMore: false});
+  const result = await fetchReleases('https://github.com/trackd/fullscreen', 1, async () => new Response(JSON.stringify([
+    {draft: true}, {tag_name: 'v2-rc1', body: null, prerelease: true, html_url: 'https://github.com/trackd/fullscreen/releases/tag/v2-rc1'}
+  ])));
+  assert.equal(result.releases.length, 1);
+  assert.equal(result.releases[0].prerelease, true);
+  assert.equal(result.releases[0].body, '');
+});
+
+test('release failures are actionable and returned links stay on the configured repository', async () => {
+  await assert.rejects(fetchReleases('https://github.com/trackd/TextMate', 1, async () => new Response('{}', {status: 403})), /limiting requests/);
+  await assert.rejects(fetchReleases('https://github.com/trackd/TextMate', 1, async () => new Response('{}')), /unexpected release response/);
+  await assert.rejects(fetchReleases('https://github.com/trackd/TextMate', 1, async () => new Response('[{"html_url":"javascript:alert(1)"}]')), /unexpected release link/);
+  assert.throws(() => releaseEndpoint('https://example.com/trackd/TextMate'), /Invalid/);
+});

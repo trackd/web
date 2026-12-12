@@ -73,8 +73,7 @@ export function loadCatalog(directory) {
       const additional=command.examples.filter(id=>id!==command.primary).map(id=>recording(id,command.name));
       return {help,primary,additional,hasAddon:[primary,...additional].some(example=>example?.meta.player==='addon')};
     });
-    const releasePath=join(directory,'content',module.slug,'releases','releases.json');
-    return {...module,version:index.module.version,commands,releases:existsSync(releasePath)?json(releasePath):[],packageRoot,packageIndex:index};
+    return {...module,version:index.module.version,commands,packageRoot,packageIndex:index};
     }).sort(newestFirst);
     const unique=[];
     for(const entry of loaded){const previous=unique.find(item=>item.version===entry.version);if(previous){if(JSON.stringify(previous.packageIndex)!==JSON.stringify(entry.packageIndex))throw Error('Conflicting documentation snapshots for '+module.slug+' '+entry.version);}else unique.push(entry);}

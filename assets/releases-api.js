@@ -1,0 +1,38 @@
+export function releaseEndpoint(repository, page = 1) {
+  const url = new URL(repository);
+  if (url.origin !== 'https://github.com' || !/^\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(url.pathname) ||
+      url.search || url.hash || url.username || url.password || !Number.isSafeInteger(page) || page < 1) {
+    throw new Error('Invalid GitHub repository or release page.');
+  }
+  return `https://api.github.com/repos${url.pathname.replace(/\/$/, '')}/releases?per_page=30&page=${page}`;
+}
+
+export async function fetchReleases(repository, page = 1, request = fetch) {
+  const response = await request(releaseEndpoint(repository, page), {
+    cache: 'no-store',
+    credentials: 'omit',
+    headers: {Accept: 'application/vnd.github+json'},
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) {
+    throw new Error(response.status === 403 || response.status === 429
+      ? 'GitHub is limiting requests. Try again later or read the releases on GitHub.'
+      : 'Could not load releases from GitHub. Try again or use the GitHub link above.');
+  }
+  const items = await response.json();
+  if (!Array.isArray(items)) throw new Error('GitHub returned an unexpected release response.');
+  const repositoryPath = new URL(repository).pathname.replace(/\/$/, '').toLowerCase();
+  const releases = items.filter(item => !item.draft).map(item => {
+    const url = new URL(item.html_url);
+    if (url.origin !== 'https://github.com' || !url.pathname.toLowerCase().startsWith(repositoryPath + '/releases/tag/')) {
+      throw new Error('GitHub returned an unexpected release link.');
+    }
+    return {
+      name: String(item.name || item.tag_name), tag: String(item.tag_name),
+      body: String(item.body || ''), url: url.href,
+      published: /^\d{4}-\d{2}-\d{2}T/.test(item.published_at) ? item.published_at : null,
+      prerelease: Boolean(item.prerelease)
+    };
+  });
+  return {releases, hasMore: /;\s*rel="next"/.test(response.headers.get('Link') || '')};
+}
