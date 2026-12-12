@@ -68,7 +68,7 @@ export function attachImages(player, recording, base, onFrame, resources) {
   function retirePreviousImages() {
     // Keep the preceding raster visible until the replacement PNGs decode.
     // Removing it when src is assigned causes blank charts during playback.
-    if ([...nodes.values()].some(node => node.seen && !node.bitmap.complete)) return;
+    if ([...nodes.values()].some(node => node.seen && !node.ready)) return;
     for (const [key,node] of nodes) if (!node.seen) { releaseNode(node); nodes.delete(key); }
     resources?.trim();
   }
@@ -109,7 +109,10 @@ export function attachImages(player, recording, base, onFrame, resources) {
       let node = nodes.get(key);
       if (!node) {
         const element = document.createElement('div'), bitmap = document.createElement('img');
-        bitmap.alt = 'Rewind image'; bitmap.draggable = false; bitmap.src = url;
+        // Never paint a pending raster or its broken-image/alt placeholder.
+        // `complete` can be true before decode (and for failed images).
+        element.style.visibility = 'hidden';
+        bitmap.alt = ''; bitmap.draggable = false;
         const onError = () => {
           if (disposed) return;
           failedAssets.add(image.asset);
@@ -117,9 +120,12 @@ export function attachImages(player, recording, base, onFrame, resources) {
           retirePreviousImages();
           onFrame?.(frameIndex < 0 ? null : recording.frames[frameIndex], unsupported + failedAssets.size);
         };
-        const onLoad = () => {
+        const onLoad = async () => {
+          try { await bitmap.decode(); }
+          catch { onError(); return; }
           if (disposed) return;
-          element.style.visibility = '';
+          node.ready = true;
+          if (node.seen) element.style.visibility = '';
           retirePreviousImages();
           if (failedAssets.delete(image.asset))
             onFrame?.(frameIndex < 0 ? null : recording.frames[frameIndex], unsupported + failedAssets.size);
@@ -129,9 +135,11 @@ export function attachImages(player, recording, base, onFrame, resources) {
         Object.assign(element.style, {position:'absolute',overflow:'hidden'});
         Object.assign(bitmap.style, {width:'100%',height:'100%',display:'block',maxWidth:'none'});
         element.appendChild(bitmap);
-        node = {element, bitmap, onError, onLoad, seen: true}; nodes.set(key, node);
+        node = {element, bitmap, onError, onLoad, seen: true, ready: false}; nodes.set(key, node);
+        bitmap.src = url;
       }
       node.seen = true;
+      node.element.style.visibility = node.ready ? '' : 'hidden';
       const layer = plane === 'deep' ? deep : layers[plane === 'middle' ? 0 : 1];
       layer.appendChild(node.element);
       node.element.dataset.protocol = image.protocol;
