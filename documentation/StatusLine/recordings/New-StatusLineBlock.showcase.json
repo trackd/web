@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "New-StatusLineBlock.showcase.cast",
-  "sha256": "b52d4cd93be3a795390cb1da50f40f4c0eff14aa257d67f06f980664fc2b6053",
+  "sha256": "86ef3a8d60fd9ff3dedb1adf6b93b28bb3d42aa79ae05f58c1db76a96e151ded",
   "playbookSha256": "c7a804f329ea5fe481d256168410bdf718a73c03afca0f957d9b1d1267f80f85",
   "exitCode": 0,
-  "duration": 16.3803971,
+  "duration": 16.4975211,
   "presentation": {
     "sourceCast": "New-StatusLineBlock.showcase.raw.cast",
-    "sourceSha256": "bb462c74b2eeac854f17326670c913c964827a2b4e55a82361420719c7c1b180",
-    "sourceDuration": 17.0631293,
-    "startSeconds": 0.6011731,
-    "endSeconds": 16.9815702,
-    "duration": 16.3803971,
+    "sourceSha256": "66f20a0a6e3976c1036e0f94dae153b4376f94c7307331a2118b9da3820da970",
+    "sourceDuration": 17.3034636,
+    "startSeconds": 0.7249319,
+    "endSeconds": 17.222453,
+    "duration": 16.4975211,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -314,14 +314,14 @@
   "outputFiles": [
     {
       "path": "New-StatusLineBlock.showcase.cast",
-      "sha256": "b52d4cd93be3a795390cb1da50f40f4c0eff14aa257d67f06f980664fc2b6053"
+      "sha256": "86ef3a8d60fd9ff3dedb1adf6b93b28bb3d42aa79ae05f58c1db76a96e151ded"
     },
     {
       "path": "New-StatusLineBlock.showcase.raw.cast",
-      "sha256": "bb462c74b2eeac854f17326670c913c964827a2b4e55a82361420719c7c1b180"
+      "sha256": "66f20a0a6e3976c1036e0f94dae153b4376f94c7307331a2118b9da3820da970"
     }
   ],
-  "runId": "180eef4d3c22419d91ea1792414b3648",
+  "runId": "c9fa2d45cedf489284ac7889bba4290f",
   "sourceCode": "$release = New-StatusLineBlock -Name Release -ScriptBlock { 'Atlas v1.2.3' } -Foreground '#70e1c4' -Background '#142836' -Bold\n$release\n\n$promptPreview.Left = @($release, $directoryBlock)\nEnable-Prompt -Configuration $promptPreview\nShow-Prompt -Configuration $promptPreview -Width 110",
   "sourceHooks": [
     {
