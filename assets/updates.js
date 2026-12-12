@@ -1,4 +1,5 @@
 import {releaseUpdates} from './updates-data.js';
+import {renderReleaseNotes} from './release-markdown.js';
 
 for (const root of document.querySelectorAll('[data-updates]')) {
   const list=root.querySelector('[data-update-list]');
@@ -22,8 +23,7 @@ for (const root of document.querySelectorAll('[data-updates]')) {
         const title=document.createElement('h2');
         title.textContent=item.title;
         toggle.append(title);
-        const notes=document.createElement('pre');
-        notes.textContent=item.body||'No release notes were provided.';
+        const notes=renderReleaseNotes(item);
         const link=document.createElement('a');
         link.href=item.url;
         link.textContent='Release on GitHub';

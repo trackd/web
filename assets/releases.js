@@ -1,4 +1,5 @@
 import {fetchReleases} from './releases-api.js';
+import {renderReleaseNotes} from './release-markdown.js';
 
 function renderRelease(release) {
   const article = document.createElement('article');
@@ -15,9 +16,7 @@ function renderRelease(release) {
   }
   const title = document.createElement('h2');
   title.textContent = release.name;
-  const notes = document.createElement('pre');
-  // Release bodies are third-party Markdown; display as text, never executable HTML.
-  notes.textContent = release.body || 'No release notes were provided.';
+  const notes = renderReleaseNotes(release);
   const link = document.createElement('a');
   link.href = release.url;
   link.textContent = 'Release on GitHub';

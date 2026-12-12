@@ -24,7 +24,7 @@ test('release updates include edits, prereleases and posts in date order',async(
   let title='v1.0';
   const modules=[{name:'Example',repository:'https://github.com/trackd/Example'},{name:'Unavailable',repository:'https://github.com/trackd/Unavailable'}];
   const request=async url=>url.includes('/Unavailable/')?new Response('{}',{status:403}):new Response(JSON.stringify([
-    {name:title,tag_name:'v1.0',html_url:'https://github.com/trackd/Example/releases/tag/v1.0',published_at:'2026-12-10T12:00:00Z',body:'# Notes\nFixed the pager.'},
+    {name:title,tag_name:'v1.0',html_url:'https://github.com/trackd/Example/releases/tag/v1.0',published_at:'2026-12-10T12:00:00Z',body:'# Notes\nFixed the pager.',body_text:'Notes\n\nFixed the pager.'},
     {tag_name:'v2-rc1',html_url:'https://github.com/trackd/Example/releases/tag/v2-rc1',published_at:'2026-12-12T12:00:00Z',prerelease:true},
     {draft:true}
   ]));

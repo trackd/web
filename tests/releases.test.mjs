@@ -8,6 +8,7 @@ test('release requests use current public GitHub data without a stored cache or 
     assert.equal(url, 'https://api.github.com/repos/trackd/TextMate/releases?per_page=30&page=1');
     assert.equal(options.cache, 'no-store');
     assert.equal(options.credentials, 'omit');
+    assert.equal(options.headers.Accept, 'application/vnd.github.full+json');
     assert.equal(options.headers.Authorization, undefined);
     return new Response(JSON.stringify([{name: `Edited ${++count}`, tag_name: 'v1', body: 'Notes', html_url: 'https://github.com/trackd/TextMate/releases/tag/v1', published_at: '2026-12-12T12:00:00Z'}]), {headers: {Link: '<https://api.github.com/repos/trackd/TextMate/releases?page=2>; rel="next"'}});
   };

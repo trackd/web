@@ -6,6 +6,7 @@ const {module}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <SiteLayout title={`${module.name} releases`} module={module}>
+  <link rel="stylesheet" href={`${base}/assets/release-markdown.css`}/>
   <div class="eyebrow">Module history</div>
   <h1>Release notes</h1>
   <p class="lead">Current releases from {module.name} on GitHub. The command reference documents v{module.version}.</p>

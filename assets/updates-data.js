@@ -3,6 +3,10 @@ import {fetchReleases} from './releases-api.js';
 export function newestUpdates(items) {
   return [...items].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)||a.url.localeCompare(b.url));
 }
+function releaseSummary(release) {
+  const headings=new Set(release.body.split(/\r?\n/).filter(line=>/^#{1,6}\s/.test(line)).map(line=>line.replace(/^#{1,6}\s+|\s+#+$/g,'').trim()));
+  return release.text.split(/\r?\n/).map(line=>line.trim()).find(line=>line&&!line.startsWith('#')&&!headings.has(line))?.slice(0,240) ?? 'Release notes on GitHub.';
+}
 export async function releaseUpdates(modules, request = fetch) {
   const results = await Promise.allSettled(modules.map(async module => {
     const {releases} = await fetchReleases(module.repository, 1, request);
@@ -11,7 +15,8 @@ export async function releaseUpdates(modules, request = fetch) {
       title: `${module.name} ${release.name}`,
       date: release.published, url: release.url,
       body: release.body,
-      summary: release.body.split(/\r?\n/).map(line=>line.trim()).find(line=>line&&!line.startsWith('#'))?.slice(0,240) ?? 'Release notes on GitHub.'
+      html: release.html, text: release.text,
+      summary: releaseSummary(release)
     }));
   }));
   return {

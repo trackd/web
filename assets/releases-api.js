@@ -11,7 +11,7 @@ export async function fetchReleases(repository, page = 1, request = fetch) {
   const response = await request(releaseEndpoint(repository, page), {
     cache: 'no-store',
     credentials: 'omit',
-    headers: {Accept: 'application/vnd.github+json'},
+    headers: {Accept: 'application/vnd.github.full+json'},
     signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) {
@@ -30,6 +30,8 @@ export async function fetchReleases(repository, page = 1, request = fetch) {
     return {
       name: String(item.name || item.tag_name), tag: String(item.tag_name),
       body: String(item.body || ''), url: url.href,
+      html: typeof item.body_html === 'string' ? item.body_html : '',
+      text: typeof item.body_text === 'string' ? item.body_text : String(item.body || ''),
       published: /^\d{4}-\d{2}-\d{2}T/.test(item.published_at) ? item.published_at : null,
       prerelease: Boolean(item.prerelease)
     };
