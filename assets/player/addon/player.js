@@ -2,36 +2,11 @@ import {attachImages} from './images.js';
 import {loadBundle} from './bundle.js';
 import {attachTerminalGlyphs} from './terminal-glyphs.js';
 import {recordingMetadata} from './metadata.js';
+import {recordedRow,attachRecordedRows} from './rows.js';
 
 export const addonVersion = 'official-addon-2';
 
-// Sidecar rows are untrusted input. Rebuild only text and bounded span styles;
-// recording HTML, links, event attributes and embedded elements are never attached.
-export function statusRowFragment(html) {
-  if (typeof html !== 'string' || html.length > 262144) throw new Error('Invalid status row.');
-  const parsed = document.createElement('template');
-  parsed.innerHTML = html;
-  const result = document.createDocumentFragment();
-  function copy(source, parent, depth) {
-    if (depth > 16) throw new Error('Status row nesting exceeds limit.');
-    for (const child of source.childNodes) {
-      if (child.nodeType === 3) { parent.append(document.createTextNode(child.data)); continue; }
-      if (child.nodeType !== 1 || !['SPAN','A'].includes(child.tagName)) continue;
-      const span = document.createElement('span');
-      for (const name of ['color','background-color','font-weight','font-style','text-decoration']) {
-        const value = child.style.getPropertyValue(name);
-        if (value && !/url\(|var\(|expression|[<>]/i.test(value)) span.style.setProperty(name,value);
-      }
-      const width = Number.parseFloat(child.style.width);
-      if (child.tagName === 'SPAN' && Number.isFinite(width) && width > 0 && width <= 4000) {
-        span.style.display = 'inline-block'; span.style.width = `${width/10}ch`;
-      }
-      copy(child,span,depth+1); parent.append(span);
-    }
-  }
-  copy(parsed.content,result,0);
-  return result;
-}
+export {recordedRow as statusRowFragment} from './rows.js';
 
 // Own the player, image addon and bundle URLs as one lifetime.
 export async function createAddon(root, {imageCache = {}} = {}) {
@@ -44,7 +19,7 @@ export async function createAddon(root, {imageCache = {}} = {}) {
   const ownsStyleClass = !root.classList.contains('rewind-addon');
   root.classList.add('rewind-addon');
   const stop = new AbortController();
-  let bundle, player, images, boxes, fidelityNotes, status, details, geometry, disposed = false;
+  let bundle, player, images, boxes, recordedRows, fidelityNotes, status, details, geometry, disposed = false;
   function dispose() {
     if (disposed) return;
     disposed = true; stop.abort();
@@ -55,7 +30,7 @@ export async function createAddon(root, {imageCache = {}} = {}) {
       metadataParent.insertBefore(metadata,metadataNext?.parentNode === metadataParent ? metadataNext : null);
     }
     details?.remove(); status = details = undefined;
-    boxes?.dispose(); images?.dispose(); player?.dispose();
+    recordedRows?.dispose(); boxes?.dispose(); images?.dispose(); player?.dispose();
     if (bundle && download?.href === bundle.rawUrl) { download.removeAttribute('href'); download.setAttribute('aria-disabled','true'); }
     bundle?.dispose();
     boxes = images = bundle = undefined;
@@ -129,14 +104,18 @@ export async function createAddon(root, {imageCache = {}} = {}) {
     const assetCount = Object.keys(recording.assets).length;
     const resourceSummary = assetCount ? `${assetCount} image resource${assetCount === 1 ? '' : 's'}` : 'Terminal recording ready';
     let lastUnsupported = -1, lastCwd, lastCommand, lastProgress;
+    await document.fonts.load('16px "Symbols Nerd Font Mono"','\ue0b0\uf07b\udb80\udf42');
     player = AsciinemaPlayer.create(cast, host, {
       preload:true, adaptivePalette:false, controls:true,
+      cursorMode:root.hasAttribute('data-preview')?'hidden':'blinking',
+      autoPlay:root.hasAttribute('data-preview')&&!matchMedia('(prefers-reduced-motion: reduce)').matches,
       // Sidecar and official clock use source time; do not compress idle time on one side only.
       idleTimeLimit:Infinity
     });
     player.addEventListener('error', error => { health.textContent = 'Playback failed: ' + error.message; });
-    await player.seek(0);
+    await player.seek(Number(root.dataset.startAt)||0);
     if (disposed) throw new DOMException('Playback was disposed.', 'AbortError');
+    recordedRows = attachRecordedRows(player,recording,{preview:root.hasAttribute('data-preview')});
     boxes = attachTerminalGlyphs(player);
     const term = player.el.querySelector('.ap-term');
     const surface = player.el.querySelector('.ap-player') ?? player.el;
@@ -206,11 +185,12 @@ export async function createAddon(root, {imageCache = {}} = {}) {
     details.addEventListener('toggle',updateDetails);
     let statusId = -1;
     images = attachImages(player, recording, timeline, (frame, unsupported) => {
+      recordedRows.render(frame);
       status.hidden = !frame?.statusVisible;
       if (frame?.statusVisible) {
         layoutStatus();
         status.style.backgroundColor = frame.background;
-        if (statusId !== frame.statusRow) { status.replaceChildren(statusRowFragment(recording.rowPool[frame.statusRow])); statusId = frame.statusRow; }
+        if (statusId !== frame.statusRow) { status.replaceChildren(recordedRow(recording.rowPool[frame.statusRow])); statusId = frame.statusRow; }
       }
       detailFrame = frame; updateDetails();
       if (unsupported !== lastUnsupported) {

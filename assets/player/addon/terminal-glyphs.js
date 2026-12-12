@@ -28,7 +28,7 @@ for (const [glyph,cutout] of [['\ue0d6','M10 0V20L0 10Z'],['\ue0d7','M0 0V20L10 
 }
 
 export function attachTerminalGlyphs(player) {
-  const text = player.el.querySelector('.ap-term-text');
+  const text = player.el.querySelector('.ap-player');
   if (!text) throw new Error('Pinned official text geometry is unavailable.');
   function mark(element,mask) {
     element.dataset.rewindBox = '';
@@ -61,8 +61,8 @@ export function attachTerminalGlyphs(player) {
   }
   function visit(node) {
     if (node.nodeType !== 1) return;
-    if (node.matches('.ap-row > span')) decorate(node);
-    else for (const span of node.querySelectorAll('.ap-row > span')) decorate(span);
+    if (node.matches('.ap-row > span,.rewind-cell')) decorate(node);
+    else for (const span of node.querySelectorAll('.ap-row > span,.rewind-cell')) decorate(span);
   }
   visit(text);
   const observer = new MutationObserver(records => {

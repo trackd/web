@@ -12,7 +12,7 @@ export function attachImages(player, recording, base, onFrame, resources) {
   for (const front of [false, true]) {
     const layer = document.createElement('div');
     layer.className = 'rewind-image-layer';
-    layer.style.zIndex = front ? '5' : '0';
+    layer.style.zIndex = front ? '5' : '2';
     layer.style.position = 'absolute';
     layer.style.inset = 'var(--pad-y) auto auto var(--pad-x)';
     layer.style.width = 'calc(var(--term-cols) * 1ch)';
@@ -24,6 +24,7 @@ export function attachImages(player, recording, base, onFrame, resources) {
     layers.push(layer);
   }
   const deep = layers[0].cloneNode(false);
+  deep.style.zIndex = '1';
   deep.classList.add('rewind-image-deep');
   term.insertBefore(deep, layers[0]);
   const rowMasks = new Map();

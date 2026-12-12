@@ -8,11 +8,16 @@ second terminal player.
 - `player.js`, `images.js`, `bundle.js`: image placement, shell metadata and
   bounded local bundle loading. Loaded only when a recording needs them.
 - `terminal-glyphs.js` and CSS: cell-aligned borders and prompt separators.
+- `rows.js`: inert recorded text rows, including exact grapheme and cell widths.
 - `fonts/`: licensed symbol-font fallback.
 - `vendor/`: the pinned fzstd reader and its source/license metadata.
 
 Playback uses speed 1 and preserves recorded idle time. Both terminal text and
-image overlays follow the official player's source-time clock. Recorded commands
+image overlays follow the official player's source-time clock. Graphics bundles
+use Rewind's recorded main-display rows so SIXEL cursor movement, transient
+prompts and glyph widths agree with the image and status layers. Ordinary casts
+retain the official terminal renderer. The bundled symbol font loads before
+player initialization, including supplementary-plane Nerd Font icons. Recorded commands
 are never executed. Images use local Blob URLs; disposal releases them.
 
 `index.html?src=recording.rewind.zst` remains a standalone bundle viewer. It uses
@@ -21,5 +26,5 @@ name remains for bundle compatibility; it does not select a separate renderer.
 The unused earlier enhanced-player prototype has been removed from this site.
 
 Known limits include Kitty negative-z overlap with canvas-rendered block glyphs
-or cursor fills. Unsupported image operations produce visible warnings. Glyph
-corrections rely on the pinned official text DOM and preserve selectable text.
+or cursor fills. Unsupported image operations produce visible warnings. Recorded
+rows are rebuilt as text and bounded style spans; recording HTML is never attached.
