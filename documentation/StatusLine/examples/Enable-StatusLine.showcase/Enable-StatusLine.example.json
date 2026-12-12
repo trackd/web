@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Enable-StatusLine",
-  "title": "Keep release status pinned while command output scrolls",
-  "useCase": "Keep release progress visible in the terminal status area while a long command scrolls through its results.",
-  "whatToNotice": "This uses Target HostWritable, not a file-backed status row or a static preview. Explicitly colored blocks show Ready, Working and Complete below the scrolling terminal. The phase file shares state with the background worker; terminal escape sequences provide the actual status output. The addon replays the captured host-writable row on the original timeline.",
+  "title": "A two-row prompt and live status in a working Git repository",
+  "useCase": "Keep repository state, errors and system information visible while using an interactive PowerShell prompt.",
+  "whatToNotice": "The requested blue-to-orange configuration uses a real two-row prompt, transient history, shell integration and a host-writable status area. The isolated feature branch has one staged file, one modified file and an untracked TODO. Watch the directory and stack count change, the duration after a short command, and the error block after an intentional validation error. Weather uses the live Malmö provider and may be unavailable on a runner; the recording does not invent a forecast.",
   "mode": "execution"
 }

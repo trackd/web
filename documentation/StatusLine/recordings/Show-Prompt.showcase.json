@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Show-Prompt.showcase.cast",
-  "sha256": "8932649aeba42e5c318ac42c60f9f14afafe146286b11611451fa1795520d2d1",
+  "sha256": "20171acab1fdb12c3888e0366a8a79fcb795595f1f95037485836e188bef0596",
   "playbookSha256": "07739e8a439a9212758da8b47886eec47813873bc91ef8117e327e48dfc97de2",
   "exitCode": 0,
-  "duration": 16.3611242,
+  "duration": 16.369184999999998,
   "presentation": {
     "sourceCast": "Show-Prompt.showcase.raw.cast",
-    "sourceSha256": "bcad798e5801179e9e57f572d8ee81983d04b287a3df60784b47da6c1e87a59e",
-    "sourceDuration": 16.905237,
-    "startSeconds": 0.4686495,
-    "endSeconds": 16.8297737,
-    "duration": 16.3611242,
+    "sourceSha256": "cc3a2c3cfb5959b60adea79cca5481c94110ccc00130cc4d63c1c653f6357133",
+    "sourceDuration": 16.9140642,
+    "startSeconds": 0.4692447,
+    "endSeconds": 16.8384297,
+    "duration": 16.369184999999998,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -314,14 +314,14 @@
   "outputFiles": [
     {
       "path": "Show-Prompt.showcase.cast",
-      "sha256": "8932649aeba42e5c318ac42c60f9f14afafe146286b11611451fa1795520d2d1"
+      "sha256": "20171acab1fdb12c3888e0366a8a79fcb795595f1f95037485836e188bef0596"
     },
     {
       "path": "Show-Prompt.showcase.raw.cast",
-      "sha256": "bcad798e5801179e9e57f572d8ee81983d04b287a3df60784b47da6c1e87a59e"
+      "sha256": "cc3a2c3cfb5959b60adea79cca5481c94110ccc00130cc4d63c1c653f6357133"
     }
   ],
-  "runId": "e8956b561a6a443e898a695728fc98b8",
+  "runId": "1079b1588e6942d3978f6596fe8ec97c",
   "sourceCode": "Enable-Prompt -Configuration $promptPreview\nShow-Prompt -Configuration $promptPreview -Width 110\n\nShow-Prompt -Configuration $promptPreview -Width 110 -ExitCode 1 -Duration ([timespan]::FromSeconds(12))",
   "sourceHooks": [
     {

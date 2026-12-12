@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Disable-StatusLine.showcase.cast",
-  "sha256": "d1d8439371ac732468fcd41c35162f3a9cddbf027d55eafca840d25ceaa84d6a",
+  "sha256": "6fa8d0915061586d14b8d8887d32cfad52995b37843fd9db56fd44e1b139bf53",
   "playbookSha256": "0aa3c3d5d3403d7b22514c71286651bce2a352eacddf1df6f18e59ca0c48cbe6",
   "exitCode": 0,
-  "duration": 6.6670583,
+  "duration": 6.6788279,
   "presentation": {
     "sourceCast": "Disable-StatusLine.showcase.raw.cast",
-    "sourceSha256": "6710035126bec4aa801dcddf6ec6f92b63d3c60b81ae7b0379e5a26d901982c9",
-    "sourceDuration": 7.3172335,
-    "startSeconds": 0.5745601,
-    "endSeconds": 7.2416184,
-    "duration": 6.6670583,
+    "sourceSha256": "c62e2fdf9312e69640cff193e9e4bd24d3cfacbc1e6cc78133a095a40617a031",
+    "sourceDuration": 7.3303397,
+    "startSeconds": 0.5758118,
+    "endSeconds": 7.2546397,
+    "duration": 6.6788279,
     "preparationCuts": []
   },
   "dataSource": "synthetic",
@@ -314,14 +314,14 @@
   "outputFiles": [
     {
       "path": "Disable-StatusLine.showcase.cast",
-      "sha256": "d1d8439371ac732468fcd41c35162f3a9cddbf027d55eafca840d25ceaa84d6a"
+      "sha256": "6fa8d0915061586d14b8d8887d32cfad52995b37843fd9db56fd44e1b139bf53"
     },
     {
       "path": "Disable-StatusLine.showcase.raw.cast",
-      "sha256": "6710035126bec4aa801dcddf6ec6f92b63d3c60b81ae7b0379e5a26d901982c9"
+      "sha256": "c62e2fdf9312e69640cff193e9e4bd24d3cfacbc1e6cc78133a095a40617a031"
     }
   ],
-  "runId": "ede18cc92b0349de895a93da485244c5",
+  "runId": "8a2d05fda57542cba84c793310ece191",
   "sourceCode": "$statusPath = Join-Path $env:REWIND_DOCS_WORKSPACE status.txt\n    Enable-StatusLine -Left $projectBlock -Right $clockBlock -StartColor $promptStart -EndColor $promptEnd -Target File -OutputPath $statusPath -IntervalMilliseconds 250\n    Disable-StatusLine\n    [pscustomobject]@{ BytesAfterStop = (Get-Item $statusPath).Length }",
   "sourceHooks": [
     {

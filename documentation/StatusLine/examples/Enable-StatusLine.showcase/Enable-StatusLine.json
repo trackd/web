@@ -1,35 +1,112 @@
 {
-  "version": 1,
-  "module": "StatusLine",
-  "commands": [
-    "Enable-StatusLine"
-  ],
+  "rows": 30,
   "columns": 120,
-  "rows": 26,
-  "setupScriptPath": "Enable-StatusLine.pre.ps1",
-  "inputPaths": [
-    "Enable-StatusLine.example.json",
-    "use-case.pre.ps1"
-  ],
+  "version": 1,
+  "scriptPath": "Enable-StatusLine.Session.ps1",
+  "exitTimeoutSeconds": 15,
+  "environment": {
+    "COLORTERM": "truecolor",
+    "TERM_PROGRAM": "contour",
+    "TERM": "xterm-256color"
+  },
   "steps": [
     {
-      "command": "Enable-StatusLine -Target HostWritable -Force -Left $phaseBlock,$projectBlock -Right $clockBlock -StartColor $promptStart -EndColor $promptEnd -Style Plain -IntervalMilliseconds 1000 -UpdateDuringCommand\nGet-Location",
-      "timeoutSeconds": 60,
-      "title": "Ready: enable the terminal host-writable status area",
-      "holdMilliseconds": 5000
+      "text": "Prompt and statusline ready",
+      "timeoutSeconds": 30,
+      "action": "WaitForText"
     },
     {
-      "command": "[IO.File]::WriteAllText($env:REWIND_STATUS_PHASE, 'Working')\nforeach ($step in 1..36) {\n    [pscustomobject]@{\n        Step = $step\n        Task = @('Compile', 'Test', 'Package', 'Verify')[(($step - 1) % 4)]\n        Result = 'Passed'\n    }\n    Start-Sleep -Milliseconds 300\n}",
-      "timeoutSeconds": 60,
-      "title": "Working: keep status visible while output scrolls",
-      "holdMilliseconds": 4000
+      "action": "Delay",
+      "milliseconds": 6000
     },
     {
-      "command": "[IO.File]::WriteAllText($env:REWIND_STATUS_PHASE, 'Complete')\n[pscustomobject]@{\n    Release = 'Atlas 1.4.0'\n    Checks = 36\n    Result = 'Ready to publish'\n}",
-      "timeoutSeconds": 60,
-      "title": "Complete: final status stays pinned below the output",
-      "holdMilliseconds": 7000
+      "action": "Marker",
+      "text": "Showcase start"
+    },
+    {
+      "action": "Marker",
+      "text": "Git branch with staged, modified and untracked files"
+    },
+    {
+      "action": "Command",
+      "text": "git status --short"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 5000
+    },
+    {
+      "action": "Command",
+      "text": "git diff --stat"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 4000
+    },
+    {
+      "action": "Command",
+      "text": "Push-Location ./src"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 4500
+    },
+    {
+      "action": "Command",
+      "text": "Get-Item ./Deploy.ps1"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 4000
+    },
+    {
+      "action": "Command",
+      "text": "Start-Sleep -Seconds 2"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 5000
+    },
+    {
+      "action": "Command",
+      "text": "Pop-Location"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 4000
+    },
+    {
+      "action": "Command",
+      "text": "Write-Error -Message 'Demo validation: a release version is required.' -ErrorAction Continue"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 5000
+    },
+    {
+      "action": "Command",
+      "text": "Get-Date"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 4000
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase end"
+    },
+    {
+      "action": "Command",
+      "text": "Disable-StatusLine"
+    },
+    {
+      "action": "Command",
+      "text": "Disable-Prompt"
+    },
+    {
+      "action": "Command",
+      "text": "exit 0"
     }
   ],
-  "teardownScriptPath": "cmdlet.post.ps1"
+  "typingIntervalMilliseconds": 20
 }

@@ -130,8 +130,8 @@
       "commands": [
         "Enable-StatusLine"
       ],
-      "title": "Keep release status pinned while command output scrolls",
-      "description": "Enable the real DEC host-writable status line, then watch Ready, Working and Complete independently of scrolling command output.",
+      "title": "A two-row prompt and live status in a working Git repository",
+      "description": "Use the supplied prompt and status configuration in an isolated repository with staged, unstaged and untracked changes. Idle pauses allow the host-writable status area to refresh naturally.",
       "metadata": "recordings/Enable-StatusLine.showcase.json",
       "sourceRoot": "examples/Enable-StatusLine.showcase",
       "sourceState": "captured",
@@ -254,14 +254,14 @@
     {
       "role": "media",
       "path": "recordings/Disable-Prompt.showcase.cast",
-      "bytes": 1095,
-      "sha256": "6ce31298d1c3c9269e67632a0806a9376b8a664c00d7010b9e7cc8a689439e59"
+      "bytes": 1096,
+      "sha256": "04adf9342b1deb600c52c25f539073709b67ccc1170ae71bd6edf1a836a287da"
     },
     {
       "role": "media",
       "path": "recordings/Disable-Prompt.showcase.raw.cast",
-      "bytes": 1322,
-      "sha256": "5b2af822a4d163df35a4f0788a5e1b8171a82bad33791e33dd275a7add41daee"
+      "bytes": 1330,
+      "sha256": "5035253cf398d80fe52a6a1004edb1bceedb6c67cac68f79bae7f34f19e273b8"
     },
     {
       "role": "source",
@@ -290,20 +290,20 @@
     {
       "role": "provenance",
       "path": "recordings/Disable-Prompt.showcase.json",
-      "bytes": 13121,
-      "sha256": "30637c1a0a8773718b4423f0c46e356c12e6694748b1a0f86d7e8a79165e0ace"
+      "bytes": 13122,
+      "sha256": "828000506ab7df7832d9100b31f6b2b1dc7162b9ca9f68d893c9539120b08917"
     },
     {
       "role": "media",
       "path": "recordings/Disable-StatusLine.showcase.cast",
-      "bytes": 1147,
-      "sha256": "d1d8439371ac732468fcd41c35162f3a9cddbf027d55eafca840d25ceaa84d6a"
+      "bytes": 1117,
+      "sha256": "6fa8d0915061586d14b8d8887d32cfad52995b37843fd9db56fd44e1b139bf53"
     },
     {
       "role": "media",
       "path": "recordings/Disable-StatusLine.showcase.raw.cast",
-      "bytes": 1363,
-      "sha256": "6710035126bec4aa801dcddf6ec6f92b63d3c60b81ae7b0379e5a26d901982c9"
+      "bytes": 1326,
+      "sha256": "c62e2fdf9312e69640cff193e9e4bd24d3cfacbc1e6cc78133a095a40617a031"
     },
     {
       "role": "source",
@@ -333,19 +333,19 @@
       "role": "provenance",
       "path": "recordings/Disable-StatusLine.showcase.json",
       "bytes": 13226,
-      "sha256": "5dc70c7f8a48ca48bb0efc8d468cca0beb4c3d0f2373850384cd0dc2cc28b92b"
+      "sha256": "7a7334d55127e13ada878f1697d01022f48f34cc5ae59753c6b5ebad7991ff53"
     },
     {
       "role": "media",
       "path": "recordings/Enable-Prompt.showcase.cast",
-      "bytes": 2105,
-      "sha256": "1384e60d71abc10e72cf51f69af3aa767b2c6183a355a3f463613a2a064b74ed"
+      "bytes": 2108,
+      "sha256": "894e01625aea7eb119ace25a154352fe42e491b739524c7dffa243310e9ee610"
     },
     {
       "role": "media",
       "path": "recordings/Enable-Prompt.showcase.raw.cast",
-      "bytes": 2361,
-      "sha256": "dfea2d5148a2c8306cecde9f84d41c08cbdb7d53685c6d011caf5d457a4699a6"
+      "bytes": 2369,
+      "sha256": "be3fcbae209158f4f93c50d69e5aafe4fadf05a96d96ad4738345de749a99c32"
     },
     {
       "role": "source",
@@ -374,74 +374,62 @@
     {
       "role": "provenance",
       "path": "recordings/Enable-Prompt.showcase.json",
-      "bytes": 13009,
-      "sha256": "1a67f365734edf29a2f1162ee9baaab53dd2d7af1262383998c81a1c34d6d069"
+      "bytes": 13008,
+      "sha256": "a8f8146595f4e95e87915560677e1351cf09f6fe3a530acb8c998dc7781fe374"
     },
     {
       "role": "media",
       "path": "recordings/Enable-StatusLine.showcase.cast",
-      "bytes": 8000,
-      "sha256": "41f097340e7cf25b7e0bc25a4cbce0b93ed43cc8a955980f74adc36f5cc0dd70"
+      "bytes": 114948,
+      "sha256": "a20c38d1e4dc6035d5dd50d646f73e27a68fd9cfb8a64c520f142bad402e4d75"
     },
     {
       "role": "media",
       "path": "recordings/Enable-StatusLine.showcase.raw.cast",
-      "bytes": 8894,
-      "sha256": "96db8fe7a26c017d2a0ed332ee998b598762f7bce8198c952927cb061ae5664f"
+      "bytes": 132622,
+      "sha256": "a54e11495d46bd31a41610b8742babbdc4230097f32c153a3b7549eedff426bd"
     },
     {
       "role": "media",
       "path": "recordings/Enable-StatusLine.showcase.rewind.zst",
-      "bytes": 4795,
-      "sha256": "bf4ed3b3784b88c34aefc07656dc44279eeac984b0d9b22f777801f178d84198"
+      "bytes": 26118,
+      "sha256": "50b723f8865eca08954424d7e261d2653f2d1501ca9ecbd7d9f706e71a5bac83"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.Session.ps1",
+      "bytes": 3626,
+      "sha256": "411dd32f967bc7485a3ecede68d8306a76196efa895f8876de0736b010574273"
     },
     {
       "role": "source",
       "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.example.json",
-      "bytes": 694,
-      "sha256": "4e096077357a06a6f66d530eb0d585dcce9810ab513ed9ebaff377a1d5943232"
+      "bytes": 823,
+      "sha256": "a8db9c8a015cde126f4448bed164531d85be5fbae17d41fe6abd08de42e5cd8e"
     },
     {
       "role": "source",
       "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.json",
-      "bytes": 1468,
-      "sha256": "97f342b9e5361585811abe061019ad45ecb4d7297bbc70d30a1bd192954b6c00"
-    },
-    {
-      "role": "source",
-      "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.pre.ps1",
-      "bytes": 398,
-      "sha256": "f910db51629e8887597ddee99e1676b8d08f5505a9badb96376a156292da3585"
-    },
-    {
-      "role": "source",
-      "path": "examples/Enable-StatusLine.showcase/cmdlet.post.ps1",
-      "bytes": 94,
-      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
-    },
-    {
-      "role": "source",
-      "path": "examples/Enable-StatusLine.showcase/use-case.pre.ps1",
-      "bytes": 1734,
-      "sha256": "45db4a03837f79f4b9859667c00461bd0935d8f77ffff488f8986924decec931"
+      "bytes": 2114,
+      "sha256": "94b9a93f165d715bc33a9a258307e66a2876705b80f1b2d3ff83ec0367fd3fb2"
     },
     {
       "role": "provenance",
       "path": "recordings/Enable-StatusLine.showcase.json",
-      "bytes": 12579,
-      "sha256": "9a2e3fa45353598563fcac35823a6c7c9c6a1897b8a6ab4db0ddb7d8fda52fdb"
+      "bytes": 14654,
+      "sha256": "e29c8adba1a8a0adf23ff0fd8ac9f203f5eaedb0189b8f568a3adcbbcfea7367"
     },
     {
       "role": "media",
       "path": "recordings/Measure-Codepoint.showcase.cast",
-      "bytes": 1141,
-      "sha256": "b0a6c9ba28e587657eeb7edf7a2b520720289fabfa5d49814f9a47e7b0c90e1c"
+      "bytes": 1140,
+      "sha256": "c0c5ca873ea8d74bece9112277904121ffacfe50839f7ba0e46b58ae059d08e2"
     },
     {
       "role": "media",
       "path": "recordings/Measure-Codepoint.showcase.raw.cast",
-      "bytes": 1400,
-      "sha256": "e0d5ba2fcfc416d580e61c22c69d071ce9dde04bccdcc84ccb911727b7703c0c"
+      "bytes": 1407,
+      "sha256": "1275106196cd5ddd4101ca87694daa43296c896f4612ef46b2322e725df92167"
     },
     {
       "role": "source",
@@ -470,20 +458,20 @@
     {
       "role": "provenance",
       "path": "recordings/Measure-Codepoint.showcase.json",
-      "bytes": 12955,
-      "sha256": "988abe400fc12f76beb60efb03bc1427497bff2a75572adbadaf06418d77a48e"
+      "bytes": 12954,
+      "sha256": "68b15336d2da4d7bee3fd8c9ab75996f6339f3fdca0938afd98400c258d24ab6"
     },
     {
       "role": "media",
       "path": "recordings/New-StatusLineBlock.showcase.cast",
-      "bytes": 2986,
-      "sha256": "11819646b8b97475e3b2a3e68b5a307e40fac1ff1eb515907168014cfacd2b6b"
+      "bytes": 2897,
+      "sha256": "09a1fdb9c29c8bca8d8d6ce8928cd1634634849cc2050238799308a64384c319"
     },
     {
       "role": "media",
       "path": "recordings/New-StatusLineBlock.showcase.raw.cast",
-      "bytes": 3328,
-      "sha256": "b741a094a0cf676368569f8f2cbd3479e9d2e922929fecfbb247f57a90b6092b"
+      "bytes": 3179,
+      "sha256": "13fa60fd8042a3d10686cda79d7312e236ed132ff3791d342a7091748815b262"
     },
     {
       "role": "source",
@@ -512,20 +500,20 @@
     {
       "role": "provenance",
       "path": "recordings/New-StatusLineBlock.showcase.json",
-      "bytes": 13217,
-      "sha256": "f32ffe45dcedb8537a6117727db7f50f18b13a95839bb1c650f02c5f74c9cac8"
+      "bytes": 13202,
+      "sha256": "a5276e79e619bbe51c28cf8721f7092828314575d8e9b82b8a73f15908ff38ea"
     },
     {
       "role": "media",
       "path": "recordings/Show-Prompt.showcase.cast",
       "bytes": 2402,
-      "sha256": "8932649aeba42e5c318ac42c60f9f14afafe146286b11611451fa1795520d2d1"
+      "sha256": "20171acab1fdb12c3888e0366a8a79fcb795595f1f95037485836e188bef0596"
     },
     {
       "role": "media",
       "path": "recordings/Show-Prompt.showcase.raw.cast",
-      "bytes": 2647,
-      "sha256": "bcad798e5801179e9e57f572d8ee81983d04b287a3df60784b47da6c1e87a59e"
+      "bytes": 2653,
+      "sha256": "cc3a2c3cfb5959b60adea79cca5481c94110ccc00130cc4d63c1c653f6357133"
     },
     {
       "role": "source",
@@ -554,20 +542,20 @@
     {
       "role": "provenance",
       "path": "recordings/Show-Prompt.showcase.json",
-      "bytes": 13021,
-      "sha256": "e43bf2d7c46fdea9fbd5c26dfdd6d764ec2ba3169a9af5d349f02c008e452ce4"
+      "bytes": 13038,
+      "sha256": "e4ada722bfb021d8d4ff45b36be2c92233199f793cb050ea36b9c11af0384919"
     },
     {
       "role": "media",
       "path": "recordings/Show-StatusLine.showcase.cast",
-      "bytes": 1850,
-      "sha256": "80b33cfd8054d87f846454d657176904f5ab0c0f361f8df8bf539dba85bad01b"
+      "bytes": 1852,
+      "sha256": "a7645012cf6fbc6f4f68daccb55ab7557ba89c61da9892412d4bed6c762f6d35"
     },
     {
       "role": "media",
       "path": "recordings/Show-StatusLine.showcase.raw.cast",
-      "bytes": 2086,
-      "sha256": "879c2da040967e839f40b7dfef8cda0a7c40b6f371eb6239458c57d19ac2cb98"
+      "bytes": 2109,
+      "sha256": "f9cf18c8f1578e5ae3e63fcb8b996cc3d588ee3009fead8a959c54492cb62794"
     },
     {
       "role": "source",
@@ -596,8 +584,8 @@
     {
       "role": "provenance",
       "path": "recordings/Show-StatusLine.showcase.json",
-      "bytes": 12979,
-      "sha256": "70a959ae00bd086fe86feaddccf021cbb464dd07558e8d784d447f7eef434914"
+      "bytes": 12980,
+      "sha256": "fe3d2f29ad9ccfcbbec026df10edc6cd2a7ffe6f864b76b8eb8e11cba7f85857"
     }
   ]
 }
