@@ -8,6 +8,23 @@ export function embedPayload(site,module,recording) {
   return {version:'1.0',type:'rich',provider_name:site.title,provider_url:new URL('/',urls.page).href,title:`${module.name}: ${recording.title??recording.id}`,width:960,height:600,thumbnail_url:urls.poster,thumbnail_width:1200,thumbnail_height:630,html:`<iframe src="${urls.embed}" title="${escapeXml(module.name)} terminal recording" width="960" height="600" loading="lazy" allowfullscreen></iframe>`};
 }
 export async function stageSharing(directory,catalog) {
+  const publicRoot=join(directory,'.generated/public');
+  mkdirSync(publicRoot,{recursive:true});
+  const logo=join(directory,'content/brand/logo.png');
+  const iconImages=await Promise.all([16,32].map(size=>sharp(logo).resize(size,size).png().toBuffer()));
+  const iconHeader=Buffer.alloc(6+16*iconImages.length);
+  iconHeader.writeUInt16LE(1,2);iconHeader.writeUInt16LE(iconImages.length,4);
+  let iconOffset=iconHeader.length;
+  for(let index=0;index<iconImages.length;index++){
+    const offset=6+index*16,size=[16,32][index];
+    iconHeader[offset]=size;iconHeader[offset+1]=size;
+    iconHeader.writeUInt16LE(1,offset+4);iconHeader.writeUInt16LE(32,offset+6);
+    iconHeader.writeUInt32LE(iconImages[index].length,offset+8);iconHeader.writeUInt32LE(iconOffset,offset+12);
+    iconOffset+=iconImages[index].length;
+    writeFileSync(join(publicRoot,`favicon-${size}.png`),iconImages[index]);
+  }
+  writeFileSync(join(publicRoot,'favicon.ico'),Buffer.concat([iconHeader,...iconImages]));
+  await sharp(logo).resize(180,180).png().toFile(join(publicRoot,'apple-touch-icon.png'));
   for(const module of [...catalog.modules,...catalog.snapshots])for(const recording of primaryRecordings(module)){
     const target=join(directory,'.generated/public',recordingPath(module,recording).slice(1));
     mkdirSync(target,{recursive:true});
