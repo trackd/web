@@ -2,9 +2,9 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Get-xkcd",
-  "title": "Open a selected comic from a search result",
-  "useCase": "Separate finding a comic from displaying its image.",
-  "whatToNotice": "The Gallery release accepts typed xkcd pipeline input. This tour retains the native search object and passes it explicitly to -xkcd, then renders a larger comic in a taller terminal so the image and alt text fit. No projection replaces the typed result.",
+  "title": "Display a comic from a search result",
+  "useCase": "Find a comic, inspect its metadata, then display it.",
+  "whatToNotice": "The search result is passed to -xkcd. The taller terminal leaves room for the comic and its alt text.",
   "mode": "execution",
   "links": [
     {
