@@ -47,16 +47,16 @@
         "player": "addon",
         "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
         "cast": "ConvertTo-Sixel.showcase.rewind.zst",
-        "sha256": "7ce3767b904682ca2a46b04f68184a64f7462899d420ca8df78b9c301cead60c",
+        "sha256": "2e33ec755be43d3900262abbda12b289ff017ff2d4530be06de9938108191c19",
         "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
         "exitCode": 0,
-        "duration": 16.6862875,
+        "duration": 16.690710199999998,
         "presentation": {
-          "sourceSha256": "bcad4fce096ded6f998e69111d86f886d2c5bf42c183f72c03ce07053887be2f",
-          "sourceDuration": 17.4566545,
-          "startSeconds": 0.6937818,
-          "endSeconds": 17.3800693,
-          "duration": 16.6862875,
+          "sourceSha256": "2536d9f3558f79937e502ac552a731cabbcf2c8d1ef54e9ed27ca5d72ffd72dc",
+          "sourceDuration": 17.4747541,
+          "startSeconds": 0.7076184,
+          "endSeconds": 17.3983286,
+          "duration": 16.690710199999998,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -64,10 +64,10 @@
         "imageCount": 2,
         "recordingProfile": null,
         "captureMetrics": {
-          "wallMilliseconds": 17836.945,
+          "wallMilliseconds": 17953.4785,
           "outputBytes": 222780,
-          "captureAllocatedBytes": 248,
-          "presentationPreparationMilliseconds": 245.7948
+          "captureAllocatedBytes": 280,
+          "presentationPreparationMilliseconds": 223.4775
         },
         "presentationFeatures": [
           "images"
@@ -76,7 +76,7 @@
         "playbook": "ConvertTo-Sixel.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "71bbd5fff03503a8939307a6caf33f8b084f6a8e9feaab8ccd1e70f3ea8d0e52",
+          "sha256": "f35c23e7ff1ed766c874df57f7970e73d0d93ef6c0b6fc843e37c9f42d2c3878",
           "policy": {
             "documentationId": "Sixel",
             "exampleId": "ConvertTo-Sixel.showcase",
@@ -231,8 +231,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 688640,
-              "sha256": "7b29f44808980faa5b54ba8c13693b61871feaedee22814fa1525d2d7ce51602"
+              "bytes": 692224,
+              "sha256": "086fc5fc23e118b51b19f0658ef9b66b080337e6cfaa75e223c40511552e2a72"
             },
             {
               "role": "artifact",
@@ -327,8 +327,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 318743,
-              "sha256": "897a73761f3a2bbaa3349db80e1aee40cacb87aaf2544f1b7bcf270aef606b92"
+              "bytes": 319269,
+              "sha256": "cfa6df1847125c73c7fc129569323539fbc275d74c5106542bb48d66179d858f"
             },
             {
               "role": "artifact",
@@ -398,6 +398,12 @@
             },
             {
               "role": "artifact",
+              "path": "rewind/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 70751,
               "sha256": "aeb71ac6da559636f58848e84cef4a8b0e15f6fd03e2c5051a470a1f088e3bbc"
@@ -430,7 +436,7 @@
               "role": "example",
               "path": "DemoHarness/terminal-theme.json",
               "bytes": 3900,
-              "sha256": "8dd4f7d2572c23aafe42558b594c366a0d0219af631c2231362021aaf0b99185"
+              "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
             },
             {
               "role": "example",
@@ -461,10 +467,10 @@
         "outputFiles": [
           {
             "path": "ConvertTo-Sixel.showcase.rewind.zst",
-            "sha256": "7ce3767b904682ca2a46b04f68184a64f7462899d420ca8df78b9c301cead60c"
+            "sha256": "2e33ec755be43d3900262abbda12b289ff017ff2d4530be06de9938108191c19"
           }
         ],
-        "runId": "65f9bc0406514549918e7ccc5fd1f944",
+        "runId": "d6c26408a0da4dc29f00221b47a5c9dd",
         "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
         "sourceHooks": [
           {
@@ -473,7 +479,7 @@
           }
         ],
         "captureCast": "ConvertTo-Sixel.showcase.cast",
-        "captureSha256": "7d01b8502f1c3d741cdb443976fbf8a0e205444d165faf567ea86e0e0d5724c0"
+        "captureSha256": "89b8495f01a46a153d95ccbbb718e6d24a1bb18ce93c960c3c5ea326ba67585d"
       },
       "sourceRoot": "examples/ConvertTo-Sixel.showcase",
       "sourceState": "captured",
@@ -488,6 +494,10 @@
         {
           "path": "DemoHarness/Nord.json",
           "resource": "examples/_shared/1/DemoHarness/Nord.json"
+        },
+        {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
         },
         {
           "path": "New-DocumentationImage.ps1",
@@ -964,6 +974,10 @@
           "resource": "examples/_shared/1/DemoHarness/Nord.json"
         },
         {
+          "path": "DemoHarness/terminal-theme.json",
+          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
+        },
+        {
           "path": "New-DocumentationImage.ps1",
           "resource": "examples/_shared/1/New-DocumentationImage.ps1"
         },
@@ -1000,8 +1014,8 @@
     {
       "role": "media",
       "path": "recordings/ConvertTo-Sixel.showcase.rewind.zst",
-      "bytes": 89186,
-      "sha256": "7ce3767b904682ca2a46b04f68184a64f7462899d420ca8df78b9c301cead60c"
+      "bytes": 89095,
+      "sha256": "2e33ec755be43d3900262abbda12b289ff017ff2d4530be06de9938108191c19"
     },
     {
       "role": "source",
@@ -1014,12 +1028,6 @@
       "path": "examples/ConvertTo-Sixel.showcase/ConvertTo-Sixel.json",
       "bytes": 891,
       "sha256": "931d405245a88a4ada1ae9f653078dc73dcf22b98bfa5934399283c7d5106b8b"
-    },
-    {
-      "role": "source",
-      "path": "examples/ConvertTo-Sixel.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "8dd4f7d2572c23aafe42558b594c366a0d0219af631c2231362021aaf0b99185"
     },
     {
       "role": "media",
@@ -1047,15 +1055,15 @@
     },
     {
       "role": "source",
-      "path": "examples/_shared/1/New-DocumentationImage.ps1",
-      "bytes": 6532,
-      "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
+      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
+      "bytes": 3900,
+      "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
     },
     {
       "role": "source",
-      "path": "examples/ConvertTo-SixelGif.showcase/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "ee9b50c6be5833c5191bd423cf0153774562688cb0876ddebcdf103b1815b94e"
+      "path": "examples/_shared/1/New-DocumentationImage.ps1",
+      "bytes": 6532,
+      "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
     },
     {
       "role": "source",
