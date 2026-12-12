@@ -108,7 +108,8 @@ export async function createAddon(root, {imageCache = {}} = {}) {
     player = AsciinemaPlayer.create(cast, host, {
       preload:true, adaptivePalette:false, controls:true,
       cursorMode:root.hasAttribute('data-preview')?'hidden':'blinking',
-      autoPlay:root.hasAttribute('data-preview')&&!matchMedia('(prefers-reduced-motion: reduce)').matches,
+      // Start after timeline listeners are attached so no playing event is lost.
+      autoPlay:false,
       // Sidecar and official clock use source time; do not compress idle time on one side only.
       idleTimeLimit:Infinity
     });
@@ -204,6 +205,7 @@ export async function createAddon(root, {imageCache = {}} = {}) {
     }, bundle?.imageResources);
     const controller = {player,dispose,get imageCacheStats() { return bundle?.imageResources?.stats; }};
     root.dispatchEvent(new CustomEvent('rewind-ready',{detail:controller,bubbles:true}));
+    if(root.hasAttribute('data-preview')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)await player.play();
     return controller;
   } catch (error) { dispose(); throw error; }
 }
