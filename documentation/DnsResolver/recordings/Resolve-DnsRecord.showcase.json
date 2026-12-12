@@ -9,17 +9,17 @@
   "player": "official",
   "bundle": null,
   "cast": "Resolve-DnsRecord.showcase.cast",
-  "sha256": "00cdac9319047be631b9177104f3d01d14681d6c00c00e4ba30fb6e5508c9110",
+  "sha256": "0f5edd9838fbfc3ddcf42953c851ab8be3ae789a7927b91bc43780a90f9c728c",
   "playbookSha256": "83124f24548628d2934d1516864373170f614a35207914e36dd8a73ac90062df",
   "exitCode": 0,
-  "duration": 22.3629329,
+  "duration": 22.7202474,
   "presentation": {
     "sourceCast": "Resolve-DnsRecord.showcase.raw.cast",
-    "sourceSha256": "7e612a7f355e7894b15fd9dd4ff1490723334be7e5c4669fe84f15f692edc18c",
-    "sourceDuration": 23.046924,
-    "startSeconds": 0.6029159,
-    "endSeconds": 22.9658488,
-    "duration": 22.3629329,
+    "sourceSha256": "7f55b83c8a01aecfe293cc84e563c680522d5a61147a6a1571464641a23a7a66",
+    "sourceDuration": 23.3347942,
+    "startSeconds": 0.5195504,
+    "endSeconds": 23.2397978,
+    "duration": 22.7202474,
     "preparationCuts": []
   },
   "dataSource": "public-network",
@@ -308,14 +308,14 @@
   "outputFiles": [
     {
       "path": "Resolve-DnsRecord.showcase.cast",
-      "sha256": "00cdac9319047be631b9177104f3d01d14681d6c00c00e4ba30fb6e5508c9110"
+      "sha256": "0f5edd9838fbfc3ddcf42953c851ab8be3ae789a7927b91bc43780a90f9c728c"
     },
     {
       "path": "Resolve-DnsRecord.showcase.raw.cast",
-      "sha256": "7e612a7f355e7894b15fd9dd4ff1490723334be7e5c4669fe84f15f692edc18c"
+      "sha256": "7f55b83c8a01aecfe293cc84e563c680522d5a61147a6a1571464641a23a7a66"
     }
   ],
-  "runId": "3829342117fc45ec916f1d22ecb28439",
+  "runId": "ffb0869b38364818927e9d0ad086ce8c",
   "sourceCode": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records\n\n$records | Group-Object Type\n\n$records | Where-Object Type -EQ A",
   "sourceHooks": []
 }
