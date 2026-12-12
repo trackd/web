@@ -1,0 +1,38 @@
+{
+  "commands": [
+    "New-TuiControl"
+  ],
+  "module": "Fullscreen",
+  "steps": [
+    {
+      "holdMilliseconds": 8000,
+      "command": "$button = New-TuiControl Button -Id approve -Text 'Approve deployment'\n$button.Id\n$button.Type\n$button.Text",
+      "title": "Create a button and inspect its identity",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 3000,
+      "command": "$panel = New-TuiControl VStack -Id actions -Child @($button)",
+      "title": "Compose the original button into a container",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 5000,
+      "command": "$panel.Children.Id",
+      "title": "Tour the composed child",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 8000,
+      "command": "$panel.Children[0].Text = 'Approve staging'\n$panel.Children.Text",
+      "title": "Edit the child label without serializing the definition",
+      "timeoutSeconds": 90
+    }
+  ],
+  "rows": 40,
+  "inputPaths": [
+    "New-TuiControl.example.json"
+  ],
+  "columns": 120,
+  "version": 1
+}

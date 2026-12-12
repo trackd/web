@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "title": "Enable a prompt with explicit block colors",
+      "command": "Enable-Prompt -Configuration $promptPreview\nShow-Prompt -Configuration $promptPreview -Width 110",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    },
+    {
+      "title": "Preview the same configuration at a different width",
+      "postScriptPath": "cmdlet.post.ps1",
+      "command": "Show-Prompt -Configuration $promptPreview -Width 80",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    }
+  ],
+  "rows": 32,
+  "module": "StatusLine",
+  "inputPaths": [
+    "Enable-Prompt.example.json"
+  ],
+  "columns": 120,
+  "commands": [
+    "Enable-Prompt"
+  ],
+  "version": 1,
+  "setupScriptPath": "use-case.pre.ps1"
+}

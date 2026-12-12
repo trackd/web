@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Measure-Codepoint",
+  "title": "Measure graphemes and display width",
+  "useCase": "Avoid treating UTF-16 string length as the width of terminal text.",
+  "whatToNotice": "Japanese text and a joined emoji show why character storage and displayed columns are different measurements.",
+  "mode": "execution"
+}

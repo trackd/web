@@ -1,0 +1,107 @@
+{
+  "modules": [
+    {
+      "slug": "Fullscreen",
+      "manifestPath": "rewind.docs.json",
+      "modulePath": "Fullscreen/fullscreen.psd1",
+      "cmdlets": [
+        {
+          "name": "Export-TuiDefinition",
+          "playbookPath": "Export-TuiDefinition.json",
+          "informationPath": "Export-TuiDefinition.example.json"
+        },
+        {
+          "name": "Get-FullscreenTheme",
+          "playbookPath": "Get-FullscreenTheme.json",
+          "informationPath": "Get-FullscreenTheme.example.json"
+        },
+        {
+          "name": "Get-TuiControl",
+          "playbookPath": "Get-TuiControl.json",
+          "informationPath": "Get-TuiControl.example.json"
+        },
+        {
+          "name": "Import-TuiDefinition",
+          "playbookPath": "Import-TuiDefinition.json",
+          "informationPath": "Import-TuiDefinition.example.json"
+        },
+        {
+          "name": "Invoke-Tui",
+          "playbookPath": "Invoke-Tui.json",
+          "informationPath": "Invoke-Tui.example.json"
+        },
+        {
+          "name": "New-TuiControl",
+          "playbookPath": "New-TuiControl.json",
+          "informationPath": "New-TuiControl.example.json"
+        },
+        {
+          "name": "New-TuiDefinition",
+          "playbookPath": "New-TuiDefinition.json",
+          "informationPath": "New-TuiDefinition.example.json"
+        },
+        {
+          "name": "Out-Chart",
+          "playbookPath": "Out-Chart.json",
+          "informationPath": "Out-Chart.example.json"
+        },
+        {
+          "name": "Show-AzureDevOpsManager",
+          "playbookPath": "Show-AzureDevOpsManager.json",
+          "informationPath": "Show-AzureDevOpsManager.example.json",
+          "alternatives": [
+            {
+              "playbookPath": "Show-AzureDevOpsManager.public-pipelines.json",
+              "informationPath": "Show-AzureDevOpsManager.public-pipelines.example.json",
+              "status": "requires-azure-cli-sign-in"
+            }
+          ]
+        },
+        {
+          "name": "Show-Commander",
+          "playbookPath": "Show-Commander.json",
+          "informationPath": "Show-Commander.example.json"
+        },
+        {
+          "name": "Show-FileManager",
+          "playbookPath": "Show-FileManager.json",
+          "informationPath": "Show-FileManager.example.json"
+        },
+        {
+          "name": "Show-GitHubManager",
+          "playbookPath": "Show-GitHubManager.json",
+          "informationPath": "Show-GitHubManager.example.json"
+        },
+        {
+          "name": "Show-GitManager",
+          "playbookPath": "Show-GitManager.json",
+          "informationPath": "Show-GitManager.example.json"
+        },
+        {
+          "name": "Show-LogViewer",
+          "playbookPath": "Show-LogViewer.json",
+          "informationPath": "Show-LogViewer.example.json"
+        },
+        {
+          "name": "Show-ObjectTable",
+          "playbookPath": "Show-ObjectTable.json",
+          "informationPath": "Show-ObjectTable.example.json"
+        },
+        {
+          "name": "Show-SystemMonitor",
+          "playbookPath": "Show-SystemMonitor.json",
+          "informationPath": "Show-SystemMonitor.example.json"
+        },
+        {
+          "name": "Show-TuiDesigner",
+          "playbookPath": "Show-TuiDesigner.json",
+          "informationPath": "Show-TuiDesigner.example.json"
+        }
+      ],
+      "dependencies": {
+        "PublicGit": "PublicGit"
+      }
+    }
+  ],
+  "version": 1
+}

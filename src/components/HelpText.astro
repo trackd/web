@@ -1,0 +1,6 @@
+---
+import {helpBlocks} from '../lib/help-text.mjs';
+import HelpInline from './HelpInline.astro';
+const {text,lead=false}=Astro.props;
+---
+<div class:list={['help-prose',{'help-lead':lead}]}>{helpBlocks(text).map(block=>block.kind==='list'?<ul>{block.items.map(item=><li><HelpInline text={item}/></li>)}</ul>:<p><HelpInline text={block.text}/></p>)}</div>

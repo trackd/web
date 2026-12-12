@@ -1,0 +1,36 @@
+{
+  "name": "Get-SftpSession",
+  "synopsis": "Lists your open SFTP sessions.",
+  "description": [
+    "Lists the sessions opened with Connect-SftpServer that are still open. The current session, used when a command is run without -Session, is marked in the Current column."
+  ],
+  "syntax": "sftp\\Get-SftpSession (alias) -> Get-SftpSession\r\n\r\nsftp\\Get-SftpSession [[-Name] <string[]>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Name",
+      "type": "System.String[]",
+      "description": "Only list sessions with this name. Wildcards are allowed.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "0"
+    }
+  ],
+  "examples": [
+    {
+      "title": "List open sessions",
+      "code": "Get-SftpSession",
+      "remarks": ""
+    },
+    {
+      "title": "Find a session by name",
+      "code": "Get-SftpSession -Name prod*",
+      "remarks": ""
+    },
+    {
+      "title": "Close all sessions",
+      "code": "Get-SftpSession | Disconnect-SftpServer",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

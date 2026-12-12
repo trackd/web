@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "title": "Preview an explicitly colored prompt",
+      "command": "Enable-Prompt -Configuration $promptPreview\nShow-Prompt -Configuration $promptPreview -Width 110",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    },
+    {
+      "title": "Preview a failed long-running command",
+      "postScriptPath": "cmdlet.post.ps1",
+      "command": "Show-Prompt -Configuration $promptPreview -Width 110 -ExitCode 1 -Duration ([timespan]::FromSeconds(12))",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    }
+  ],
+  "rows": 32,
+  "module": "StatusLine",
+  "inputPaths": [
+    "Show-Prompt.example.json"
+  ],
+  "columns": 120,
+  "commands": [
+    "Show-Prompt"
+  ],
+  "version": 1,
+  "setupScriptPath": "use-case.pre.ps1"
+}

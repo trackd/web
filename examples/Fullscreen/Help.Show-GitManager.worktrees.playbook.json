@@ -1,0 +1,79 @@
+{
+  "scriptPath": "Help.Show-GitManager.worktrees.ps1",
+  "columns": 130,
+  "rows": 32,
+  "steps": [
+    {
+      "action": "WaitForText",
+      "timeoutSeconds": 40,
+      "text": "GIT"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 300
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase start"
+    },
+    {
+      "action": "Marker",
+      "text": "Load and browse real read-only data"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2800
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "Marker",
+      "text": "Navigate the repository view"
+    },
+    {
+      "action": "SendKey",
+      "key": "Home"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2000
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase end"
+    },
+    {
+      "action": "SendText",
+      "text": "q"
+    }
+  ],
+  "version": 1,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8
+}

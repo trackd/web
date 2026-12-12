@@ -1,0 +1,22 @@
+{
+  "name": "Disable-Prompt",
+  "synopsis": "Restores the previous prompt and owned ReadLine wrapper/settings.",
+  "description": [
+    "Restores the prior prompt and PSConsoleHostReadLine while still owned. Restores PSReadLine PromptText\nonly if the prompt and the temporary PromptText value are still owned. ExtraPromptLineCount and\nkey handlers are not changed. Does not stop a separately running status-line timer.\nExpected terminal cleanup I/O failures do not prevent restoration; inspect\n`[StatusLine.PromptSession]::LastTerminalError` for the latest optional write failure."
+  ],
+  "syntax": "StatusLine\\Disable-Prompt (alias) -> Disable-Prompt\r\n\r\nStatusLine\\Disable-Prompt [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [],
+  "examples": [
+    {
+      "title": "Example 1",
+      "code": "Disable-Prompt",
+      "remarks": "Restores the previous prompt and owned ReadLine wrapper/settings."
+    },
+    {
+      "title": "Example 2: Switch to a different layout",
+      "code": "Disable-Prompt\nEnable-Prompt -Left Directory, Git -Right Clock",
+      "remarks": "Restores the original prompt, then installs a new layout."
+    }
+  ],
+  "aliases": []
+}

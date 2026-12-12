@@ -1,0 +1,76 @@
+name: Documentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the reviewed site to GitHub Pages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - name: Install locked frontend dependencies
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed.' }
+      - name: Test portable content inputs
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          npm test
+          if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
+          ./tests/Test-RecordingInput.ps1
+          ./tests/Test-CaptureRetry.ps1
+          ./tests/Test-RecordingPersistence.ps1
+      - name: Build Astro static site
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }
+      - name: Validate pages and recordings
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          ./tools/Test-Site.ps1 -Path ./dist
+          ./tools/Test-AllPages.ps1 -Path ./dist
+          ./tools/Test-Release.ps1 -Path ./dist
+      - name: Upload review artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: documentation-preview
+          path: dist
+      - name: Prepare Pages artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: dist
+  deploy:
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed documentation
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

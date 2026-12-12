@@ -1,0 +1,160 @@
+{
+  "commands": [
+    "Show-SystemMonitor"
+  ],
+  "inputPaths": [
+    "Show-SystemMonitor.example.json"
+  ],
+  "rows": 38,
+  "module": "Fullscreen",
+  "steps": [
+    {
+      "interactions": [
+        {
+          "text": "pwsh.exe",
+          "action": "WaitForText",
+          "timeoutSeconds": 30
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 700
+        },
+        {
+          "text": "Showcase start",
+          "action": "Marker"
+        },
+        {
+          "text": "Live PowerShell workload and process sorting",
+          "action": "Marker"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "key": "F6",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3000,
+          "action": "Delay"
+        },
+        {
+          "text": "t",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 3000,
+          "action": "Delay"
+        },
+        {
+          "text": "Dashboard: CPU, memory, disk and network histories",
+          "action": "Marker"
+        },
+        {
+          "text": "7",
+          "action": "SendText"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 300
+        },
+        {
+          "action": "SendText",
+          "text": "\u0015"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 300
+        },
+        {
+          "milliseconds": 7000,
+          "action": "Delay"
+        },
+        {
+          "text": "g",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4000,
+          "action": "Delay"
+        },
+        {
+          "text": "Network: interface rates and history",
+          "action": "Marker"
+        },
+        {
+          "text": "3",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 7000,
+          "action": "Delay"
+        },
+        {
+          "text": "GPU: device telemetry when supported by the runner",
+          "action": "Marker"
+        },
+        {
+          "text": "4",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "text": "Disks: capacity and activity",
+          "action": "Marker"
+        },
+        {
+          "text": "5",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "text": "Return to the live process view",
+          "action": "Marker"
+        },
+        {
+          "action": "SendText",
+          "text": "/"
+        },
+        {
+          "action": "SendText",
+          "text": "pwsh"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "text": "1",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4000,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase end",
+          "action": "Marker"
+        },
+        {
+          "text": "q",
+          "action": "SendText"
+        }
+      ],
+      "command": "Show-SystemMonitor -View Processes -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 250 -ChartRenderer Native",
+      "displayCommand": false,
+      "timeoutSeconds": 120,
+      "postScriptPath": "Show-SystemMonitor.post.ps1"
+    }
+  ],
+  "version": 1,
+  "columns": 140,
+  "setupScriptPath": "Show-SystemMonitor.pre.ps1"
+}

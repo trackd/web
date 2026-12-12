@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "title": "Create and inspect a reusable decompiler",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "$decompiler = New-Decompiler -Path $assemblyPath\n$decompiler"
+    },
+    {
+      "title": "Reuse it for native type metadata",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "Get-Type -Path $assemblyPath -Decompiler $decompiler"
+    },
+    {
+      "title": "Reuse it to decompile the calculator",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "$result = Get-DecompiledSource -Path $assemblyPath -TypeName DemoLibrary.Calculator -Decompiler $decompiler\n$result"
+    },
+    {
+      "title": "Read the source behind the result",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$result.Source"
+    }
+  ],
+  "rows": 40,
+  "module": "ISpy",
+  "inputPaths": [
+    "New-Decompiler.example.json",
+    "assemblies/before/Calculator.cs",
+    "assemblies/before/DemoLibrary.csproj",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj"
+  ],
+  "columns": 120,
+  "commands": [
+    "New-Decompiler"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Show-ObjectTable"
+  ],
+  "setupScriptPath": "Show-ObjectTable.3.pre.ps1",
+  "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
+  "columns": 130,
+  "rows": 40,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": "$records | Show-ObjectTable -View Json -JsonDepth 3 -Title 'JSON worker metadata'",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "text": "ProcessName",
+          "action": "WaitForText",
+          "timeoutSeconds": 30
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 300
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1600
+        },
+        {
+          "action": "Marker",
+          "text": "Scroll the lazily rendered JSON"
+        },
+        {
+          "action": "SendKey",
+          "key": "PageDown"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "SendKey",
+          "key": "PageDown"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1800
+        },
+        {
+          "action": "Marker",
+          "text": "Inspect the same native objects"
+        },
+        {
+          "y": 1,
+          "name": "Move pointer to target",
+          "durationMilliseconds": 200,
+          "x": 20,
+          "action": "MouseMove"
+        },
+        {
+          "action": "MouseClick",
+          "x": 20,
+          "y": 1,
+          "button": "Left"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "y": 1,
+          "name": "Move pointer to target",
+          "durationMilliseconds": 200,
+          "x": 31,
+          "action": "MouseMove"
+        },
+        {
+          "action": "MouseClick",
+          "x": 31,
+          "y": 1,
+          "button": "Left"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1800
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1600
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    }
+  ]
+}

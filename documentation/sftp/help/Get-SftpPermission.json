@@ -1,0 +1,60 @@
+{
+  "name": "Get-SftpPermission",
+  "synopsis": "Shows the Unix permissions of files and folders on the server.",
+  "description": [
+    "Returns the permissions of each item in ls -l form (-rw-r--r--) and in octal (0644), with the numeric owner and group."
+  ],
+  "syntax": "sftp\\Get-SftpPermission (alias) -> Get-SftpPermission\r\n\r\nsftp\\Get-SftpPermission [-Path] <string[]> [-Session <SftpSession>] [<CommonParameters>]\r\n\r\nsftp\\Get-SftpPermission -LiteralPath <string[]> [-SessionName <string>] [-Session <SftpSession>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "The same as -Path, but used exactly as written. Accepts files piped from Get-SftpFile.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The paths on the server. Wildcards are allowed.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Show the permissions of a file",
+      "code": "Get-SftpPermission -Path /upload/run.sh",
+      "remarks": ""
+    },
+    {
+      "title": "Show the permissions of everything in a folder",
+      "code": "Get-SftpPermission -Path /upload/*",
+      "remarks": ""
+    },
+    {
+      "title": "Find files that everyone can write to",
+      "code": "Get-SftpFile -Path /upload -Recurse | Get-SftpPermission | Where-Object { $_.Mode[8] -eq 'w' }",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,20 @@
+{
+  "commands": [
+    "Send-TerminalMessage"
+  ],
+  "module": "TerminalSessions",
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Guard a notification when nothing is selected",
+      "command": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "inputPaths": [
+    "Send-TerminalMessage.example.json"
+  ],
+  "columns": 100,
+  "version": 1
+}

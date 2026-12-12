@@ -1,0 +1,1044 @@
+{
+  "name": "New-DecompilerSetting",
+  "synopsis": "Chooses C# syntax and formatting preferences for decompilation.",
+  "description": [
+    "Create reusable settings for Expand-Type, Get-DecompiledSource, Export-DecompiledSource, or New-Decompiler. Choose a language version, enable syntax preferences, and attach formatting options from New-DecompilerFormattingOption.\n\nOptions you omit keep their decompiler defaults. To disable a boolean option, pass it explicitly as false, for example -UsingDeclarations:$false. The preferences affect the displayed source, not the assembly being inspected."
+  ],
+  "syntax": "ISpy\\New-DecompilerSetting (alias) -> New-DecompilerSetting\r\n\r\nISpy\\New-DecompilerSetting [-LanguageVersion <LanguageVersion>] [-DecompilerFormattingOption <CSharpFormattingOptions>] [-NativeIntegers] [-NumericIntPtr] [-CovariantReturns] [-InitAccessors] [-RecordClasses] [-RecordStructs] [-StructDefaultConstructorsAndFieldInitializers] [-WithExpressions] [-UsePrimaryConstructorSyntax] [-FunctionPointers] [-ScopedRef] [-LifetimeAnnotations] [-RequiredMembers] [-SwitchExpressions] [-FileScopedNamespaces] [-AnonymousMethods] [-AnonymousTypes] [-UseLambdaSyntax] [-ExpressionTrees] [-YieldReturn] [-Dynamic] [-AsyncAwait] [-AwaitInCatchFinally] [-AsyncEnumerator] [-DecimalConstants] [-FixedBuffers] [-StringConcat] [-LiftNullables] [-NullPropagation] [-AutomaticProperties] [-GetterOnlyAutomaticProperties] [-AutomaticEvents] [-UsingStatement] [-UseEnhancedUsing] [-AlwaysUseBraces] [-ForEachStatement] [-ForEachWithGetEnumeratorExtension] [-ParamsCollections] [-LockStatement] [-SwitchStatementOnString] [-SparseIntegerSwitch] [-UsingDeclarations] [-ExtensionMethods] [-QueryExpressions] [-UseImplicitMethodGroupConversion] [-UseObjectCreationOfGenericTypeParameter] [-AlwaysCastTargetsOfExplicitInterfaceImplementationCalls] [-AlwaysQualifyMemberReferences] [-AlwaysShowEnumMemberValues] [-UseDebugSymbols] [-ArrayInitializers] [-ObjectOrCollectionInitializers] [-DictionaryInitializers] [-ExtensionMethodsInCollectionInitializers] [-UseRefLocalsForAccurateOrderOfEvaluation] [-RefExtensionMethods] [-StringInterpolation] [-Utf8StringLiterals] [-SwitchOnReadOnlySpanChar] [-UnsignedRightShift] [-CheckedOperators] [-ShowXmlDocumentation] [-FoldBraces] [-ExpandXmlDocumentationComments] [-ExpandMemberDefinitions] [-ExpandUsingDeclarations] [-DecompileMemberBodies] [-UseExpressionBodyForCalculatedGetterOnlyProperties] [-OutVariables] [-Discards] [-IntroduceRefModifiersOnStructs] [-IntroduceReadonlyAndInModifiers] [-IntroducePrivateProtectedAccessibility] [-ReadOnlyMethods] [-AsyncUsingAndForEachStatement] [-IntroduceUnmanagedConstraint] [-StackAllocInitializers] [-PatternBasedFixedStatement] [-TupleTypes] [-ThrowExpressions] [-DefaultLiterals] [-TupleConversions] [-TupleComparisons] [-NamedArguments] [-NonTrailingNamedArguments] [-OptionalArguments] [-ExpandParamsArguments] [-LocalFunctions] [-Deconstruction] [-PatternMatching] [-RecursivePatternMatching] [-PatternCombinators] [-RelationalPatterns] [-StaticLocalFunctions] [-Ranges] [-NullableReferenceTypes] [-ShowDebugInfo] [-AssumeArrayLengthFitsIntoInt32] [-IntroduceIncrementAndDecrement] [-MakeAssignmentExpressions] [-RemoveDeadCode] [-RemoveDeadStores] [-LoadInMemory] [-ThrowOnAssemblyResolveErrors] [-ApplyWindowsRuntimeProjections] [-AutoLoadAssemblyReferences] [-ForStatement] [-DoWhileStatement] [-RefReadOnlyParameters] [-UsePrimaryConstructorSyntaxForNonRecordTypes] [-InlineArrays] [-LambdaOptionalAndParamsParameters] [-ExtensionMembers] [-FirstClassSpanTypes] [-FieldKeyword] [-SeparateLocalVariableDeclarations] [-UseSdkStyleProjectFormat] [-UseNestedDirectoriesForNamespaces] [-AggressiveScalarReplacementOfAggregates] [-AggressiveInlining] [-AlwaysUseGlobal] [-AlwaysMoveInitializer] [-SortCustomAttributes] [-SortSwitchSections] [-CheckForOverflowUnderflow] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "AggressiveInlining",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Inline local values more aggressively to simplify the displayed code.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AggressiveScalarReplacementOfAggregates",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow more aggressive simplification of temporary composite values.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlwaysCastTargetsOfExplicitInterfaceImplementationCalls",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show an explicit interface cast when calling an explicitly implemented interface method.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlwaysMoveInitializer",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Prefer field initializers over equivalent assignments at the start of constructors.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlwaysQualifyMemberReferences",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Qualify member references, for example this.Read() instead of Read().",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlwaysShowEnumMemberValues",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show a numeric value for every enum member, including consecutive values.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlwaysUseBraces",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use braces even for blocks containing a single statement.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlwaysUseGlobal",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Qualify namespace references with global::.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AnonymousMethods",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct anonymous methods and lambdas.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AnonymousTypes",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use anonymous type syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ApplyWindowsRuntimeProjections",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Present Windows Runtime types using their .NET equivalents.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ArrayInitializers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use array initializer syntax. Disabling it can produce code that cannot be recompiled.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AssumeArrayLengthFitsIntoInt32",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow array-length conversions to be simplified on the assumption that the length fits in a 32-bit integer.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AsyncAwait",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct async methods using async and await.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AsyncEnumerator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct asynchronous iterators. Requires AsyncAwait.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AsyncUsingAndForEachStatement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use await using and await foreach where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AutoLoadAssemblyReferences",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow referenced assemblies to be read when needed for decompilation.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AutomaticEvents",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use field-like event syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AutomaticProperties",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use auto-property syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AwaitInCatchFinally",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow await expressions in catch and finally blocks. Requires AsyncAwait.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "CheckedOperators",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use user-defined checked operator syntax.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "CheckForOverflowUnderflow",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show checked arithmetic where overflow or underflow checks apply.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "CovariantReturns",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use covariant return types in overriding members.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DecimalConstants",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show decimal constants as numeric literals.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DecompileMemberBodies",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Include method and accessor bodies rather than declarations alone.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DecompilerFormattingOption",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.CSharpFormattingOptions",
+      "description": "Formatting preferences from New-DecompilerFormattingOption. CSharpFormattingOptions is an alias for this parameter.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Deconstruction",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct tuple and object deconstruction.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DefaultLiterals",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use default instead of default(T) where the surrounding code supplies the type.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DictionaryInitializers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use dictionary initializer syntax. Requires ObjectOrCollectionInitializers.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Discards",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use discards for values that are not needed.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DoWhileStatement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct do-while loops.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Dynamic",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use dynamic types and operations where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExpandMemberDefinitions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Expand member definitions in the displayed code.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExpandParamsArguments",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show individual params arguments instead of an explicit argument array.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExpandUsingDeclarations",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Expand using declarations in the displayed code.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExpandXmlDocumentationComments",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Expand XML documentation comments when documentation is available.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExpressionTrees",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct expression-tree expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExtensionMembers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use extension-member syntax where supported by the selected C# version.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExtensionMethods",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use extension-method call syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExtensionMethodsInCollectionInitializers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow extension Add methods in collection initializers. Requires ObjectOrCollectionInitializers.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "FieldKeyword",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use the field keyword for backing-field access inside property accessors.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "FileScopedNamespaces",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use file-scoped namespace declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "FirstClassSpanTypes",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use built-in language conversions for Span and ReadOnlySpan where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "FixedBuffers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct fixed-size unsafe buffers.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "FoldBraces",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Include brace-folding hints for output consumers that support them.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ForEachStatement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct foreach loops.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ForEachWithGetEnumeratorExtension",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow extension GetEnumerator methods in foreach loops.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ForStatement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct for loops.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "FunctionPointers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use delegate* function-pointer syntax instead of IntPtr.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "GetterOnlyAutomaticProperties",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use getter-only auto-properties where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "InitAccessors",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use init accessors for initialization-only properties.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "InlineArrays",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use inline-array syntax and operations where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IntroduceIncrementAndDecrement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use ++ and -- instead of equivalent assignments.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IntroducePrivateProtectedAccessibility",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use private protected accessibility where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IntroduceReadonlyAndInModifiers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use readonly and in modifiers where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IntroduceRefModifiersOnStructs",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use ref struct syntax for ref-like structs.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IntroduceUnmanagedConstraint",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use unmanaged constraints on generic type parameters.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LambdaOptionalAndParamsParameters",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Preserve optional and params parameters on lambdas where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LanguageVersion",
+      "type": "ICSharpCode.Decompiler.CSharp.LanguageVersion",
+      "description": "The C# language version to use in decompiled output. Syntax options depend on this selection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LifetimeAnnotations",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Include lifetime annotations where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LiftNullables",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use nullable operators instead of expanded null-handling code.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LoadInMemory",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Read assemblies into memory. Decompilation commands in this module already do so.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LocalFunctions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct local functions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LockStatement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct lock statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MakeAssignmentExpressions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow assignments within expressions, such as a while condition.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NamedArguments",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use named arguments where appropriate.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NativeIntegers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use nint and nuint syntax for native integer types.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NonTrailingNamedArguments",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow named arguments before subsequent positional arguments where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NullableReferenceTypes",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show nullable reference-type annotations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NullPropagation",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use ?. and ?[] for null-conditional operations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NumericIntPtr",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Treat IntPtr and UIntPtr values as native integers.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ObjectOrCollectionInitializers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use object and collection initializer syntax.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "OptionalArguments",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Omit arguments that use their optional default values where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "OutVariables",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Declare out variables at the call site where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ParamsCollections",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use params collections where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PatternBasedFixedStatement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use pattern-based fixed statements where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PatternCombinators",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use and, or, and not patterns.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PatternMatching",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct pattern-matching expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "QueryExpressions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use LINQ query syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Ranges",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use index and range syntax such as ^1 and 1..3.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ReadOnlyMethods",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use readonly modifiers on applicable struct methods.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RecordClasses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct record classes.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RecordStructs",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct record structs.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RecursivePatternMatching",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use recursive property and positional patterns.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RefExtensionMethods",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use ref extension methods where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RefReadOnlyParameters",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show ref readonly parameter modifiers.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RelationalPatterns",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use relational patterns such as > 0.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RemoveDeadCode",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Omit unreachable code.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RemoveDeadStores",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Omit assignments whose values are never used.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RequiredMembers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show required member modifiers.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ScopedRef",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show scoped modifiers where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SeparateLocalVariableDeclarations",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Separate local variable declarations from their initial assignments.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ShowDebugInfo",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Include available debug information in the output.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ShowXmlDocumentation",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Include XML documentation comments when documentation is available.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SortCustomAttributes",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Sort attributes in the displayed source.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SortSwitchSections",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Sort switch sections by label value for more stable output across builds.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SparseIntegerSwitch",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Recognize sparse integer switch statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "StackAllocInitializers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use stackalloc initializer syntax.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "StaticLocalFunctions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Mark applicable local functions as static.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "StringConcat",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Show string concatenation with + instead of explicit string.Concat calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "StringInterpolation",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use interpolated strings where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "StructDefaultConstructorsAndFieldInitializers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use struct field initializers and parameterless constructors where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SwitchExpressions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use switch expressions where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SwitchOnReadOnlySpanChar",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use switch statements on character spans where supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SwitchStatementOnString",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct switch statements on strings.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ThrowExpressions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use throw expressions where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ThrowOnAssemblyResolveErrors",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Stop decompilation when a required assembly reference cannot be found.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "TupleComparisons",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use tuple comparison syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "TupleConversions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use implicit conversions between tuples where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "TupleTypes",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use tuple syntax, such as (int, string), instead of explicit ValueTuple types.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UnsignedRightShift",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use the unsigned right-shift operator >>> where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseDebugSymbols",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use names from debug symbols when symbols are available.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseEnhancedUsing",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use enhanced using-statement syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseExpressionBodyForCalculatedGetterOnlyProperties",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use expression bodies for simple calculated getter-only properties.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseImplicitMethodGroupConversion",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use method groups instead of explicit delegate construction where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseLambdaSyntax",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use lambda expressions instead of anonymous-method syntax where possible.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseNestedDirectoriesForNamespaces",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use one directory per namespace segment for ILSpy project export. Does not control Export-DecompiledSource.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseObjectCreationOfGenericTypeParameter",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use new T() for generic parameters with a new() constraint.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UsePrimaryConstructorSyntax",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use primary constructor syntax for records.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UsePrimaryConstructorSyntaxForNonRecordTypes",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use primary constructor syntax for classes and structs.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseRefLocalsForAccurateOrderOfEvaluation",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use ref locals when needed to preserve the original order of evaluation.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseSdkStyleProjectFormat",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use SDK-style projects for ILSpy project export. Does not control Export-DecompiledSource.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UsingDeclarations",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Include using directives for referenced namespaces.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UsingStatement",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct using statements for disposable resources.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Utf8StringLiterals",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use UTF-8 string literals where applicable.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "WithExpressions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Use with expressions for applicable object copies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "YieldReturn",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Reconstruct iterators using yield return.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Use a source preference",
+      "code": "$settings = New-DecompilerSetting -AlwaysUseBraces\n[Math]::Truncate | Expand-Type -Settings $settings",
+      "remarks": "Displays source using the chosen brace preference."
+    },
+    {
+      "title": "Example 2: Choose language features",
+      "code": "$settings = New-DecompilerSetting -LanguageVersion CSharp10_0 -UsingDeclarations:$false",
+      "remarks": "Selects C# 10 syntax and omits using directives."
+    },
+    {
+      "title": "Example 3: Combine syntax and formatting choices",
+      "code": "$format = New-DecompilerFormattingOption -IndentationString '  ' -MethodBraceStyle EndOfLine\n$settings = New-DecompilerSetting -CSharpFormattingOptions $format\n[Math]::Round | Expand-Type -Settings $settings",
+      "remarks": "Combines two-space indentation and brace placement in reusable settings."
+    }
+  ],
+  "aliases": []
+}

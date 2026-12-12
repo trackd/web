@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Show-GitManager"
+  ],
+  "setupScriptPath": "Show-GitManager.1.pre.ps1",
+  "teardownScriptPath": "Show-GitManager.1.post.ps1",
+  "columns": 140,
+  "rows": 36,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": "Show-GitManager -Path $repositoryPath -View History -ReadOnly",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 150,
+      "interactions": [
+        {
+          "text": "GIT",
+          "action": "WaitForText",
+          "timeoutSeconds": 45
+        },
+        {
+          "milliseconds": 1500,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase start",
+          "action": "Marker"
+        },
+        {
+          "text": "Browse real PowerShell/PowerShell data",
+          "action": "Marker"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3500,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3500,
+          "action": "Delay"
+        },
+        {
+          "text": "Expand the selected commit diff",
+          "action": "Marker"
+        },
+        {
+          "key": "Enter",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "key": "Escape",
+          "action": "SendKey"
+        },
+        {
+          "action": "WaitForText",
+          "text": "History page",
+          "timeoutSeconds": 15
+        },
+        {
+          "milliseconds": 1500,
+          "action": "Delay"
+        },
+        {
+          "text": "Branches and upstream tracking",
+          "action": "Marker"
+        },
+        {
+          "text": "4",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3000,
+          "action": "Delay"
+        },
+        {
+          "text": "Remotes and repository worktrees",
+          "action": "Marker"
+        },
+        {
+          "text": "5",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4500,
+          "action": "Delay"
+        },
+        {
+          "text": "6",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4500,
+          "action": "Delay"
+        },
+        {
+          "text": "3",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4000,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase end",
+          "action": "Marker"
+        },
+        {
+          "text": "q",
+          "action": "SendText"
+        }
+      ]
+    }
+  ],
+  "inputPaths": [
+    "Show-GitManager.example.json",
+    "PowerShell.repository.json"
+  ]
+}

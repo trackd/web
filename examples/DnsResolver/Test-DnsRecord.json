@@ -1,0 +1,20 @@
+{
+  "commands": [
+    "Test-DnsRecord"
+  ],
+  "module": "DnsResolver",
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Test DNS availability before another task",
+      "command": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "inputPaths": [
+    "Test-DnsRecord.example.json"
+  ],
+  "columns": 100,
+  "version": 1
+}

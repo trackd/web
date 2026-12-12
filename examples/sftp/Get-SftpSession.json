@@ -1,0 +1,22 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "postScriptPath": "cmdlet.post.ps1",
+      "title": "Select a connection by name",
+      "command": "Get-SftpSession -Name docs",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "sftp",
+  "inputPaths": [
+    "Get-SftpSession.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Get-SftpSession"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

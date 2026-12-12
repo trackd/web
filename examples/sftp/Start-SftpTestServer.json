@@ -1,0 +1,22 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "postScriptPath": "cmdlet.post.ps1",
+      "title": "Start a disposable loopback test server",
+      "command": "$extraServer = Start-SftpTestServer -Root (Join-Path $fixtureRoot extra-server)\n    try {\n        $extraServer\n    }\n    finally {\n        $extraServer | Stop-SftpTestServer\n    }",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "sftp",
+  "inputPaths": [
+    "Start-SftpTestServer.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Start-SftpTestServer"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

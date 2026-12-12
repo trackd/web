@@ -1,0 +1,36 @@
+{
+  "id": "DnsResolver",
+  "examples": [
+    {
+      "id": "Resolve-DnsRecord.showcase",
+      "commands": [
+        "Resolve-DnsRecord"
+      ],
+      "cast": "Resolve-DnsRecord.showcase.cast",
+      "playbook": "Resolve-DnsRecord.json",
+      "title": "Look up address records explicitly",
+      "description": "Inspect the A records returned by the runner system resolver.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "public-network"
+    },
+    {
+      "id": "Test-DnsRecord.showcase",
+      "commands": [
+        "Test-DnsRecord"
+      ],
+      "cast": "Test-DnsRecord.showcase.cast",
+      "playbook": "Test-DnsRecord.json",
+      "title": "Test DNS availability before another task",
+      "description": "Use a small DNS check as a condition before starting a dependent operation.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "public-network"
+    }
+  ],
+  "version": 1,
+  "primary": {
+    "Resolve-DnsRecord": "Resolve-DnsRecord.showcase.cast",
+    "Test-DnsRecord": "Test-DnsRecord.showcase.cast"
+  }
+}

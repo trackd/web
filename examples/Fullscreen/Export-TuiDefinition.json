@@ -1,0 +1,26 @@
+{
+  "commands": [
+    "Export-TuiDefinition"
+  ],
+  "module": "Fullscreen",
+  "steps": [
+    {
+      "title": "Export a native layout",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "$layoutPath = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json\n$layout = New-TuiDefinition -Title 'Deployment review'\n$layout | Export-TuiDefinition -Path $layoutPath -Script:$false\nGet-Item $layoutPath"
+    },
+    {
+      "title": "Read it back as a typed definition",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "Import-TuiDefinition -LiteralPath $layoutPath"
+    }
+  ],
+  "rows": 40,
+  "inputPaths": [
+    "Export-TuiDefinition.example.json"
+  ],
+  "columns": 120,
+  "version": 1
+}

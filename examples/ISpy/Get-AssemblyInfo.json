@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Inspect an assembly before loading it",
+      "command": "Get-AssemblyInfo -Path $assemblyPath",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "ISpy",
+  "inputPaths": [
+    "Get-AssemblyInfo.example.json",
+    "assemblies/before/Calculator.cs",
+    "assemblies/before/DemoLibrary.csproj",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj"
+  ],
+  "columns": 100,
+  "commands": [
+    "Get-AssemblyInfo"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "title": "Read the complete compatibility report",
+      "holdMilliseconds": 10000,
+      "timeoutSeconds": 90,
+      "command": "$report = Test-AssemblyCompatibility -ReferencePath $assemblyPath -DifferencePath $newAssemblyPath -AllowNameMismatch\n$report"
+    },
+    {
+      "title": "Inspect rule findings",
+      "holdMilliseconds": 10000,
+      "timeoutSeconds": 90,
+      "command": "$report.Findings"
+    },
+    {
+      "title": "Inspect the first finding changes",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$report.Findings[0].Changes"
+    },
+    {
+      "title": "Read the scope of the compatibility gate",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$report.Limitations"
+    }
+  ],
+  "rows": 40,
+  "module": "ISpy",
+  "inputPaths": [
+    "Test-AssemblyCompatibility.example.json",
+    "assemblies/before/Calculator.cs",
+    "assemblies/before/DemoLibrary.csproj",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj"
+  ],
+  "columns": 120,
+  "commands": [
+    "Test-AssemblyCompatibility"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Show-GitHubManager"
+  ],
+  "setupScriptPath": "Show-GitHubManager.1.pre.ps1",
+  "columns": 140,
+  "rows": 36,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": "Show-GitHubManager -Repository PowerShell/PowerShell -View PullRequests -ReadOnly",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 150,
+      "interactions": [
+        {
+          "text": "GITHUB",
+          "action": "WaitForText",
+          "timeoutSeconds": 45
+        },
+        {
+          "milliseconds": 1500,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase start",
+          "action": "Marker"
+        },
+        {
+          "text": "Browse real PowerShell/PowerShell data",
+          "action": "Marker"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3500,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3500,
+          "action": "Delay"
+        },
+        {
+          "text": "Issues: browse the public backlog",
+          "action": "Marker"
+        },
+        {
+          "text": "1",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 8000,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3500,
+          "action": "Delay"
+        },
+        {
+          "text": "Runs: inspect workflow results",
+          "action": "Marker"
+        },
+        {
+          "text": "3",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 8000,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 4000,
+          "action": "Delay"
+        },
+        {
+          "text": "Workflows: discover automation in the same repository",
+          "action": "Marker"
+        },
+        {
+          "text": "4",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 7000,
+          "action": "Delay"
+        },
+        {
+          "text": "2",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4000,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase end",
+          "action": "Marker"
+        },
+        {
+          "text": "q",
+          "action": "SendText"
+        }
+      ]
+    }
+  ],
+  "inputPaths": [
+    "Show-GitHubManager.example.json"
+  ]
+}

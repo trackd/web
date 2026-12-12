@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "scriptPath": "FullscreenDesigner.Mouse.ps1",
+  "setupScriptPath": "FullscreenDesigner.Setup.ps1",
+  "teardownScriptPath": "FullscreenDesigner.Teardown.ps1",
+  "workingDirectory": ".",
+  "columns": 130,
+  "rows": 40,
+  "typingIntervalMilliseconds": 0,
+  "steps": [
+    {
+      "action": "WaitForText",
+      "text": "CONTROLS",
+      "timeoutSeconds": 25
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 250
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase start"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "Marker",
+      "text": "Start with a deployment form"
+    },
+    {
+      "action": "SendText",
+      "name": "Press Button in control palette",
+      "text": "\u001b[<0;120;23M"
+    },
+    {
+      "action": "WaitForText",
+      "text": "Drag Button"
+    },
+    {
+      "action": "SendText",
+      "name": "Drag held left button toward preview",
+      "text": "\u001b[<32;90;14M"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 400
+    },
+    {
+      "action": "SendText",
+      "name": "Move to the preview container",
+      "text": "\u001b[<32;60;5M"
+    },
+    {
+      "action": "WaitForText",
+      "text": "Button at root"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendText",
+      "name": "Release the control onto the preview",
+      "text": "\u001b[<0;60;5m"
+    },
+    {
+      "action": "WaitForText",
+      "text": "Placed"
+    },
+    {
+      "action": "Marker",
+      "text": "Add a real control with drag and drop"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendText",
+      "name": "Click Save in toolbar",
+      "text": "\u001b[<0;122;1M\u001b[<0;122;1m"
+    },
+    {
+      "action": "WaitForText",
+      "text": "Saved ·"
+    },
+    {
+      "action": "Marker",
+      "text": "Save the designed layout"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/DESIGNER_SAVED_ADDED_CONTROL"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "Marker",
+      "text": "Run the saved TUI"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "Marker",
+      "text": "Navigate the saved form controls"
+    },
+    {
+      "key": "Tab",
+      "action": "SendKey"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1400
+    },
+    {
+      "key": "Tab",
+      "action": "SendKey"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1400
+    },
+    {
+      "key": "Tab",
+      "action": "SendKey"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1400
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase end"
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/DESIGNER_MOUSE_COMPLETE"
+    }
+  ]
+}

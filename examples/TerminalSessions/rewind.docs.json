@@ -1,0 +1,92 @@
+{
+  "primary": {
+    "Disconnect-TerminalSession": "Disconnect-TerminalSession.showcase.cast",
+    "Get-TerminalClientInfo": "Get-TerminalClientInfo.showcase.cast",
+    "Get-TerminalInfo": "Get-TerminalInfo.showcase.cast",
+    "Get-TerminalSession": "Get-TerminalSession.showcase.cast",
+    "Remove-TerminalSession": "Remove-TerminalSession.showcase.cast",
+    "Send-TerminalMessage": "Send-TerminalMessage.showcase.cast"
+  },
+  "examples": [
+    {
+      "id": "Disconnect-TerminalSession.showcase",
+      "commands": [
+        "Disconnect-TerminalSession"
+      ],
+      "cast": "Disconnect-TerminalSession.showcase.cast",
+      "playbook": "Disconnect-TerminalSession.json",
+      "title": "Guard a disconnect when nothing is selected",
+      "description": "Keep an empty selection from becoming an unintended session-management action.",
+      "presentation": true,
+      "kind": "guarded-example",
+      "dataSource": "local-session"
+    },
+    {
+      "id": "Get-TerminalClientInfo.showcase",
+      "commands": [
+        "Get-TerminalClientInfo"
+      ],
+      "cast": "Get-TerminalClientInfo.showcase.cast",
+      "playbook": "Get-TerminalClientInfo.json",
+      "title": "Inspect remote-display characteristics",
+      "description": "Check the resolution and color depth reported for a Windows session client.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "local-session"
+    },
+    {
+      "id": "Get-TerminalInfo.showcase",
+      "commands": [
+        "Get-TerminalInfo"
+      ],
+      "cast": "Get-TerminalInfo.showcase.cast",
+      "playbook": "Get-TerminalInfo.json",
+      "title": "Inspect activity for the current session",
+      "description": "Inspect the current Windows session, then read a traffic counter without querying other users.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "local-session"
+    },
+    {
+      "id": "Get-TerminalSession.showcase",
+      "commands": [
+        "Get-TerminalSession"
+      ],
+      "cast": "Get-TerminalSession.showcase.cast",
+      "playbook": "Get-TerminalSession.json",
+      "title": "Inspect session states without names",
+      "description": "Find active and disconnected Windows sessions before choosing a management action.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "local-session"
+    },
+    {
+      "id": "Remove-TerminalSession.showcase",
+      "commands": [
+        "Remove-TerminalSession"
+      ],
+      "cast": "Remove-TerminalSession.showcase.cast",
+      "playbook": "Remove-TerminalSession.json",
+      "title": "Preview a logoff target",
+      "description": "Review the selected session before applying a logoff operation.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "local-session"
+    },
+    {
+      "id": "Send-TerminalMessage.showcase",
+      "commands": [
+        "Send-TerminalMessage"
+      ],
+      "cast": "Send-TerminalMessage.showcase.cast",
+      "playbook": "Send-TerminalMessage.json",
+      "title": "Guard a notification when nothing is selected",
+      "description": "Require an explicit session selection before sending a maintenance notification.",
+      "presentation": true,
+      "kind": "guarded-example",
+      "dataSource": "local-session"
+    }
+  ],
+  "version": 1,
+  "id": "TerminalSessions"
+}

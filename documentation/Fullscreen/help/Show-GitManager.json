@@ -1,0 +1,86 @@
+{
+  "name": "Show-GitManager",
+  "synopsis": "Interact with a Git repository in a fullscreen TUI.",
+  "description": [
+    "Browse changes, history, branches, remotes, worktrees, stashes and tags in a\nfullscreen terminal app. Stage and commit changes, manage branches and worktrees,\nand perform common Git operations with in-app confirmation. Git hooks, signing\nand permissions still apply.\n\nFile statuses, branch tracking and diff additions/deletions use semantic colors.\n\nEnter expands previews, Backspace returns, Tab switches views, / filters and\nF5 refreshes. A or right-click opens available actions. Produces no pipeline\noutput."
+  ],
+  "syntax": "fullscreen\\Show-GitManager (alias) -> Show-GitManager\r\n\r\nfullscreen\\Show-GitManager [[-Path] <string>] [-View <GitView>] [-ReadOnly] [-RefreshInterval <int>] [-PageSize <int>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Minimal",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Hide surrounding navigation, summaries and help bars while retaining the active view.\nF4 toggles this presentation during the session; existing view shortcuts remain available.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PageSize",
+      "type": "System.Int32",
+      "description": "History entries per page, 1 through 100; default 50.\nBracket keys move pages.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String",
+      "description": "Literal filesystem directory in a Git repository.\nDefaults to the current filesystem directory; LiteralPath is an alias.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "ReadOnly",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Hide mutating Git actions; retain inspection and navigation.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RefreshInterval",
+      "type": "System.Int32",
+      "description": "Refresh the active tab every 1 through 3600 seconds, default 30.\nExpanded details pause automatic refresh.\nF5 refreshes manually.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Theme",
+      "type": "System.Object",
+      "description": "Built-in theme name or hashtable of palette colors.\nTab completes built-in names.\nDefault preserves the current fullscreen colors.\nHashtable keys: Base (built-in name, default Default), Name, Background, Foreground, Panel, Muted, Accent, Selection, SelectedText, Success, Warning, Error and Purple.\nIndividual syntax and chart colors can also be overridden; unspecified colors inherit from Base.\nFor example: `-Theme @{ Base = 'Monokai'; Keyword = '#ff79c6'; ChartBlue = '#58d5e6' }`.\nUse `(Get-FullscreenTheme Monokai).Colors` to discover all editable keys. See Get-FullscreenTheme for the syntax, series, grid/axis/label and ramp roles.\nColors accept #RGB or #RRGGBB.\nGet-FullscreenTheme returns editable Colors hashtables.\nTheme files are not supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "View",
+      "type": "fullscreen.Commands.GitView",
+      "description": "Initial tab: Changes, Staged, History, Branches, Remotes, Worktrees, Stashes or Tags.\nDefaults to Changes.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Inspect a checkout",
+      "code": "Show-GitManager -Path .",
+      "remarks": "Uses the existing Git CLI; write actions are reviewed in the TUI."
+    },
+    {
+      "title": "Example 2: Inspect worktrees",
+      "code": "Show-GitManager -Path . -View Worktrees -ReadOnly",
+      "remarks": "ReadOnly keeps write actions unavailable."
+    },
+    {
+      "title": "Example 3: Browse branches with a custom palette",
+      "code": "Show-GitManager -View Branches -Minimal -Theme @{ Base = 'Dark Modern'; Accent = '#58d5e6' }",
+      "remarks": "The active tab fills the terminal in Minimal mode."
+    }
+  ],
+  "aliases": [
+    "fgit"
+  ]
+}

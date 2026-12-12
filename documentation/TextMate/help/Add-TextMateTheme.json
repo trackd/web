@@ -1,0 +1,76 @@
+{
+  "name": "Add-TextMateTheme",
+  "synopsis": "Registers a local TextMate theme in memory.",
+  "description": [
+    "Loads and validates a local theme supported by Tint, including VS Code JSON and TextMate plist themes. The name becomes available through Theme argument completion and works with every output format. Registration can occur after highlighting has started. Existing documents keep their original theme snapshot. Registrations are shared by the loaded module instance, are not written to disk, and last for the PowerShell process. Add registration commands to your profile for future processes. The command does not download themes."
+  ],
+  "syntax": "TextMate\\Add-TextMateTheme (alias) -> Add-TextMateTheme\r\n\r\nTextMate\\Add-TextMateTheme [-Path] <string> -Name <string> [-Force] [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Confirm",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Requests confirmation before changing the catalog.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Force",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Replaces a theme with the same name, including a built-in theme.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Name",
+      "type": "System.String",
+      "description": "Name used by the Theme parameter. Custom names are not limited to built-in enum values.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PassThru",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Returns the registered name. Otherwise the command produces no pipeline output.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String",
+      "description": "Literal local path to a theme file. Relative paths resolve in the current PowerShell location.",
+      "required": "true",
+      "pipeline": "true (ByPropertyName)",
+      "position": "0"
+    },
+    {
+      "name": "WhatIf",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Shows the registration that would occur without changing the catalog.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Add and use a theme",
+      "code": "Add-TextMateTheme -Path ./custom-theme.json -Name CustomDark\nFormat-PowerShell ./example.ps1 -Theme CustomDark",
+      "remarks": "Registers a named theme for future documents."
+    },
+    {
+      "title": "Example 2: Replace a registered theme",
+      "code": "Add-TextMateTheme -Path ./updated-theme.json -Name CustomDark -Force -PassThru",
+      "remarks": "Replaces the theme for new documents and returns its name."
+    },
+    {
+      "title": "Example 3: Preview an override",
+      "code": "Add-TextMateTheme -Path ./custom-theme.json -Name DarkPlus -Force -WhatIf",
+      "remarks": "Validates a theme without overriding the built-in theme."
+    }
+  ],
+  "aliases": []
+}

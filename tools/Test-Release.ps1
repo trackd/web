@@ -1,0 +1,96 @@
+<#
+.SYNOPSIS
+Checks the production domain and release inputs after an Astro build.
+.DESCRIPTION
+Validates x64.se canonical URLs, sitemap and RSS links, excluded module routes,
+the Gallery lock, and the frozen recorder digest. Does not contact production.
+.PARAMETER Path
+Built static site directory.
+.EXAMPLE
+pwsh.exe -NoProfile -File ./tools/Test-Release.ps1 -Path ./dist
+.EXAMPLE
+pwsh.exe -NoProfile -File ./tools/Test-Release.ps1 -Path ./preview
+.OUTPUTS
+A release check count. Throws on an invalid release artifact.
+.NOTES
+Use Test-Site.ps1 as well for package integrity and local links.
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)]
+    [string]$Path
+)
+$ErrorActionPreference = 'Stop'
+$siteRoot = Split-Path $PSScriptRoot -Parent
+$buildRoot = (Resolve-Path -LiteralPath $Path).Path
+$config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+if ($config.url -ne 'https://x64.se' -or $config.basePath -ne '/') {
+    throw 'Production must target https://x64.se/.'
+}
+$lock = Get-Content -LiteralPath (Join-Path $siteRoot recording-inputs.lock.json) -Raw | ConvertFrom-Json
+if (@($lock.packages).Count -ne @($config.modules).Count) {
+    throw 'Recording lock does not cover every module.'
+}
+foreach ($module in $config.modules) {
+    $package = @($lock.packages | Where-Object slug -EQ $module.slug)
+    if ($package.Count -ne 1 -or $package[0].name -ine $module.package -or $package[0].version -ne $module.version -or $package[0].sha256 -notmatch '^[a-f0-9]{64}$') {
+        throw "Release package lock mismatch: $($module.slug)"
+    }
+}
+if ((Get-FileHash -LiteralPath (Join-Path $siteRoot $lock.recorder.path)).Hash -ine $lock.recorder.sha256) {
+    throw 'Frozen recorder digest mismatch.'
+}
+foreach ($excluded in 'PSTvnu', 'PSFuzzyMatcher', 'PSHelpspot', 'Codepoint') {
+    if ((Test-Path -LiteralPath (Join-Path $buildRoot $excluded)) -or (Test-Path -LiteralPath (Join-Path $buildRoot "documentation/$excluded"))) {
+        throw "Excluded module is public: $excluded"
+    }
+}
+foreach ($internalPage in 'browser-review', 'design', 'designs') {
+    if (Test-Path -LiteralPath (Join-Path $buildRoot "$internalPage/index.html")) {
+        throw "Internal review page is public: $internalPage"
+    }
+}
+$pageCount = 0
+foreach ($page in Get-ChildItem -LiteralPath $buildRoot -Recurse -Filter *.html -File) {
+    $relativePage = [IO.Path]::GetRelativePath($buildRoot, $page.FullName).Replace('\', '/')
+    if ($relativePage.StartsWith('assets/') -or $relativePage.StartsWith('documentation/')) {
+        continue
+    }
+    $html = [IO.File]::ReadAllText($page.FullName)
+    if ($html -match 'https://trackd.github.io/testdummy|(?:href|src)="/testdummy(?:/|")') {
+        throw "Old deployment URL in $($page.FullName)"
+    }
+    if ($relativePage.EndsWith('/embed/index.html') -and $html.Contains('name="robots" content="noindex"')) {
+        continue
+    }
+    $canonicals = [regex]::Matches($html, '<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bhref="(https://[^"]+)")[^>]*>')
+    if ($canonicals.Count -ne 1 -or ([uri]$canonicals[0].Groups[1].Value).Host -ne 'x64.se') {
+        throw "Expected one x64.se canonical URL: $($page.FullName)"
+    }
+    $pageCount++
+}
+if ($pageCount -eq 0) {
+    throw 'No HTML pages were checked.'
+}
+[xml]$sitemap = Get-Content -LiteralPath (Join-Path $buildRoot sitemap.xml) -Raw
+[xml]$feed = Get-Content -LiteralPath (Join-Path $buildRoot blog/feed.xml) -Raw
+if (-not ([IO.File]::ReadAllText((Join-Path $buildRoot robots.txt))).Contains('Sitemap: https://x64.se/sitemap.xml')) {
+    throw 'robots.txt must advertise the production sitemap.'
+}
+$urls = @($sitemap.urlset.url.loc) + @($feed.rss.channel.link) + @($feed.rss.channel.item.link)
+foreach ($address in $urls) {
+    $publicUri = [uri]$address
+    if ($publicUri.Scheme -ne 'https' -or $publicUri.Host -ne 'x64.se' -or $publicUri.AbsolutePath.StartsWith('/testdummy')) {
+        throw "Wrong public release URL: $address"
+    }
+}
+[ordered]@{
+    origin = $config.url
+    basePath = $config.basePath
+    publicHtmlPages = $pageCount
+    sitemapAndFeedUrls = $urls.Count
+    galleryModules = $config.modules.Count
+    recorderSha256 = $lock.recorder.sha256
+    passed = $true
+} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $buildRoot release-validation.json)
+Write-Host "PASS release checks: $pageCount HTML pages, $($urls.Count) sitemap/feed URLs, locked inputs and module exclusions"

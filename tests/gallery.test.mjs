@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {site} from '../src/lib/catalog.mjs';
+
+test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
+  const verified=JSON.parse(readFileSync(new URL('../content/gallery-packages.json',import.meta.url),'utf8'));
+  const plan=JSON.parse(readFileSync(new URL('../recording-plan.json',import.meta.url),'utf8'));
+  const entries=plan.modulePlans.flatMap(path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8')).modules);
+  assert.equal(verified.repository,'PSGallery');
+  for(const module of site.modules){
+    assert.ok(verified.packages.some(item=>item.name.toLowerCase()===module.package.toLowerCase()&&item.version===module.version),`Verify ${module.name} ${module.version} on PowerShell Gallery before including it`);
+  }
+  assert.deepEqual(entries.map(module=>module.slug).sort(),site.modules.map(module=>module.slug).sort());
+  assert.equal(verified.packages.length,site.modules.length);
+});

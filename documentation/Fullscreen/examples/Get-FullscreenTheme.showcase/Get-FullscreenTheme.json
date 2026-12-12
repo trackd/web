@@ -1,0 +1,26 @@
+{
+  "commands": [
+    "Get-FullscreenTheme"
+  ],
+  "module": "Fullscreen",
+  "steps": [
+    {
+      "holdMilliseconds": 3000,
+      "command": "$theme = Get-FullscreenTheme -Name Monokai",
+      "title": "Inspect the native theme",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 8000,
+      "command": "$theme.Colors.GetEnumerator() | Where-Object Key -In Accent,Background,Keyword,ChartBlue,ChartGreen,ChartPurple",
+      "title": "Read the chart and syntax accents",
+      "timeoutSeconds": 90
+    }
+  ],
+  "rows": 28,
+  "inputPaths": [
+    "Get-FullscreenTheme.example.json"
+  ],
+  "columns": 100,
+  "version": 1
+}

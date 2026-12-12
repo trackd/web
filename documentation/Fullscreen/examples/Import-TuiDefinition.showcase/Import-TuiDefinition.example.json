@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Import-TuiDefinition",
+  "title": "Import and inspect a native layout definition",
+  "useCase": "Validate a saved application definition before opening its interface.",
+  "whatToNotice": "The imported layout remains a PowerShell object. Inspect the complete definition and then its Root member; no JSON conversion hides the object model or its registered formatting.",
+  "mode": "execution"
+}

@@ -1,0 +1,7 @@
+---
+import {site} from '../../../../../lib/catalog.mjs';
+import Command from '../../../cmdlets/[command].astro';
+export function getStaticPaths(){return site.snapshots.flatMap(module=>module.commands.map(command=>({params:{module:module.slug,version:module.version,command:command.help.name.toLowerCase()},props:{module,command}})));}
+const {module,command}=Astro.props;
+---
+<Command module={module} command={command}/>

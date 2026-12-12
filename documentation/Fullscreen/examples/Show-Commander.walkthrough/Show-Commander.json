@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Show-Commander"
+  ],
+  "setupScriptPath": "Show-Commander.1.pre.ps1",
+  "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
+  "columns": 110,
+  "rows": 28,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": "Show-Commander -LeftPath ./source -RightPath ./release",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 150,
+      "interactions": [
+        {
+          "text": "FULLSCREEN COMMANDER",
+          "timeoutSeconds": 30,
+          "action": "WaitForText"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 250
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "Marker",
+          "text": "Browse the source pane"
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "Marker",
+          "text": "Preview a file"
+        },
+        {
+          "action": "SendKey",
+          "key": "F3"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 4125
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 400
+        },
+        {
+          "action": "Marker",
+          "text": "Switch between source and release panes"
+        },
+        {
+          "action": "SendKey",
+          "key": "Tab"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3300
+        },
+        {
+          "action": "SendKey",
+          "key": "Tab"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2640
+        },
+        {
+          "action": "Marker",
+          "text": "Filter and mark files"
+        },
+        {
+          "action": "SendText",
+          "text": "/"
+        },
+        {
+          "action": "SendText",
+          "text": "settings"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3300
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 400
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "SendText",
+          "text": " "
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3300
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3300
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 350
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    }
+  ],
+  "inputPaths": [
+    "Show-Commander.example.json"
+  ]
+}

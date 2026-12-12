@@ -1,0 +1,52 @@
+{
+  "name": "New-SftpDirectory",
+  "synopsis": "Creates folders on the server.",
+  "description": [
+    "Creates a folder on the server. Add -Force to also create any missing parent folders, and to not fail if the folder already exists."
+  ],
+  "syntax": "sftp\\New-SftpDirectory (alias) -> New-SftpDirectory\r\n\r\nsftp\\New-SftpDirectory [-Path] <string[]> [-Force] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Force",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Also create missing parent folders, and do not fail if the folder already exists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The folders to create on the server.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Create a folder",
+      "code": "New-SftpDirectory -Path /upload/2026",
+      "remarks": ""
+    },
+    {
+      "title": "Create a folder and its parents if they are missing",
+      "code": "New-SftpDirectory -Path /archive/2026/11 -Force",
+      "remarks": ""
+    },
+    {
+      "title": "Create a folder for each local folder",
+      "code": "Get-ChildItem ./ToSftp -Directory | ForEach-Object { New-SftpDirectory -Path \"/upload/$($_.Name)\" -Force }",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

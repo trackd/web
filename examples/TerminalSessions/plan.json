@@ -1,0 +1,45 @@
+{
+  "modules": [
+    {
+      "slug": "TerminalSessions",
+      "manifestPath": "rewind.docs.json",
+      "modulePath": "TerminalSessions/TerminalSessions.psd1",
+      "cmdlets": [
+        {
+          "name": "Disconnect-TerminalSession",
+          "playbookPath": "Disconnect-TerminalSession.json",
+          "informationPath": "Disconnect-TerminalSession.example.json"
+        },
+        {
+          "name": "Get-TerminalClientInfo",
+          "playbookPath": "Get-TerminalClientInfo.json",
+          "informationPath": "Get-TerminalClientInfo.example.json"
+        },
+        {
+          "name": "Get-TerminalInfo",
+          "playbookPath": "Get-TerminalInfo.json",
+          "informationPath": "Get-TerminalInfo.example.json"
+        },
+        {
+          "name": "Get-TerminalSession",
+          "playbookPath": "Get-TerminalSession.json",
+          "informationPath": "Get-TerminalSession.example.json"
+        },
+        {
+          "name": "Remove-TerminalSession",
+          "playbookPath": "Remove-TerminalSession.json",
+          "informationPath": "Remove-TerminalSession.example.json"
+        },
+        {
+          "name": "Send-TerminalMessage",
+          "playbookPath": "Send-TerminalMessage.json",
+          "informationPath": "Send-TerminalMessage.example.json"
+        }
+      ],
+      "platforms": [
+        "Windows"
+      ]
+    }
+  ],
+  "version": 1
+}

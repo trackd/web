@@ -1,0 +1,26 @@
+{
+  "commands": [
+    "Import-TuiDefinition"
+  ],
+  "module": "Fullscreen",
+  "steps": [
+    {
+      "title": "Export and import a layout",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$root = New-TuiControl TextBlock -Id heading -Text 'Review staging deployment'\n$layoutPath = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json\nNew-TuiDefinition -Title 'Deployment review' -Root $root | Export-TuiDefinition -Path $layoutPath -Script:$false\n$layout = Import-TuiDefinition -LiteralPath $layoutPath\n$layout"
+    },
+    {
+      "title": "Inspect the imported native root",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "$layout.Root.Type\n$layout.Root.Text"
+    }
+  ],
+  "rows": 40,
+  "inputPaths": [
+    "Import-TuiDefinition.example.json"
+  ],
+  "columns": 120,
+  "version": 1
+}

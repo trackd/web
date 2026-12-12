@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Send-SftpFile",
+  "title": "Upload a batch selected by extension",
+  "useCase": "Send matching report files without including unrelated local files.",
+  "whatToNotice": "The wildcard selects only fixture CSV files. A remote listing confirms the upload.",
+  "mode": "execution"
+}

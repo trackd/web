@@ -1,0 +1,81 @@
+{
+  "name": "Compare-Assembly",
+  "synopsis": "Shows API changes between two versions of a .NET library.",
+  "description": [
+    "Compare two versions of a library to see added, removed, and changed types and members. The default comparison covers public and protected APIs. Use -IncludeAll to include private and internal declarations, including generated implementation types.\n\nEach result contains Before, After, and Differences. Differences identifies the declaration, what changed, and the old and new values. Type results also summarize changes to their members.\n\nMethod bodies are excluded by default. Add -IncludeSource to compare decompiled C# and display git-style source diffs. Use Test-AssemblyCompatibility when you need an assessment of breaking changes.\n\nThe assemblies must have the same assembly name unless you specify -AllowNameMismatch. Filenames can differ."
+  ],
+  "syntax": "ISpy\\Compare-Assembly (alias) -> Compare-Assembly\r\n\r\nISpy\\Compare-Assembly [-ReferencePath] <string> [-DifferencePath] <string> [-IncludeAll] [-IncludeSource] [-IncludeMetadata] [-AllowNameMismatch] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "AllowNameMismatch",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow comparison of assemblies with different assembly names.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DifferencePath",
+      "type": "System.String",
+      "description": "The updated assembly. Accepts an assembly path, file, reflection assembly or type, binary cmdlet/module, or an ISpy result that identifies an assembly file. You can pipe candidates to this parameter.",
+      "required": "true",
+      "pipeline": "true (ByValue, ByPropertyName)",
+      "position": "1"
+    },
+    {
+      "name": "IncludeAll",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Include private and internal declarations. By default, only public and protected APIs in externally visible types are compared.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IncludeMetadata",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add diagnostic locations to differences. Use Path, BeforePath, and AfterPath to locate a value in the Before or After result.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IncludeSource",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Compare decompiled source as well as API metadata. Adds method-body changes and SourceDiff to results where source differs.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ReferencePath",
+      "type": "System.String",
+      "description": "The original assembly. Accepts an assembly path, file, reflection assembly or type, binary cmdlet/module, or an ISpy result that identifies an assembly file.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Inspect API changes",
+      "code": "$changes = Compare-Assembly ./old/Library.dll ./new/Library.dll\n$changes.Differences",
+      "remarks": "Shows changed declarations and their old and new values."
+    },
+    {
+      "title": "Example 2: Review source changes",
+      "code": "Compare-Assembly ./old/Library.dll ./new/Library.dll -IncludeSource",
+      "remarks": "Adds method-body changes and displays source diffs."
+    },
+    {
+      "title": "Example 3: Compare several builds",
+      "code": "Get-ChildItem ./builds/*/Library.dll | Compare-Assembly -ReferencePath ./baseline/Library.dll",
+      "remarks": "Compares each candidate against the same baseline. DifferencePath identifies the candidate."
+    },
+    {
+      "title": "Example 4: Save changes for another tool",
+      "code": "$changes = @(Compare-Assembly ./old/Library.dll ./new/Library.dll -ErrorAction Stop)\nConvertTo-Json -InputObject $changes -Depth 50 -EnumsAsStrings | Set-Content ./changes.json",
+      "remarks": "Exports structured changes as a JSON array. Increase Depth if PowerShell warns that the output is truncated."
+    }
+  ],
+  "aliases": []
+}

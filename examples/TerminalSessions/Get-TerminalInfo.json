@@ -1,0 +1,27 @@
+{
+  "commands": [
+    "Get-TerminalInfo"
+  ],
+  "module": "TerminalSessions",
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Inspect activity for the current session",
+      "command": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo | Protect-DocumentationIdentity\n$details",
+      "holdMilliseconds": 9000
+    },
+    {
+      "holdMilliseconds": 5000,
+      "command": "$details.IncomingBytes",
+      "title": "Inspect traffic counters as native members",
+      "timeoutSeconds": 90
+    }
+  ],
+  "rows": 36,
+  "inputPaths": [
+    "Get-TerminalInfo.example.json"
+  ],
+  "columns": 180,
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

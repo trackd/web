@@ -1,0 +1,10 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Get-Dependency",
+  "title": "Review declared assembly references",
+  "useCase": "See which runtime libraries a component declares as dependencies.",
+  "whatToNotice": "Declared references describe the assembly metadata; they are not proof that every dependency will load on every host.",
+  "mode": "execution"
+}
+

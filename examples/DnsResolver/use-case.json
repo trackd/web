@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "timeoutSeconds": 60,
+      "command": "Resolve-DnsRecord -Name example.com -Type A -TimeoutSec 10",
+      "title": "Look up a DNS address record"
+    }
+  ],
+  "module": "DnsResolver",
+  "version": 1,
+  "columns": 100,
+  "rows": 24,
+  "commands": [
+    "Resolve-DnsRecord"
+  ]
+}

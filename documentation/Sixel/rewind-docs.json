@@ -1,0 +1,189 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "Sixel",
+  "module": {
+    "module": "Sixel",
+    "version": "0.7.1",
+    "commands": [
+      "ConvertTo-Sixel",
+      "ConvertTo-SixelGif"
+    ]
+  },
+  "commands": [
+    {
+      "name": "ConvertTo-Sixel",
+      "help": "help/ConvertTo-Sixel.json",
+      "primary": "ConvertTo-Sixel.showcase",
+      "examples": [
+        "ConvertTo-Sixel.showcase"
+      ]
+    },
+    {
+      "name": "ConvertTo-SixelGif",
+      "help": "help/ConvertTo-SixelGif.json",
+      "primary": "ConvertTo-SixelGif.showcase",
+      "examples": [
+        "ConvertTo-SixelGif.showcase"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "ConvertTo-Sixel.showcase",
+      "commands": [
+        "ConvertTo-Sixel"
+      ],
+      "title": "Render a release diagram at two sizes",
+      "description": "Read a local build, test and package diagram directly in the terminal.",
+      "metadata": "recordings/ConvertTo-Sixel.showcase.json",
+      "sourceRoot": "examples/ConvertTo-Sixel.showcase",
+      "sourceState": "captured",
+      "playbook": "ConvertTo-Sixel.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "ConvertTo-SixelGif.showcase",
+      "commands": [
+        "ConvertTo-SixelGif"
+      ],
+      "title": "Watch a local release pipeline progress",
+      "description": "Show a bounded pipeline-progress animation inside the terminal.",
+      "metadata": "recordings/ConvertTo-SixelGif.showcase.json",
+      "sourceRoot": "examples/ConvertTo-SixelGif.showcase",
+      "sourceState": "captured",
+      "playbook": "ConvertTo-SixelGif.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 121,
+      "sha256": "2d57b110e5c642dc40ea66000c918bf51984e701f426fafbfc45b4f730b3d2eb"
+    },
+    {
+      "role": "help",
+      "path": "help/ConvertTo-Sixel.json",
+      "bytes": 4101,
+      "sha256": "4006071118c37070984ac3795c53238f85b4357d6ee206fbb1aa3f9019a8125d"
+    },
+    {
+      "role": "help",
+      "path": "help/ConvertTo-SixelGif.json",
+      "bytes": 3168,
+      "sha256": "7d27f64097cdfafd29c29a0f481bfbbabfe041f83a12ad15fbed31fa2ee11f48"
+    },
+    {
+      "role": "media",
+      "path": "recordings/ConvertTo-Sixel.showcase.cast",
+      "bytes": 224111,
+      "sha256": "01e93604bfe1280733eeedd6850d91b89c2df002586e69f985a3089381c863f9"
+    },
+    {
+      "role": "media",
+      "path": "recordings/ConvertTo-Sixel.showcase.raw.cast",
+      "bytes": 224688,
+      "sha256": "de86b472457838207a12663ff6abfa87c2e7c16d922161785ace82fa44abc1a1"
+    },
+    {
+      "role": "media",
+      "path": "recordings/ConvertTo-Sixel.showcase.rewind.zst",
+      "bytes": 88031,
+      "sha256": "7e05d5c8e4dffff344fc78733e16dc76bf2d7aa626f22bd3e2865ba268097ec9"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-Sixel.showcase/ConvertTo-Sixel.example.json",
+      "bytes": 536,
+      "sha256": "c992a74fa62b3162b608825bcbe97bc5e9ee40e93ee55d5e59399fdf79e2b56f"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-Sixel.showcase/ConvertTo-Sixel.json",
+      "bytes": 807,
+      "sha256": "c4cd67790a790b2a7cad0ad1a369c6e8aa83ecc5557d01063c230cf403f76231"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-Sixel.showcase/New-DocumentationImage.ps1",
+      "bytes": 6532,
+      "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-Sixel.showcase/motion.gif",
+      "bytes": 4272728,
+      "sha256": "8f5b9e029ba1b05500f9e29fca689a8b14072c3a6ccb1fa5c613150247791c64"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-Sixel.showcase/sample.png",
+      "bytes": 7441,
+      "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/ConvertTo-Sixel.showcase.json",
+      "bytes": 14435,
+      "sha256": "ce330d65398d7752a7cd14a6e81f8a36d863eae1f251240e8920677cdc23f37e"
+    },
+    {
+      "role": "media",
+      "path": "recordings/ConvertTo-SixelGif.showcase.cast",
+      "bytes": 2991511,
+      "sha256": "2adc3e5ffdef271001bca4b28564bd83838c2526f782754a61bcc7ed5d731b92"
+    },
+    {
+      "role": "media",
+      "path": "recordings/ConvertTo-SixelGif.showcase.raw.cast",
+      "bytes": 3000820,
+      "sha256": "49dada51a4e89c346c8ac248fdd45c7730c09ef53a16f37851b553afa3ecfa54"
+    },
+    {
+      "role": "media",
+      "path": "recordings/ConvertTo-SixelGif.showcase.rewind.zst",
+      "bytes": 770482,
+      "sha256": "f460d0c3e2f5ce98d774d986ce04275f0d88788cc1f32e9d8a57ea79822a42d8"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-SixelGif.showcase/ConvertTo-SixelGif.example.json",
+      "bytes": 487,
+      "sha256": "a37f72f199b05e4883dfbe4be46c2d930351261a16fd12ed84e88b607c2409fb"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-SixelGif.showcase/ConvertTo-SixelGif.json",
+      "bytes": 526,
+      "sha256": "510c9637b9498f47750d26f3c7f2cbb7345d6899196082d4299684d5d79442ac"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-SixelGif.showcase/New-DocumentationImage.ps1",
+      "bytes": 6532,
+      "sha256": "9be27ecc0fecdea7a329b3de9835d584ae0fde9b27bd6f0d21784f72c62a083f"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-SixelGif.showcase/motion.gif",
+      "bytes": 4272728,
+      "sha256": "8f5b9e029ba1b05500f9e29fca689a8b14072c3a6ccb1fa5c613150247791c64"
+    },
+    {
+      "role": "source",
+      "path": "examples/ConvertTo-SixelGif.showcase/sample.png",
+      "bytes": 7441,
+      "sha256": "e8be07f32234721d21f004ac70ee75f75a0519aaf961f7d5eae70c6cb2c28d18"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/ConvertTo-SixelGif.showcase.json",
+      "bytes": 14353,
+      "sha256": "de4655d61f2f4ab02c0345293cb57cea4f0769e2d705b72a59a598b52f428b73"
+    }
+  ]
+}

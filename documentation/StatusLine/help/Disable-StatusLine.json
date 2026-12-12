@@ -1,0 +1,39 @@
+{
+  "name": "Disable-StatusLine",
+  "synopsis": "Stops the background status line updater.",
+  "description": [
+    "Stops the thread started by Enable-StatusLine and switches the status line to the given mode.\nIdle/exit event subscriptions and owned boundary wrappers are removed, and file output is emptied. Definition objects remain reusable; a separately enabled prompt continues working. It is safe to call when nothing is running.\n\nIf another runspace owns the status line, a non-terminating `StatusLineOwnedByAnotherRunspace` error is written and nothing changes. If the worker does not stop within five seconds, a terminating `StatusLineStopTimeout` error is raised and ownership is retained."
+  ],
+  "syntax": "StatusLine\\Disable-StatusLine (alias) -> Disable-StatusLine\r\n\r\nStatusLine\\Disable-StatusLine [[-Mode] <StatusLineMode>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Force",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Writes the mode sequence even when host-writable status-line support is not detected or output is redirected.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Mode",
+      "type": "StatusLine.StatusLineMode",
+      "description": "Status line mode to switch to after stopping. Default: Indicator.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "0"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Stop and restore the indicator",
+      "code": "Disable-StatusLine",
+      "remarks": "Stops updating and restores Contour's configured indicator line."
+    },
+    {
+      "title": "Example 2: Stop and hide the status line",
+      "code": "Disable-StatusLine -Mode Hidden",
+      "remarks": "Stops updating and hides the status line."
+    }
+  ],
+  "aliases": []
+}

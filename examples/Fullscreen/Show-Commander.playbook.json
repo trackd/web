@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "scriptPath": "Show-Commander.ps1",
+  "steps": [
+    {
+      "action": "Delay",
+      "milliseconds": 3500
+    },
+    {
+      "text": "Showcase start",
+      "action": "Marker"
+    },
+    {
+      "text": "Explore the example",
+      "action": "Marker"
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "text": "Showcase end",
+      "action": "Marker"
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 300
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/EXAMPLE_COMPLETE",
+      "timeoutSeconds": 30
+    }
+  ],
+  "setupScriptPath": "Signals.Setup.ps1",
+  "rows": 40,
+  "exitTimeoutSeconds": 8,
+  "columns": 130,
+  "workingDirectory": "."
+}

@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Compare-Assembly",
+  "title": "Tour an API change from summary to declaration differences",
+  "useCase": "Review a proposed dependency upgrade before adopting it.",
+  "whatToNotice": "The native change objects first show their registered source-diff view. Differences then exposes the declaration changes, and Before.Source and After.Source reveal the complete method bodies. Nothing is projected away or serialized to JSON.",
+  "mode": "execution"
+}

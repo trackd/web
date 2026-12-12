@@ -1,0 +1,591 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "StatusLine",
+  "module": {
+    "module": "StatusLine",
+    "version": "0.5.2",
+    "commands": [
+      "Disable-Prompt",
+      "Disable-StatusLine",
+      "Enable-Prompt",
+      "Enable-StatusLine",
+      "Measure-Codepoint",
+      "New-StatusLineBlock",
+      "Show-Prompt",
+      "Show-StatusLine"
+    ]
+  },
+  "commands": [
+    {
+      "name": "Disable-Prompt",
+      "help": "help/Disable-Prompt.json",
+      "primary": "Disable-Prompt.showcase",
+      "examples": [
+        "Disable-Prompt.showcase"
+      ]
+    },
+    {
+      "name": "Disable-StatusLine",
+      "help": "help/Disable-StatusLine.json",
+      "primary": "Disable-StatusLine.showcase",
+      "examples": [
+        "Disable-StatusLine.showcase"
+      ]
+    },
+    {
+      "name": "Enable-Prompt",
+      "help": "help/Enable-Prompt.json",
+      "primary": "Enable-Prompt.showcase",
+      "examples": [
+        "Enable-Prompt.showcase"
+      ]
+    },
+    {
+      "name": "Enable-StatusLine",
+      "help": "help/Enable-StatusLine.json",
+      "primary": "Enable-StatusLine.showcase",
+      "examples": [
+        "Enable-StatusLine.showcase"
+      ]
+    },
+    {
+      "name": "Measure-Codepoint",
+      "help": "help/Measure-Codepoint.json",
+      "primary": "Measure-Codepoint.showcase",
+      "examples": [
+        "Measure-Codepoint.showcase"
+      ]
+    },
+    {
+      "name": "New-StatusLineBlock",
+      "help": "help/New-StatusLineBlock.json",
+      "primary": "New-StatusLineBlock.showcase",
+      "examples": [
+        "New-StatusLineBlock.showcase"
+      ]
+    },
+    {
+      "name": "Show-Prompt",
+      "help": "help/Show-Prompt.json",
+      "primary": "Show-Prompt.showcase",
+      "examples": [
+        "Show-Prompt.showcase"
+      ]
+    },
+    {
+      "name": "Show-StatusLine",
+      "help": "help/Show-StatusLine.json",
+      "primary": "Show-StatusLine.showcase",
+      "examples": [
+        "Show-StatusLine.showcase"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Disable-Prompt.showcase",
+      "commands": [
+        "Disable-Prompt"
+      ],
+      "title": "Restore the previous prompt",
+      "description": "Turn off a temporary prompt configuration after trying it.",
+      "metadata": "recordings/Disable-Prompt.showcase.json",
+      "sourceRoot": "examples/Disable-Prompt.showcase",
+      "sourceState": "captured",
+      "playbook": "Disable-Prompt.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Disable-StatusLine.showcase",
+      "commands": [
+        "Disable-StatusLine"
+      ],
+      "title": "Stop a file-backed status row",
+      "description": "Release a temporary background updater when its owning task finishes.",
+      "metadata": "recordings/Disable-StatusLine.showcase.json",
+      "sourceRoot": "examples/Disable-StatusLine.showcase",
+      "sourceState": "captured",
+      "playbook": "Disable-StatusLine.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Enable-Prompt.showcase",
+      "commands": [
+        "Enable-Prompt"
+      ],
+      "title": "Try a colored custom prompt",
+      "description": "Show the working directory in a custom prompt without editing a profile.",
+      "metadata": "recordings/Enable-Prompt.showcase.json",
+      "sourceRoot": "examples/Enable-Prompt.showcase",
+      "sourceState": "captured",
+      "playbook": "Enable-Prompt.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Enable-StatusLine.showcase",
+      "commands": [
+        "Enable-StatusLine"
+      ],
+      "title": "Start and inspect a colored background status row",
+      "description": "Feed a host-managed status area, then inspect multiple real updates from its background worker.",
+      "metadata": "recordings/Enable-StatusLine.showcase.json",
+      "sourceRoot": "examples/Enable-StatusLine.showcase",
+      "sourceState": "captured",
+      "playbook": "Enable-StatusLine.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Measure-Codepoint.showcase",
+      "commands": [
+        "Measure-Codepoint"
+      ],
+      "title": "Measure graphemes and display width",
+      "description": "Avoid treating UTF-16 string length as the width of terminal text.",
+      "metadata": "recordings/Measure-Codepoint.showcase.json",
+      "sourceRoot": "examples/Measure-Codepoint.showcase",
+      "sourceState": "captured",
+      "playbook": "Measure-Codepoint.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "New-StatusLineBlock.showcase",
+      "commands": [
+        "New-StatusLineBlock"
+      ],
+      "title": "Add a release label to a prompt",
+      "description": "Reuse a script-backed block to display application context.",
+      "metadata": "recordings/New-StatusLineBlock.showcase.json",
+      "sourceRoot": "examples/New-StatusLineBlock.showcase",
+      "sourceState": "captured",
+      "playbook": "New-StatusLineBlock.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Show-Prompt.showcase",
+      "commands": [
+        "Show-Prompt"
+      ],
+      "title": "Preview a failed command with duration",
+      "description": "See how a prompt communicates exit status and elapsed time before enabling it.",
+      "metadata": "recordings/Show-Prompt.showcase.json",
+      "sourceRoot": "examples/Show-Prompt.showcase",
+      "sourceState": "captured",
+      "playbook": "Show-Prompt.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Show-StatusLine.showcase",
+      "commands": [
+        "Show-StatusLine"
+      ],
+      "title": "Preview a status row",
+      "description": "Inspect status-row presentation without starting a background updater.",
+      "metadata": "recordings/Show-StatusLine.showcase.json",
+      "sourceRoot": "examples/Show-StatusLine.showcase",
+      "sourceState": "captured",
+      "playbook": "Show-StatusLine.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 271,
+      "sha256": "45f1ac1cfbfd21cee545583e6268c5bbe54672ea7ca314a4b59e08b4ab28dfa4"
+    },
+    {
+      "role": "help",
+      "path": "help/Disable-Prompt.json",
+      "bytes": 1200,
+      "sha256": "fb9c4ea0c818f95bdd1650daaf4146a1e1e3e4b03f19228ef7c25d58f8d773be"
+    },
+    {
+      "role": "help",
+      "path": "help/Disable-StatusLine.json",
+      "bytes": 1930,
+      "sha256": "4dca4e0db15005bd0909d45ca8f346e90733d90700a7067776bdfb55b67a6cc5"
+    },
+    {
+      "role": "help",
+      "path": "help/Enable-Prompt.json",
+      "bytes": 19000,
+      "sha256": "2e53a9866066bf2454500a2868fe00801bfb0c8212df97abc49675c384a9ae13"
+    },
+    {
+      "role": "help",
+      "path": "help/Enable-StatusLine.json",
+      "bytes": 16532,
+      "sha256": "6de249040207380aa30cb5dcf6d1a389601f87bfad89711dc4134f620c948245"
+    },
+    {
+      "role": "help",
+      "path": "help/Measure-Codepoint.json",
+      "bytes": 1941,
+      "sha256": "c341e01ed7ee26fe8111c5de70620c25f18c82ee30ff4bc4691335ba8bf77d89"
+    },
+    {
+      "role": "help",
+      "path": "help/New-StatusLineBlock.json",
+      "bytes": 8563,
+      "sha256": "83c6b23f9f6abefb04f80f48353869228c1b208e4ea6e3d14020a89a1e1f0f7d"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-Prompt.json",
+      "bytes": 3110,
+      "sha256": "4464d40f43efe49c714e40718954f2276af3b744b82a3a0c1632f9de42c3bce9"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-StatusLine.json",
+      "bytes": 3005,
+      "sha256": "cb0bbd3ccf05f52d426bea4104ac79b8613576b6bc832ae87f49ac2240ce024f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disable-Prompt.showcase.cast",
+      "bytes": 1339,
+      "sha256": "08341954f26f840586eeb6f0acfab741de34f556a53de4d6bf6170e51db27520"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disable-Prompt.showcase.raw.cast",
+      "bytes": 1747,
+      "sha256": "f7f03ad408468f4d586345c88ff3c6dee3c71d62e40d29719940a613ba5a53cf"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-Prompt.showcase/Disable-Prompt.example.json",
+      "bytes": 354,
+      "sha256": "939b0be3158e0db713a695e8426a0f960051f870962333290fcdb9ec243b4e10"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-Prompt.showcase/Disable-Prompt.json",
+      "bytes": 711,
+      "sha256": "e2d3f8fdc8115492bd6368fea7bbc3736c6dab0dc5b61e02f95e3eb3896f63cb"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-Prompt.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-Prompt.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Disable-Prompt.showcase.json",
+      "bytes": 13491,
+      "sha256": "5f1d88519b2d5a87c588bc73f51e38c63117cb6a4de2bc28883a8f9f7ad74b35"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disable-StatusLine.showcase.cast",
+      "bytes": 1421,
+      "sha256": "77415a2061072ea3fb6354590b8b105f1d58cf95db180511f1c27b8978859c1c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disable-StatusLine.showcase.raw.cast",
+      "bytes": 1861,
+      "sha256": "8b5f3c0055475249cd044a81f16f5fb3e712b1f837c382285ca6112bdd10153b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-StatusLine.showcase/Disable-StatusLine.example.json",
+      "bytes": 366,
+      "sha256": "e8847f0176f85cbffcf2d4f53903aeea9a6f5f4398d69900ead31adb11d3b7a1"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-StatusLine.showcase/Disable-StatusLine.json",
+      "bytes": 777,
+      "sha256": "5657881c68c0543b44b8a18cc4d4908e304c269c7d581f4dc3ade2641abd1feb"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-StatusLine.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disable-StatusLine.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Disable-StatusLine.showcase.json",
+      "bytes": 13596,
+      "sha256": "97f7c5558b78372ca386fa8c5a817d5c8645658777f20bc6e0f0d810db2b910f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Enable-Prompt.showcase.cast",
+      "bytes": 2391,
+      "sha256": "81e209bd16dc38def311f8eb03ec3bb713b1c2d47c8708ddf49660a03924531a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Enable-Prompt.showcase.raw.cast",
+      "bytes": 2824,
+      "sha256": "93ce10eda5ddb46c039ca07fb95131d5e01075d21cce3fc92ad42f6655a96393"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-Prompt.showcase/Enable-Prompt.example.json",
+      "bytes": 377,
+      "sha256": "10d2b12d7f922075141f10c9b5cabb444b0878f4786152ef6ce596b16852e677"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-Prompt.showcase/Enable-Prompt.json",
+      "bytes": 768,
+      "sha256": "7ddf747ad1dd58b63a4b378562b7439a5176ed5e413477b740cbed493012cc36"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-Prompt.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-Prompt.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Enable-Prompt.showcase.json",
+      "bytes": 13362,
+      "sha256": "cdaa78768aa362320c0c23deebb20934409db463cd1e113942a67d9cd4fcf063"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Enable-StatusLine.showcase.cast",
+      "bytes": 3425,
+      "sha256": "efea75384c04d039e699e4388c48036b140e4a36c5aa94e123e6cd813def0cde"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Enable-StatusLine.showcase.raw.cast",
+      "bytes": 3990,
+      "sha256": "eff3a2d080a743d1b7d118c72e774bf3808d95612e45bfd4dbbb99213f18b730"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.example.json",
+      "bytes": 564,
+      "sha256": "aabe425f5d8eba228400b62f97f80df3f8a5eb041cc897608ef92b17c1449272"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-StatusLine.showcase/Enable-StatusLine.json",
+      "bytes": 1384,
+      "sha256": "49359834487f0f85e45a2a9aec1df91258ba34d319ef08f05b7f38988968e877"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-StatusLine.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Enable-StatusLine.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Enable-StatusLine.showcase.json",
+      "bytes": 13895,
+      "sha256": "08efd6d49c0b93e31fb62cf6d4f89577b13a0cbda905c54d769c06157e7321c7"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Measure-Codepoint.showcase.cast",
+      "bytes": 1400,
+      "sha256": "a3bd4d823f8dbbacba29cbc97671a7ca7d15ea31408d7793eb0157cfdbf3fe36"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Measure-Codepoint.showcase.raw.cast",
+      "bytes": 1841,
+      "sha256": "f12477d3258b5cce3a60e983305e221db977f8b8cd4f7f57899167b450d57bd2"
+    },
+    {
+      "role": "source",
+      "path": "examples/Measure-Codepoint.showcase/Measure-Codepoint.example.json",
+      "bytes": 391,
+      "sha256": "e1ac0c3506da63c894e833aa9cb6abd763d7575baa4b54d124393a1d9e2bef38"
+    },
+    {
+      "role": "source",
+      "path": "examples/Measure-Codepoint.showcase/Measure-Codepoint.json",
+      "bytes": 507,
+      "sha256": "a891b5110d7ea536986b43daca484499b78586dc5cf96680bbb62c55545bbd60"
+    },
+    {
+      "role": "source",
+      "path": "examples/Measure-Codepoint.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Measure-Codepoint.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Measure-Codepoint.showcase.json",
+      "bytes": 13326,
+      "sha256": "0a199fc9f47e88f2541a9b9cbdda6664af496db41eb392554c9a83e5db04de8a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-StatusLineBlock.showcase.cast",
+      "bytes": 3515,
+      "sha256": "9a2f66c174dc4ab0cb5796a437897ce7340b584efc633fa2e772564dd2ad542e"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-StatusLineBlock.showcase.raw.cast",
+      "bytes": 4245,
+      "sha256": "1310aecf055c2c0eba752ec73c34e2ad1ba2ba133b51181edb640acb4bd263a4"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-StatusLineBlock.showcase/New-StatusLineBlock.example.json",
+      "bytes": 379,
+      "sha256": "9d7c8cc0bf69dac638b9c90eb422c9f0ccd55d8cce9443d33a2c4f3c30d3c273"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-StatusLineBlock.showcase/New-StatusLineBlock.json",
+      "bytes": 923,
+      "sha256": "3857cc6fce0ff04b16f5b88692f5add4dee449ceabd495f20891e4419c547d6d"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-StatusLineBlock.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-StatusLineBlock.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/New-StatusLineBlock.showcase.json",
+      "bytes": 13571,
+      "sha256": "86d7b2f28a5d846d741139a6ec46d735b05feff295e297bc73d2f26c1979799a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-Prompt.showcase.cast",
+      "bytes": 2695,
+      "sha256": "cb6036df69d06d8ffe7f301a4d2483abb119ec2970599eaa5af97371aa33503c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-Prompt.showcase.raw.cast",
+      "bytes": 3161,
+      "sha256": "01f1af2ed747a1750ee107bdf3ef7521c98ed0eb4b33e64354ec5fa9c03889af"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Prompt.showcase/Show-Prompt.example.json",
+      "bytes": 378,
+      "sha256": "6f46f983ab904b4b5903634adff24c8aac858bc2608a0d3e914730baa57535e2"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Prompt.showcase/Show-Prompt.json",
+      "bytes": 797,
+      "sha256": "f9d2d17fc5f77d24d5960e27d11ee81560d7792fb36e2b8bcef826841f52925c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Prompt.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Prompt.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-Prompt.showcase.json",
+      "bytes": 13392,
+      "sha256": "4dae21a1457a9259e12a71cfa320cb00cdbf96a6eef97539cc5fcf39cc695382"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-StatusLine.showcase.cast",
+      "bytes": 2134,
+      "sha256": "584fa91ae9459f436d719b68a7d63089cbdc48192acce6048df474664794d6af"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-StatusLine.showcase.raw.cast",
+      "bytes": 2580,
+      "sha256": "105403efa517852b03b86cf28399904ae08922285f6644b358110409d374b05f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-StatusLine.showcase/Show-StatusLine.example.json",
+      "bytes": 378,
+      "sha256": "676e2026f19fa98c6bdbba9bc9e1de87cc74c8cdbe53eb49c94d5954588635d1"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-StatusLine.showcase/Show-StatusLine.json",
+      "bytes": 719,
+      "sha256": "2542f6febd256491e686d0547c4c47854020725507f62844aed8aea6021a2da4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-StatusLine.showcase/cmdlet.post.ps1",
+      "bytes": 94,
+      "sha256": "90f52ac776e699b963847ab0fe19aa74d091b65a24b28f73326757f85813564c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-StatusLine.showcase/use-case.pre.ps1",
+      "bytes": 1736,
+      "sha256": "34e263cb62ce804557756b487cb66d1112b5c772871794ce2c4d44366b4159dd"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-StatusLine.showcase.json",
+      "bytes": 13350,
+      "sha256": "f133ce755661daafb059287cf8f21c736d46e3087479d356035f8a0513a8db40"
+    }
+  ]
+}

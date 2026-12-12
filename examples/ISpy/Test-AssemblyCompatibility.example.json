@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Test-AssemblyCompatibility",
+  "title": "Tour a compatibility report, findings and rule changes",
+  "useCase": "Detect breaking public API changes before a new binary reaches consumers.",
+  "whatToNotice": "The complete native report retains its status, scope and limitations. Findings exposes rule IDs and severity; each finding has its own Changes objects. Read the report and its members before deciding whether to adopt the candidate.",
+  "mode": "execution"
+}

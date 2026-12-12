@@ -1,0 +1,1383 @@
+{
+  "name": "New-DecompilerFormattingOption",
+  "synopsis": "Chooses indentation, spacing, braces, and line wrapping for C# source.",
+  "description": [
+    "Create a formatting profile and pass it to New-DecompilerSetting -CSharpFormattingOptions. Use that settings object with a decompilation command.\n\nChoose indentation text, brace placement, whitespace, and wrapping preferences. Options you omit keep their defaults. For boolean options, use an explicit false value to disable a preference, for example -IndentSwitchBody:$false."
+  ],
+  "syntax": "ISpy\\New-DecompilerFormattingOption (alias) -> New-DecompilerFormattingOption\r\n\r\nISpy\\New-DecompilerFormattingOption [-Name <string>] [-IsBuiltIn] [-IndentationString <string>] [-IndentNamespaceBody] [-IndentClassBody] [-IndentInterfaceBody] [-IndentStructBody] [-IndentEnumBody] [-IndentMethodBody] [-IndentPropertyBody] [-IndentEventBody] [-IndentBlocks] [-IndentSwitchBody] [-IndentCaseBody] [-IndentBreakStatements] [-AlignEmbeddedStatements] [-AlignElseInIfStatements] [-AutoPropertyFormatting <PropertyFormatting>] [-SimplePropertyFormatting <PropertyFormatting>] [-EmptyLineFormatting <EmptyLineFormatting>] [-IndentPreprocessorDirectives] [-AlignToMemberReferenceDot] [-IndentBlocksInsideExpressions] [-NamespaceBraceStyle <BraceStyle>] [-ClassBraceStyle <BraceStyle>] [-InterfaceBraceStyle <BraceStyle>] [-StructBraceStyle <BraceStyle>] [-EnumBraceStyle <BraceStyle>] [-MethodBraceStyle <BraceStyle>] [-AnonymousMethodBraceStyle <BraceStyle>] [-ConstructorBraceStyle <BraceStyle>] [-DestructorBraceStyle <BraceStyle>] [-PropertyBraceStyle <BraceStyle>] [-PropertyGetBraceStyle <BraceStyle>] [-PropertySetBraceStyle <BraceStyle>] [-SimpleGetBlockFormatting <PropertyFormatting>] [-SimpleSetBlockFormatting <PropertyFormatting>] [-EventBraceStyle <BraceStyle>] [-EventAddBraceStyle <BraceStyle>] [-EventRemoveBraceStyle <BraceStyle>] [-AllowEventAddBlockInline] [-AllowEventRemoveBlockInline] [-StatementBraceStyle <BraceStyle>] [-AllowIfBlockInline] [-AllowOneLinedArrayInitialziers] [-ElseNewLinePlacement <NewLinePlacement>] [-ElseIfNewLinePlacement <NewLinePlacement>] [-CatchNewLinePlacement <NewLinePlacement>] [-FinallyNewLinePlacement <NewLinePlacement>] [-WhileNewLinePlacement <NewLinePlacement>] [-EmbeddedStatementPlacement <NewLinePlacement>] [-SpaceBetweenParameterAttributeSections] [-SpaceBeforeMethodDeclarationParentheses] [-SpaceBetweenEmptyMethodDeclarationParentheses] [-SpaceBeforeMethodDeclarationParameterComma] [-SpaceAfterMethodDeclarationParameterComma] [-SpaceWithinMethodDeclarationParentheses] [-SpaceBeforeMethodCallParentheses] [-SpaceBetweenEmptyMethodCallParentheses] [-SpaceBeforeMethodCallParameterComma] [-SpaceAfterMethodCallParameterComma] [-SpaceWithinMethodCallParentheses] [-SpaceBeforeFieldDeclarationComma] [-SpaceAfterFieldDeclarationComma] [-SpaceBeforeLocalVariableDeclarationComma] [-SpaceAfterLocalVariableDeclarationComma] [-SpaceBeforeConstructorDeclarationParentheses] [-SpaceBetweenEmptyConstructorDeclarationParentheses] [-SpaceBeforeConstructorDeclarationParameterComma] [-SpaceAfterConstructorDeclarationParameterComma] [-SpaceWithinConstructorDeclarationParentheses] [-NewLineBeforeConstructorInitializerColon <NewLinePlacement>] [-NewLineAfterConstructorInitializerColon <NewLinePlacement>] [-SpaceBeforeIndexerDeclarationBracket] [-SpaceWithinIndexerDeclarationBracket] [-SpaceBeforeIndexerDeclarationParameterComma] [-SpaceAfterIndexerDeclarationParameterComma] [-SpaceBeforeDelegateDeclarationParentheses] [-SpaceBetweenEmptyDelegateDeclarationParentheses] [-SpaceBeforeDelegateDeclarationParameterComma] [-SpaceAfterDelegateDeclarationParameterComma] [-SpaceWithinDelegateDeclarationParentheses] [-SpaceBeforeNewParentheses] [-SpaceBeforeIfParentheses] [-SpaceBeforeWhileParentheses] [-SpaceBeforeForParentheses] [-SpaceBeforeForeachParentheses] [-SpaceBeforeCatchParentheses] [-SpaceBeforeSwitchParentheses] [-SpaceBeforeLockParentheses] [-SpaceBeforeUsingParentheses] [-SpaceAroundAssignment] [-SpaceAroundLogicalOperator] [-SpaceAroundEqualityOperator] [-SpaceAroundRelationalOperator] [-SpaceAroundBitwiseOperator] [-SpaceAroundAdditiveOperator] [-SpaceAroundMultiplicativeOperator] [-SpaceAroundShiftOperator] [-SpaceAroundNullCoalescingOperator] [-SpaceAfterUnsafeAddressOfOperator] [-SpaceAfterUnsafeAsteriskOfOperator] [-SpaceAroundUnsafeArrowOperator] [-SpacesWithinParentheses] [-SpacesWithinIfParentheses] [-SpacesWithinWhileParentheses] [-SpacesWithinForParentheses] [-SpacesWithinForeachParentheses] [-SpacesWithinCatchParentheses] [-SpacesWithinSwitchParentheses] [-SpacesWithinLockParentheses] [-SpacesWithinUsingParentheses] [-SpacesWithinCastParentheses] [-SpacesWithinSizeOfParentheses] [-SpaceBeforeSizeOfParentheses] [-SpacesWithinTypeOfParentheses] [-SpacesWithinNewParentheses] [-SpacesBetweenEmptyNewParentheses] [-SpaceBeforeNewParameterComma] [-SpaceAfterNewParameterComma] [-SpaceBeforeTypeOfParentheses] [-SpacesWithinCheckedExpressionParantheses] [-SpaceBeforeConditionalOperatorCondition] [-SpaceAfterConditionalOperatorCondition] [-SpaceBeforeConditionalOperatorSeparator] [-SpaceAfterConditionalOperatorSeparator] [-SpaceBeforeAnonymousMethodParentheses] [-SpaceWithinAnonymousMethodParentheses] [-SpacesWithinBrackets] [-SpacesBeforeBrackets] [-SpaceBeforeBracketComma] [-SpaceAfterBracketComma] [-SpaceBeforeForSemicolon] [-SpaceAfterForSemicolon] [-SpaceAfterTypecast] [-SpaceBeforeArrayDeclarationBrackets] [-SpaceInNamedArgumentAfterDoubleColon] [-RemoveEndOfLineWhiteSpace] [-SpaceBeforeSemicolon] [-MinimumBlankLinesBeforeUsings <int>] [-MinimumBlankLinesAfterUsings <int>] [-MinimumBlankLinesBeforeFirstDeclaration <int>] [-MinimumBlankLinesBetweenTypes <int>] [-MinimumBlankLinesBetweenFields <int>] [-MinimumBlankLinesBetweenEventFields <int>] [-MinimumBlankLinesBetweenMembers <int>] [-MinimumBlankLinesAroundRegion <int>] [-MinimumBlankLinesInsideRegion <int>] [-KeepCommentsAtFirstColumn] [-ArrayInitializerWrapping <Wrapping>] [-ArrayInitializerBraceStyle <BraceStyle>] [-ChainedMethodCallWrapping <Wrapping>] [-MethodCallArgumentWrapping <Wrapping>] [-NewLineAferMethodCallOpenParentheses <NewLinePlacement>] [-MethodCallClosingParenthesesOnNewLine <NewLinePlacement>] [-IndexerArgumentWrapping <Wrapping>] [-NewLineAferIndexerOpenBracket <NewLinePlacement>] [-IndexerClosingBracketOnNewLine <NewLinePlacement>] [-MethodDeclarationParameterWrapping <Wrapping>] [-NewLineAferMethodDeclarationOpenParentheses <NewLinePlacement>] [-MethodDeclarationClosingParenthesesOnNewLine <NewLinePlacement>] [-IndexerDeclarationParameterWrapping <Wrapping>] [-NewLineAferIndexerDeclarationOpenBracket <NewLinePlacement>] [-IndexerDeclarationClosingBracketOnNewLine <NewLinePlacement>] [-AlignToFirstIndexerArgument] [-AlignToFirstIndexerDeclarationParameter] [-AlignToFirstMethodCallArgument] [-AlignToFirstMethodDeclarationParameter] [-NewLineBeforeNewQueryClause <NewLinePlacement>] [-UsingPlacement <UsingPlacement>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "AlignElseInIfStatements",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Align else clauses with their matching if statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlignEmbeddedStatements",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Align embedded statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlignToFirstIndexerArgument",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Align wrapped indexer arguments with the first argument.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlignToFirstIndexerDeclarationParameter",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Align wrapped indexer parameters with the first parameter.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlignToFirstMethodCallArgument",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Align wrapped method-call arguments with the first argument.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlignToFirstMethodDeclarationParameter",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Align wrapped method parameters with the first parameter.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AlignToMemberReferenceDot",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Align wrapped member access at the dot.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AllowEventAddBlockInline",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow short event add accessors on one line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AllowEventRemoveBlockInline",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow short event remove accessors on one line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AllowIfBlockInline",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow short if blocks on one line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AllowOneLinedArrayInitialziers",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Allow array initializers on one line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AnonymousMethodBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for anonymous methods.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ArrayInitializerBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for array initializers.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ArrayInitializerWrapping",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.Wrapping",
+      "description": "Choose when array initializers wrap onto multiple lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "AutoPropertyFormatting",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.PropertyFormatting",
+      "description": "Choose single-line or multiline formatting for auto-properties.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "CatchNewLinePlacement",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose whether catch starts on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ChainedMethodCallWrapping",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.Wrapping",
+      "description": "Choose when chained method calls wrap onto multiple lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ClassBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for classes.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ConstructorBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for constructors.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "DestructorBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for destructors.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ElseIfNewLinePlacement",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose whether elseif starts on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ElseNewLinePlacement",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose whether else starts on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "EmbeddedStatementPlacement",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose whether embedded statements stay on the same line or move to the next line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "EmptyLineFormatting",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.EmptyLineFormatting",
+      "description": "Choose how whitespace is written on empty lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "EnumBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for enums.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "EventAddBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for event add accessors.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "EventBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for events.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "EventRemoveBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for event remove accessors.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "FinallyNewLinePlacement",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose whether finally starts on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentationString",
+      "type": "System.String",
+      "description": "The text used for one indentation level, for example two spaces or a tab.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentBlocks",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent blocks.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentBlocksInsideExpressions",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent blocks inside expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentBreakStatements",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent break statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentCaseBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent case bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentClassBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent class bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentEnumBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent enum bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentEventBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent event bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentInterfaceBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent interface bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentMethodBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent method bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentNamespaceBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent namespace bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentPreprocessorDirectives",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent preprocessor directives.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentPropertyBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent property bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentStructBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent struct bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndentSwitchBody",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Indent switch bodies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndexerArgumentWrapping",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.Wrapping",
+      "description": "Choose when indexer arguments wrap onto multiple lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndexerClosingBracketOnNewLine",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Place the closing delimiter of indexers on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndexerDeclarationClosingBracketOnNewLine",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Place the closing delimiter of indexer declarations on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IndexerDeclarationParameterWrapping",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.Wrapping",
+      "description": "Choose when indexer parameters wrap onto multiple lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "InterfaceBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for interfaces.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IsBuiltIn",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Mark the formatting profile as built-in. Does not select a source layout.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KeepCommentsAtFirstColumn",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Keep comments that start in the first column at that column.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MethodBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for methods.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MethodCallArgumentWrapping",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.Wrapping",
+      "description": "Choose when method-call arguments wrap onto multiple lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MethodCallClosingParenthesesOnNewLine",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Place the closing delimiter of method calls on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MethodDeclarationClosingParenthesesOnNewLine",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Place the closing delimiter of method declarations on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MethodDeclarationParameterWrapping",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.Wrapping",
+      "description": "Choose when method parameters wrap onto multiple lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesAfterUsings",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines after using directives.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesAroundRegion",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines around region.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesBeforeFirstDeclaration",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines before first declaration.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesBeforeUsings",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines before using directives.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesBetweenEventFields",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines between event fields.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesBetweenFields",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines between fields.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesBetweenMembers",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines between members.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesBetweenTypes",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines between types.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumBlankLinesInsideRegion",
+      "type": "System.Int32",
+      "description": "The minimum number of blank lines inside region.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Name",
+      "type": "System.String",
+      "description": "A label for the formatting profile. Does not change the source layout.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NamespaceBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for namespaces.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NewLineAferIndexerDeclarationOpenBracket",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose line breaks after indexer declaration open bracket.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NewLineAferIndexerOpenBracket",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose line breaks after indexer open bracket.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NewLineAferMethodCallOpenParentheses",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose line breaks after method call open parentheses.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NewLineAferMethodDeclarationOpenParentheses",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose line breaks after method declaration open parentheses.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NewLineAfterConstructorInitializerColon",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose line breaks after constructor initializer colon.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NewLineBeforeConstructorInitializerColon",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose line breaks before constructor initializer colon.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NewLineBeforeNewQueryClause",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose line breaks before new query clause.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PropertyBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for properties.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PropertyGetBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for property getters.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PropertySetBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for property setters.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "RemoveEndOfLineWhiteSpace",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Remove trailing whitespace from lines.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SimpleGetBlockFormatting",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.PropertyFormatting",
+      "description": "Choose single-line or multiline formatting for simple getters.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SimplePropertyFormatting",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.PropertyFormatting",
+      "description": "Choose single-line or multiline formatting for simple properties.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SimpleSetBlockFormatting",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.PropertyFormatting",
+      "description": "Choose single-line or multiline formatting for simple setters.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterBracketComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas inside brackets.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterConditionalOperatorCondition",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after the ? in conditional expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterConditionalOperatorSeparator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after the : in conditional expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterConstructorDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in constructor parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterDelegateDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in delegate parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterFieldDeclarationComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in field declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterForSemicolon",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after semicolons in for statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterIndexerDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in indexer parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterLocalVariableDeclarationComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in local variable declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterMethodCallParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in method calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterMethodDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in method parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterNewParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after commas in constructor calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterTypecast",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after casts.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterUnsafeAddressOfOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after the unsafe address-of operator &.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAfterUnsafeAsteriskOfOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after the unsafe pointer operator *.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundAdditiveOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around additive operators such as + and -.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundAssignment",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around assignment operators.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundBitwiseOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around bitwise operators.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundEqualityOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around equality operators.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundLogicalOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around logical operators.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundMultiplicativeOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around multiplication, division, and remainder operators.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundNullCoalescingOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around the null-coalescing operator ??.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundRelationalOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around relational operators.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundShiftOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around shift operators.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceAroundUnsafeArrowOperator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space around the unsafe member-access operator ->.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeAnonymousMethodParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of anonymous methods.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeArrayDeclarationBrackets",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before array-declaration brackets.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeBracketComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas inside brackets.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeCatchParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of catch clauses.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeConditionalOperatorCondition",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the ? in conditional expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeConditionalOperatorSeparator",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the : in conditional expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeConstructorDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in constructor parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeConstructorDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of constructor declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeDelegateDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in delegate parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeDelegateDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of delegate declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeFieldDeclarationComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in field declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeForeachParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of foreach statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeForParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of for statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeForSemicolon",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before semicolons in for statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeIfParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of if statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeIndexerDeclarationBracket",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before indexer-declaration brackets.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeIndexerDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in indexer parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeLocalVariableDeclarationComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in local variable declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeLockParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of lock statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeMethodCallParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in method calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeMethodCallParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of method calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeMethodDeclarationParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in method parameter lists.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeMethodDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of method declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeNewParameterComma",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before commas in constructor calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeNewParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of constructor calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeSemicolon",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before statement semicolons.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeSizeOfParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of sizeof expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeSwitchParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of switch statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeTypeOfParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of typeof expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeUsingParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of using statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBeforeWhileParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before the parentheses of while statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBetweenEmptyConstructorDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space inside empty parentheses in constructor declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBetweenEmptyDelegateDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space inside empty parentheses in delegate declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBetweenEmptyMethodCallParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space inside empty parentheses in method calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBetweenEmptyMethodDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space inside empty parentheses in method declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceBetweenParameterAttributeSections",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space between attribute sections on parameters.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceInNamedArgumentAfterDoubleColon",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space after the named-argument separator.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesBeforeBrackets",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space before brackets.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesBetweenEmptyNewParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add a space inside empty parentheses in constructor calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinBrackets",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside brackets.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinCastParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of cast expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinCatchParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of catch clauses.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinCheckedExpressionParantheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of checked expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinForeachParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of foreach statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinForParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of for statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinIfParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of if statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinLockParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of lock statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinNewParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of constructor calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside parentheses.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinSizeOfParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of sizeof expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinSwitchParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of switch statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinTypeOfParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of typeof expressions.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinUsingParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of using statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpacesWithinWhileParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of while statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceWithinAnonymousMethodParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of anonymous methods.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceWithinConstructorDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of constructor declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceWithinDelegateDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of delegate declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceWithinIndexerDeclarationBracket",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside indexer-declaration brackets.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceWithinMethodCallParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of method calls.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SpaceWithinMethodDeclarationParentheses",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add spaces inside the parentheses of method declarations.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "StatementBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for statements.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "StructBraceStyle",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.BraceStyle",
+      "description": "Choose opening-brace placement for structs.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UsingPlacement",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.UsingPlacement",
+      "description": "Place using directives at the top of the file or inside the namespace.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "WhileNewLinePlacement",
+      "type": "ICSharpCode.Decompiler.CSharp.OutputVisitor.NewLinePlacement",
+      "description": "Choose whether while starts on a new line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Choose indentation and braces",
+      "code": "$format = New-DecompilerFormattingOption -IndentationString '  ' -MethodBraceStyle EndOfLine",
+      "remarks": "Creates a profile with two-space indentation and method braces on the same line."
+    },
+    {
+      "title": "Example 2: Use the profile",
+      "code": "$format = New-DecompilerFormattingOption -IndentSwitchBody -SpaceBeforeMethodCallParentheses:$false\n$settings = New-DecompilerSetting -CSharpFormattingOptions $format\n[Math]::Truncate | Expand-Type -Settings $settings",
+      "remarks": "Applies the formatting choices to decompiled source."
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Send-TerminalMessage",
+  "synopsis": "Sends a popup message to a Windows Terminal Services session on a specified computer.",
+  "description": [
+    "The Send-TerminalMessage cmdlet sends a popup message dialog to a user session on a local or remote Windows Terminal Services host. You can specify the target session either by computer name and session ID, or by passing a SessionInfo object from the pipeline. The dialog can be customized with a title, body, timeout, and button style. If a MessageBoxType is specified, the user's response is returned."
+  ],
+  "syntax": "TerminalSessions\\Send-TerminalMessage (alias) -> Send-TerminalMessage\r\n\r\nTerminalSessions\\Send-TerminalMessage [-Title] <string> [-Body] <string> -SessionInfo <SessionInfo> [-Type <MessageBoxType>] [-TimeoutSeconds <int>] [<CommonParameters>]\r\n\r\nTerminalSessions\\Send-TerminalMessage [-ComputerName] <string> [-SessionId] <uint> [-Title] <string> [-Body] <string> [-Type <MessageBoxType>] [-TimeoutSeconds <int>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Body",
+      "type": "System.String",
+      "description": "The body text of the message dialog.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "3"
+    },
+    {
+      "name": "ComputerName",
+      "type": "System.String",
+      "description": "Specifies the target computer name.\nRequired for ByManual parameter set.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "SessionId",
+      "type": "System.UInt32",
+      "description": "Specifies the session ID to receive the message.\nRequired for ByManual parameter set.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "1"
+    },
+    {
+      "name": "SessionInfo",
+      "type": "TerminalSessions.SessionInfo",
+      "description": "Specifies the session info object to receive the message.\nUsed in BySessionInfo parameter set, accepts pipeline input.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "TimeoutSeconds",
+      "type": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+      "description": "Timeout for the message (in seconds).\nOptional; defaults to 60 seconds.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Title",
+      "type": "System.String",
+      "description": "The title of the message dialog.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "2"
+    },
+    {
+      "name": "Type",
+      "type": "System.Nullable`1[[TerminalSessions.MessageBoxType, TerminalSessions, Version=0.2.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "description": "MessageBoxType for getting a response from the message.\nOptional; if not specified, a simple OK dialog is shown.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Send a simple message to a session",
+      "code": "PS C:\\> Send-TerminalMessage -ComputerName \"SERVER01\" -SessionId 5 -Title \"Maintenance\" -Body \"Your session will be logged off in 10 minutes.\"",
+      "remarks": ""
+    },
+    {
+      "title": "Example 2: Send a message with a response dialog",
+      "code": "PS C:\\> Send-TerminalMessage -ComputerName \"SERVER01\" -SessionId 5 -Title \"Confirm\" -Body \"Do you wish to continue?\" -Type BUTTON_YESNO",
+      "remarks": ""
+    },
+    {
+      "title": "Example 3: Send a message using a SessionInfo object from the pipeline",
+      "code": "PS C:\\> Get-TerminalSession -ComputerName \"SERVER01\" | Where-Object UserName -eq \"jdoe\" | Send-TerminalMessage -Title \"Alert\" -Body \"Please save your work.\"",
+      "remarks": ""
+    }
+  ],
+  "aliases": [
+    "sdtm",
+    "Send-WTSMessage"
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "Show-ObjectTable": [
+    {
+      "title": "Help example: native objects and grouping",
+      "id": "help-3",
+      "description": "The help example runs unchanged, including its Minimal view. Input and closure are driven by a playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n[void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '.signals'))\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$items = @(\n    [pscustomobject]@{ Name = 'api'; Environment = 'prod'; Count = 3 }\n    [pscustomobject]@{ Name = 'worker'; Environment = 'test'; Count = 1 }\n)\nShow-ObjectTable -InputObject $items -Property Name,Environment,Count -GroupBy Environment\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/HELP_3_COMPLETE'), '')\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-ObjectTable.help-3.cast",
+      "playbook": "Show-ObjectTable.help-3.playbook.json",
+      "presentation": true
+    },
+    {
+      "title": "Mouse menus, inspection and JSON",
+      "id": "mouse",
+      "description": "Help example 1 with a reviewed synthetic-process fixture. Setup/teardown and all terminal mouse input are playbook-owned.",
+      "code": "<#\n.SYNOPSIS\nDemonstrates reviewed Fullscreen help with terminal mouse input.\n.DESCRIPTION\nBased on Show-ObjectTable help example 1. Replaces Get-Process with synthetic\nobjects prepared by the playbook setup hook. Menus and tabs use real SGR mouse\ninput; no browser mouse events or mocked application handlers are involved.\n.EXAMPLE\nStart-TerminalRecording -Path ./help-mouse.cast -PlaybookPath ./examples/showcases/fullscreen-help-mouse.playbook.json -Headless -RespondToTerminalQueries\n.EXAMPLE\nGet-Help Show-ObjectTable -Examples\n.OUTPUTS\nThe chosen synthetic object and terminal output.\n.NOTES\nOptional Fullscreen 0.5.0 dependency. Run through its playbook so fixtures exist.\n#>\n[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n[void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '.signals'))\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$items = Get-Content (Join-Path $PSScriptRoot '.fixtures/help-processes.json') -Raw | ConvertFrom-Json\n$chosen = $items | Show-ObjectTable -Property ProcessName,Id,CPU,WorkingSet -PassThru -Title 'Help example: choose a process'\n$chosen | Select-Object ProcessName,Id\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/HELP_MOUSE_COMPLETE'), '')\nStart-Sleep -Seconds 1\n",
+      "cast": "Show-ObjectTable.mouse.cast",
+      "playbook": "fullscreen-help-mouse.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "json",
+      "title": "Help walkthrough: json",
+      "description": "Help-based local recording with fictional nested objects or a consumer-owned designer document. Designer examples verify saved files; keyboard and mouse controls are driven by the playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$records = foreach ($index in 1..8) {\n    [pscustomobject]@{\n        ProcessName = 'worker-{0:00}' -f $index\n        Id = 2000 + $index\n        CPU = $index * 1.25\n        WorkingSet = 32MB + $index * 1MB\n        Metadata = @{ Region = 'West'; Health = @{ Ready = $true; Retries = $index % 3 } }\n    }\n}\n$records | Show-ObjectTable -View Json -JsonDepth 3 -Title 'JSON worker metadata'\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-ObjectTable.json.cast",
+      "playbook": "Help.json.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "nested",
+      "title": "Help walkthrough: nested",
+      "description": "Help-based local recording with fictional nested objects or a consumer-owned designer document. Designer examples verify saved files; keyboard and mouse controls are driven by the playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n[pscustomobject]@{\n    Name = 'production'\n    Services = @(\n        [pscustomobject]@{ Name = 'api'; Port = 443; Health = @{ Ready = $true } }\n        [pscustomobject]@{ Name = 'worker'; Port = 8080; Health = @{ Ready = $false } }\n    )\n} | Show-ObjectTable -View Inspect -Title 'Nested service inventory'\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-ObjectTable.nested.cast",
+      "playbook": "Help.nested.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Show-TuiDesigner": [
+    {
+      "playbook": "fullscreen-designer-mouse.playbook.json",
+      "id": "mouse",
+      "cast": "Show-TuiDesigner.mouse.cast",
+      "description": "Real terminal drag-and-drop adds a Button, Save persists the layout, and Invoke-Tui runs it. The script verifies the saved control tree and teardown removes the fixture files.",
+      "title": "Design, save and run a TUI",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n[void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '.signals'))\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$path = Join-Path $PSScriptRoot '.fixtures/designer.tui.json'\n$layout = New-TuiDefinition -Title 'Atlas deployment' -State @{ name = 'Demo operator' }\n$initialCount = @($layout.Root.Children).Count\n$edited = $layout | Show-TuiDesigner -Path $path -PassThru\nif (-not (Test-Path -LiteralPath $path)) { throw 'Designer did not save its layout.' }\n$saved = Import-TuiDefinition -Path $path\nif (@($saved.Root.Children).Count -ne $initialCount + 1 -or 'button1' -notin $saved.Root.Children.Id) {\n    throw 'Expected the drag to persist one additional button in the starter form.'\n}\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/DESIGNER_SAVED_ADDED_CONTROL'), '')\n$saved | Invoke-Tui\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/DESIGNER_MOUSE_COMPLETE'), '')\nStart-Sleep -Seconds 1\n",
+      "presentation": true
+    },
+    {
+      "id": "designer-new",
+      "title": "Help walkthrough: designer-new",
+      "description": "Help-based local recording with fictional nested objects or a consumer-owned designer document. Designer examples verify saved files; keyboard and mouse controls are driven by the playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\nShow-TuiDesigner -Path ./new-tool.tui.json\nif (-not (Test-Path -LiteralPath ./new-tool.tui.json)) { throw 'Designer did not save its initial target.' }\n$saved = Import-TuiDefinition -Path ./new-tool.tui.json\nif (-not $saved.Root) { throw 'Saved designer document has no root.' }\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-TuiDesigner.designer-new.cast",
+      "playbook": "Help.designer-new.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "designer-light",
+      "title": "Help walkthrough: designer-light",
+      "description": "Help-based local recording with fictional nested objects or a consumer-owned designer document. Designer examples verify saved files; keyboard and mouse controls are driven by the playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\nNew-TuiDefinition -Title 'Editable tool' | Export-TuiDefinition -Path ./editable-tool.tui.json -Script:$false -Force\nShow-TuiDesigner -Path ./editable-tool.tui.json -Theme 'Light Modern'\n$saved = Import-TuiDefinition -Path ./editable-tool.tui.json\nif ($saved.Title -ne 'Editable tool') { throw 'Designer changed the saved document title.' }\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-TuiDesigner.designer-light.cast",
+      "playbook": "Help.designer-light.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Out-Chart": [
+    {
+      "id": "sixel",
+      "title": "Live SIXEL graphics: refresh, inspect and change chart type",
+      "description": "Actual SIXEL output from Out-Chart, normalized to images for the unmodified official player with the Rewind graphics addon. The native-cell walkthrough is retained separately for comparison.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$global:fullscreenDocsTick = 0\nOut-Chart -Refresh {\n    $global:fullscreenDocsTick++\n    foreach ($index in 1..12) {\n        [pscustomobject]@{\n            Worker = 'worker-{0:00}' -f $index\n            Load = 30 + 20 * [Math]::Sin(($global:fullscreenDocsTick + $index) * 0.45)\n        }\n    }\n} -RefreshInterval 500 -XProperty Worker -YProperty Load -GraphType Bars -Title 'Live SIXEL worker load' -ChartRenderer Sixel -ShowTooltips\r\nStart-Sleep -Seconds 1\r\n\r\n",
+      "cast": "Out-Chart.sixel.cast",
+      "playbook": "Long.Sixel.playbook.json",
+      "presentation": true,
+      "requiresSixel": true
+    },
+    {
+      "id": "fields",
+      "title": "Choose chart fields · SIXEL help walkthrough",
+      "description": "Adapted from the cmdlet help with fictional worker data and explicit SIXEL rendering. Actual selection, inspection and menus are driven through the terminal playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$records = foreach ($index in 1..48) {\n    [pscustomobject]@{\n        Name = 'worker-{0:00}' -f $index\n        CpuPercent = 10 + ($index * 7) % 70\n        MemoryMB = 20 + ($index * 11) % 60\n    }\n}\n$records | Select-Object -First 12 | Out-Chart -ChartRenderer Sixel -Title 'Choose chart fields'\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Out-Chart.fields.cast",
+      "playbook": "Help.Chart.fields.playbook.json",
+      "presentation": true,
+      "requiresSixel": true
+    },
+    {
+      "id": "compare",
+      "title": "Compare worker metrics · SIXEL help walkthrough",
+      "description": "Adapted from the cmdlet help with fictional worker data and explicit SIXEL rendering. Actual selection, inspection and menus are driven through the terminal playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$records = foreach ($index in 1..48) {\n    [pscustomobject]@{\n        Name = 'worker-{0:00}' -f $index\n        CpuPercent = 10 + ($index * 7) % 70\n        MemoryMB = 20 + ($index * 11) % 60\n    }\n}\n$records | Select-Object -First 8 | Out-Chart -XProperty Name -YProperty CpuPercent,MemoryMB -GraphType Bars -ChartRenderer Sixel -Title 'Compare worker metrics'\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Out-Chart.compare.cast",
+      "playbook": "Help.Chart.compare.playbook.json",
+      "presentation": true,
+      "requiresSixel": true
+    },
+    {
+      "id": "scalars",
+      "title": "Samples · SIXEL help walkthrough",
+      "description": "Adapted from the cmdlet help with fictional worker data and explicit SIXEL rendering. Actual selection, inspection and menus are driven through the terminal playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$records = foreach ($index in 1..48) {\n    [pscustomobject]@{\n        Name = 'worker-{0:00}' -f $index\n        CpuPercent = 10 + ($index * 7) % 70\n        MemoryMB = 20 + ($index * 11) % 60\n    }\n}\n1,4,-2,7,3 | Out-Chart -GraphType Line -Title 'Samples' -ChartRenderer Sixel\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Out-Chart.scalars.cast",
+      "playbook": "Help.Chart.scalars.playbook.json",
+      "presentation": true,
+      "requiresSixel": true
+    },
+    {
+      "id": "subset",
+      "title": "Choose original worker objects · SIXEL help walkthrough",
+      "description": "Adapted from the cmdlet help with fictional worker data and explicit SIXEL rendering. Actual selection, inspection and menus are driven through the terminal playbook.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$records = foreach ($index in 1..48) {\n    [pscustomobject]@{\n        Name = 'worker-{0:00}' -f $index\n        CpuPercent = 10 + ($index * 7) % 70\n        MemoryMB = 20 + ($index * 11) % 60\n    }\n}\n$subset = $records | Out-Chart -XProperty Name -YProperty CpuPercent -PassThru -Title 'Choose original worker objects' -ChartRenderer Sixel\nif (@($subset).Count -ne 30) { throw 'Expected the First 30 filter to return 30 objects.' }\nforeach ($item in $subset) {\n    if (-not [object]::ReferenceEquals($item, $records[[int]$item.Name.Substring(7) - 1])) {\n        throw 'Chart did not return the original object instance.'\n    }\n}\n$subset | Select-Object -First 5 Name,CpuPercent,MemoryMB\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Out-Chart.subset.cast",
+      "playbook": "Help.Chart.subset.playbook.json",
+      "presentation": true,
+      "requiresSixel": true
+    }
+  ],
+  "Show-Commander": [
+    {
+      "cast": "Show-Commander.walkthrough.cast",
+      "title": "Two panes, file preview and selections",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\nShow-Commander -LeftPath ./source -RightPath ./release\r\nStart-Sleep -Seconds 1\r\n",
+      "description": "A real cmdlet session driven by a Rewind playbook, using fictional local fixtures. The presentation ends on the final content; the complete source capture is also available.",
+      "id": "walkthrough",
+      "presentation": true,
+      "playbook": "Long.Commander.playbook.json"
+    },
+    {
+      "id": "commander-select",
+      "title": "Help walkthrough: commander-select",
+      "description": "Help-based local walkthrough with consumer-owned fictional files and logs. Selection examples assert returned paths; live logs come from an owned profileless PowerShell writer that is stopped during cleanup.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$paths = Show-Commander -LeftPath ./source -RightPath ./release -PassThru\nif (@($paths).Count -ne 2) { throw 'Expected two marked paths from the active source pane.' }\n$paths | ForEach-Object { Get-Item -LiteralPath $_ } | Select-Object Name,Length\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-Commander.commander-select.cast",
+      "playbook": "Help.commander-select.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "commander-compact",
+      "title": "Help walkthrough: commander-compact",
+      "description": "Help-based local walkthrough with consumer-owned fictional files and logs. Selection examples assert returned paths; live logs come from an owned profileless PowerShell writer that is stopped during cleanup.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\nShow-Commander -LeftPath ./source -RightPath ./release -Theme 'Dark Modern' -ShowHidden\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-Commander.commander-compact.cast",
+      "playbook": "Help.commander-compact.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Show-LogViewer": [
+    {
+      "cast": "Show-LogViewer.walkthrough.cast",
+      "title": "Inspect, filter and bookmark application logs",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\nShow-LogViewer -Path ./logs/*.log\r\nStart-Sleep -Seconds 1\r\n",
+      "description": "A real cmdlet session driven by a Rewind playbook, using fictional local fixtures. The presentation ends on the final content; the complete source capture is also available.",
+      "id": "walkthrough",
+      "presentation": true,
+      "playbook": "Long.Logs.playbook.json"
+    },
+    {
+      "id": "logs-follow",
+      "title": "Help walkthrough: logs-follow",
+      "description": "Help-based local walkthrough with consumer-owned fictional files and logs. Selection examples assert returned paths; live logs come from an owned profileless PowerShell writer that is stopped during cleanup.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$start = [Diagnostics.ProcessStartInfo]::new((Join-Path $PSHOME 'pwsh.exe'))\n$start.UseShellExecute = $false\n$start.CreateNoWindow = $true\nforeach ($argument in @('-NoProfile','-NoLogo','-NonInteractive','-File',(Join-Path $PSScriptRoot 'Help.LogWriter.ps1'),'-Path',(Join-Path $PWD 'logs/app.log'))) {\n    $start.ArgumentList.Add($argument)\n}\n$writer = [Diagnostics.Process]::Start($start)\ntry {\n    Show-LogViewer -LiteralPath ./logs/app.log -Follow -MinimumLevel Warning -MaximumCount 20000\n}\nfinally {\n    if (-not $writer.HasExited) { $writer.Kill($true) }\n    $writer.WaitForExit()\n    $writer.Dispose()\n}\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-LogViewer.logs-follow.cast",
+      "playbook": "Help.logs-follow.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "logs-filtered",
+      "title": "Help walkthrough: logs-filtered",
+      "description": "Help-based local walkthrough with consumer-owned fictional files and logs. Selection examples assert returned paths; live logs come from an owned profileless PowerShell writer that is stopped during cleanup.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$entries = foreach ($index in 1..18) {\n    @{\n        timestamp = '2026-01-15T10:{0:00}:00Z' -f $index\n        level = 'Error'\n        message = 'timeout request={0:000} latency={1}ms' -f $index,(20+$index)\n    } | ConvertTo-Json -Compress\n}\nSet-Content ./logs/compact.jsonl $entries\n$files = Get-ChildItem -Path ./logs -Filter '*.jsonl' -File\nShow-LogViewer -LiteralPath $files -Filter timeout -Theme Monokai\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-LogViewer.logs-filtered.cast",
+      "playbook": "Help.logs-filtered.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Show-FileManager": [
+    {
+      "cast": "Show-FileManager.walkthrough.cast",
+      "title": "Browse, filter, mark and preview project files",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\nShow-FileManager -Path ./source\r\nStart-Sleep -Seconds 1\r\n",
+      "description": "A real cmdlet session driven by a Rewind playbook, using fictional local fixtures. The presentation ends on the final content; the complete source capture is also available.",
+      "id": "walkthrough",
+      "presentation": true,
+      "playbook": "Long.Files.playbook.json"
+    },
+    {
+      "id": "files-compact",
+      "title": "Help walkthrough: files-compact",
+      "description": "Help-based local walkthrough with consumer-owned fictional files and logs. Selection examples assert returned paths; live logs come from an owned profileless PowerShell writer that is stopped during cleanup.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\nShow-FileManager -Path ./source -ShowHidden -SortBy Modified -Descending\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-FileManager.files-compact.cast",
+      "playbook": "Help.files-compact.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "files-select",
+      "title": "Help walkthrough: files-select",
+      "description": "Help-based local walkthrough with consumer-owned fictional files and logs. Selection examples assert returned paths; live logs come from an owned profileless PowerShell writer that is stopped during cleanup.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$paths = Show-FileManager -Path ./source -PassThru\nif (@($paths).Count -ne 2) { throw 'Expected two marked file paths.' }\n$paths | ForEach-Object { Get-Item -LiteralPath $_ } | Select-Object Name,Length\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-FileManager.files-select.cast",
+      "playbook": "Help.files-select.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Get-FullscreenTheme": [
+    {
+      "id": "layout-workflow",
+      "title": "Shared workflow: discover, compose, save and run",
+      "description": "A shared end-to-end recipe across the layout cmdlets. The commands shown in the terminal are the exact script blocks executed. It checks companion-script preservation, independent cloning, edited state and the returned approval object.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem $signals -Filter 'workflow-*' -File | Remove-Item -Force\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/workflow-frame'), '')\n}\n$steps = @(\n    @{\n        Name = 'Discover themes and reusable controls'\n        Source = {\n            Get-FullscreenTheme -Name Monokai,'Light*' | Select-Object Name\n            Get-TuiControl -Name TextBlock,Button,VStack | Select-Object Name,Description\n            (Get-TuiControl FTable).PropertyDetails | Select-Object -First 5 Name,Type,DefaultValue\n            Get-TuiControl -Name '*View','*Monitor' | Select-Object Name\n        }\n    }\n    @{\n        Name = 'Compose a bound layout from native objects'\n        Source = {\n            $heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n            $name = New-TuiControl TextBox -Id name -Bind name\n            $greeting = New-TuiControl TextBlock -Id greeting -Bind name\n            $accept = New-TuiControl Button -Id accept -Text 'Approve'\n            $root = New-TuiControl VStack -Id root -Child @($heading,$name,$greeting,$accept)\n            $layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n            $layout.Root.Children | Select-Object Id,Type,Text,Bind\n        }\n    }\n    @{\n        Name = 'Export, import FileInfo inputs and clone a definition'\n        Source = {\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1\n            $companionHash = (Get-FileHash ./approval.tui.ps1).Hash\n            $layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n            $layout | Export-TuiDefinition -Path ./linked.ps1 -LinkedLayout\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -WhatIf\n            $saved = $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -PassThru\n            if ((Get-FileHash ./approval.tui.ps1).Hash -ne $companionHash) { throw 'Layout update changed the companion script.' }\n            Get-ChildItem -Filter '*.tui.psd1' -File | Import-TuiDefinition | Select-Object Title,Version\n            $generated = ./linked.ps1 -DefinitionOnly\n            if ($generated.Title -ne 'Approval workflow') { throw 'Generated script did not load its linked layout.' }\n            $imported = Import-TuiDefinition -Path ./approval.tui.json\n            $copy = $imported | New-TuiDefinition\n            $copy.Title = 'Independent copy'\n            if ($imported.Title -eq $copy.Title) { throw 'Cloning mutated the original definition.' }\n            [pscustomobject]@{ Original = $imported.Title; Copy = $copy.Title; CompanionPreserved = $true }\n        }\n    }\n    @{\n        Name = 'Run the saved layout and return a native object from a handler'\n        Source = {\n            $colors = (Get-FullscreenTheme Monokai).Colors\n            $colors.Accent = '#58d5e6'\n            $result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n                param($tuiEvent,$state)\n                if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n                    @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n                }\n            }\n            if ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) { throw 'Approval handler did not return the edited native object.' }\n            $result.Value\n        }\n    }\n)\n$index = 0\nforeach ($step in $steps) {\n    $index++\n    # Echo the same script block that is executed; this is not a fabricated prompt.\n    [Console]::WriteLine(\"`e[38;2;88;213;230m\" + $step.Source.ToString().Trim() + \"`e[0m\")\n    . $step.Source | Out-Host\n    [IO.File]::WriteAllText((Join-Path $signals \"workflow-done-$index\"), '')\n    [Console]::ReadLine() | Out-Null\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Shared.LayoutWorkflow.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Get-TuiControl": [
+    {
+      "id": "layout-workflow",
+      "title": "Shared workflow: discover, compose, save and run",
+      "description": "A shared end-to-end recipe across the layout cmdlets. The commands shown in the terminal are the exact script blocks executed. It checks companion-script preservation, independent cloning, edited state and the returned approval object.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem $signals -Filter 'workflow-*' -File | Remove-Item -Force\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/workflow-frame'), '')\n}\n$steps = @(\n    @{\n        Name = 'Discover themes and reusable controls'\n        Source = {\n            Get-FullscreenTheme -Name Monokai,'Light*' | Select-Object Name\n            Get-TuiControl -Name TextBlock,Button,VStack | Select-Object Name,Description\n            (Get-TuiControl FTable).PropertyDetails | Select-Object -First 5 Name,Type,DefaultValue\n            Get-TuiControl -Name '*View','*Monitor' | Select-Object Name\n        }\n    }\n    @{\n        Name = 'Compose a bound layout from native objects'\n        Source = {\n            $heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n            $name = New-TuiControl TextBox -Id name -Bind name\n            $greeting = New-TuiControl TextBlock -Id greeting -Bind name\n            $accept = New-TuiControl Button -Id accept -Text 'Approve'\n            $root = New-TuiControl VStack -Id root -Child @($heading,$name,$greeting,$accept)\n            $layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n            $layout.Root.Children | Select-Object Id,Type,Text,Bind\n        }\n    }\n    @{\n        Name = 'Export, import FileInfo inputs and clone a definition'\n        Source = {\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1\n            $companionHash = (Get-FileHash ./approval.tui.ps1).Hash\n            $layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n            $layout | Export-TuiDefinition -Path ./linked.ps1 -LinkedLayout\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -WhatIf\n            $saved = $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -PassThru\n            if ((Get-FileHash ./approval.tui.ps1).Hash -ne $companionHash) { throw 'Layout update changed the companion script.' }\n            Get-ChildItem -Filter '*.tui.psd1' -File | Import-TuiDefinition | Select-Object Title,Version\n            $generated = ./linked.ps1 -DefinitionOnly\n            if ($generated.Title -ne 'Approval workflow') { throw 'Generated script did not load its linked layout.' }\n            $imported = Import-TuiDefinition -Path ./approval.tui.json\n            $copy = $imported | New-TuiDefinition\n            $copy.Title = 'Independent copy'\n            if ($imported.Title -eq $copy.Title) { throw 'Cloning mutated the original definition.' }\n            [pscustomobject]@{ Original = $imported.Title; Copy = $copy.Title; CompanionPreserved = $true }\n        }\n    }\n    @{\n        Name = 'Run the saved layout and return a native object from a handler'\n        Source = {\n            $colors = (Get-FullscreenTheme Monokai).Colors\n            $colors.Accent = '#58d5e6'\n            $result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n                param($tuiEvent,$state)\n                if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n                    @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n                }\n            }\n            if ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) { throw 'Approval handler did not return the edited native object.' }\n            $result.Value\n        }\n    }\n)\n$index = 0\nforeach ($step in $steps) {\n    $index++\n    # Echo the same script block that is executed; this is not a fabricated prompt.\n    [Console]::WriteLine(\"`e[38;2;88;213;230m\" + $step.Source.ToString().Trim() + \"`e[0m\")\n    . $step.Source | Out-Host\n    [IO.File]::WriteAllText((Join-Path $signals \"workflow-done-$index\"), '')\n    [Console]::ReadLine() | Out-Null\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Shared.LayoutWorkflow.playbook.json",
+      "presentation": true
+    }
+  ],
+  "New-TuiControl": [
+    {
+      "id": "layout-workflow",
+      "title": "Shared workflow: discover, compose, save and run",
+      "description": "A shared end-to-end recipe across the layout cmdlets. The commands shown in the terminal are the exact script blocks executed. It checks companion-script preservation, independent cloning, edited state and the returned approval object.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem $signals -Filter 'workflow-*' -File | Remove-Item -Force\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/workflow-frame'), '')\n}\n$steps = @(\n    @{\n        Name = 'Discover themes and reusable controls'\n        Source = {\n            Get-FullscreenTheme -Name Monokai,'Light*' | Select-Object Name\n            Get-TuiControl -Name TextBlock,Button,VStack | Select-Object Name,Description\n            (Get-TuiControl FTable).PropertyDetails | Select-Object -First 5 Name,Type,DefaultValue\n            Get-TuiControl -Name '*View','*Monitor' | Select-Object Name\n        }\n    }\n    @{\n        Name = 'Compose a bound layout from native objects'\n        Source = {\n            $heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n            $name = New-TuiControl TextBox -Id name -Bind name\n            $greeting = New-TuiControl TextBlock -Id greeting -Bind name\n            $accept = New-TuiControl Button -Id accept -Text 'Approve'\n            $root = New-TuiControl VStack -Id root -Child @($heading,$name,$greeting,$accept)\n            $layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n            $layout.Root.Children | Select-Object Id,Type,Text,Bind\n        }\n    }\n    @{\n        Name = 'Export, import FileInfo inputs and clone a definition'\n        Source = {\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1\n            $companionHash = (Get-FileHash ./approval.tui.ps1).Hash\n            $layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n            $layout | Export-TuiDefinition -Path ./linked.ps1 -LinkedLayout\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -WhatIf\n            $saved = $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -PassThru\n            if ((Get-FileHash ./approval.tui.ps1).Hash -ne $companionHash) { throw 'Layout update changed the companion script.' }\n            Get-ChildItem -Filter '*.tui.psd1' -File | Import-TuiDefinition | Select-Object Title,Version\n            $generated = ./linked.ps1 -DefinitionOnly\n            if ($generated.Title -ne 'Approval workflow') { throw 'Generated script did not load its linked layout.' }\n            $imported = Import-TuiDefinition -Path ./approval.tui.json\n            $copy = $imported | New-TuiDefinition\n            $copy.Title = 'Independent copy'\n            if ($imported.Title -eq $copy.Title) { throw 'Cloning mutated the original definition.' }\n            [pscustomobject]@{ Original = $imported.Title; Copy = $copy.Title; CompanionPreserved = $true }\n        }\n    }\n    @{\n        Name = 'Run the saved layout and return a native object from a handler'\n        Source = {\n            $colors = (Get-FullscreenTheme Monokai).Colors\n            $colors.Accent = '#58d5e6'\n            $result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n                param($tuiEvent,$state)\n                if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n                    @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n                }\n            }\n            if ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) { throw 'Approval handler did not return the edited native object.' }\n            $result.Value\n        }\n    }\n)\n$index = 0\nforeach ($step in $steps) {\n    $index++\n    # Echo the same script block that is executed; this is not a fabricated prompt.\n    [Console]::WriteLine(\"`e[38;2;88;213;230m\" + $step.Source.ToString().Trim() + \"`e[0m\")\n    . $step.Source | Out-Host\n    [IO.File]::WriteAllText((Join-Path $signals \"workflow-done-$index\"), '')\n    [Console]::ReadLine() | Out-Null\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Shared.LayoutWorkflow.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "bound-chart",
+      "title": "Bound chart control with live SIXEL state",
+      "description": "Help-based binding example with real state refresh. The chart explicitly requires SIXEL output; the compact clock uses the standard official player.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$signal = Join-Path $PSScriptRoot '.signals/control-chart-ready'\n[void][IO.Directory]::CreateDirectory((Split-Path $signal -Parent))\nRemove-Item -LiteralPath $signal -ErrorAction SilentlyContinue\n$chart = New-TuiControl Chart -Id load -Bind samples -Property @{\n    GraphKind = 'Line'\n    Minimum = 0\n    Maximum = 100\n}\n$layout = New-TuiDefinition -Title 'Bound SIXEL chart control' -Root $chart -State @{ samples = @(20,40,70,50,30) }\n$global:docsChartTick = 0\n$layout | Invoke-Tui -ChartRenderer Sixel -TickInterval 500 -OnTick {\n    $global:docsChartTick++\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/control-chart-ready'), '')\n    @{ State = @{ samples = @(foreach ($index in 1..16) { 50 + 35 * [Math]::Sin(($index + $global:docsChartTick) * 0.4) }) } }\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "New-TuiControl.bound-chart.cast",
+      "playbook": "Help.BoundChart.playbook.json",
+      "presentation": true,
+      "requiresSixel": true
+    }
+  ],
+  "New-TuiDefinition": [
+    {
+      "id": "layout-workflow",
+      "title": "Shared workflow: discover, compose, save and run",
+      "description": "A shared end-to-end recipe across the layout cmdlets. The commands shown in the terminal are the exact script blocks executed. It checks companion-script preservation, independent cloning, edited state and the returned approval object.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem $signals -Filter 'workflow-*' -File | Remove-Item -Force\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/workflow-frame'), '')\n}\n$steps = @(\n    @{\n        Name = 'Discover themes and reusable controls'\n        Source = {\n            Get-FullscreenTheme -Name Monokai,'Light*' | Select-Object Name\n            Get-TuiControl -Name TextBlock,Button,VStack | Select-Object Name,Description\n            (Get-TuiControl FTable).PropertyDetails | Select-Object -First 5 Name,Type,DefaultValue\n            Get-TuiControl -Name '*View','*Monitor' | Select-Object Name\n        }\n    }\n    @{\n        Name = 'Compose a bound layout from native objects'\n        Source = {\n            $heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n            $name = New-TuiControl TextBox -Id name -Bind name\n            $greeting = New-TuiControl TextBlock -Id greeting -Bind name\n            $accept = New-TuiControl Button -Id accept -Text 'Approve'\n            $root = New-TuiControl VStack -Id root -Child @($heading,$name,$greeting,$accept)\n            $layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n            $layout.Root.Children | Select-Object Id,Type,Text,Bind\n        }\n    }\n    @{\n        Name = 'Export, import FileInfo inputs and clone a definition'\n        Source = {\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1\n            $companionHash = (Get-FileHash ./approval.tui.ps1).Hash\n            $layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n            $layout | Export-TuiDefinition -Path ./linked.ps1 -LinkedLayout\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -WhatIf\n            $saved = $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -PassThru\n            if ((Get-FileHash ./approval.tui.ps1).Hash -ne $companionHash) { throw 'Layout update changed the companion script.' }\n            Get-ChildItem -Filter '*.tui.psd1' -File | Import-TuiDefinition | Select-Object Title,Version\n            $generated = ./linked.ps1 -DefinitionOnly\n            if ($generated.Title -ne 'Approval workflow') { throw 'Generated script did not load its linked layout.' }\n            $imported = Import-TuiDefinition -Path ./approval.tui.json\n            $copy = $imported | New-TuiDefinition\n            $copy.Title = 'Independent copy'\n            if ($imported.Title -eq $copy.Title) { throw 'Cloning mutated the original definition.' }\n            [pscustomobject]@{ Original = $imported.Title; Copy = $copy.Title; CompanionPreserved = $true }\n        }\n    }\n    @{\n        Name = 'Run the saved layout and return a native object from a handler'\n        Source = {\n            $colors = (Get-FullscreenTheme Monokai).Colors\n            $colors.Accent = '#58d5e6'\n            $result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n                param($tuiEvent,$state)\n                if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n                    @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n                }\n            }\n            if ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) { throw 'Approval handler did not return the edited native object.' }\n            $result.Value\n        }\n    }\n)\n$index = 0\nforeach ($step in $steps) {\n    $index++\n    # Echo the same script block that is executed; this is not a fabricated prompt.\n    [Console]::WriteLine(\"`e[38;2;88;213;230m\" + $step.Source.ToString().Trim() + \"`e[0m\")\n    . $step.Source | Out-Host\n    [IO.File]::WriteAllText((Join-Path $signals \"workflow-done-$index\"), '')\n    [Console]::ReadLine() | Out-Null\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Shared.LayoutWorkflow.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Export-TuiDefinition": [
+    {
+      "id": "layout-workflow",
+      "title": "Shared workflow: discover, compose, save and run",
+      "description": "A shared end-to-end recipe across the layout cmdlets. The commands shown in the terminal are the exact script blocks executed. It checks companion-script preservation, independent cloning, edited state and the returned approval object.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem $signals -Filter 'workflow-*' -File | Remove-Item -Force\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/workflow-frame'), '')\n}\n$steps = @(\n    @{\n        Name = 'Discover themes and reusable controls'\n        Source = {\n            Get-FullscreenTheme -Name Monokai,'Light*' | Select-Object Name\n            Get-TuiControl -Name TextBlock,Button,VStack | Select-Object Name,Description\n            (Get-TuiControl FTable).PropertyDetails | Select-Object -First 5 Name,Type,DefaultValue\n            Get-TuiControl -Name '*View','*Monitor' | Select-Object Name\n        }\n    }\n    @{\n        Name = 'Compose a bound layout from native objects'\n        Source = {\n            $heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n            $name = New-TuiControl TextBox -Id name -Bind name\n            $greeting = New-TuiControl TextBlock -Id greeting -Bind name\n            $accept = New-TuiControl Button -Id accept -Text 'Approve'\n            $root = New-TuiControl VStack -Id root -Child @($heading,$name,$greeting,$accept)\n            $layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n            $layout.Root.Children | Select-Object Id,Type,Text,Bind\n        }\n    }\n    @{\n        Name = 'Export, import FileInfo inputs and clone a definition'\n        Source = {\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1\n            $companionHash = (Get-FileHash ./approval.tui.ps1).Hash\n            $layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n            $layout | Export-TuiDefinition -Path ./linked.ps1 -LinkedLayout\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -WhatIf\n            $saved = $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -PassThru\n            if ((Get-FileHash ./approval.tui.ps1).Hash -ne $companionHash) { throw 'Layout update changed the companion script.' }\n            Get-ChildItem -Filter '*.tui.psd1' -File | Import-TuiDefinition | Select-Object Title,Version\n            $generated = ./linked.ps1 -DefinitionOnly\n            if ($generated.Title -ne 'Approval workflow') { throw 'Generated script did not load its linked layout.' }\n            $imported = Import-TuiDefinition -Path ./approval.tui.json\n            $copy = $imported | New-TuiDefinition\n            $copy.Title = 'Independent copy'\n            if ($imported.Title -eq $copy.Title) { throw 'Cloning mutated the original definition.' }\n            [pscustomobject]@{ Original = $imported.Title; Copy = $copy.Title; CompanionPreserved = $true }\n        }\n    }\n    @{\n        Name = 'Run the saved layout and return a native object from a handler'\n        Source = {\n            $colors = (Get-FullscreenTheme Monokai).Colors\n            $colors.Accent = '#58d5e6'\n            $result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n                param($tuiEvent,$state)\n                if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n                    @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n                }\n            }\n            if ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) { throw 'Approval handler did not return the edited native object.' }\n            $result.Value\n        }\n    }\n)\n$index = 0\nforeach ($step in $steps) {\n    $index++\n    # Echo the same script block that is executed; this is not a fabricated prompt.\n    [Console]::WriteLine(\"`e[38;2;88;213;230m\" + $step.Source.ToString().Trim() + \"`e[0m\")\n    . $step.Source | Out-Host\n    [IO.File]::WriteAllText((Join-Path $signals \"workflow-done-$index\"), '')\n    [Console]::ReadLine() | Out-Null\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Shared.LayoutWorkflow.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Import-TuiDefinition": [
+    {
+      "id": "layout-workflow",
+      "title": "Shared workflow: discover, compose, save and run",
+      "description": "A shared end-to-end recipe across the layout cmdlets. The commands shown in the terminal are the exact script blocks executed. It checks companion-script preservation, independent cloning, edited state and the returned approval object.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem $signals -Filter 'workflow-*' -File | Remove-Item -Force\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/workflow-frame'), '')\n}\n$steps = @(\n    @{\n        Name = 'Discover themes and reusable controls'\n        Source = {\n            Get-FullscreenTheme -Name Monokai,'Light*' | Select-Object Name\n            Get-TuiControl -Name TextBlock,Button,VStack | Select-Object Name,Description\n            (Get-TuiControl FTable).PropertyDetails | Select-Object -First 5 Name,Type,DefaultValue\n            Get-TuiControl -Name '*View','*Monitor' | Select-Object Name\n        }\n    }\n    @{\n        Name = 'Compose a bound layout from native objects'\n        Source = {\n            $heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n            $name = New-TuiControl TextBox -Id name -Bind name\n            $greeting = New-TuiControl TextBlock -Id greeting -Bind name\n            $accept = New-TuiControl Button -Id accept -Text 'Approve'\n            $root = New-TuiControl VStack -Id root -Child @($heading,$name,$greeting,$accept)\n            $layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n            $layout.Root.Children | Select-Object Id,Type,Text,Bind\n        }\n    }\n    @{\n        Name = 'Export, import FileInfo inputs and clone a definition'\n        Source = {\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1\n            $companionHash = (Get-FileHash ./approval.tui.ps1).Hash\n            $layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n            $layout | Export-TuiDefinition -Path ./linked.ps1 -LinkedLayout\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -WhatIf\n            $saved = $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -PassThru\n            if ((Get-FileHash ./approval.tui.ps1).Hash -ne $companionHash) { throw 'Layout update changed the companion script.' }\n            Get-ChildItem -Filter '*.tui.psd1' -File | Import-TuiDefinition | Select-Object Title,Version\n            $generated = ./linked.ps1 -DefinitionOnly\n            if ($generated.Title -ne 'Approval workflow') { throw 'Generated script did not load its linked layout.' }\n            $imported = Import-TuiDefinition -Path ./approval.tui.json\n            $copy = $imported | New-TuiDefinition\n            $copy.Title = 'Independent copy'\n            if ($imported.Title -eq $copy.Title) { throw 'Cloning mutated the original definition.' }\n            [pscustomobject]@{ Original = $imported.Title; Copy = $copy.Title; CompanionPreserved = $true }\n        }\n    }\n    @{\n        Name = 'Run the saved layout and return a native object from a handler'\n        Source = {\n            $colors = (Get-FullscreenTheme Monokai).Colors\n            $colors.Accent = '#58d5e6'\n            $result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n                param($tuiEvent,$state)\n                if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n                    @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n                }\n            }\n            if ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) { throw 'Approval handler did not return the edited native object.' }\n            $result.Value\n        }\n    }\n)\n$index = 0\nforeach ($step in $steps) {\n    $index++\n    # Echo the same script block that is executed; this is not a fabricated prompt.\n    [Console]::WriteLine(\"`e[38;2;88;213;230m\" + $step.Source.ToString().Trim() + \"`e[0m\")\n    . $step.Source | Out-Host\n    [IO.File]::WriteAllText((Join-Path $signals \"workflow-done-$index\"), '')\n    [Console]::ReadLine() | Out-Null\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Shared.LayoutWorkflow.playbook.json",
+      "presentation": true
+    }
+  ],
+  "Invoke-Tui": [
+    {
+      "id": "layout-workflow",
+      "title": "Shared workflow: discover, compose, save and run",
+      "description": "A shared end-to-end recipe across the layout cmdlets. The commands shown in the terminal are the exact script blocks executed. It checks companion-script preservation, independent cloning, edited state and the returned approval object.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module fullscreen -RequiredVersion 0.5.0\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem $signals -Filter 'workflow-*' -File | Remove-Item -Force\n$PSDefaultParameterValues['Invoke-Tui:OnTick'] = {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/workflow-frame'), '')\n}\n$steps = @(\n    @{\n        Name = 'Discover themes and reusable controls'\n        Source = {\n            Get-FullscreenTheme -Name Monokai,'Light*' | Select-Object Name\n            Get-TuiControl -Name TextBlock,Button,VStack | Select-Object Name,Description\n            (Get-TuiControl FTable).PropertyDetails | Select-Object -First 5 Name,Type,DefaultValue\n            Get-TuiControl -Name '*View','*Monitor' | Select-Object Name\n        }\n    }\n    @{\n        Name = 'Compose a bound layout from native objects'\n        Source = {\n            $heading = New-TuiControl TextBlock -Id heading -Text 'Deployment approval'\n            $name = New-TuiControl TextBox -Id name -Bind name\n            $greeting = New-TuiControl TextBlock -Id greeting -Bind name\n            $accept = New-TuiControl Button -Id accept -Text 'Approve'\n            $root = New-TuiControl VStack -Id root -Child @($heading,$name,$greeting,$accept)\n            $layout = New-TuiDefinition -Title 'Approval workflow' -Root $root -State @{ name = 'Ada' }\n            $layout.Root.Children | Select-Object Id,Type,Text,Bind\n        }\n    }\n    @{\n        Name = 'Export, import FileInfo inputs and clone a definition'\n        Source = {\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1\n            $companionHash = (Get-FileHash ./approval.tui.ps1).Hash\n            $layout | Export-TuiDefinition -Path ./approval.tui.json -Script:$false\n            $layout | Export-TuiDefinition -Path ./linked.ps1 -LinkedLayout\n            $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -WhatIf\n            $saved = $layout | Export-TuiDefinition -Path ./approval.tui.psd1 -Force -PassThru\n            if ((Get-FileHash ./approval.tui.ps1).Hash -ne $companionHash) { throw 'Layout update changed the companion script.' }\n            Get-ChildItem -Filter '*.tui.psd1' -File | Import-TuiDefinition | Select-Object Title,Version\n            $generated = ./linked.ps1 -DefinitionOnly\n            if ($generated.Title -ne 'Approval workflow') { throw 'Generated script did not load its linked layout.' }\n            $imported = Import-TuiDefinition -Path ./approval.tui.json\n            $copy = $imported | New-TuiDefinition\n            $copy.Title = 'Independent copy'\n            if ($imported.Title -eq $copy.Title) { throw 'Cloning mutated the original definition.' }\n            [pscustomobject]@{ Original = $imported.Title; Copy = $copy.Title; CompanionPreserved = $true }\n        }\n    }\n    @{\n        Name = 'Run the saved layout and return a native object from a handler'\n        Source = {\n            $colors = (Get-FullscreenTheme Monokai).Colors\n            $colors.Accent = '#58d5e6'\n            $result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n                param($tuiEvent,$state)\n                if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n                    @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n                }\n            }\n            if ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) { throw 'Approval handler did not return the edited native object.' }\n            $result.Value\n        }\n    }\n)\n$index = 0\nforeach ($step in $steps) {\n    $index++\n    # Echo the same script block that is executed; this is not a fabricated prompt.\n    [Console]::WriteLine(\"`e[38;2;88;213;230m\" + $step.Source.ToString().Trim() + \"`e[0m\")\n    . $step.Source | Out-Host\n    [IO.File]::WriteAllText((Join-Path $signals \"workflow-done-$index\"), '')\n    [Console]::ReadLine() | Out-Null\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Shared.LayoutWorkflow.playbook.json",
+      "presentation": true
+    },
+    {
+      "id": "clock",
+      "title": "Refresh bound display state every second",
+      "description": "Help-based binding example with real state refresh. The chart explicitly requires SIXEL output; the compact clock uses the standard official player.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\n$signal = Join-Path $PSScriptRoot '.signals/clock-ready'\n[void][IO.Directory]::CreateDirectory((Split-Path $signal -Parent))\nRemove-Item -LiteralPath $signal -ErrorAction SilentlyContinue\n$layout = New-TuiDefinition -Title 'Clock' -Root @{ Id = 'clock'; Type = 'Text'; Bind = 'now' }\n$layout | Invoke-Tui -TickInterval 1000 -OnTick {\n    [IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/clock-ready'), '')\n    @{ State = @{ now = (Get-Date).ToString('T') } }\n}\nStart-Sleep -Seconds 1\n",
+      "cast": "Invoke-Tui.clock.cast",
+      "playbook": "Help.Clock.playbook.json",
+      "presentation": true,
+      "requiresSixel": false
+    }
+  ],
+  "Show-GitManager": [
+    {
+      "id": "history",
+      "title": "Help walkthrough: history",
+      "description": "Real read-only data. Local Git examples use the explicitly supplied checkout; GitHub examples use the public PowerShell/PowerShell repository because the Fullscreen repository has no open PRs/issues.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nShow-GitManager -Path $env:FULLSCREEN_DOCS_GIT_REPO -View History -ReadOnly\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-GitManager.history.cast",
+      "playbook": "Help.Show-GitManager.history.playbook.json",
+      "presentation": true,
+      "dataSource": "local-repository"
+    },
+    {
+      "id": "worktrees",
+      "title": "Help walkthrough: worktrees",
+      "description": "Real read-only data. Local Git examples use the explicitly supplied checkout; GitHub examples use the public PowerShell/PowerShell repository because the Fullscreen repository has no open PRs/issues.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nShow-GitManager -Path $env:FULLSCREEN_DOCS_GIT_REPO -View Worktrees -ReadOnly\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-GitManager.worktrees.cast",
+      "playbook": "Help.Show-GitManager.worktrees.playbook.json",
+      "presentation": true,
+      "dataSource": "local-repository"
+    },
+    {
+      "id": "branches",
+      "title": "Help walkthrough: branches",
+      "description": "Real read-only data. Local Git examples use the explicitly supplied checkout; GitHub examples use the public PowerShell/PowerShell repository because the Fullscreen repository has no open PRs/issues.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nShow-GitManager -Path $env:FULLSCREEN_DOCS_GIT_REPO -View Branches -ReadOnly -Theme @{ Base = 'Dark Modern'; Accent = '#58d5e6' }\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-GitManager.branches.cast",
+      "playbook": "Help.Show-GitManager.branches.playbook.json",
+      "presentation": true,
+      "dataSource": "local-repository"
+    }
+  ],
+  "Show-GitHubManager": [
+    {
+      "id": "pullrequests",
+      "title": "Help walkthrough: pullrequests",
+      "description": "Real read-only data. Local Git examples use the explicitly supplied checkout; GitHub examples use the public PowerShell/PowerShell repository because the Fullscreen repository has no open PRs/issues.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nShow-GitHubManager -Repository PowerShell/PowerShell -View PullRequests -ReadOnly\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-GitHubManager.pullrequests.cast",
+      "playbook": "Help.Show-GitHubManager.pullrequests.playbook.json",
+      "presentation": true,
+      "dataSource": "public-github-readonly"
+    },
+    {
+      "id": "runs",
+      "title": "Help walkthrough: runs",
+      "description": "Real read-only data. Local Git examples use the explicitly supplied checkout; GitHub examples use the public PowerShell/PowerShell repository because the Fullscreen repository has no open PRs/issues.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nShow-GitHubManager -Repository PowerShell/PowerShell -View Runs -RefreshInterval 15 -ReadOnly\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-GitHubManager.runs.cast",
+      "playbook": "Help.Show-GitHubManager.runs.playbook.json",
+      "presentation": true,
+      "dataSource": "public-github-readonly"
+    },
+    {
+      "id": "issues",
+      "title": "Help walkthrough: issues",
+      "description": "Real read-only data. Local Git examples use the explicitly supplied checkout; GitHub examples use the public PowerShell/PowerShell repository because the Fullscreen repository has no open PRs/issues.",
+      "code": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\nImport-Module fullscreen -RequiredVersion 0.5.0\nShow-GitHubManager -Repository PowerShell/PowerShell -View Issues -PageSize 25 -Theme Monokai -ReadOnly\nStart-Sleep -Seconds 1\r\n",
+      "cast": "Show-GitHubManager.issues.cast",
+      "playbook": "Help.Show-GitHubManager.issues.playbook.json",
+      "presentation": true,
+      "dataSource": "public-github-readonly"
+    }
+  ],
+  "Show-SystemMonitor": [
+    {
+      "id": "seeded-preview",
+      "title": "Seeded fixture preview",
+      "description": "Static fictional UI frames; no live provider connection.",
+      "cast": "Show-SystemMonitor.cast",
+      "playbook": "Show-SystemMonitor.playbook.json",
+      "presentation": true,
+      "kind": "seeded-ui-replay",
+      "dataSource": "synthetic"
+    }
+  ],
+  "Show-AzureDevOpsManager": [
+    {
+      "id": "seeded-preview",
+      "title": "Seeded fixture preview",
+      "description": "Static fictional UI frames; no live provider connection.",
+      "cast": "Show-AzureDevOpsManager.cast",
+      "playbook": "Show-AzureDevOpsManager.playbook.json",
+      "presentation": true,
+      "kind": "seeded-ui-replay",
+      "dataSource": "synthetic"
+    }
+  ]
+}

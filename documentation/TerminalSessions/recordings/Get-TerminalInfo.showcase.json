@@ -1,0 +1,338 @@
+{
+  "exampleId": "Get-TerminalInfo.showcase",
+  "commands": [
+    "Get-TerminalInfo"
+  ],
+  "command": "Get-TerminalInfo",
+  "moduleVersion": "0.2.0",
+  "kind": "cmdlet",
+  "player": "official",
+  "bundle": null,
+  "cast": "Get-TerminalInfo.showcase.cast",
+  "sha256": "b76984fb9fe3f03c233948e31d33823ed0ee0ec5d94d534fdde1fd282d5fa766",
+  "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
+  "exitCode": 0,
+  "duration": 14.3903497,
+  "presentation": {
+    "sourceCast": "Get-TerminalInfo.showcase.raw.cast",
+    "sourceSha256": "5991f28ecf7f860aa2b6e4c518cd783ae53c2d3c464a1a03e2b19c0d807b75b4",
+    "sourceDuration": 15.1278156,
+    "startSeconds": 0.6518119,
+    "endSeconds": 15.0421616,
+    "duration": 14.3903497,
+    "preparationCuts": []
+  },
+  "dataSource": "local-session",
+  "synthetic": false,
+  "imageCount": 0,
+  "scriptPath": null,
+  "playbook": "Get-TerminalInfo.json",
+  "inputFingerprint": {
+    "version": 1,
+    "sha256": "78e3763253fe5b2692c6aa0d91a4450d496547c88cbf7ce0f0a3eb5e41487efe",
+    "policy": {
+      "documentationId": "TerminalSessions",
+      "exampleId": "Get-TerminalInfo.showcase",
+      "commands": [
+        "Get-TerminalInfo"
+      ],
+      "module": "TerminalSessions",
+      "moduleVersion": "0.2.0",
+      "moduleArtifactVerified": true,
+      "enableSixel": false,
+      "enableKitty": false,
+      "presentation": true,
+      "requiresSixel": false,
+      "dataSource": "local-session",
+      "environment": {
+        "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+        "NO_COLOR": null,
+        "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+      },
+      "powerShell": "7.7.0",
+      "runtime": ".NET 11.0.0-rc.3.26522.148",
+      "platform": "Microsoft Windows 10.0.26300",
+      "architecture": "X64",
+      "culture": "sv-SE",
+      "timeZone": "W. Europe Standard Time"
+    },
+    "files": [
+      {
+        "role": "artifact",
+        "path": "module/TerminalSessions.Format.ps1xml",
+        "bytes": 16614,
+        "sha256": "e80a0c2b475838dfa2d2efaacde03877b3450e1d2a6544af7d35a859c7b7522a"
+      },
+      {
+        "role": "artifact",
+        "path": "module/TerminalSessions.Types.ps1xml",
+        "bytes": 678,
+        "sha256": "c9899da58df8a813bb3c49c24dad3eb3277ef7ad373f4a0bf54166d003a17c19"
+      },
+      {
+        "role": "artifact",
+        "path": "module/TerminalSessions.dll",
+        "bytes": 32768,
+        "sha256": "fd59cd213799978c18b472b185c8194c47840a327926964f3a2f6a15c3bfeecb"
+      },
+      {
+        "role": "artifact",
+        "path": "module/TerminalSessions.nuspec",
+        "bytes": 648,
+        "sha256": "6a43389fdb45aeaa1b54b819a6b18d79042da84badb05978c93d476789797877"
+      },
+      {
+        "role": "artifact",
+        "path": "module/TerminalSessions.psd1",
+        "bytes": 2079,
+        "sha256": "6527b0a3318a71a11e9798b10d676c842138646994c951ca1ad9d38d9b1bb5df"
+      },
+      {
+        "role": "artifact",
+        "path": "module/[Content_Types].xml",
+        "bytes": 658,
+        "sha256": "ad81a31c1ac323dcfe34bddf97ea52ea9549759993fe0d5dfc3e48d79de01ac1"
+      },
+      {
+        "role": "artifact",
+        "path": "module/_rels/.rels",
+        "bytes": 510,
+        "sha256": "19ee1a4104022b36aa1d3cf5ee534682e7daf1b5eb0b02217093f772446b7c9f"
+      },
+      {
+        "role": "artifact",
+        "path": "module/en-US/TerminalSessions.dll-Help.xml",
+        "bytes": 60650,
+        "sha256": "6dcdc82d3a0a421e8bbf8e66ba865b1848695328f0c453af73f7a1b1098261b7"
+      },
+      {
+        "role": "artifact",
+        "path": "module/package/services/metadata/core-properties/60949cd8f54c4412aea49459cd068f5f.psmdcp",
+        "bytes": 763,
+        "sha256": "3c6e515ebc18608cba6ddfce4672857fe4489d4a2ae07c44b72ccc454eeedd17"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.deps.json",
+        "bytes": 1002,
+        "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.dll",
+        "bytes": 641536,
+        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.format.ps1xml",
+        "bytes": 1526,
+        "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.pdb",
+        "bytes": 188488,
+        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.psd1",
+        "bytes": 814,
+        "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/ZstdSharp.dll",
+        "bytes": 400384,
+        "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/conpty.dll",
+        "bytes": 116024,
+        "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/conpty.dll",
+        "bytes": 119608,
+        "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/conpty.dll",
+        "bytes": 98616,
+        "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/en-US/Rewind.dll-Help.xml",
+        "bytes": 292256,
+        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ConPTY.MIT.txt",
+        "bytes": 1116,
+        "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ConPTY.source.json",
+        "bytes": 291,
+        "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/Contour.Apache-2.0.txt",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.MIT.txt",
+        "bytes": 1063,
+        "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.Unicode.txt",
+        "bytes": 1353,
+        "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.source.json",
+        "bytes": 1458,
+        "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ZstdSharp.Port.txt",
+        "bytes": 1133,
+        "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/example-v1.schema.json",
+        "bytes": 3441,
+        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/manifest-v1.schema.json",
+        "bytes": 1495,
+        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/package-v1.schema.json",
+        "bytes": 1815,
+        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/vt/contour-sequences.json",
+        "bytes": 73808,
+        "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+      },
+      {
+        "role": "example",
+        "path": "Get-TerminalInfo.example.json",
+        "bytes": 486,
+        "sha256": "23259b5a44ffa676c0b56f903dea087c64d497a97a59d5d2259e20f29db23fb5"
+      },
+      {
+        "role": "example",
+        "path": "Get-TerminalInfo.json",
+        "bytes": 801,
+        "sha256": "7b705081055327f4bef69a604d353618b9c27c122d062117b2e2e4e0dda98751"
+      },
+      {
+        "role": "example",
+        "path": "cmdlet.pre.ps1",
+        "bytes": 1671,
+        "sha256": "fb93a18221464bb1ad3eee531bbffc5d95751b67974bd61fc3777e2eabd8b4e7"
+      },
+      {
+        "role": "help",
+        "path": "source.json",
+        "bytes": 260,
+        "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+      }
+    ]
+  },
+  "outputFiles": [
+    {
+      "path": "Get-TerminalInfo.showcase.cast",
+      "sha256": "b76984fb9fe3f03c233948e31d33823ed0ee0ec5d94d534fdde1fd282d5fa766"
+    },
+    {
+      "path": "Get-TerminalInfo.showcase.raw.cast",
+      "sha256": "5991f28ecf7f860aa2b6e4c518cd783ae53c2d3c464a1a03e2b19c0d807b75b4"
+    }
+  ],
+  "runId": "8fed9b4ff3ae4ef4b1449add68dc1a70",
+  "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo | Protect-DocumentationIdentity\n$details\n\n$details.IncomingBytes",
+  "sourceHooks": [
+    {
+      "name": "setupScriptPath",
+      "source": "function Protect-DocumentationIdentity {\n    <#\n    .SYNOPSIS\n    Replaces identifying strings while retaining the module's native objects.\n    .DESCRIPTION\n    Edits writable display properties of returned local session/client objects.\n    It does not modify Windows sessions or replace their registered format views.\n    .PARAMETER InputObject\n    A native session or client information object to display in documentation.\n    .EXAMPLE\n    Get-TerminalSession | Protect-DocumentationIdentity\n    .EXAMPLE\n    $session | Get-TerminalInfo | Protect-DocumentationIdentity\n    .OUTPUTS\n    The same native object type, with fictional identifying display strings.\n    .NOTES\n    Call only after retrieving any dependent information from the session.\n    #>\n    [CmdletBinding()]\n    param(\n        [Parameter(Mandatory, ValueFromPipeline)]\n        [object]$InputObject\n    )\n    process {\n        foreach ($property in $InputObject.PSObject.Properties) {\n            if (-not $property.IsSettable) {\n                continue\n            }\n            if ($property.Name -match '^(UserName|Domain|DomainName|ComputerName|ClientName|ClientDirectory)$') {\n                $property.Value = switch ($property.Name) {\n                    'UserName' { 'demo-user' }\n                    'DomainName' { 'DOCS' }\n                    'Domain' { 'DOCS' }\n                    'ClientDirectory' { 'C:\\Documentation' }\n                    default { 'docs-runner' }\n                }\n            }\n            elseif ($property.Name -match 'Address' -and $property.Value -is [string]) {\n                $property.Value = '192.0.2.10'\n            }\n        }\n        $InputObject\n    }\n}\n\r\n"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "name": "Show-SystemMonitor",
+  "synopsis": "Opens the interactive fullscreen system monitor.",
+  "description": [
+    "Opens an interactive monitor for processes, services, network, graphics devices,\ndisks, login sessions and a hardware dashboard. Use -Session or -ComputerName to\nmonitor another computer. Collection and display intervals are independent.\n\nPress 1 through 7 to switch views, ? for keys, D to toggle details, P to pause and Q to\nquit. F7 stops the selected process or service; services also use F5 to start and\nF9 to restart. X opens the user-session logoff picker. The footer shows available\naction shortcuts. Actions use your existing permissions and require confirmation. Logging off\na Windows session closes its applications and may lose unsaved work.\n\nAvailable metrics depend on the operating system, hardware, drivers and access.\nMissing values are not measured zero. VMs report the guest's view; GPU shared\nmemory and per-process totals are not necessarily physical VRAM usage.\n\nLinux sudo is opt-in by supplying -Sudo. Pass a SecureString or PSCredential;\nnull or empty reuses -Credential.Password when supplied, otherwise permits only\npasswordless/cached sudo. Remote collection starts with the remote account's\npermissions and, when Sudo is supplied, can elevate protected telemetry reads\nwith sudo on the target. The UI and monitor actions retain the account's permissions.\n\nSee the system monitor guide for views, metric interpretation and troubleshooting."
+  ],
+  "syntax": "Show-SystemMonitor [-RefreshRate <int>] [-SampleInterval <int>] [-Filter <string>] [-SortBy <ProcessSort>] [-View <MonitorView>] [-GraphType <GraphKind>] [-ChartRenderer <ChartRenderer>] [-Tree] [-Column <ProcessColumn[]>] [-ExcludeColumn <ProcessColumn[]>] [-NetworkColumn <NetworkColumn[]>] [-ExcludeNetworkColumn <NetworkColumn[]>] [-GpuColumn <GpuColumn[]>] [-ExcludeGpuColumn <GpuColumn[]>] [-TimeoutSeconds <int>] [-Sudo <securestring>] [-Theme <Object>] [-Minimal] [<CommonParameters>]\r\n\r\nShow-SystemMonitor [-Session] <PSSession> [-RefreshRate <int>] [-SampleInterval <int>] [-Filter <string>] [-SortBy <ProcessSort>] [-View <MonitorView>] [-GraphType <GraphKind>] [-ChartRenderer <ChartRenderer>] [-Tree] [-Column <ProcessColumn[]>] [-ExcludeColumn <ProcessColumn[]>] [-NetworkColumn <NetworkColumn[]>] [-ExcludeNetworkColumn <NetworkColumn[]>] [-GpuColumn <GpuColumn[]>] [-ExcludeGpuColumn <GpuColumn[]>] [-TimeoutSeconds <int>] [-Sudo <securestring>] [-Theme <Object>] [-Minimal] [<CommonParameters>]\r\n\r\nShow-SystemMonitor [-ComputerName] <string> [-RefreshRate <int>] [-SampleInterval <int>] [-Filter <string>] [-SortBy <ProcessSort>] [-View <MonitorView>] [-GraphType <GraphKind>] [-ChartRenderer <ChartRenderer>] [-Tree] [-Column <ProcessColumn[]>] [-ExcludeColumn <ProcessColumn[]>] [-NetworkColumn <NetworkColumn[]>] [-ExcludeNetworkColumn <NetworkColumn[]>] [-GpuColumn <GpuColumn[]>] [-ExcludeGpuColumn <GpuColumn[]>] [-Credential <pscredential>] [-ConfigurationName <string>] [-TimeoutSeconds <int>] [-Sudo <securestring>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "parameters": [
+    {
+      "type": "fullscreen.Charts.ChartRenderer",
+      "pipeline": "false",
+      "required": "false",
+      "name": "ChartRenderer",
+      "description": "Select Auto (Sixel with native fallback), Sixel, Native or Regis (experimental\nContour vectors). Use GraphType independently to choose the plot shape.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.ProcessColumn[]",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Column",
+      "description": "Ordered process columns.\nId, ParentId, UserName, Cpu, Memory, MemoryPercent, Gpu, GpuMemory, Threads, Name, CpuTime, Status, Disk, Network.\nDefaults to Name, UserName, Cpu, Memory, Network, Gpu, Threads, Id.\nCpuTime is cumulative CPU time and is off by default. Unsupported target columns\nare hidden; supported counters with missing samples show as unknown. C opens the chooser. Left/Right scrolls overflow columns\n(Shift+Left/Right in tree mode); column widths remain fixed between samples.",
+      "position": "Named"
+    },
+    {
+      "type": "System.String",
+      "pipeline": "false",
+      "required": "true",
+      "name": "ComputerName",
+      "description": "A WinRM target.\nCreates a temporary session and removes it on exit.\nThe target must already have a suitable endpoint configured.\nCannot combine with Session.",
+      "position": "Named"
+    },
+    {
+      "type": "System.String",
+      "pipeline": "false",
+      "required": "false",
+      "name": "ConfigurationName",
+      "description": "Existing WinRM endpoint used with ComputerName.\nDefault PowerShell.7.\nWindows PowerShell endpoints can use Microsoft.PowerShell.\nThe endpoint must permit assembly loading.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Management.Automation.PSCredential",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Credential",
+      "description": "Optional credential for ComputerName.\nOtherwise uses the caller identity.\nFor SSH authentication, create a PSSession yourself and use Session.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.ProcessColumn[]",
+      "pipeline": "false",
+      "required": "false",
+      "name": "ExcludeColumn",
+      "description": "Remove columns from the requested or default process selection.\nAt least one column must remain.\nTree mode requires Name.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.GpuColumn[]",
+      "pipeline": "false",
+      "required": "false",
+      "name": "ExcludeGpuColumn",
+      "description": "Hide GPU device columns from the requested or default selection.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.NetworkColumn[]",
+      "pipeline": "false",
+      "required": "false",
+      "name": "ExcludeNetworkColumn",
+      "description": "Hide network interface columns from the requested or default selection.",
+      "position": "Named"
+    },
+    {
+      "type": "System.String",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Filter",
+      "description": "Initial case-insensitive name, PID or username substring.\nPress / to edit and Enter to finish. Escape dismisses the active popup or filter first; from the normal view with no filters it exits the monitor. Ctrl+U clears only the search text and keeps editing when the search is open.\nHeader dropdown filters combine with this text filter.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.GpuColumn[]",
+      "pipeline": "false",
+      "required": "false",
+      "name": "GpuColumn",
+      "description": "GPU device columns: Device, Provider, Utilization, UsedMemory, TotalMemory,\nTemperature, Render, Compute, Copy, Video, VideoEnhance, Encode, Decode,\nMemoryActivity, Clock and Power.\nC changes this table independently.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Charts.GraphKind",
+      "pipeline": "false",
+      "required": "false",
+      "name": "GraphType",
+      "description": "Selects Line, Area (default), Bars, Step, Scatter or Stem for all monitor histories.\nPress G to cycle these styles while the monitor is open. Applies to local and remote\nmonitoring, dashboard panels and detail/header graphs. Sixel is selected automatically\nwhen supported; other terminals use native XenoAtom line/sparkline controls.\nHistogram and BoxPlot summarize distributions and are available on reusable Chart\ncontrols rather than monitor panels with time axes.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Management.Automation.SwitchParameter",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Minimal",
+      "description": "Fill the terminal with the active view, hiding navigation, summaries, previews and help bars.\nF4 toggles this presentation during the session; existing view shortcuts remain available.\nThe performance monitor collects metrics needed by the visible view, columns, sorts and filters.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.NetworkColumn[]",
+      "pipeline": "false",
+      "required": "false",
+      "name": "NetworkColumn",
+      "description": "Network interface columns: Interface, Receive, Send, Link, TotalReceived, TotalSent, Errors.\nC changes this table independently.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Int32",
+      "pipeline": "false",
+      "required": "false",
+      "name": "RefreshRate",
+      "description": "Maximum data-presentation refresh rate, 1 to 60 Hz.\nDefault 30.\nThe framework redraws when state changes.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Int32",
+      "pipeline": "false",
+      "required": "false",
+      "name": "SampleInterval",
+      "description": "Delay in milliseconds between completed samples, 100 to 60000.\nDefault 1000 locally or 2000 remotely.\nSampling runs independently of input/rendering.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Management.Automation.Runspaces.PSSession",
+      "pipeline": "false",
+      "required": "true",
+      "name": "Session",
+      "description": "A dedicated open PSSession created through WinRM or SSH.\nThe caller owns the session; closing the monitor removes its collector but keeps the session open.\nCannot combine with ComputerName.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.ProcessSort",
+      "pipeline": "false",
+      "required": "false",
+      "name": "SortBy",
+      "description": "Cpu, Memory, Id, Name, Threads, Gpu, GpuMemory, UserName, ParentId, CpuTime, Status, Disk or Network.\nDefault Cpu. Use SortBy Memory to sort processes by memory usage.\nMissing counters stay last in either direction.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Security.SecureString",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Sudo",
+      "description": "Opt into sudo for protected Linux device telemetry. Pass a SecureString password\nor PSCredential (its Password is used; its username is ignored). Null or an empty\nSecureString reuses an explicitly supplied Credential.Password, or otherwise permits\nonly passwordless or cached sudo. A nonempty explicit sudo password takes precedence.\nOmit Sudo to disable sudo, even with Credential. The collector first tries its\ncurrent permissions and non-interactive sudo; a nonempty password authenticates once before the UI starts\nonly when required. Rejected authentication leaves unprivileged telemetry available.\r\n\nPasswords go through sudo's standard input on the collector host, never process\narguments or logs. The caller retains ownership of the supplied SecureString;\nthe monitor disposes its temporary copy. Sudo authenticates the collector's current\nuser. It does not elevate the UI, process inspection or monitor actions. Applies\nto the target computer when using Session or ComputerName.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Object",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Theme",
+      "description": "Built-in theme name or hashtable of palette colors.\nTab completes built-in names.\nDefault preserves the current fullscreen colors.\nHashtable keys: Base (built-in name, default Default), Name, Background, Foreground, Panel, Muted, Accent, Selection, SelectedText, Success, Warning, Error and Purple.\nIndividual syntax and chart colors can also be overridden; unspecified colors inherit from Base.\nFor example: `-Theme @{ Base = 'Monokai'; Keyword = '#ff79c6'; ChartBlue = '#58d5e6' }`.\nUse `(Get-FullscreenTheme Monokai).Colors` to discover all editable keys. See Get-FullscreenTheme for the syntax, series, grid/axis/label and ramp roles.\nColors accept #RGB or #RRGGBB.\nGet-FullscreenTheme returns editable Colors hashtables.\nTheme files are not supported.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Int32",
+      "pipeline": "false",
+      "required": "false",
+      "name": "TimeoutSeconds",
+      "description": "Remote request timeout, 1 to 120 seconds.\nDefault 15.\nCollection errors preserve the last snapshot and display stale/error status while retrying with backoff.",
+      "position": "Named"
+    },
+    {
+      "type": "System.Management.Automation.SwitchParameter",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Tree",
+      "description": "Group processes by parent.\nT toggles the tree; Left collapses, Right expands, Enter toggles a branch.\nFiltering retains matching processes and their ancestors.",
+      "position": "Named"
+    },
+    {
+      "type": "fullscreen.Monitoring.MonitorView",
+      "pipeline": "false",
+      "required": "false",
+      "name": "View",
+      "description": "Processes, Services, Network, Gpu, Users, Dashboard or Disks.\nOverview remains an alias for Processes.\nKeys 1 through 7 switch to Processes, Services, Network, GPU, Disks, Users and Dashboard respectively. F8 also opens Users.\nProcesses is the default. Press A or right-click a process/service for confirmed actions.\nService headers provide sorting and column filters; F6 cycles sort columns and R reverses.\nP pauses; Q or Ctrl+Q exits.",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Monitor local processes",
+      "code": "Show-SystemMonitor -Tree -Column Name,Id,UserName,Cpu,CpuTime,Memory",
+      "remarks": "Use the process tree with optional cumulative CPU time."
+    },
+    {
+      "title": "Example 2: Show a fullscreen network table",
+      "code": "Show-SystemMonitor -View Network -Minimal -SampleInterval 250",
+      "remarks": "Minimal mode hides surrounding UI."
+    },
+    {
+      "title": "Example 3: Monitor a remote session",
+      "code": "$session = New-PSSession -ComputerName server01\ntry {\n    Show-SystemMonitor -Session $session -View Dashboard -SampleInterval 2000\n}\nfinally {\n    Remove-PSSession -Session $session\n}",
+      "remarks": "The caller owns the PSSession and removes it when finished."
+    },
+    {
+      "title": "Example 4: Keep dashboard histories current while managing sessions",
+      "code": "ftop -View Users -SampleInterval 2000",
+      "remarks": "Start in Users and continue sampling dashboard metrics when switching views."
+    },
+    {
+      "title": "Example 5: Opt in to passwordless sudo or supply a password",
+      "code": "Show-SystemMonitor -View Gpu -Sudo $null\r\n\n\r\n\n$sudoPassword = Read-Host -Prompt 'Sudo password on the collector host' -AsSecureString\nShow-SystemMonitor -View Gpu -Sudo $sudoPassword\n\n$credential = Get-Credential -UserName 'linux-user'\nShow-SystemMonitor -ComputerName linux-host -Credential $credential -Sudo $credential\nShow-SystemMonitor -ComputerName linux-host -Credential $credential -Sudo $null",
+      "remarks": "Null or an empty SecureString reuses Credential.Password when supplied, otherwise\npermits only passwordless or cached sudo. Sudo also accepts a PSCredential directly:\r\n\n\r\n\n\r\n\n\r\n\nA supplied nonempty sudo password takes precedence and is used only when\nauthentication is required, before the UI starts. Omitting Sudo disables elevation,\neven with Credential. There is no implicit password prompt."
+    }
+  ],
+  "aliases": [
+    "ftop"
+  ]
+}

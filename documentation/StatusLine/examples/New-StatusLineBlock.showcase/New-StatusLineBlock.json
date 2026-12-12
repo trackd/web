@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "title": "Inspect an explicitly colored native block definition",
+      "command": "$release = New-StatusLineBlock -Name Release -ScriptBlock { 'Atlas v1.2.3' } -Foreground '#70e1c4' -Background '#142836' -Bold\n$release",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    },
+    {
+      "title": "Use the native block configuration in a prompt",
+      "postScriptPath": "cmdlet.post.ps1",
+      "command": "$promptPreview.Left = @($release, $directoryBlock)\nEnable-Prompt -Configuration $promptPreview\nShow-Prompt -Configuration $promptPreview -Width 110",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    }
+  ],
+  "rows": 32,
+  "module": "StatusLine",
+  "inputPaths": [
+    "New-StatusLineBlock.example.json"
+  ],
+  "columns": 120,
+  "commands": [
+    "New-StatusLineBlock"
+  ],
+  "version": 1,
+  "setupScriptPath": "use-case.pre.ps1"
+}

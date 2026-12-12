@@ -1,0 +1,76 @@
+{
+  "name": "New-TuiControl",
+  "synopsis": "Create a validated native control definition for composition in custom TUIs.",
+  "description": [
+    "Builds an independent, validated control definition. Combine controls using Child,\nthen run them with New-TuiDefinition and Invoke-Tui. Creating a definition does\nnot access files or start background work.\n\nProperty supplies control-specific options listed by Get-TuiControl and cannot\noverride named base parameters. See the control cookbook for styling, charts,\ncomposite widgets and specialized input formats.\n\nTextMate highlights source supplied through Text or Bind. Code is a compatibility\nname for the same control. TextMate versions earlier than 0.4.0 use the Spectre\nbridge; 0.4.0 and newer provide native XenoAtom output. The native API is still\nunder development. Markdown remains a separate built-in control, and Spectre\ncontinues to accept runtime IRenderable objects from the caller."
+  ],
+  "syntax": "fullscreen\\New-TuiControl (alias) -> New-TuiControl\r\n\r\nfullscreen\\New-TuiControl [-Type] <string> -Id <string> [-Text <string>] [-Bind <string>] [-Child <psobject[]>] [-Property <hashtable>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Bind",
+      "type": "System.String",
+      "description": "State key for the control value. FTable and FLogView read a collection; text controls read strings; Chart reads a numeric collection. Scalar Chart bindings use the timestamped-history adapter. Defaults to no binding.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Child",
+      "type": "System.Management.Automation.PSObject[]",
+      "description": "Child definitions for a VStack, HStack, Border or Tabs. Children is an alias. Noncontainers reject children; Border accepts at most one.\nSet TabTitle in a child's Property hashtable to give its tab a readable caption\nwithout changing the child's event ID or content Text.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Id",
+      "type": "System.String",
+      "description": "Unique control ID: 1–64 characters, beginning with a letter or underscore. IDs must be unique in the composed document.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Property",
+      "type": "System.Collections.Hashtable",
+      "description": "Hashtable of control-specific schema properties, for example Columns, SelectionBind, Path, View, RefreshInterval, Height, Width, Minimal, Maximum or TabTitle. FTable accepts an optional ColumnWidths array with one width of 2–1000 terminal cells per entry in Columns. Omit ColumnWidths to size columns automatically. TabTitle accepts up to 128 characters and is used when the control is a tab page; blank uses its Id. Unknown keys and invalid values are rejected.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Text",
+      "type": "System.String",
+      "description": "Display text, title, initial input text or Markdown. Defaults to an empty string.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Type",
+      "type": "System.String",
+      "description": "A supported control type. Validated names are case-insensitive and tab-complete from the current catalog.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Create a bound text control",
+      "code": "$name = New-TuiControl TextBlock -Id name -Bind name\n$layout = New-TuiDefinition -Title 'Hello' -Root $name -State @{ name = 'Ada' }\n$layout | Invoke-Tui",
+      "remarks": ""
+    },
+    {
+      "title": "Example 2: Compose controls",
+      "code": "$root = New-TuiControl VStack -Id root -Child @(\n    (New-TuiControl TextBlock -Id heading -Text 'My application')\n    (New-TuiControl Button -Id accept -Text 'Accept')\n)\nNew-TuiDefinition -Title 'My tool' -Root $root | Invoke-Tui",
+      "remarks": ""
+    },
+    {
+      "title": "Example 3: Configure a chart",
+      "code": "New-TuiControl Chart -Id load -Bind samples -Property @{\n    GraphKind = 'Line'\n    Minimum = 0\n    Maximum = 100\n}",
+      "remarks": "Supply samples through Invoke-Tui State. Get-TuiControl Chart lists its properties."
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "TextMate",
+  "themePath": "theme.json",
+  "enableSixel": true,
+  "enableKitty": true,
+  "primary": {
+    "Add-TextMateLanguage": "Add-TextMateLanguage.showcase.cast",
+    "Add-TextMateTheme": "Add-TextMateTheme.showcase.cast",
+    "Format-CSharp": "Format-CSharp.showcase.cast",
+    "Format-Markdown": "Format-Markdown.showcase.cast",
+    "Format-PowerShell": "Format-PowerShell.showcase.cast",
+    "Format-TextMate": "Format-TextMate.showcase.cast",
+    "Get-TextMateGrammar": "Get-TextMateGrammar.showcase.cast",
+    "Out-Page": "Out-Page.showcase.cast",
+    "Test-TextMate": "Test-TextMate.showcase.cast"
+  },
+  "verification": {},
+  "labels": null,
+  "examples": [
+    {
+      "id": "Add-TextMateLanguage.showcase",
+      "commands": [
+        "Add-TextMateLanguage"
+      ],
+      "cast": "Add-TextMateLanguage.showcase.cast",
+      "playbook": "Add-TextMateLanguage.json",
+      "title": "Highlight a tiny domain-specific language",
+      "description": "Register a local grammar for configuration text that is not covered by a built-in language.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Add-TextMateTheme.showcase",
+      "commands": [
+        "Add-TextMateTheme"
+      ],
+      "cast": "Add-TextMateTheme.showcase.cast",
+      "playbook": "Add-TextMateTheme.json",
+      "title": "Try a local color theme",
+      "description": "Experiment with code colors without replacing an installed theme file.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Format-CSharp.showcase",
+      "commands": [
+        "Format-CSharp"
+      ],
+      "cast": "Format-CSharp.showcase.cast",
+      "playbook": "Format-CSharp.json",
+      "title": "Read a C# snippet with line numbers",
+      "description": "Make a short source extract easier to discuss in a review.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Format-Markdown.showcase",
+      "commands": [
+        "Format-Markdown"
+      ],
+      "cast": "Format-Markdown.showcase.cast",
+      "playbook": "Format-Markdown.json",
+      "title": "Read release notes in the terminal",
+      "description": "Inspect a Markdown table and checklist without opening a browser.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Format-PowerShell.showcase",
+      "commands": [
+        "Format-PowerShell"
+      ],
+      "cast": "Format-PowerShell.showcase.cast",
+      "playbook": "Format-PowerShell.json",
+      "title": "Highlight code without running it",
+      "description": "Preview a script before deciding whether to execute it.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Format-TextMate.showcase",
+      "commands": [
+        "Format-TextMate"
+      ],
+      "cast": "Format-TextMate.showcase.cast",
+      "playbook": "Format-TextMate.json",
+      "title": "Choose a grammar explicitly",
+      "description": "Render a snippet whose language cannot be inferred from a filename.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Get-TextMateGrammar.showcase",
+      "commands": [
+        "Get-TextMateGrammar"
+      ],
+      "cast": "Get-TextMateGrammar.showcase.cast",
+      "playbook": "Get-TextMateGrammar.json",
+      "title": "Discover the grammar catalog",
+      "description": "Find supported language names before building a formatting pipeline.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Out-Page.showcase",
+      "commands": [
+        "Out-Page"
+      ],
+      "cast": "Out-Page.showcase.cast",
+      "playbook": "Out-Page.json",
+      "title": "Navigate a long highlighted checklist",
+      "description": "Keep a long document readable inside the terminal instead of losing it in scrollback.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Test-TextMate.showcase",
+      "commands": [
+        "Test-TextMate"
+      ],
+      "cast": "Test-TextMate.showcase.cast",
+      "playbook": "Test-TextMate.json",
+      "title": "Check whether a file extension is supported",
+      "description": "Choose a formatter only when a matching grammar is available.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    }
+  ]
+}

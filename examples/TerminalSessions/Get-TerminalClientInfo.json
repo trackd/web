@@ -1,0 +1,21 @@
+{
+  "commands": [
+    "Get-TerminalClientInfo"
+  ],
+  "module": "TerminalSessions",
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Inspect remote-display characteristics",
+      "command": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Get-TerminalClientInfo | Protect-DocumentationIdentity",
+      "holdMilliseconds": 9000
+    }
+  ],
+  "rows": 36,
+  "inputPaths": [
+    "Get-TerminalClientInfo.example.json"
+  ],
+  "columns": 100,
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

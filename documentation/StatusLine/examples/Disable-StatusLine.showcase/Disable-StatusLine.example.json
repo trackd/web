@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Disable-StatusLine",
+  "title": "Stop a file-backed status row",
+  "useCase": "Release a temporary background updater when its owning task finishes.",
+  "whatToNotice": "File output is emptied by shutdown. The final byte count makes that lifecycle visible.",
+  "mode": "execution"
+}

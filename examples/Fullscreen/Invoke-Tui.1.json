@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Invoke-Tui"
+  ],
+  "setupScriptPath": "Invoke-Tui.1.pre.ps1",
+  "columns": 100,
+  "rows": 10,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": [
+        "$layout | Invoke-Tui -TickInterval 1000 -OnTick {",
+        "if (-not (Test-Path -LiteralPath (Join-Path $env:REWIND_SIGNAL_DIRECTORY 'signal-clock-ready.ready'))) { Send-RewindSignal -Name 'clock-ready' }",
+        "    @{ State = @{ now = (Get-Date).ToString('T') } }",
+        "}"
+      ],
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "action": "WaitSignal",
+          "name": "clock-ready",
+          "timeoutSeconds": 30
+        },
+        {
+          "milliseconds": 500,
+          "action": "Delay"
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Refresh bound display state every second"
+        },
+        {
+          "milliseconds": 4500,
+          "action": "Delay"
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "key": "Escape",
+          "action": "SendKey"
+        }
+      ]
+    }
+  ]
+}

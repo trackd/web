@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "title": "Configure fixed colors for the status-row preview",
+      "command": "Show-StatusLine -Configuration $statusPreview -Width 110",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    },
+    {
+      "title": "Preview a narrower host area",
+      "postScriptPath": "cmdlet.post.ps1",
+      "command": "Show-StatusLine -Configuration $statusPreview -Width 75",
+      "timeoutSeconds": 60,
+      "holdMilliseconds": 8000
+    }
+  ],
+  "rows": 32,
+  "module": "StatusLine",
+  "inputPaths": [
+    "Show-StatusLine.example.json"
+  ],
+  "columns": 120,
+  "commands": [
+    "Show-StatusLine"
+  ],
+  "version": 1,
+  "setupScriptPath": "use-case.pre.ps1"
+}

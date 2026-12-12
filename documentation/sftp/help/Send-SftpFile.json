@@ -1,0 +1,229 @@
+{
+  "name": "Send-SftpFile",
+  "synopsis": "Uploads files to the server.",
+  "description": [
+    "Uploads files from your computer to a folder on the server. Files that already exist on the server are not replaced unless you add -Force.\r\n",
+    "Each file returns a result; check its Success property to see whether it was uploaded.\r\n",
+    "To connect just for this command, give the server with -HostName (and -Credential or -KeyFile if needed) instead of -Session."
+  ],
+  "syntax": "sftp\\Send-SftpFile (alias) -> Send-SftpFile\r\n\r\nsftp\\Send-SftpFile [-Path] <string[]> [[-Destination] <string>] [-Force] [-UseTemporaryName] [-PreserveTimestamp] [-Recurse] [-HostName <string>] [-Port <int>] [-Credential <pscredential>] [-UserName <string>] [-KeyFile <string[]>] [-PrivateKey <securestring[]>] [-KeyPassphrase <securestring>] [-HostKeyFingerprint <string[]>] [-KnownHostsFile <string>] [-SkipHostKeyCheck] [-ConfigFile <string>] [-IgnoreSshConfig] [-ConnectTimeout <int>] [-KeepAliveInterval <int>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Send-SftpFile [[-Destination] <string>] -LiteralPath <string[]> [-SessionName <string>] [-Force] [-UseTemporaryName] [-PreserveTimestamp] [-Recurse] [-HostName <string>] [-Port <int>] [-Credential <pscredential>] [-UserName <string>] [-KeyFile <string[]>] [-PrivateKey <securestring[]>] [-KeyPassphrase <securestring>] [-HostKeyFingerprint <string[]>] [-KnownHostsFile <string>] [-SkipHostKeyCheck] [-ConfigFile <string>] [-IgnoreSshConfig] [-ConnectTimeout <int>] [-KeepAliveInterval <int>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "ConfigFile",
+      "type": "System.String",
+      "description": "The OpenSSH client config file to read. The default is ~/.ssh/config.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ConnectTimeout",
+      "type": "System.Int32",
+      "description": "How many seconds to wait for the server. The default is 30.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Credential",
+      "type": "System.Management.Automation.PSCredential",
+      "description": "User name and password, with -HostName.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Destination",
+      "type": "System.String",
+      "description": "Where to upload on the server: an existing folder, or a new file name when you upload one file. A path ending with / is always a folder, and ~ is your home folder. The default is your home folder, or the current folder when your location is on an Sftp drive of the same session (after Set-Location prod:\\upload). A path on an Sftp drive, such as prod:\\upload\\, uses that drive's session.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    },
+    {
+      "name": "Force",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Replace files that already exist on the server.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "HostKeyFingerprint",
+      "type": "System.String[]",
+      "description": "Accepted host key fingerprints, with -HostName. Without a host key option, ~/.ssh/known_hosts is used, as with Connect-SftpServer.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "HostName",
+      "type": "System.String",
+      "description": "Connect to this server for this command only, instead of using an open session. Accepts a name, an IP address, user@host or a Host alias from ~/.ssh/config, the same as Connect-SftpServer. The connection is closed when the command finishes, fails or is stopped, and does not become the current session.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IgnoreSshConfig",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Do not read ~/.ssh/config.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KeepAliveInterval",
+      "type": "System.Int32",
+      "description": "Sends a keep-alive message every this many seconds, so long idle connections are not dropped. The default, 0, sends none.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KeyFile",
+      "type": "System.String[]",
+      "description": "Private key files, with -HostName. Without it, the keys from ~/.ssh/config and the default keys in ~/.ssh are tried.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KeyPassphrase",
+      "type": "System.Security.SecureString",
+      "description": "The passphrase for encrypted private keys, with -HostName.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KnownHostsFile",
+      "type": "System.String",
+      "description": "An OpenSSH known_hosts file to check the host key against, with -HostName.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "The files on your computer to upload, used exactly as written (no wildcards). Accepts files piped from Get-ChildItem and results from Receive-SftpFile.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The files on your computer to upload. Wildcards such as *.csv are allowed.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Port",
+      "type": "System.Int32",
+      "description": "The server port, with -HostName. Defaults to the port in ~/.ssh/config, or 22.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PreserveTimestamp",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Keep each file's original modification time on the server.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PrivateKey",
+      "type": "System.Security.SecureString[]",
+      "description": "The private key itself, as a secure string, for example from a secret vault. Use instead of -KeyFile.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Recurse",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Upload folders with everything in them, keeping the folder structure.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SkipHostKeyCheck",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Accept any host key, with -HostName. Only for testing: you cannot tell whether you reached the real server.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UserName",
+      "type": "System.String",
+      "description": "The user name for key login, with -HostName. Defaults to the user in -HostName or ~/.ssh/config, or your local user name.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UseTemporaryName",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Upload each file under a temporary name and rename it when complete, so nobody on the server can pick up a half-uploaded file.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Upload all CSV files from a local folder",
+      "code": "Send-SftpFile -Path ./ToSftp/*.csv -Destination /upload",
+      "remarks": ""
+    },
+    {
+      "title": "Upload a whole folder",
+      "code": "Send-SftpFile -Path ./Reports -Destination /upload -Recurse",
+      "remarks": "The folder is created on the server, with its subfolders."
+    },
+    {
+      "title": "Upload a file under a new name, replacing it if it exists",
+      "code": "Send-SftpFile -Path ./ToSftp/prices.xml -Destination /upload/prices-today.xml -Force",
+      "remarks": ""
+    },
+    {
+      "title": "Upload the files GetChildItem finds, then move the local copies to a Sent folder",
+      "code": "Get-ChildItem ./ToSftp -Filter *.csv |\n    Send-SftpFile -Destination /upload |\n    Where-Object Success |\n    ForEach-Object { Move-Item -LiteralPath $_.Source -Destination ./Sent }",
+      "remarks": ""
+    },
+    {
+      "title": "Upload without connecting first",
+      "code": "Send-SftpFile -HostName deploy@web01 -Path ./site.zip -Destination /var/www/",
+      "remarks": "The connection is opened for this command and closed when it finishes. Host aliases and keys from ~/.ssh/config work as with Connect-SftpServer."
+    },
+    {
+      "title": "Upload into a folder on an Sftp drive",
+      "code": "New-PSDrive -Name web -PSProvider Sftp -Root /var/www -Session web01\nSend-SftpFile -Path ./index.html -Destination web:\\site\\",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Show-LogViewer",
+  "synopsis": "Browse and follow text or JSON log files in a fullscreen table.",
+  "description": [
+    "Opens up to 64 UTF-8 text or JSON log files in a fullscreen viewer that merges\nentries by timestamp and colors them by severity. Common JSON and Serilog compact\nfields and ISO timestamp prefixes are recognized; entries without a timestamp use\ntheir arrival time, and malformed JSON and unknown severities stay visible as\nplain entries.\n\nSearch with / or a column filter, choose minimum severity with L, and inspect\nthe source and raw entry with Enter. Space bookmarks entries and B shows only\nbookmarks. F toggles following new entries; Q closes the viewer.\n\nSupports following growing files and detecting rotation. Reads and retained\nentries are bounded; oversized lines are truncated."
+  ],
+  "syntax": "fullscreen\\Show-LogViewer (alias) -> Show-LogViewer\r\n\r\nfullscreen\\Show-LogViewer [-Path] <string[]> [-Follow] [-MaximumCount <int>] [-PollInterval <int>] [-MinimumLevel <LogLevel>] [-Filter <string>] [-Theme <Object>] [-Minimal] [<CommonParameters>]\r\n\r\nfullscreen\\Show-LogViewer -LiteralPath <string[]> [-Follow] [-MaximumCount <int>] [-PollInterval <int>] [-MinimumLevel <LogLevel>] [-Filter <string>] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Filter",
+      "type": "System.String",
+      "description": "Initial case-insensitive filter across table cells. Plain text matches substrings;\n`regex:^error.*timeout` uses a regular expression and `wildcard:*timeout*` uses\n`*` (any characters) and `?` (one character). The interactive `/` filter supports\nthe same prefixes. Invalid regex patterns display an error and can be edited;\nregular expression matching has a 50 ms timeout.\nSlash edits it inside the UI.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Follow",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Keep polling for appended lines and file rotation.\nInitially scrolls to the newest entry; F toggles tail scrolling.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "Exact filesystem paths without wildcard expansion; PSPath is an alias.\nWith Follow, missing files are retried.",
+      "required": "true",
+      "pipeline": "true (ByPropertyName)",
+      "position": "Named"
+    },
+    {
+      "name": "MaximumCount",
+      "type": "System.Int32",
+      "description": "Maximum retained entries across all files, default 10000.\nOldest arrival entries are evicted as new entries arrive.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Minimal",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Hide surrounding navigation, summaries and help bars while retaining the log table.\nF4 toggles this presentation during the session; existing view shortcuts remain available.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MinimumLevel",
+      "type": "fullscreen.Logs.LogLevel",
+      "description": "Initial minimum severity.\nTrace, Debug, Information, Warning, Error, Critical or Unknown.\nUnknown entries remain visible at every threshold.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "One or more filesystem log paths, supporting PowerShell wildcards.\nChoose at most 64 resolved files.",
+      "required": "true",
+      "pipeline": "true (ByValue)",
+      "position": "0"
+    },
+    {
+      "name": "PollInterval",
+      "type": "System.Int32",
+      "description": "File polling interval in milliseconds, 50 through 60000; default 250.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Theme",
+      "type": "System.Object",
+      "description": "Built-in theme name or hashtable of palette colors.\nTab completes built-in names.\nDefault preserves the current fullscreen colors.\nHashtable keys: Base (built-in name, default Default), Name, Background, Foreground, Panel, Muted, Accent, Selection, SelectedText, Success, Warning, Error and Purple.\nIndividual syntax and chart colors can also be overridden; unspecified colors inherit from Base.\nFor example: `-Theme @{ Base = 'Monokai'; Keyword = '#ff79c6'; ChartBlue = '#58d5e6' }`.\nUse `(Get-FullscreenTheme Monokai).Colors` to discover all editable keys. See Get-FullscreenTheme for the syntax, series, grid/axis/label and ramp roles.\nColors accept #RGB or #RRGGBB.\nGet-FullscreenTheme returns editable Colors hashtables.\nTheme files are not supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Browse existing log files",
+      "code": "Show-LogViewer -Path ./logs/*.log",
+      "remarks": "Path supports FileSystem wildcards."
+    },
+    {
+      "title": "Example 2: Follow warnings and errors",
+      "code": "Show-LogViewer -LiteralPath ./app.log -Follow -MinimumLevel Warning -MaximumCount 20000",
+      "remarks": "The viewer retains bounded recent entries and detects rotation."
+    },
+    {
+      "title": "Example 3: Pass native file objects",
+      "code": "$files = Get-ChildItem -Path ./logs -Filter '*.log' -File\nShow-LogViewer -LiteralPath $files -Filter timeout -Minimal -Theme Monokai",
+      "remarks": "LiteralPath accepts FileInfo arrays without wildcard expansion."
+    }
+  ],
+  "aliases": [
+    "flog"
+  ]
+}

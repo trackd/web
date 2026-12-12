@@ -1,0 +1,15 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Show-GitManager",
+  "title": "Explore PowerShell history, diffs, branches and worktrees",
+  "useCase": "Inspect real PowerShell commits, branches and working-tree context without changing the repository.",
+  "whatToNotice": "Follow a pinned fifty-commit PowerShell/PowerShell snapshot from history into a commit diff, then switch to branches, remotes and worktrees. The full navigation remains visible. Every view is read-only and cleanup verifies tracked files remain unchanged.",
+  "mode": "execution",
+  "links": [
+    {
+      "url": "https://github.com/PowerShell/PowerShell",
+      "label": "PowerShell/PowerShell"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Include authored inputs and generated packages even with global media ignores.
+!documentation/**
+!documentation-versions/**
+!examples/**
+dist/
+preview/
+.dependencies/
+examples/Fullscreen/.sandbox/
+recordings/**/*.failed-*
+recordings/**/*.partial*
+recordings/**/.*
+.local/
+examples/Fullscreen/.signals/
+
+node_modules/
+.astro/
+.generated/
+
+.local-*.log
+inputs/
+**/bin/
+**/obj/

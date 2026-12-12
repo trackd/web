@@ -1,0 +1,69 @@
+{
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "text": "settings.json",
+      "action": "WaitForText",
+      "timeoutSeconds": 30
+    },
+    {
+      "milliseconds": 300,
+      "action": "Delay"
+    },
+    {
+      "text": "Showcase start",
+      "action": "Marker"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "text": "Mark two source files",
+      "action": "Marker"
+    },
+    {
+      "key": "Down",
+      "action": "SendKey"
+    },
+    {
+      "text": " ",
+      "action": "SendText"
+    },
+    {
+      "milliseconds": 1600,
+      "action": "Delay"
+    },
+    {
+      "key": "Down",
+      "action": "SendKey"
+    },
+    {
+      "text": " ",
+      "action": "SendText"
+    },
+    {
+      "milliseconds": 2000,
+      "action": "Delay"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "text": "Showcase end",
+      "action": "Marker"
+    },
+    {
+      "text": "q",
+      "action": "SendText"
+    }
+  ],
+  "columns": 110,
+  "version": 1,
+  "teardownScriptPath": "Long.Teardown.ps1",
+  "setupScriptPath": "Long.Setup.ps1",
+  "scriptPath": "Help.files-select.ps1",
+  "rows": 28,
+  "typingIntervalMilliseconds": 0
+}

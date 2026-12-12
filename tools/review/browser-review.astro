@@ -1,0 +1,21 @@
+---
+import {site} from '../lib/catalog.mjs';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const commands=site.modules.flatMap(module=>module.commands.map(command=>({name:module.name+'/'+command.help.name,url:`${base}/${module.slug}/cmdlets/${command.help.name.toLowerCase()}/?verify`,players:Number(!!command.primary)+command.additional.length})));
+---
+<!doctype html><meta charset="utf-8"/><title>Documentation browser acceptance</title>
+<pre id="results">Running</pre><iframe id="frame" style="width:1400px;height:1100px"></iframe>
+<script is:inline type="module" define:vars={{commands}}>
+const frame=document.querySelector('#frame'),results=document.querySelector('#results'),report=[];
+for(const command of commands) {
+  frame.src=command.url;
+  await new Promise(resolve=>frame.onload=resolve);
+  const began=Date.now();
+  while(!frame.contentDocument.body.dataset.verified&&Date.now()-began<20000&&command.players>0)await new Promise(resolve=>setTimeout(resolve,100));
+  const childResults=[...frame.contentDocument.querySelectorAll('.browser-verification')];
+  report.push({name:command.name,passed:childResults.length===command.players&&childResults.every(result=>result.dataset.passed==='true'),detail:childResults.map(result=>result.textContent).join('\n')||'No player instances'});
+  results.textContent=JSON.stringify(report,null,2);
+}
+document.title=report.every(result=>result.passed)?'PASS documentation browser acceptance':'FAIL documentation browser acceptance';
+document.body.dataset.complete='true';
+</script>

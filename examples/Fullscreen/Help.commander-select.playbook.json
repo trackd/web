@@ -1,0 +1,89 @@
+{
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "text": "FULLSCREEN COMMANDER",
+      "action": "WaitForText",
+      "timeoutSeconds": 30
+    },
+    {
+      "milliseconds": 300,
+      "action": "Delay"
+    },
+    {
+      "text": "Showcase start",
+      "action": "Marker"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "text": "Mark two source files",
+      "action": "Marker"
+    },
+    {
+      "key": "Down",
+      "action": "SendKey"
+    },
+    {
+      "text": " ",
+      "action": "SendText"
+    },
+    {
+      "milliseconds": 1600,
+      "action": "Delay"
+    },
+    {
+      "key": "Down",
+      "action": "SendKey"
+    },
+    {
+      "text": " ",
+      "action": "SendText"
+    },
+    {
+      "milliseconds": 2000,
+      "action": "Delay"
+    },
+    {
+      "text": "Switch panes and preserve the source selection",
+      "action": "Marker"
+    },
+    {
+      "key": "Tab",
+      "action": "SendKey"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "key": "Tab",
+      "action": "SendKey"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "text": "Showcase end",
+      "action": "Marker"
+    },
+    {
+      "text": "q",
+      "action": "SendText"
+    }
+  ],
+  "columns": 110,
+  "version": 1,
+  "teardownScriptPath": "Long.Teardown.ps1",
+  "setupScriptPath": "Long.Setup.ps1",
+  "scriptPath": "Help.commander-select.ps1",
+  "rows": 28,
+  "typingIntervalMilliseconds": 0
+}

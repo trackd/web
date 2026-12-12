@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "setupScriptPath": "Long.Setup.ps1",
+  "teardownScriptPath": "Long.Teardown.ps1",
+  "typingIntervalMilliseconds": 0,
+  "scriptPath": "Help.nested.ps1",
+  "columns": 130,
+  "rows": 40,
+  "steps": [
+    {
+      "text": "production",
+      "action": "WaitForText",
+      "timeoutSeconds": 30
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 300
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase start"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "Marker",
+      "text": "Expand nested service data"
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2200
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "action": "WaitForText",
+      "text": "443",
+      "timeoutSeconds": 10
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2200
+    },
+    {
+      "action": "Marker",
+      "text": "Navigate the nested members"
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "SendKey",
+      "key": "Up"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase end"
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 150
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 150
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    }
+  ],
+  "exitTimeoutSeconds": 8
+}

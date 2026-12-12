@@ -1,0 +1,54 @@
+---
+import {site} from '../lib/catalog.mjs';
+import ShareMetadata from '../components/ShareMetadata.astro';
+const {title,module,current,hasAddon=false,sections=[],shareRecording,description,headingLinks=false}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const href=(path)=>base+path;
+const versionHref=(version)=>{
+  let suffix='';
+  if(current&&version.commands.includes(current.toLowerCase()))suffix=`/cmdlets/${current.toLowerCase()}`;
+  else if(Astro.url.pathname.endsWith('/releases/'))suffix='/releases';
+  return href(`${version.path}${suffix}/`);
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content={description??`${title} — ${site.description}`}/><title>{title} · {site.title}</title>
+  {!shareRecording&&<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site??site.url).href}/>}
+  {!shareRecording&&<><meta property="og:type" content="website"/><meta property="og:title" content={`${title} · ${site.title}`}/><meta property="og:description" content={description??site.description}/><meta property="og:url" content={new URL(Astro.url.pathname, Astro.site??site.url).href}/><meta name="twitter:card" content="summary"/></>}
+  <link rel="alternate" type="application/rss+xml" title={`${site.title} blog`} href={href('/blog/feed.xml')}/>
+  {shareRecording&&<ShareMetadata module={module} recording={shareRecording}/>}
+  <script is:inline>
+    (()=>{let theme;try{theme=localStorage.getItem('trackd-theme');}catch{}document.documentElement.dataset.theme=theme==='light'||theme==='dark'?theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';})();
+  </script>
+  <link rel="stylesheet" href={href('/assets/site.css')}/>
+  <link rel="stylesheet" href={href('/assets/player/3.19.0/asciinema-player.css')}/>
+  {hasAddon&&<link rel="stylesheet" href={href('/assets/player/addon/player.css')}/>}
+  <script is:inline defer src={href('/assets/player/3.19.0/asciinema-player.min.js')}></script>
+  <script is:inline type="module" src={href('/assets/site.js')}></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header><a class="brand" href={href('/')}>{site.title}<b>.</b></a><nav aria-label="Main navigation"><a href={href('/')}>Modules</a><a href={href('/blog/')}>Blog</a></nav><span class="spacer"></span><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><a class="source" href="https://github.com/trackd">GitHub</a></header>
+  <div class:list={['frame',{'landing-frame':!module}]}>
+    {module&&
+    <aside class="sidebar">
+      <a class="module-label" href={href(`${module.path}/`)}>{module.name}</a>
+      <label class="version-label" for="module-version">Documentation version</label>
+      <div class="version-control"><select id="module-version" data-version-select aria-label={`${module.name} documentation version`}>{module.versions.map(version=><option value={versionHref(version)} selected={version.version===module.version}>v{version.version}{version.version===module.latestVersion?' (latest)':''}</option>)}</select></div>
+      {module?<>
+        <a href={href(`${module.path}/`)}>Overview</a><a href={href(`${module.path}/releases/`)}>Release notes</a><a href={href(`/${module.slug}/compare/`)}>Compare help versions</a>
+        <h3>Command reference · {module.commands.length}</h3>
+        <input class="search" data-search aria-label={`Filter ${module.name} commands`} placeholder="Filter commands…"/>
+        <div class="commands">{module.commands.map(command=><a data-command-link class:list={{active:current===command.help.name}} aria-current={current===command.help.name?'page':undefined} href={href(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`)}>{command.help.name}</a>)}</div>
+        <p data-search-empty hidden>No matching commands.</p>
+      </>:site.modules.map(item=><a href={href(`/${item.slug}/`)}>{item.name}</a>)}
+    </aside>}
+    <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/><footer class="footer">{site.title} · PowerShell tools, in motion.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Permanent version link</a><br/></>}Recordings retain their original terminal colors.<br/>Modules and bundled dependencies retain their respective licenses.</footer></main>
+    {module&&sections.length>0&&<aside class="toc"><strong>On this page</strong>{sections.map(([id,label])=><a href={`#${id}`}>{label}</a>)}</aside>}
+  </div>
+</body>
+</html>
+

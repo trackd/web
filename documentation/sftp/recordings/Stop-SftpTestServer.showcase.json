@@ -1,0 +1,390 @@
+{
+  "exampleId": "Stop-SftpTestServer.showcase",
+  "commands": [
+    "Stop-SftpTestServer"
+  ],
+  "command": "Stop-SftpTestServer",
+  "moduleVersion": "0.4.0",
+  "kind": "cmdlet",
+  "player": "official",
+  "bundle": null,
+  "cast": "Stop-SftpTestServer.showcase.cast",
+  "sha256": "c3e0e0b1fb513e3640187516b1c99c86b4653cbc4784df298d2c34dd0c33fca4",
+  "playbookSha256": "aeacaff6b8cd8b900667068e1fde66c5d29f6a34017d94f8ff4e2158a3cb7ccb",
+  "exitCode": 0,
+  "duration": 6.678309700000001,
+  "presentation": {
+    "sourceCast": "Stop-SftpTestServer.showcase.raw.cast",
+    "sourceSha256": "04d706f2554b409a1a6502bf021f65e00b9be87bc8f96644e665c14ece436c46",
+    "sourceDuration": 7.612024,
+    "startSeconds": 0.8503747,
+    "endSeconds": 7.5286844,
+    "duration": 6.678309700000001,
+    "preparationCuts": []
+  },
+  "dataSource": "synthetic",
+  "synthetic": true,
+  "imageCount": 0,
+  "scriptPath": null,
+  "playbook": "Stop-SftpTestServer.json",
+  "inputFingerprint": {
+    "version": 1,
+    "sha256": "3d887534eb20dc7ded4406d7fe8bafc2b011ffae1b3987aa2a7fe5b9c2b18bb5",
+    "policy": {
+      "documentationId": "sftp",
+      "exampleId": "Stop-SftpTestServer.showcase",
+      "commands": [
+        "Stop-SftpTestServer"
+      ],
+      "module": "sftp",
+      "moduleVersion": "0.4.0",
+      "moduleArtifactVerified": true,
+      "enableSixel": false,
+      "enableKitty": false,
+      "presentation": true,
+      "requiresSixel": false,
+      "dataSource": "synthetic",
+      "environment": {
+        "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+        "NO_COLOR": null,
+        "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+      },
+      "powerShell": "7.7.0",
+      "runtime": ".NET 11.0.0-rc.3.26522.148",
+      "platform": "Microsoft Windows 10.0.26300",
+      "architecture": "X64",
+      "culture": "sv-SE",
+      "timeZone": "W. Europe Standard Time"
+    },
+    "files": [
+      {
+        "role": "artifact",
+        "path": "module/[Content_Types].xml",
+        "bytes": 712,
+        "sha256": "893d559b29a066e99f920bca408e6d8a550499af9507e5946d6ba2ea79b14207"
+      },
+      {
+        "role": "artifact",
+        "path": "module/_rels/.rels",
+        "bytes": 494,
+        "sha256": "41a60be4cf453a4359edd340fdff4d0ae0a75caa4661376cf79eee471117eefe"
+      },
+      {
+        "role": "artifact",
+        "path": "module/en-US/sftp.dll-Help.xml",
+        "bytes": 321891,
+        "sha256": "adfdc27e6ceb294c5036240f81d097d3d78e61251b15eba2f1f28a5c064ba18a"
+      },
+      {
+        "role": "artifact",
+        "path": "module/lib/BouncyCastle.Cryptography.dll",
+        "bytes": 5155728,
+        "sha256": "ef92fc661e8d7ba8ec4d39a7cdfcdba41f14cb327f0d24fe79d0b5bb428899b5"
+      },
+      {
+        "role": "artifact",
+        "path": "module/lib/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "bytes": 63768,
+        "sha256": "67fa4325000db017dc0c35829b416f024f042d24efb868bcf17a895ee6500a93"
+      },
+      {
+        "role": "artifact",
+        "path": "module/lib/Microsoft.Extensions.Logging.Abstractions.dll",
+        "bytes": 65288,
+        "sha256": "bb853130f5afaf335be7858d661f8212ec653835100f5a4e3aa2c66a4d4f685d"
+      },
+      {
+        "role": "artifact",
+        "path": "module/lib/Renci.SshNet.dll",
+        "bytes": 535040,
+        "sha256": "a429ae31ee62789e8c6ada3bd2cfa972f8112e154f941a24f908996d41919c29"
+      },
+      {
+        "role": "artifact",
+        "path": "module/lib/sftp.ALC.dll",
+        "bytes": 5120,
+        "sha256": "073f20778455ce6103357489d337c34f6b76e97eaf3d2a87e17f85e1a1946590"
+      },
+      {
+        "role": "artifact",
+        "path": "module/lib/sftp.TestServer.dll",
+        "bytes": 61440,
+        "sha256": "0121f102b33222f3c2d8feb9b157b5e7f5ff6b5a15c4b15b3c78ee7a5696f11d"
+      },
+      {
+        "role": "artifact",
+        "path": "module/lib/sftp.dll",
+        "bytes": 190976,
+        "sha256": "5e1848c3017fa1dc7d971a53505cbee032530793afb2702b1c61530238e2cc3b"
+      },
+      {
+        "role": "artifact",
+        "path": "module/package/services/metadata/core-properties/d08569b9ec794e21bf02e956857e4282.psmdcp",
+        "bytes": 741,
+        "sha256": "7b6303a1a4680ebde610c431fd92985c995a27e0a6e9b9dd92f3216e4d072e9f"
+      },
+      {
+        "role": "artifact",
+        "path": "module/sftp.format.ps1xml",
+        "bytes": 9724,
+        "sha256": "309975c052d6c41b5179601e9c5e1453b286283d32829b40dfbc4070a7b47666"
+      },
+      {
+        "role": "artifact",
+        "path": "module/sftp.nuspec",
+        "bytes": 691,
+        "sha256": "fd880359978c6536750c398aefd99712afdde4db6bf198bf058c0b282a5bdfc7"
+      },
+      {
+        "role": "artifact",
+        "path": "module/sftp.psd1",
+        "bytes": 1710,
+        "sha256": "0560120853c89ab33116287548bb2f06b68e0a61509b96f2fa51c407b7f0d463"
+      },
+      {
+        "role": "artifact",
+        "path": "module/sftp.psm1",
+        "bytes": 1686,
+        "sha256": "0afc523f4e55ab5c28dcc2f4fcd3c377652a9043ea859df37c6f567586e99ed0"
+      },
+      {
+        "role": "artifact",
+        "path": "module/sftp.types.ps1xml",
+        "bytes": 611,
+        "sha256": "574fc1cb85854e85857852ba5de1bec903a5e28efd89009d1ff988f4dded8bc4"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.deps.json",
+        "bytes": 1002,
+        "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.dll",
+        "bytes": 641536,
+        "sha256": "aedcf17a60ce24f9aa8a69d9d6cfa6d1cd1d5331edacf4532f1819e4259da88d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.format.ps1xml",
+        "bytes": 1526,
+        "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.pdb",
+        "bytes": 188488,
+        "sha256": "dd2e117c9da7e647c4ad64913c7eed997dca3c45519cc3334bed7813fdb34596"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.psd1",
+        "bytes": 814,
+        "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/ZstdSharp.dll",
+        "bytes": 400384,
+        "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/conpty.dll",
+        "bytes": 116024,
+        "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/conpty.dll",
+        "bytes": 119608,
+        "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/conpty.dll",
+        "bytes": 98616,
+        "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/en-US/Rewind.dll-Help.xml",
+        "bytes": 292256,
+        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ConPTY.MIT.txt",
+        "bytes": 1116,
+        "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ConPTY.source.json",
+        "bytes": 291,
+        "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/Contour.Apache-2.0.txt",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.MIT.txt",
+        "bytes": 1063,
+        "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.Unicode.txt",
+        "bytes": 1353,
+        "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.source.json",
+        "bytes": 1458,
+        "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ZstdSharp.Port.txt",
+        "bytes": 1133,
+        "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/example-v1.schema.json",
+        "bytes": 3441,
+        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/manifest-v1.schema.json",
+        "bytes": 1495,
+        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/package-v1.schema.json",
+        "bytes": 1815,
+        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/vt/contour-sequences.json",
+        "bytes": 73808,
+        "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+      },
+      {
+        "role": "example",
+        "path": "Stop-SftpTestServer.example.json",
+        "bytes": 391,
+        "sha256": "d04fc839e18e53e3f6a90048c8b239402875f8decd8f4f646a3b509aa1244201"
+      },
+      {
+        "role": "example",
+        "path": "Stop-SftpTestServer.json",
+        "bytes": 613,
+        "sha256": "4f9f49e40d0a20ec18832bc04c549e2e8340c8ebc133bacbe212c8a54f6bf84b"
+      },
+      {
+        "role": "example",
+        "path": "cmdlet.post.ps1",
+        "bytes": 282,
+        "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+      },
+      {
+        "role": "example",
+        "path": "cmdlet.pre.ps1",
+        "bytes": 1165,
+        "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+      },
+      {
+        "role": "help",
+        "path": "source.json",
+        "bytes": 684,
+        "sha256": "87e2bd486a624b220de60fae5b1ab6efe854d3bb8968e4e26db2fb7039f308d9"
+      }
+    ]
+  },
+  "outputFiles": [
+    {
+      "path": "Stop-SftpTestServer.showcase.cast",
+      "sha256": "c3e0e0b1fb513e3640187516b1c99c86b4653cbc4784df298d2c34dd0c33fca4"
+    },
+    {
+      "path": "Stop-SftpTestServer.showcase.raw.cast",
+      "sha256": "04d706f2554b409a1a6502bf021f65e00b9be87bc8f96644e665c14ece436c46"
+    }
+  ],
+  "runId": "2e449895169c4440abc5876db8565ea1",
+  "sourceCode": "$extraServer = Start-SftpTestServer -Root (Join-Path $fixtureRoot extra-server)\n    $extraServer | Stop-SftpTestServer\n    'The disposable server has stopped.'",
+  "sourceHooks": [
+    {
+      "name": "setupScriptPath",
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'transfer-fixture'\n$localFolder = Join-Path $fixtureRoot local\n$downloadFolder = Join-Path $fixtureRoot downloaded\n$remoteRoot = Join-Path $fixtureRoot remote\nforeach ($directory in @($localFolder, $downloadFolder, (Join-Path $remoteRoot reports), (Join-Path $remoteRoot upload))) {\n    [void][IO.Directory]::CreateDirectory($directory)\n}\n@'\nRegion,Sales\nnorth,42\nsouth,31\n'@ | Set-Content (Join-Path $localFolder sales.csv)\nSet-Content (Join-Path $remoteRoot reports/status.txt) 'Deployment complete. All checks passed.'\n@'\nRegion,Sales\nnorth,42\n'@ | Set-Content (Join-Path $remoteRoot reports/sales.csv)\nSet-Content (Join-Path $remoteRoot upload/stale.tmp) 'Disposable fixture'\nSet-Content (Join-Path $remoteRoot upload/run.sh) 'echo ready'\n$fixtureServer = Start-SftpTestServer -Root $remoteRoot\n$connectionOptions = @{\n    HostName = $fixtureServer.HostName\n    Port = $fixtureServer.Port\n    Credential = $fixtureServer.Credential\n    HostKeyFingerprint = $fixtureServer.HostKeyFingerprint\n}\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\n$fixtureTunnel = $null\nSet-Location $localFolder\n"
+    },
+    {
+      "name": "Scene1:postScriptPath",
+      "source": "try {\n    if ($fixtureTunnel) {\n        Remove-SshTunnel -Tunnel $fixtureTunnel -ErrorAction SilentlyContinue\n    }\n    Get-SftpSession | Where-Object Name -EQ docs | Disconnect-SftpServer\n}\nfinally {\n    if ($fixtureServer) {\n        $fixtureServer | Stop-SftpTestServer\n    }\n}\n\r\n"
+    }
+  ]
+}

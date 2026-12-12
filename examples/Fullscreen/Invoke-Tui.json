@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Invoke-Tui"
+  ],
+  "setupScriptPath": "Invoke-Tui.review.pre.ps1",
+  "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
+  "columns": 120,
+  "rows": 34,
+  "typingIntervalMilliseconds": 30,
+  "steps": [
+    {
+      "command": [
+        "$result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {",
+        "    param($tuiEvent, $state)",
+        "    if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {",
+        "        @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }",
+        "    }",
+        "}",
+        "$result.Value"
+      ],
+      "displayCommand": true,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "action": "WaitSignal",
+          "name": "workflow-frame",
+          "timeoutSeconds": 30
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 300
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 5000
+        },
+        {
+          "action": "SendKey",
+          "key": "Ctrl+A"
+        },
+        {
+          "action": "SendText",
+          "text": "Alex"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 5000
+        },
+        {
+          "action": "SendKey",
+          "key": "Tab"
+        },
+        {
+          "action": "Marker",
+          "text": "Approve and return the edited native object"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 5000
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "timeoutSeconds": 60,
+          "name": "Scene1Done",
+          "action": "WaitSignal"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 5000
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        }
+      ],
+      "postScriptPath": "Invoke-Tui.review.post.ps1"
+    }
+  ],
+  "inputPaths": [
+    "Invoke-Tui.example.json"
+  ]
+}

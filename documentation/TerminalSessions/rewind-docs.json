@@ -1,0 +1,401 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "TerminalSessions",
+  "module": {
+    "module": "TerminalSessions",
+    "version": "0.2.0",
+    "commands": [
+      "Disconnect-TerminalSession",
+      "Get-TerminalClientInfo",
+      "Get-TerminalInfo",
+      "Get-TerminalSession",
+      "Remove-TerminalSession",
+      "Send-TerminalMessage"
+    ]
+  },
+  "commands": [
+    {
+      "name": "Disconnect-TerminalSession",
+      "help": "help/Disconnect-TerminalSession.json",
+      "primary": "Disconnect-TerminalSession.showcase",
+      "examples": [
+        "Disconnect-TerminalSession.showcase"
+      ]
+    },
+    {
+      "name": "Get-TerminalClientInfo",
+      "help": "help/Get-TerminalClientInfo.json",
+      "primary": "Get-TerminalClientInfo.showcase",
+      "examples": [
+        "Get-TerminalClientInfo.showcase"
+      ]
+    },
+    {
+      "name": "Get-TerminalInfo",
+      "help": "help/Get-TerminalInfo.json",
+      "primary": "Get-TerminalInfo.showcase",
+      "examples": [
+        "Get-TerminalInfo.showcase"
+      ]
+    },
+    {
+      "name": "Get-TerminalSession",
+      "help": "help/Get-TerminalSession.json",
+      "primary": "Get-TerminalSession.showcase",
+      "examples": [
+        "Get-TerminalSession.showcase"
+      ]
+    },
+    {
+      "name": "Remove-TerminalSession",
+      "help": "help/Remove-TerminalSession.json",
+      "primary": "Remove-TerminalSession.showcase",
+      "examples": [
+        "Remove-TerminalSession.showcase"
+      ]
+    },
+    {
+      "name": "Send-TerminalMessage",
+      "help": "help/Send-TerminalMessage.json",
+      "primary": "Send-TerminalMessage.showcase",
+      "examples": [
+        "Send-TerminalMessage.showcase"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Disconnect-TerminalSession.showcase",
+      "commands": [
+        "Disconnect-TerminalSession"
+      ],
+      "title": "Guard a disconnect when nothing is selected",
+      "description": "Keep an empty selection from becoming an unintended session-management action.",
+      "metadata": "recordings/Disconnect-TerminalSession.showcase.json",
+      "sourceRoot": "examples/Disconnect-TerminalSession.showcase",
+      "sourceState": "captured",
+      "playbook": "Disconnect-TerminalSession.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-TerminalClientInfo.showcase",
+      "commands": [
+        "Get-TerminalClientInfo"
+      ],
+      "title": "Inspect remote-display characteristics",
+      "description": "Check the resolution and color depth reported for a Windows session client.",
+      "metadata": "recordings/Get-TerminalClientInfo.showcase.json",
+      "sourceRoot": "examples/Get-TerminalClientInfo.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-TerminalClientInfo.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-TerminalInfo.showcase",
+      "commands": [
+        "Get-TerminalInfo"
+      ],
+      "title": "Inspect activity for the current session",
+      "description": "Inspect the current Windows session, then read a traffic counter without querying other users.",
+      "metadata": "recordings/Get-TerminalInfo.showcase.json",
+      "sourceRoot": "examples/Get-TerminalInfo.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-TerminalInfo.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-TerminalSession.showcase",
+      "commands": [
+        "Get-TerminalSession"
+      ],
+      "title": "Inspect session states without names",
+      "description": "Find active and disconnected Windows sessions before choosing a management action.",
+      "metadata": "recordings/Get-TerminalSession.showcase.json",
+      "sourceRoot": "examples/Get-TerminalSession.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-TerminalSession.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Remove-TerminalSession.showcase",
+      "commands": [
+        "Remove-TerminalSession"
+      ],
+      "title": "Preview a logoff target",
+      "description": "Review the selected session before applying a logoff operation.",
+      "metadata": "recordings/Remove-TerminalSession.showcase.json",
+      "sourceRoot": "examples/Remove-TerminalSession.showcase",
+      "sourceState": "captured",
+      "playbook": "Remove-TerminalSession.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Send-TerminalMessage.showcase",
+      "commands": [
+        "Send-TerminalMessage"
+      ],
+      "title": "Guard a notification when nothing is selected",
+      "description": "Require an explicit session selection before sending a maintenance notification.",
+      "metadata": "recordings/Send-TerminalMessage.showcase.json",
+      "sourceRoot": "examples/Send-TerminalMessage.showcase",
+      "sourceState": "captured",
+      "playbook": "Send-TerminalMessage.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 260,
+      "sha256": "d0c40e72b965a04e7575b081bb5d9186fde7b7b4e06dd2e0b946eb91338a510c"
+    },
+    {
+      "role": "help",
+      "path": "help/Disconnect-TerminalSession.json",
+      "bytes": 2419,
+      "sha256": "3866d04471132c22d45f6a25b4c0c4e1d3dcc28ad5831fe89c54a2284f28ccbf"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-TerminalClientInfo.json",
+      "bytes": 2798,
+      "sha256": "9dadce482fa5e849dff055ac481b94e1c2e65f687c7ce8ada4f5e63858cea6a7"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-TerminalInfo.json",
+      "bytes": 2921,
+      "sha256": "202999712d7717893724438168c2c5e24a76510567a1eef5a4119e6fb0b8ec75"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-TerminalSession.json",
+      "bytes": 3192,
+      "sha256": "d28f87b79272a0a27cb258ca84711033ec0a2142bf36221ff8887d58b0727e78"
+    },
+    {
+      "role": "help",
+      "path": "help/Remove-TerminalSession.json",
+      "bytes": 4576,
+      "sha256": "ae90ed2c8a042014fd90c555b0d9f632163a57c38c06024bfa40ed7e46c171f4"
+    },
+    {
+      "role": "help",
+      "path": "help/Send-TerminalMessage.json",
+      "bytes": 4021,
+      "sha256": "6be429c13a2a0608c920c185afaf4617cc41591072958cf2a116abb50b524bb8"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disconnect-TerminalSession.showcase.cast",
+      "bytes": 1052,
+      "sha256": "562127d3d8a3c28a6ec3a92621fe7d6019900ff595962a4f353568e509fb6f55"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disconnect-TerminalSession.showcase.raw.cast",
+      "bytes": 1401,
+      "sha256": "d3d5af84a3893a969f290aa5db589180dfced3e50cfd507373cb1cedf089bcaf"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disconnect-TerminalSession.showcase/Disconnect-TerminalSession.example.json",
+      "bytes": 444,
+      "sha256": "aed3f4feeb4faf20377c8a9afbebce811f6379edeb1ff974bedcd1601738ee44"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disconnect-TerminalSession.showcase/Disconnect-TerminalSession.json",
+      "bytes": 604,
+      "sha256": "a250662d592e1a4ca8fa17a30287425feb97b742791bb43a91e1160910290794"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Disconnect-TerminalSession.showcase.json",
+      "bytes": 11686,
+      "sha256": "21a088044d862ddf310eb2af5ef062965fc08c06c6cad67c75ee05b6cfb09d8a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TerminalClientInfo.showcase.cast",
+      "bytes": 1617,
+      "sha256": "0534a4e97fa51f6ca25aabf0c8da675d3f2e98097aeaec6706af3e260f4aa4e5"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TerminalClientInfo.showcase.raw.cast",
+      "bytes": 1966,
+      "sha256": "89ffa843b8adf08b5456f14a649af64e4087147d4f00e5cff8747780f0d85c34"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalClientInfo.showcase/Get-TerminalClientInfo.example.json",
+      "bytes": 467,
+      "sha256": "5c8a60cc3fbc69154be6a96eaac04985e7231737410fc8ad62710db97568e3b9"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalClientInfo.showcase/Get-TerminalClientInfo.json",
+      "bytes": 603,
+      "sha256": "16a330455f423e8e9fc1cbab848d1c3a545d67ff61b5c9341dd671a84ccbb71c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalClientInfo.showcase/cmdlet.pre.ps1",
+      "bytes": 1671,
+      "sha256": "fb93a18221464bb1ad3eee531bbffc5d95751b67974bd61fc3777e2eabd8b4e7"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-TerminalClientInfo.showcase.json",
+      "bytes": 13599,
+      "sha256": "bdd92480f26fa720fdd6c53febd0db22561941979a7b84c2508627a29a5c1b3a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TerminalInfo.showcase.cast",
+      "bytes": 1964,
+      "sha256": "b76984fb9fe3f03c233948e31d33823ed0ee0ec5d94d534fdde1fd282d5fa766"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TerminalInfo.showcase.raw.cast",
+      "bytes": 2410,
+      "sha256": "5991f28ecf7f860aa2b6e4c518cd783ae53c2d3c464a1a03e2b19c0d807b75b4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalInfo.showcase/Get-TerminalInfo.example.json",
+      "bytes": 486,
+      "sha256": "23259b5a44ffa676c0b56f903dea087c64d497a97a59d5d2259e20f29db23fb5"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalInfo.showcase/Get-TerminalInfo.json",
+      "bytes": 801,
+      "sha256": "7b705081055327f4bef69a604d353618b9c27c122d062117b2e2e4e0dda98751"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalInfo.showcase/cmdlet.pre.ps1",
+      "bytes": 1671,
+      "sha256": "fb93a18221464bb1ad3eee531bbffc5d95751b67974bd61fc3777e2eabd8b4e7"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-TerminalInfo.showcase.json",
+      "bytes": 13567,
+      "sha256": "1d32939bd9dd8ba5f86e29bc5e7887794923549612466beae36cb32e90486c8c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TerminalSession.showcase.cast",
+      "bytes": 1359,
+      "sha256": "4f87a9b628b3b9a8cb4824c16bf54cc00b445ea4505955cc0ff3d90263502514"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TerminalSession.showcase.raw.cast",
+      "bytes": 1729,
+      "sha256": "dcdca391fc5a207c673258ff5d305c401db05cd5b6c8c8e173ae27373ca14c6f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalSession.showcase/Get-TerminalSession.example.json",
+      "bytes": 516,
+      "sha256": "f35c9c72268b8152483f6951aaa9988a28b67de87481d1d82b5aeb6fc09537a2"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalSession.showcase/Get-TerminalSession.json",
+      "bytes": 468,
+      "sha256": "29579fb07307e58a78907197e80c076799ce5b3a41b8ad6601743a4b89eb4c2f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TerminalSession.showcase/cmdlet.pre.ps1",
+      "bytes": 1671,
+      "sha256": "fb93a18221464bb1ad3eee531bbffc5d95751b67974bd61fc3777e2eabd8b4e7"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-TerminalSession.showcase.json",
+      "bytes": 13420,
+      "sha256": "8cb032a20d217194ea65059136f3b618fd3803c22dc47171e966d91e6d936fe0"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Remove-TerminalSession.showcase.cast",
+      "bytes": 1087,
+      "sha256": "bf1724b0aa8e5073626f4d986f285ccefecdd4b918e8eff1ce87223157b9d7cd"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Remove-TerminalSession.showcase.raw.cast",
+      "bytes": 1432,
+      "sha256": "d7ea5c1567c9700d9b7f999b21fda9b670c222cd895d4045d4f20bdf4f70df79"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-TerminalSession.showcase/Remove-TerminalSession.example.json",
+      "bytes": 364,
+      "sha256": "a06b558690c015b60b87183f2c078784a651c589037849b96ba4bc1ac149b8d5"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-TerminalSession.showcase/Remove-TerminalSession.json",
+      "bytes": 596,
+      "sha256": "e091e2e7fa4daaa037c0cf2fc342ed2ecbfa1c3e36d9f4f9c6aab8a484f85fdd"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-TerminalSession.showcase/cmdlet.pre.ps1",
+      "bytes": 1671,
+      "sha256": "fb93a18221464bb1ad3eee531bbffc5d95751b67974bd61fc3777e2eabd8b4e7"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Remove-TerminalSession.showcase.json",
+      "bytes": 13595,
+      "sha256": "19380c574d7221ee3bafefb37128a02bf1278c06b0be3666e8f44bfb8f9119df"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Send-TerminalMessage.showcase.cast",
+      "bytes": 1161,
+      "sha256": "670672dbee13d9121672f3d84f0eff0c1f71dacb4fcc851f0526b82bbb351ce7"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Send-TerminalMessage.showcase.raw.cast",
+      "bytes": 1522,
+      "sha256": "c4bff04a35eb69f8265f0795edcb9d395300b11f2dc55437e3f2021dfd5897d8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-TerminalMessage.showcase/Send-TerminalMessage.example.json",
+      "bytes": 395,
+      "sha256": "9bd69f140c4bf84fdd661c36a72bf398341b1644788c6e7a25b5e7e494b2e792"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-TerminalMessage.showcase/Send-TerminalMessage.json",
+      "bytes": 675,
+      "sha256": "96172c81e93387d1edb7fcc1e5af5aa3baaa4b9c25465ab51791398c37256389"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Send-TerminalMessage.showcase.json",
+      "bytes": 11727,
+      "sha256": "4a4594823879b295cf5d8faae5b28c414ddb610d3daaba9cc53bd00d19b359ff"
+    }
+  ]
+}

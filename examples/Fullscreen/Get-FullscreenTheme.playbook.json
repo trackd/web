@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scriptPath": "Get-FullscreenTheme.ps1",
+  "steps": [
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/EXAMPLE_COMPLETE",
+      "timeoutSeconds": 30
+    },
+    {
+      "text": "Showcase start",
+      "action": "Marker"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1000
+    },
+    {
+      "text": "Showcase end",
+      "action": "Marker"
+    }
+  ],
+  "setupScriptPath": "Signals.Setup.ps1",
+  "rows": 40,
+  "exitTimeoutSeconds": 8,
+  "columns": 130,
+  "workingDirectory": "."
+}

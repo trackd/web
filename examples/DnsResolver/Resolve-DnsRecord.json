@@ -1,0 +1,32 @@
+{
+  "commands": [
+    "Resolve-DnsRecord"
+  ],
+  "module": "DnsResolver",
+  "steps": [
+    {
+      "title": "Resolve IPv4 and IPv6 records as native objects",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records"
+    },
+    {
+      "title": "Group the native results by record type",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "$records | Group-Object Type"
+    },
+    {
+      "title": "Keep the typed IPv4 records",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "$records | Where-Object Type -EQ A"
+    }
+  ],
+  "rows": 40,
+  "inputPaths": [
+    "Resolve-DnsRecord.example.json"
+  ],
+  "columns": 120,
+  "version": 1
+}

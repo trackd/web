@@ -1,0 +1,141 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "DnsResolver",
+  "module": {
+    "module": "DnsResolver",
+    "version": "0.1",
+    "commands": [
+      "Resolve-DnsRecord",
+      "Test-DnsRecord"
+    ]
+  },
+  "commands": [
+    {
+      "name": "Resolve-DnsRecord",
+      "help": "help/Resolve-DnsRecord.json",
+      "primary": "Resolve-DnsRecord.showcase",
+      "examples": [
+        "Resolve-DnsRecord.showcase"
+      ]
+    },
+    {
+      "name": "Test-DnsRecord",
+      "help": "help/Test-DnsRecord.json",
+      "primary": "Test-DnsRecord.showcase",
+      "examples": [
+        "Test-DnsRecord.showcase"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Resolve-DnsRecord.showcase",
+      "commands": [
+        "Resolve-DnsRecord"
+      ],
+      "title": "Look up address records explicitly",
+      "description": "Inspect the A records returned by the runner system resolver.",
+      "metadata": "recordings/Resolve-DnsRecord.showcase.json",
+      "sourceRoot": "examples/Resolve-DnsRecord.showcase",
+      "sourceState": "captured",
+      "playbook": "Resolve-DnsRecord.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Test-DnsRecord.showcase",
+      "commands": [
+        "Test-DnsRecord"
+      ],
+      "title": "Test DNS availability before another task",
+      "description": "Use a small DNS check as a condition before starting a dependent operation.",
+      "metadata": "recordings/Test-DnsRecord.showcase.json",
+      "sourceRoot": "examples/Test-DnsRecord.showcase",
+      "sourceState": "captured",
+      "playbook": "Test-DnsRecord.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 123,
+      "sha256": "164f3611ece0da650c88edefe4d06b8538c466eadce63c72295e425365f8f630"
+    },
+    {
+      "role": "help",
+      "path": "help/Resolve-DnsRecord.json",
+      "bytes": 5558,
+      "sha256": "da8afcbc387f8c1c05a0b0254f14c7f1f1236e06bd3349965502e7ea5ca66500"
+    },
+    {
+      "role": "help",
+      "path": "help/Test-DnsRecord.json",
+      "bytes": 3398,
+      "sha256": "ddb6a1a93f65d75df5160ed48e973dd5cc5d70fe0b54ed8e39b383090442383c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Resolve-DnsRecord.showcase.cast",
+      "bytes": 2662,
+      "sha256": "57f2c11e5383b5ace3dc2d948f231772d293dc4d72efb9ab05507c3f1b95e5d4"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Resolve-DnsRecord.showcase.raw.cast",
+      "bytes": 3329,
+      "sha256": "316b459e6bf2128df95980d80db9bc6f27c9cb6e1a4ebb88a424c65dca968904"
+    },
+    {
+      "role": "source",
+      "path": "examples/Resolve-DnsRecord.showcase/Resolve-DnsRecord.example.json",
+      "bytes": 367,
+      "sha256": "3fefc4457aef8586764aeb17b2e7512626f9bf10137915bcf4c33cca093429f6"
+    },
+    {
+      "role": "source",
+      "path": "examples/Resolve-DnsRecord.showcase/Resolve-DnsRecord.json",
+      "bytes": 827,
+      "sha256": "f897786495ca931deb1816d82ae0dcff9883d49325535270ba649df714b47488"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Resolve-DnsRecord.showcase.json",
+      "bytes": 11269,
+      "sha256": "3af8d0c5be8f7b834a2a4d16105bedf83e90c9122be6e87b14e407e5d48e746d"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Test-DnsRecord.showcase.cast",
+      "bytes": 853,
+      "sha256": "d3a0b4b7d998a0902130cdd4d6c6100b78cece3d1893a0df4c74dd75daa17b1f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Test-DnsRecord.showcase.raw.cast",
+      "bytes": 1209,
+      "sha256": "bac8ad09fce130739797ff2bdd500d9d76cd5edb90a42c3228a4336b99adf51b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-DnsRecord.showcase/Test-DnsRecord.example.json",
+      "bytes": 405,
+      "sha256": "538be515e48dc5fd83b1bccade77094380168056b01e1ed25310a7cfedbf231e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-DnsRecord.showcase/Test-DnsRecord.json",
+      "bytes": 422,
+      "sha256": "5223936bb1799e89fe3f19e46aece9bac926c8478049c7bda4a5c9bdab084334"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Test-DnsRecord.showcase.json",
+      "bytes": 11140,
+      "sha256": "17077cbfc9f89f57e854efd5e6106077573741bb6d398ae3e5a943b4082d87a7"
+    }
+  ]
+}

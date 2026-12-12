@@ -1,0 +1,120 @@
+{
+  "primary": {
+    "Disable-Prompt": "Disable-Prompt.showcase.cast",
+    "Disable-StatusLine": "Disable-StatusLine.showcase.cast",
+    "Enable-Prompt": "Enable-Prompt.showcase.cast",
+    "Enable-StatusLine": "Enable-StatusLine.showcase.cast",
+    "Measure-Codepoint": "Measure-Codepoint.showcase.cast",
+    "New-StatusLineBlock": "New-StatusLineBlock.showcase.cast",
+    "Show-Prompt": "Show-Prompt.showcase.cast",
+    "Show-StatusLine": "Show-StatusLine.showcase.cast"
+  },
+  "examples": [
+    {
+      "id": "Disable-Prompt.showcase",
+      "commands": [
+        "Disable-Prompt"
+      ],
+      "cast": "Disable-Prompt.showcase.cast",
+      "playbook": "Disable-Prompt.json",
+      "title": "Restore the previous prompt",
+      "description": "Turn off a temporary prompt configuration after trying it.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Disable-StatusLine.showcase",
+      "commands": [
+        "Disable-StatusLine"
+      ],
+      "cast": "Disable-StatusLine.showcase.cast",
+      "playbook": "Disable-StatusLine.json",
+      "title": "Stop a file-backed status row",
+      "description": "Release a temporary background updater when its owning task finishes.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Enable-Prompt.showcase",
+      "commands": [
+        "Enable-Prompt"
+      ],
+      "cast": "Enable-Prompt.showcase.cast",
+      "playbook": "Enable-Prompt.json",
+      "title": "Try a colored custom prompt",
+      "description": "Show the working directory in a custom prompt without editing a profile.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Enable-StatusLine.showcase",
+      "commands": [
+        "Enable-StatusLine"
+      ],
+      "cast": "Enable-StatusLine.showcase.cast",
+      "playbook": "Enable-StatusLine.json",
+      "title": "Start and inspect a colored background status row",
+      "description": "Feed a host-managed status area, then inspect multiple real updates from its background worker.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Measure-Codepoint.showcase",
+      "commands": [
+        "Measure-Codepoint"
+      ],
+      "cast": "Measure-Codepoint.showcase.cast",
+      "playbook": "Measure-Codepoint.json",
+      "title": "Measure graphemes and display width",
+      "description": "Avoid treating UTF-16 string length as the width of terminal text.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "New-StatusLineBlock.showcase",
+      "commands": [
+        "New-StatusLineBlock"
+      ],
+      "cast": "New-StatusLineBlock.showcase.cast",
+      "playbook": "New-StatusLineBlock.json",
+      "title": "Add a release label to a prompt",
+      "description": "Reuse a script-backed block to display application context.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Show-Prompt.showcase",
+      "commands": [
+        "Show-Prompt"
+      ],
+      "cast": "Show-Prompt.showcase.cast",
+      "playbook": "Show-Prompt.json",
+      "title": "Preview a failed command with duration",
+      "description": "See how a prompt communicates exit status and elapsed time before enabling it.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Show-StatusLine.showcase",
+      "commands": [
+        "Show-StatusLine"
+      ],
+      "cast": "Show-StatusLine.showcase.cast",
+      "playbook": "Show-StatusLine.json",
+      "title": "Preview a status row",
+      "description": "Inspect status-row presentation without starting a background updater.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    }
+  ],
+  "version": 1,
+  "id": "StatusLine"
+}

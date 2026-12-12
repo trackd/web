@@ -1,0 +1,64 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "command": "Disconnect-SftpServer -Session $fixtureSession\r\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\r\n$fixtureSession",
+      "title": "Connect with a pinned host key",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "command": "Get-SftpFile -Path /reports",
+      "title": "Explore the remote report folder",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "command": "Get-Content (Join-Path $localFolder sales.csv)\r\nSend-SftpFile -Path (Join-Path $localFolder sales.csv) -Destination /upload",
+      "title": "Upload the local report",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "command": "Get-SftpFile -Path /upload",
+      "title": "Upload the local report",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "command": "Receive-SftpFile -Path /upload/sales.csv -Destination $downloadFolder",
+      "title": "Download and verify the transferred bytes",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "command": "$sentHash = (Get-FileHash (Join-Path $localFolder sales.csv)).Hash\r\n$receivedHash = (Get-FileHash (Join-Path $downloadFolder sales.csv)).Hash\r\n[pscustomobject]@{ Report = 'sales.csv'; BytesMatch = $sentHash -eq $receivedHash }",
+      "title": "Download and verify the transferred bytes",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "command": "Sync-SftpFolder -LocalPath $localFolder -RemotePath /upload -Direction Upload",
+      "title": "Synchronize the report folder",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "postScriptPath": "cmdlet.post.ps1",
+      "command": "Get-SftpFile -Path /upload",
+      "title": "Synchronize the report folder",
+      "timeoutSeconds": 90
+    }
+  ],
+  "rows": 36,
+  "module": "sftp",
+  "inputPaths": [
+    "Connect-SftpServer.example.json"
+  ],
+  "columns": 120,
+  "commands": [
+    "Connect-SftpServer"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

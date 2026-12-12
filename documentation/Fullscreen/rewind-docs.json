@@ -1,0 +1,1351 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "Fullscreen",
+  "module": {
+    "module": "fullscreen",
+    "version": "0.5.0",
+    "commands": [
+      "Export-TuiDefinition",
+      "Get-FullscreenTheme",
+      "Get-TuiControl",
+      "Import-TuiDefinition",
+      "Invoke-Tui",
+      "New-TuiControl",
+      "New-TuiDefinition",
+      "Out-Chart",
+      "Show-AzureDevOpsManager",
+      "Show-Commander",
+      "Show-FileManager",
+      "Show-GitHubManager",
+      "Show-GitManager",
+      "Show-LogViewer",
+      "Show-ObjectTable",
+      "Show-SystemMonitor",
+      "Show-TuiDesigner"
+    ]
+  },
+  "commands": [
+    {
+      "name": "Export-TuiDefinition",
+      "help": "help/Export-TuiDefinition.json",
+      "primary": "Export-TuiDefinition.showcase",
+      "examples": [
+        "Export-TuiDefinition.showcase"
+      ]
+    },
+    {
+      "name": "Get-FullscreenTheme",
+      "help": "help/Get-FullscreenTheme.json",
+      "primary": "Get-FullscreenTheme.showcase",
+      "examples": [
+        "Get-FullscreenTheme.showcase"
+      ]
+    },
+    {
+      "name": "Get-TuiControl",
+      "help": "help/Get-TuiControl.json",
+      "primary": "Get-TuiControl.showcase",
+      "examples": [
+        "Get-TuiControl.showcase"
+      ]
+    },
+    {
+      "name": "Import-TuiDefinition",
+      "help": "help/Import-TuiDefinition.json",
+      "primary": "Import-TuiDefinition.showcase",
+      "examples": [
+        "Import-TuiDefinition.showcase"
+      ]
+    },
+    {
+      "name": "Invoke-Tui",
+      "help": "help/Invoke-Tui.json",
+      "primary": "Fullscreen.layout-workflow",
+      "examples": [
+        "Fullscreen.layout-workflow"
+      ]
+    },
+    {
+      "name": "New-TuiControl",
+      "help": "help/New-TuiControl.json",
+      "primary": "New-TuiControl.showcase",
+      "examples": [
+        "New-TuiControl.showcase"
+      ]
+    },
+    {
+      "name": "New-TuiDefinition",
+      "help": "help/New-TuiDefinition.json",
+      "primary": "New-TuiDefinition.showcase",
+      "examples": [
+        "New-TuiDefinition.showcase"
+      ]
+    },
+    {
+      "name": "Out-Chart",
+      "help": "help/Out-Chart.json",
+      "primary": "Out-Chart.sixel",
+      "examples": [
+        "Out-Chart.sixel"
+      ]
+    },
+    {
+      "name": "Show-AzureDevOpsManager",
+      "help": "help/Show-AzureDevOpsManager.json",
+      "primary": "Show-AzureDevOpsManager",
+      "examples": [
+        "Show-AzureDevOpsManager"
+      ]
+    },
+    {
+      "name": "Show-Commander",
+      "help": "help/Show-Commander.json",
+      "primary": "Show-Commander.walkthrough",
+      "examples": [
+        "Show-Commander.walkthrough"
+      ]
+    },
+    {
+      "name": "Show-FileManager",
+      "help": "help/Show-FileManager.json",
+      "primary": "Show-FileManager.walkthrough",
+      "examples": [
+        "Show-FileManager.walkthrough"
+      ]
+    },
+    {
+      "name": "Show-GitHubManager",
+      "help": "help/Show-GitHubManager.json",
+      "primary": "Show-GitHubManager.pullrequests",
+      "examples": [
+        "Show-GitHubManager.pullrequests"
+      ]
+    },
+    {
+      "name": "Show-GitManager",
+      "help": "help/Show-GitManager.json",
+      "primary": "Show-GitManager.history",
+      "examples": [
+        "Show-GitManager.history"
+      ]
+    },
+    {
+      "name": "Show-LogViewer",
+      "help": "help/Show-LogViewer.json",
+      "primary": "Show-LogViewer.walkthrough",
+      "examples": [
+        "Show-LogViewer.walkthrough"
+      ]
+    },
+    {
+      "name": "Show-ObjectTable",
+      "help": "help/Show-ObjectTable.json",
+      "primary": "Show-ObjectTable.help-3",
+      "examples": [
+        "Show-ObjectTable.help-3"
+      ]
+    },
+    {
+      "name": "Show-SystemMonitor",
+      "help": "help/Show-SystemMonitor.json",
+      "primary": "Show-SystemMonitor.showcase",
+      "examples": [
+        "Show-SystemMonitor.showcase"
+      ]
+    },
+    {
+      "name": "Show-TuiDesigner",
+      "help": "help/Show-TuiDesigner.json",
+      "primary": "Show-TuiDesigner.mouse",
+      "examples": [
+        "Show-TuiDesigner.mouse"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Show-SystemMonitor.showcase",
+      "commands": [
+        "Show-SystemMonitor"
+      ],
+      "title": "Follow a live workload across five monitor tabs",
+      "description": "Start with PowerShell CPU and memory, then follow the same machine through Dashboard, Network, GPU and Disks without leaving ftop.",
+      "metadata": "recordings/Show-SystemMonitor.showcase.json",
+      "sourceRoot": "examples/Show-SystemMonitor.showcase",
+      "sourceState": "captured",
+      "playbook": "Show-SystemMonitor.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Show-GitManager.history",
+      "commands": [
+        "Show-GitManager"
+      ],
+      "title": "Explore PowerShell history, diffs, branches and worktrees",
+      "description": "Inspect real PowerShell commits, branches and working-tree context without changing the repository.",
+      "metadata": "recordings/Show-GitManager.history.json",
+      "sourceRoot": "examples/Show-GitManager.history",
+      "sourceState": "captured",
+      "playbook": "Show-GitManager.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Show-GitHubManager.pullrequests",
+      "commands": [
+        "Show-GitHubManager"
+      ],
+      "title": "Tour PowerShell pull requests, issues, runs and workflows",
+      "description": "Inspect development activity for a public GitHub repository without opening separate browser tabs.",
+      "metadata": "recordings/Show-GitHubManager.pullrequests.json",
+      "sourceRoot": "examples/Show-GitHubManager.pullrequests",
+      "sourceState": "captured",
+      "playbook": "Show-GitHubManager.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Show-Commander.walkthrough",
+      "commands": [
+        "Show-Commander"
+      ],
+      "title": "Compare two project folders side by side",
+      "description": "Use a dual-pane interface to navigate a pair of disposable project folders.",
+      "metadata": "recordings/Show-Commander.walkthrough.json",
+      "sourceRoot": "examples/Show-Commander.walkthrough",
+      "sourceState": "captured",
+      "playbook": "Show-Commander.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Show-LogViewer.walkthrough",
+      "commands": [
+        "Show-LogViewer"
+      ],
+      "title": "Follow and inspect a fictional application log",
+      "description": "Keep a growing application log readable through a terminal interface.",
+      "metadata": "recordings/Show-LogViewer.walkthrough.json",
+      "sourceRoot": "examples/Show-LogViewer.walkthrough",
+      "sourceState": "captured",
+      "playbook": "Show-LogViewer.json",
+      "checks": {
+        "endingIncludes": [
+          "timeout",
+          "1 marked",
+          "Warning+"
+        ]
+      },
+      "label": null
+    },
+    {
+      "id": "Show-FileManager.walkthrough",
+      "commands": [
+        "Show-FileManager"
+      ],
+      "title": "Browse a project with rich file previews",
+      "description": "Inspect local source and data files while keeping directory context visible.",
+      "metadata": "recordings/Show-FileManager.walkthrough.json",
+      "sourceRoot": "examples/Show-FileManager.walkthrough",
+      "sourceState": "captured",
+      "playbook": "Show-FileManager.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Fullscreen.layout-workflow",
+      "commands": [
+        "Invoke-Tui"
+      ],
+      "title": "Run an approval dialog with typed state",
+      "description": "Connect a saved layout to application state and return a decision to the calling script.",
+      "metadata": "recordings/Fullscreen.layout-workflow.json",
+      "sourceRoot": "examples/Fullscreen.layout-workflow",
+      "sourceState": "captured",
+      "playbook": "Invoke-Tui.json",
+      "checks": {
+        "endingIncludes": [
+          "Alex",
+          "True"
+        ]
+      },
+      "label": "Shared layout workflow · real cmdlet executions · synthetic data"
+    },
+    {
+      "id": "Show-TuiDesigner.mouse",
+      "commands": [
+        "Show-TuiDesigner"
+      ],
+      "title": "Design, save and run a terminal form",
+      "description": "Move from a visual control layout to a saved definition that a script can run.",
+      "metadata": "recordings/Show-TuiDesigner.mouse.json",
+      "sourceRoot": "examples/Show-TuiDesigner.mouse",
+      "sourceState": "captured",
+      "playbook": "Show-TuiDesigner.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "New-TuiDefinition.showcase",
+      "commands": [
+        "New-TuiDefinition"
+      ],
+      "title": "Inspect a native layout and its root",
+      "description": "Keep a terminal application definition separate from its execution.",
+      "metadata": "recordings/New-TuiDefinition.showcase.json",
+      "sourceRoot": "examples/New-TuiDefinition.showcase",
+      "sourceState": "captured",
+      "playbook": "New-TuiDefinition.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Show-AzureDevOpsManager",
+      "commands": [
+        "Show-AzureDevOpsManager"
+      ],
+      "title": "Preview a work-management view without an organization",
+      "description": "Inspect the interface vocabulary using fictional Azure DevOps work items.",
+      "metadata": "recordings/Show-AzureDevOpsManager.json",
+      "sourceRoot": "examples/Show-AzureDevOpsManager",
+      "sourceState": "captured",
+      "playbook": "Show-AzureDevOpsManager.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Export-TuiDefinition.showcase",
+      "commands": [
+        "Export-TuiDefinition"
+      ],
+      "title": "Save a layout without generating a launcher",
+      "description": "Check a TUI definition into a project as a portable JSON document.",
+      "metadata": "recordings/Export-TuiDefinition.showcase.json",
+      "sourceRoot": "examples/Export-TuiDefinition.showcase",
+      "sourceState": "captured",
+      "playbook": "Export-TuiDefinition.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-FullscreenTheme.showcase",
+      "commands": [
+        "Get-FullscreenTheme"
+      ],
+      "title": "Inspect a palette before customizing it",
+      "description": "Start a custom theme from a built-in palette instead of guessing color names.",
+      "metadata": "recordings/Get-FullscreenTheme.showcase.json",
+      "sourceRoot": "examples/Get-FullscreenTheme.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-FullscreenTheme.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-TuiControl.showcase",
+      "commands": [
+        "Get-TuiControl"
+      ],
+      "title": "Discover a table control before composing it",
+      "description": "Inspect a reusable control and its supported properties before authoring a layout.",
+      "metadata": "recordings/Get-TuiControl.showcase.json",
+      "sourceRoot": "examples/Get-TuiControl.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-TuiControl.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Import-TuiDefinition.showcase",
+      "commands": [
+        "Import-TuiDefinition"
+      ],
+      "title": "Import and inspect a native layout definition",
+      "description": "Validate a saved application definition before opening its interface.",
+      "metadata": "recordings/Import-TuiDefinition.showcase.json",
+      "sourceRoot": "examples/Import-TuiDefinition.showcase",
+      "sourceState": "captured",
+      "playbook": "Import-TuiDefinition.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "New-TuiControl.showcase",
+      "commands": [
+        "New-TuiControl"
+      ],
+      "title": "Compose and inspect native control definitions",
+      "description": "Compose controls as data before connecting them to application behavior.",
+      "metadata": "recordings/New-TuiControl.showcase.json",
+      "sourceRoot": "examples/New-TuiControl.showcase",
+      "sourceState": "captured",
+      "playbook": "New-TuiControl.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Out-Chart.sixel",
+      "commands": [
+        "Out-Chart"
+      ],
+      "title": "Explore worker metrics with terminal graphics",
+      "description": "Compare several fictional worker measurements in a chart without leaving PowerShell.",
+      "metadata": "recordings/Out-Chart.sixel.json",
+      "sourceRoot": "examples/Out-Chart.sixel",
+      "sourceState": "captured",
+      "playbook": "Out-Chart.json",
+      "checks": {
+        "activeImageCount": 1,
+        "imageTimes": [
+          0.1,
+          3.8
+        ],
+        "changingImages": true,
+        "allowNoMidpointImages": true
+      },
+      "label": null
+    },
+    {
+      "id": "Show-ObjectTable.help-3",
+      "commands": [
+        "Show-ObjectTable"
+      ],
+      "title": "Investigate worker health in Table, Inspect and JSON views",
+      "description": "Explore a fictional worker inventory, inspect nested health metadata, then read the same native objects as JSON.",
+      "metadata": "recordings/Show-ObjectTable.help-3.json",
+      "sourceRoot": "examples/Show-ObjectTable.help-3",
+      "sourceState": "captured",
+      "playbook": "Show-ObjectTable.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 501,
+      "sha256": "2d68020d539f6fa4a2b020ba2bff8acd6e7d91cc8f092f4bc9e1d31224a5f9cc"
+    },
+    {
+      "role": "help",
+      "path": "help/Export-TuiDefinition.json",
+      "bytes": 4853,
+      "sha256": "1c7b243f5177ad44bc67e023be1c5014f1b0c5be7cd78a667e358980ed3cf2f2"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-FullscreenTheme.json",
+      "bytes": 3347,
+      "sha256": "8af8c34e5cc8b36375656548b8c85af97516e791ed16fb89fb07744a405e109a"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-TuiControl.json",
+      "bytes": 2738,
+      "sha256": "2f2425cbf16f70a2d41231148d93e0e2a4ebfce5c7ec7597867dd42b1b80f598"
+    },
+    {
+      "role": "help",
+      "path": "help/Import-TuiDefinition.json",
+      "bytes": 2599,
+      "sha256": "18babfaa7eed4412eda3aaa2389e9f9e3a048fcb6c959142dabb96b2d837d197"
+    },
+    {
+      "role": "help",
+      "path": "help/Invoke-Tui.json",
+      "bytes": 7495,
+      "sha256": "0d4362c59a5b6f94039a7936e44fb07c50221c5ada53356709967d9facaafbb9"
+    },
+    {
+      "role": "help",
+      "path": "help/New-TuiControl.json",
+      "bytes": 4549,
+      "sha256": "5d3684b95087a9043b2aa16dacadeb5a210a4281f9f2d0aa696ac5d402813f9c"
+    },
+    {
+      "role": "help",
+      "path": "help/New-TuiDefinition.json",
+      "bytes": 4207,
+      "sha256": "b8feafd565b7441a5e8940c88cba9b90f09e5fb1e985c92ccd7cc0f3f282b74a"
+    },
+    {
+      "role": "help",
+      "path": "help/Out-Chart.json",
+      "bytes": 21771,
+      "sha256": "fcaad5357bfb6c829bf0b67621e6d6893fd9e14206818f1f0062278d6b41a841"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-AzureDevOpsManager.json",
+      "bytes": 8599,
+      "sha256": "628637373f8c2f7ecff7874f92e76207e1364d9cdce74f04f4d89397eb90cd2f"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-Commander.json",
+      "bytes": 4762,
+      "sha256": "77b93a08ba1abd816eb919095e026441e4daca48edf6eb3a15beff72cc70ce0a"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-FileManager.json",
+      "bytes": 5474,
+      "sha256": "95fa58daf9dfca4f92cfe6d38fac55b47ba38f1f48ed507ef569ec26f4fda75d"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-GitHubManager.json",
+      "bytes": 5460,
+      "sha256": "f3fb357c535804ceaabf9c96bd50a6acd7e47689c9110e7c638b69f32a7e2e77"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-GitManager.json",
+      "bytes": 4420,
+      "sha256": "519dbf80e17a914642d09a7c350fd1872bd9e31a0823930324106ce15c44175c"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-LogViewer.json",
+      "bytes": 5897,
+      "sha256": "4ccddcc05390d47571f4ee792c7665412045e05ac9e46b599bd71a95bc2b93aa"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-ObjectTable.json",
+      "bytes": 8349,
+      "sha256": "390f391da7fd51697ddc00ff6c8118f10f24373e93c96af0fc4cf881f8df678b"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-SystemMonitor.json",
+      "bytes": 15769,
+      "sha256": "0d535fd388dc8f40325ec109ae690678aed3cbf00a547ba1e8bdf481b127f026"
+    },
+    {
+      "role": "help",
+      "path": "help/Show-TuiDesigner.json",
+      "bytes": 4379,
+      "sha256": "b06f2de0eb041debe4dd612a1be2cce3ed74f8415861d01286ff64990f72c0bd"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-SystemMonitor.showcase.cast",
+      "bytes": 289139,
+      "sha256": "f31b740745a9c364ff39ddfee676f37f38c2a489b65e51b88e51ad37458c4ee9"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-SystemMonitor.showcase.raw.cast",
+      "bytes": 291694,
+      "sha256": "544678dd8b1e93eef1d1aba05a9835d1e5e9bd84e284540c57dff23d284b3f9b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-SystemMonitor.showcase/Show-SystemMonitor.example.json",
+      "bytes": 671,
+      "sha256": "cadd9071981503bbf49008a17eb509491511aa1c77c2b042b99a42b02c0477e3"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-SystemMonitor.showcase/Show-SystemMonitor.json",
+      "bytes": 3670,
+      "sha256": "4eaaf26f0ae2f95ee4abb302ed777bf49a2fd2915e8714657acec1079f8f40f7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-SystemMonitor.showcase/Show-SystemMonitor.post.ps1",
+      "bytes": 30,
+      "sha256": "db6d88492ca9ac62a8e64c3d07ceca64a69c8e12fc87577a139bd91574c34c35"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-SystemMonitor.showcase/Show-SystemMonitor.pre.ps1",
+      "bytes": 1096,
+      "sha256": "56721d19e86bbcb22d907a2905cf5aba9d2d9132c6b225d817ab54d187ae65e9"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-SystemMonitor.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-SystemMonitor.showcase.json",
+      "bytes": 15276,
+      "sha256": "0226c440177060f3629e2aa118dd22f03d831684de019c747d501aae30defe95"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-GitManager.history.cast",
+      "bytes": 77266,
+      "sha256": "28a7c0a5bb8f264ce2666ecadf190b4efa579b278f32c6f7a95c418589cab997"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-GitManager.history.raw.cast",
+      "bytes": 79192,
+      "sha256": "8d612c680849a3c4394ed4c704f4649d8bf938869171900358b129410bfd3c60"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitManager.history/PowerShell.repository.json",
+      "bytes": 167,
+      "sha256": "009813364cf64fb55456e1fa0c76b56105994e57910b74732773b335971087bc"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitManager.history/Show-GitManager.1.post.ps1",
+      "bytes": 376,
+      "sha256": "d2ebbd8e0f0bcd864f61ec142e15a9b9c7a2682987d84d4ce39f6619956c606e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitManager.history/Show-GitManager.1.pre.ps1",
+      "bytes": 1148,
+      "sha256": "c02042bf5668b2bb6e4c2f0c8190c8ebcc363def9867d0af2ceb94dc04a3509b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitManager.history/Show-GitManager.example.json",
+      "bytes": 721,
+      "sha256": "4a1efde5fc26ab6e7a9eff6bf5ec1a2d82dd605b0618f1cc799b38ff3f51ff7d"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitManager.history/Show-GitManager.json",
+      "bytes": 3226,
+      "sha256": "32194b4b1ecb8ed2981d930042cd32f57d277f696eeae2142440fe0918b796ef"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitManager.history/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-GitManager.history.json",
+      "bytes": 15752,
+      "sha256": "67d87c12622959fd8dabc88bf082e6da00c57d8b452e9aefbc7e8ec24fce0dfe"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-GitHubManager.pullrequests.cast",
+      "bytes": 64295,
+      "sha256": "b8f4a305500b66bd47d258fbd60b7b2066fb6968be24989c62d4a5f4d3c9a679"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-GitHubManager.pullrequests.raw.cast",
+      "bytes": 66173,
+      "sha256": "a7cc813f60d3c13c44e4fd254de1fa4be5812d7ab5fd67e76e94a8762e486b99"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitHubManager.pullrequests/Show-GitHubManager.1.pre.ps1",
+      "bytes": 204,
+      "sha256": "6c90d777ea0b5a02e78f66fcbf764f498f746911fa21e024cdfda390d3c68ee8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitHubManager.pullrequests/Show-GitHubManager.example.json",
+      "bytes": 684,
+      "sha256": "f6a59e80dea66a9fe66aeae046de46408d462abf1ea8e167668e179ad602c037"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitHubManager.pullrequests/Show-GitHubManager.json",
+      "bytes": 2897,
+      "sha256": "227ec30c82b8c6d8c6e7834b094c6a8d55f1293b1aa8077d627c28c13cd0bb09"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-GitHubManager.pullrequests/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-GitHubManager.pullrequests.json",
+      "bytes": 13999,
+      "sha256": "7dcc6e23a8aca45d8fbd8e90d80783e983dcac4107df717cea34f5e869433695"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-Commander.walkthrough.cast",
+      "bytes": 51894,
+      "sha256": "b21ace5e06b4936c2a1a044657bff3db053eee93ef329a01636345200d81b889"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-Commander.walkthrough.raw.cast",
+      "bytes": 53617,
+      "sha256": "5c2b05a11671a89732d0147688ef009107b00d86da5512fc9266713534830d46"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Commander.walkthrough/Show-Commander.1.pre.ps1",
+      "bytes": 1798,
+      "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Commander.walkthrough/Show-Commander.example.json",
+      "bytes": 459,
+      "sha256": "0a36dccd869a24644f608c013ee09bcc382db85814602bd8d9ac54edd3be8f19"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Commander.walkthrough/Show-Commander.json",
+      "bytes": 3702,
+      "sha256": "2ef707316aa2b9e9a46b2fbcd43119492e3ebca6446363743e4d12acf61e2a06"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Commander.walkthrough/Show-ObjectTable.3.post.ps1",
+      "bytes": 352,
+      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-Commander.walkthrough/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-Commander.walkthrough.json",
+      "bytes": 16163,
+      "sha256": "33f0a1e3b532b98b9b6393ba936c3f04ab624b13ab409661074515f3fb9ad3f0"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-LogViewer.walkthrough.cast",
+      "bytes": 40627,
+      "sha256": "533da4925f7bcb22c31ce9d7e6d5d7a098f58df6753fddcb44e43d18f85e907f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-LogViewer.walkthrough.raw.cast",
+      "bytes": 45984,
+      "sha256": "582441ec3d31355e0f6c62211a1fb2e506b48f90809c01ba9802a76825c1212b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-LogViewer.walkthrough/Show-Commander.1.pre.ps1",
+      "bytes": 1798,
+      "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-LogViewer.walkthrough/Show-LogViewer.example.json",
+      "bytes": 456,
+      "sha256": "bcc132d5db5f292ad148dd0f381b9c9a8400aba96f71196a8bbe1d0282c6532b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-LogViewer.walkthrough/Show-LogViewer.json",
+      "bytes": 3959,
+      "sha256": "b1058b6301538c854971e8ae2f5484d58c0c74e9ec3c8d1506b724f34c3e9a85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-LogViewer.walkthrough/Show-ObjectTable.3.post.ps1",
+      "bytes": 352,
+      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-LogViewer.walkthrough/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-LogViewer.walkthrough.json",
+      "bytes": 16143,
+      "sha256": "c80838d059e1258d0f854f57ef580523eb45b3a179d06126a5f9bd3ae575e40b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-FileManager.walkthrough.cast",
+      "bytes": 35706,
+      "sha256": "f8501fa6d22ae95cb029f519dde39a3639cb88edcf8bd3eb19207677f62b0e61"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-FileManager.walkthrough.raw.cast",
+      "bytes": 37718,
+      "sha256": "61717e6367f24fc9c18b5bba912ef07fb631901d9158b5d6e7ba7fc3aed4f920"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-FileManager.walkthrough/Show-Commander.1.pre.ps1",
+      "bytes": 1798,
+      "sha256": "04ee34b579fb3eac96725ae67c681860db483759395cf65747950ba4201c643f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-FileManager.walkthrough/Show-FileManager.example.json",
+      "bytes": 456,
+      "sha256": "c0c37782862514907a641ae3f762fece9187edaad13d0f1cb857a02b388fde70"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-FileManager.walkthrough/Show-FileManager.json",
+      "bytes": 3846,
+      "sha256": "827c6b34ae8e195c473a11f18bc9190b51af3a67e9f4e09d7ab8b5eae7d3b677"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-FileManager.walkthrough/Show-ObjectTable.3.post.ps1",
+      "bytes": 352,
+      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-FileManager.walkthrough/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-FileManager.walkthrough.json",
+      "bytes": 16166,
+      "sha256": "f286eada79877bbf23a6d1ad82a2726dcd647ff852ce4067b22d6ad124f5ea9f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Fullscreen.layout-workflow.cast",
+      "bytes": 19453,
+      "sha256": "d26acc3dfe156478dbc08fee93c4485ff92e7356166577a49104efd348c2d8d9"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Fullscreen.layout-workflow.raw.cast",
+      "bytes": 20609,
+      "sha256": "64f77410afe0f668b592c106062bce139ef3dfa55f7ed87ddbf2c982c5558776"
+    },
+    {
+      "role": "source",
+      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.example.json",
+      "bytes": 482,
+      "sha256": "21668da57f521b0ad17a3fb21dd0519c92fcb73d5f3ca9ba097a2c8330ce96fe"
+    },
+    {
+      "role": "source",
+      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.json",
+      "bytes": 2249,
+      "sha256": "d0de1fe4870adf2614f0eea79d58dd0b47075e388a015cc5b8cce4922ebf6953"
+    },
+    {
+      "role": "source",
+      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.review.post.ps1",
+      "bytes": 189,
+      "sha256": "fe3ca1743dfeb0194009c3b107ce54a68d8bfcb090f98089a3277b903fc53697"
+    },
+    {
+      "role": "source",
+      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.review.pre.ps1",
+      "bytes": 1028,
+      "sha256": "0d6ec2805480af3b3255912ae5ee998a06a97bd7ab01f8daef22629951da9bb0"
+    },
+    {
+      "role": "source",
+      "path": "examples/Fullscreen.layout-workflow/Show-ObjectTable.3.post.ps1",
+      "bytes": 352,
+      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
+    },
+    {
+      "role": "source",
+      "path": "examples/Fullscreen.layout-workflow/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Fullscreen.layout-workflow.json",
+      "bytes": 16048,
+      "sha256": "f2609186c728a55c1abe20f91a78299c228e0badaf5686c9cbb80ca0dc19d542"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-TuiDesigner.mouse.cast",
+      "bytes": 66145,
+      "sha256": "143052a5741433e2d25514b8df93d1f79639fbe37cda9642ffd2477f168d18f9"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-TuiDesigner.mouse.raw.cast",
+      "bytes": 68994,
+      "sha256": "d748b261513154628e3dce0c12e2177d0a8c90905967eb9dba8bc5167f007f99"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.1.post.ps1",
+      "bytes": 232,
+      "sha256": "d5cf7b1c29dfef575d65172a80c87939713da141c9cf0e10d0b1081b87a4c33c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.1.pre.ps1",
+      "bytes": 952,
+      "sha256": "22a600e0e671e24ecbbbcb438bb06dead0a39e2ed24b987b203e8a5b4acce182"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.1.verify.ps1",
+      "bytes": 350,
+      "sha256": "cd2132635c0f64c18d3d3b2fadf74d5cbbc95aa9fc85f2040f9352390a5e82d4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.example.json",
+      "bytes": 443,
+      "sha256": "55a195f644d6927cdfd5c791220d25b59233bfc96ece4bfd3acbbfc1faf6680d"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.json",
+      "bytes": 4994,
+      "sha256": "c0c0b2f7ed5f05459329b8feb5346834e1489d18538d99922744aa8a67973fca"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-TuiDesigner.mouse/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-TuiDesigner.mouse.json",
+      "bytes": 15838,
+      "sha256": "5c7e8214c1f9345074b805f0982330da1539ff2357b01d7bc2bcdfeb11a2bb34"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-TuiDefinition.showcase.cast",
+      "bytes": 7221,
+      "sha256": "3bf47cb4e9db32641225e7b955395de4b8f34f8ad44f934546c5c9f38ebfa9b1"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-TuiDefinition.showcase.raw.cast",
+      "bytes": 7720,
+      "sha256": "a425ff5b9dedd2163b32e4d1c8b41aca5b0b091e653a214816de209fae75b449"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-TuiDefinition.showcase/New-TuiDefinition.example.json",
+      "bytes": 433,
+      "sha256": "39b993182c988fd0276a611e8b506e51ae3f8ea7acf4c45e151803c81c9ad60b"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-TuiDefinition.showcase/New-TuiDefinition.json",
+      "bytes": 709,
+      "sha256": "88fe58d190d0f506f99462f393254ab33ce5c3324fa79f1867d7ffde26e36d71"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-TuiDefinition.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/New-TuiDefinition.showcase.json",
+      "bytes": 13573,
+      "sha256": "176413e8145644433c90fcdee8a414b67520732b60180ed36fd3c8c2554bb95f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-AzureDevOpsManager.cast",
+      "bytes": 15825,
+      "sha256": "a3ffd42d72e60575e5dc8b4a638956c71605b3d82f412923b6c18edc9f45a51f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-AzureDevOpsManager.raw.cast",
+      "bytes": 16376,
+      "sha256": "b8059a108b78042ca3a6c6e9041041b239259a34ed08e69b6ab9c8d996d2073d"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/Show-AzureDevOpsManager.example.json",
+      "bytes": 1034,
+      "sha256": "0406533d4d06a5e30190c33f10f008f11c92aa040b19c834517a9a9fa18e039a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/Show-AzureDevOpsManager.json",
+      "bytes": 808,
+      "sha256": "69a8090b164366b36d7df23f0dd873bf468ee4059b043312ff79e5e532bc0c94"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/Show-AzureDevOpsManager.ps1",
+      "bytes": 452,
+      "sha256": "0a3f353579eccb58ba0a46aea227b74025ea992c013654bf6d34f71b482395fb"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/Signals.Setup.ps1",
+      "bytes": 190,
+      "sha256": "be378dff1d9c7ac696d04437a103a3e235e5ffacaca953068566eabb1aa9fa66"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/azure-devops.ansi",
+      "bytes": 8532,
+      "sha256": "07dadcc2124bad3fec03fa912303a3c857c4426f69b75bfa6ce5a0ba498c03dc"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/dashboard.ansi",
+      "bytes": 35042,
+      "sha256": "b3840207e979ceea59d8d40023c512d025a23de2c7c7f89579c66566651ecfff"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/disks.ansi",
+      "bytes": 23194,
+      "sha256": "2a20c9fafdcf0bb95aa0e25a69fe95603eb5df21692e51c63066f7c0eb8d3968"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/github.ansi",
+      "bytes": 7880,
+      "sha256": "7553243f4bfa17cf1d88dbc51d2e97aa1e64ae1e87e19988599aecda6427f8c2"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/gpu.ansi",
+      "bytes": 26097,
+      "sha256": "2d87abb53526ed6bd2d489976b090048ebe454c0567b26260ebc15ace9b89878"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/network.ansi",
+      "bytes": 19418,
+      "sha256": "cf9e613cafbb63850f2619374505078f47fb0522ce381980aa8f228d3670ec0c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/processes.ansi",
+      "bytes": 19347,
+      "sha256": "68b6090e4ba810a3aa12b463d9fb8cc12c8c1757b3f6172227a8217c383f4537"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/services.ansi",
+      "bytes": 7503,
+      "sha256": "500f9210018afa3dcb63061a77b47d0fa0dc86a8ecbe9d78366126efa8aa1f1c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/legacy-previews/Show-AzureDevOpsManager/seeded-frames/users.ansi",
+      "bytes": 7595,
+      "sha256": "03ab822d64a865a07170e5e9557d5deb80d2d6ec06a9d86c6c9fe6cb08a2304b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-AzureDevOpsManager.json",
+      "bytes": 16911,
+      "sha256": "cee140271af5d18e852892c75903a65c0285dd171ee8e806cfe6ed7f632c51ef"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Export-TuiDefinition.showcase.cast",
+      "bytes": 7915,
+      "sha256": "bd5b8a967253cefc4685d93ecb8e13ff3c4f246fb1f3ab58f302aea07fb2df84"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Export-TuiDefinition.showcase.raw.cast",
+      "bytes": 8538,
+      "sha256": "005cf73ef25ff0d0a6dae40f5884727466a1f73724a2fa13cad1fbff0c600636"
+    },
+    {
+      "role": "source",
+      "path": "examples/Export-TuiDefinition.showcase/Export-TuiDefinition.example.json",
+      "bytes": 395,
+      "sha256": "0234d5878387e402df267690d749d508383e6c6db1efcca326b95a3f3aab47a1"
+    },
+    {
+      "role": "source",
+      "path": "examples/Export-TuiDefinition.showcase/Export-TuiDefinition.json",
+      "bytes": 765,
+      "sha256": "a4e7821abf90b2ceb29aed816dd67c61055de7e326376d490b1d8ca294c4ca39"
+    },
+    {
+      "role": "source",
+      "path": "examples/Export-TuiDefinition.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Export-TuiDefinition.showcase.json",
+      "bytes": 13676,
+      "sha256": "f9be2d7cc9453160b3ca392d7af05c1f2ed16ccb085f4000501ec107c2483dbf"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-FullscreenTheme.showcase.cast",
+      "bytes": 7310,
+      "sha256": "2a218b70f8567439abc580578ac0883d03b19f0b3dc06c2249351ea1d46a27a7"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-FullscreenTheme.showcase.raw.cast",
+      "bytes": 7836,
+      "sha256": "90b5e6e860f708c63565e48a741ccc69808595ff555575a4082f4e40dce63467"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-FullscreenTheme.showcase/Get-FullscreenTheme.example.json",
+      "bytes": 445,
+      "sha256": "db24d31c66769b73e98db267235a3db1d58f3215e6086132cf78b10e7abec467"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-FullscreenTheme.showcase/Get-FullscreenTheme.json",
+      "bytes": 663,
+      "sha256": "b35c2e6f31be3af7497b3a2c11865de4c5fc4ed125a8137e03e1c67a1153501e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-FullscreenTheme.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-FullscreenTheme.showcase.json",
+      "bytes": 13546,
+      "sha256": "25e6a0c4bca9cd39232fa87e2bb8cdb0d15974bc72e37e5b9e31235405105784"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TuiControl.showcase.cast",
+      "bytes": 8604,
+      "sha256": "11cb7bd88d7c3918531d9e277784bf2152ef18260cab31a46769a652100a4209"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TuiControl.showcase.raw.cast",
+      "bytes": 9325,
+      "sha256": "b7a305d5d2d4a7b7cb45a0b7b3c1625d641083eae5e5c6cd2b59787ee0060ba9"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TuiControl.showcase/Get-TuiControl.example.json",
+      "bytes": 375,
+      "sha256": "8005b6165cbed9fa26090857907d14c2c2ec130897f11d92ec1e33a85f5b6529"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TuiControl.showcase/Get-TuiControl.json",
+      "bytes": 625,
+      "sha256": "49a52ffdfa177c4a5aa9e4e3401015df01b5e246e61c8e9f1b6921c968cd4667"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TuiControl.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-TuiControl.showcase.json",
+      "bytes": 13458,
+      "sha256": "267d4b5a7203892299debd047a3c7eda09b5981a60f803c50ca1cf9a1e36d72c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Import-TuiDefinition.showcase.cast",
+      "bytes": 7421,
+      "sha256": "e9f0a831b8f97d7290a82c2a4b512bba41fb357988ef3bbf1f9f260b9d716784"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Import-TuiDefinition.showcase.raw.cast",
+      "bytes": 7888,
+      "sha256": "a46e208f38479d8e7c7b080731492e7a14afce60382eb1bd2c7534e2a27385f7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Import-TuiDefinition.showcase/Import-TuiDefinition.example.json",
+      "bytes": 476,
+      "sha256": "8a7cad8341a7c8f5343e872f4732ca0ce2c164ff94b0dae708f2a46f592d6d67"
+    },
+    {
+      "role": "source",
+      "path": "examples/Import-TuiDefinition.showcase/Import-TuiDefinition.json",
+      "bytes": 875,
+      "sha256": "bad7db7530a4e3e76b5c7d81a42a831e9d95a377c860e14638ab2a44c80d2cfd"
+    },
+    {
+      "role": "source",
+      "path": "examples/Import-TuiDefinition.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Import-TuiDefinition.showcase.json",
+      "bytes": 13785,
+      "sha256": "475957c2ef17199d8e193ece7c8eae92e8a757804085f39ff93b25a695585473"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-TuiControl.showcase.cast",
+      "bytes": 7395,
+      "sha256": "2bf154ca31c6fbb3db86ff3e914d1ff8f7f79788850f27d991706b63325d6516"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-TuiControl.showcase.raw.cast",
+      "bytes": 7953,
+      "sha256": "7d4fec35c109734ff6b71a35f87192d4956f8590e8358892ccca342a11a92dcc"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-TuiControl.showcase/New-TuiControl.example.json",
+      "bytes": 434,
+      "sha256": "429d9a4466e1770592e435d6289f4dcf8632bfaf79a1ae82c20a16d14dc4cd40"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-TuiControl.showcase/New-TuiControl.json",
+      "bytes": 1094,
+      "sha256": "4fe1267e61157d094c0d7aed4eb3df3bbef2a7fd907d2042416b3766fac1894c"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-TuiControl.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/New-TuiControl.showcase.json",
+      "bytes": 13597,
+      "sha256": "e78f29bae2e4624385136c76657da97d7840a7fd211b75714758de9d6e94ffb2"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Out-Chart.sixel.cast",
+      "bytes": 501634,
+      "sha256": "b853d7de52b95938557caa278665e5c6e4fa22efe5c6b7f2b4a01ea9d87f552b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Out-Chart.sixel.raw.cast",
+      "bytes": 510402,
+      "sha256": "626d633bdcd8a0504465ce472933a7852cce82feeb4fd08227c32620a4518814"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Out-Chart.sixel.rewind.zst",
+      "bytes": 456003,
+      "sha256": "e7675fc263284d7096d32704df0e662ce1558182d2173702d616ee3942b3c96f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Chart.sixel/Out-Chart.1.pre.ps1",
+      "bytes": 1829,
+      "sha256": "b6637cb86067c4ba017695acdfbb027ecac207936c3605e385c650fc65eb1176"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Chart.sixel/Out-Chart.example.json",
+      "bytes": 475,
+      "sha256": "079c0044ab38589382585f692db10ed767bc45f08d0b3d7d7e498d0912b728b7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Chart.sixel/Out-Chart.json",
+      "bytes": 4092,
+      "sha256": "3e84d933c9280501c1bfef050d27d9d09c2d5f2bd3b69c0a6e4debd7d7f3a63d"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Chart.sixel/Show-ObjectTable.3.post.ps1",
+      "bytes": 352,
+      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Chart.sixel/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Out-Chart.sixel.json",
+      "bytes": 16617,
+      "sha256": "bd6c7488f7fd5db537cc64d9849166a74a04ca8f146e845f5cc68af2f770cd1f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-ObjectTable.help-3.cast",
+      "bytes": 35657,
+      "sha256": "590192a6878a0f2d290cd83f517e726a2085463c3af857d1561fa1d244a1f28a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Show-ObjectTable.help-3.raw.cast",
+      "bytes": 37361,
+      "sha256": "19a3f20c18e23ba3e244afa1c2b2687daa00e7aa6175bca8fc4628a3a30483ef"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.3.post.ps1",
+      "bytes": 352,
+      "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.3.pre.ps1",
+      "bytes": 2073,
+      "sha256": "7d619376ff175ad75644eb4d74f5cdce3939a87fdd0772112529c3fe44154666"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.example.json",
+      "bytes": 590,
+      "sha256": "d811e725932db9d9c2f15865bb45c9ff606a355bbb1393ea27a5f80b431504a8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.json",
+      "bytes": 2820,
+      "sha256": "a0f8f41c7719a166976966d11c8919668a397183d8761f04ce3bf7d20542b966"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-ObjectTable.help-3/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Show-ObjectTable.help-3.json",
+      "bytes": 16492,
+      "sha256": "4cb426794bf819981560e652ebface4dc6b46d0a99966eda3794dd60c344a516"
+    }
+  ]
+}

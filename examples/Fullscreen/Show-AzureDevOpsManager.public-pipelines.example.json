@@ -1,0 +1,15 @@
+{
+  "command": "Show-AzureDevOpsManager",
+  "links": [
+    {
+      "label": "Public .NET pipeline project",
+      "url": "https://dev.azure.com/dnceng-public/public/_build"
+    }
+  ],
+  "useCase": "Review build outcomes and inspect a run in the public .NET engineering project.",
+  "format": "rewind-example-information",
+  "whatToNotice": "The dnceng-public/public build, timeline, log and artifact endpoints were verified anonymously. The current Gallery cmdlet still requires an Azure CLI token. Boards and test endpoints were not anonymously accessible in the probe.",
+  "version": 1,
+  "title": "Inspect public .NET pipeline runs",
+  "mode": "requires-authentication"
+}

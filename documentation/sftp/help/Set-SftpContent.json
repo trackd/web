@@ -1,0 +1,84 @@
+{
+  "name": "Set-SftpContent",
+  "synopsis": "Writes text to a file on the server.",
+  "description": [
+    "Writes text to a file on the server, replacing what was there, or adding to the end with -Append. Each value becomes one line; lines end with a Unix line break."
+  ],
+  "syntax": "sftp\\Set-SftpContent (alias) -> Set-SftpContent\r\n\r\nsftp\\Set-SftpContent [-Path] <string> [-Value] <Object[]> [-Append] [-NoNewline] [-Encoding <string>] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Append",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Add the text to the end of the file instead of replacing it.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Encoding",
+      "type": "System.String",
+      "description": "The text encoding to write. The default is UTF-8 without a byte order mark.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "NoNewline",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Do not end the text with a line break.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PassThru",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Return the written file.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String",
+      "description": "The file on the server to write. It is created if it does not exist.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Value",
+      "type": "System.Object[]",
+      "description": "The text to write. Each value becomes one line. Accepts pipeline input.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "1"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Write a small file",
+      "code": "Set-SftpContent -Path /upload/ready.txt -Value 'done'",
+      "remarks": ""
+    },
+    {
+      "title": "Write the output of a command",
+      "code": "Get-Date -Format o | Set-SftpContent -Path /upload/timestamp.txt",
+      "remarks": ""
+    },
+    {
+      "title": "Add a line to a log",
+      "code": "Set-SftpContent -Path /logs/transfers.log -Value 'sales.csv uploaded' -Append",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

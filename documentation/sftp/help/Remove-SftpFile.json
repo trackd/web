@@ -1,0 +1,68 @@
+{
+  "name": "Remove-SftpFile",
+  "synopsis": "Deletes files and folders on the server.",
+  "description": [
+    "Deletes files on the server. Folders are only deleted if they are empty, unless you add -Recurse to delete everything in them. Use -WhatIf to see what would be deleted first."
+  ],
+  "syntax": "sftp\\Remove-SftpFile (alias) -> Remove-SftpFile\r\n\r\nsftp\\Remove-SftpFile [-Path] <string[]> [-Recurse] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Remove-SftpFile -LiteralPath <string[]> [-SessionName <string>] [-Recurse] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "The same as -Path, but used exactly as written. Accepts files piped from Get-SftpFile and results from Receive-SftpFile.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The files or folders on the server to delete. Wildcards are allowed.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Recurse",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Delete folders and everything in them.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Delete all temporary files in a folder",
+      "code": "Remove-SftpFile -Path /upload/*.tmp",
+      "remarks": ""
+    },
+    {
+      "title": "Delete files older than 30 days",
+      "code": "Get-SftpFile -Path /reports -File |\n    Where-Object LastWriteTime -LT (Get-Date).AddDays(-30) |\n    Remove-SftpFile",
+      "remarks": ""
+    },
+    {
+      "title": "See what would be deleted",
+      "code": "Remove-SftpFile -Path /reports/2025 -Recurse -WhatIf",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

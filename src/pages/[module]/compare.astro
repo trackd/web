@@ -1,0 +1,29 @@
+---
+import {site} from '../../lib/catalog.mjs';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import HelpText from '../../components/HelpText.astro';
+export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
+const {module}=Astro.props;
+const snapshots=site.snapshots.filter(item=>item.slug===module.slug);
+const commands=[...new Set(snapshots.flatMap(item=>item.commands.map(command=>command.help.name)))].sort();
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<SiteLayout title={`${module.name} help comparison`} module={module} headingLinks>
+  <div class="crumb"><a href={`${base}/`}>Modules</a> / <a href={`${base}/${module.slug}/`}>{module.name}</a></div>
+  <h1>Compare command help</h1><p class="lead">Review syntax, descriptions and parameter contracts across saved module versions.</p>
+  {snapshots.length===1?<p class="notice">Only v{module.version} has been saved so far. Older help will appear here when an authentic documentation package is added.</p>:null}
+  <label for="compare-command">Command</label><select id="compare-command" data-compare-command>{commands.map(name=><option>{name}</option>)}</select>
+  <div class="help-comparison">{['Left','Right'].map((side,i)=><section data-compare-side><label for={`version-${side}`}>{side} version</label><select id={`version-${side}`} data-compare-version>{snapshots.map((snapshot,j)=><option value={snapshot.version} selected={j===Math.min(i,snapshots.length-1)}>v{snapshot.version}{snapshot.isLatest?' (latest)':''}</option>)}</select>{snapshots.flatMap(snapshot=>commands.map(name=>{
+    const command=snapshot.commands.find(item=>item.help.name===name);
+    return <article class="compare-help" data-version={snapshot.version} data-command={name} hidden={snapshot.version!==snapshots[Math.min(i,snapshots.length-1)].version||name!==commands[0]}><h2>{name}</h2>{command?<><HelpText text={command.help.synopsis}/><a href={`${base}${snapshot.path}/cmdlets/${name.toLowerCase()}/`}>Open v{snapshot.version} command page</a><h3>Syntax</h3><pre>{command.help.syntax}</pre><h3>Description</h3><HelpText text={command.help.description}/><h3>Parameters</h3>{command.help.parameters?.map(parameter=><section class="param"><h3>-{parameter.name}</h3><div class="meta"><span>{parameter.type}</span><span>Required: {parameter.required}</span><span>Pipeline: {parameter.pipeline}</span></div><HelpText text={parameter.description}/></section>)}</>:<p>This command is absent from v{snapshot.version}.</p>}</article>;
+  }))}</section>)}</div>
+</SiteLayout>
+<script>
+const command=document.querySelector<HTMLSelectElement>('[data-compare-command]');
+function update(){document.querySelectorAll('[data-compare-side]').forEach(side=>{const version=side.querySelector<HTMLSelectElement>('[data-compare-version]')?.value;side.querySelectorAll<HTMLElement>('.compare-help').forEach(panel=>{panel.hidden=panel.dataset.version!==version||panel.dataset.command!==command?.value;});});}
+command?.addEventListener('change',update);
+document.querySelectorAll('[data-compare-version]').forEach(select=>select.addEventListener('change',update));
+</script>
+<style>
+select{display:block;width:100%;margin:8px 0 24px;padding:10px 12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px}.help-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.help-comparison>section{min-width:0}.compare-help{border-top:1px solid var(--line);padding-top:16px}.compare-help a{color:var(--accent)}@media(max-width:1000px){.help-comparison{grid-template-columns:1fr}}
+</style>

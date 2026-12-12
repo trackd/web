@@ -1,0 +1,452 @@
+{
+  "exampleId": "Get-Dependency.showcase",
+  "commands": [
+    "Get-Dependency"
+  ],
+  "command": "Get-Dependency",
+  "moduleVersion": "0.7.0",
+  "kind": "cmdlet",
+  "player": "official",
+  "bundle": null,
+  "cast": "Get-Dependency.showcase.cast",
+  "sha256": "ed3e19e175b6d58de7ea27b9679d4883ac13a09012fc7e11df5b68e2252cb9a8",
+  "playbookSha256": "4ccd6ab9ea8b9758a49660635f6ae0428e242d1bd06f7b05ba87f03d163467a6",
+  "exitCode": 0,
+  "duration": 6.5977689999999996,
+  "presentation": {
+    "sourceCast": "Get-Dependency.showcase.raw.cast",
+    "sourceSha256": "28f398dcbcca003e2c9e4f8b8df4a4b692843bb7f1646009eb5b364402f1c727",
+    "sourceDuration": 7.2328171,
+    "startSeconds": 0.5271137,
+    "endSeconds": 7.1248827,
+    "duration": 6.5977689999999996,
+    "preparationCuts": []
+  },
+  "dataSource": "synthetic",
+  "synthetic": true,
+  "imageCount": 0,
+  "scriptPath": null,
+  "playbook": "Get-Dependency.json",
+  "inputFingerprint": {
+    "version": 1,
+    "sha256": "618901f4d56462b2267a23befe82562b48c45e7e47fff329337c47211352f442",
+    "policy": {
+      "documentationId": "ISpy",
+      "exampleId": "Get-Dependency.showcase",
+      "commands": [
+        "Get-Dependency"
+      ],
+      "module": "ISpy",
+      "moduleVersion": "0.7.0",
+      "moduleArtifactVerified": true,
+      "enableSixel": false,
+      "enableKitty": false,
+      "presentation": true,
+      "requiresSixel": false,
+      "dataSource": "synthetic",
+      "environment": {
+        "COLORTERM": "4a5e83365abe1ee0eeab886f5545aa9bb5f43a06b183e773a342bd6f00ae74b0",
+        "NO_COLOR": null,
+        "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
+      },
+      "powerShell": "7.7.0",
+      "runtime": ".NET 11.0.0-rc.3.26522.148",
+      "platform": "Microsoft Windows 10.0.26300",
+      "architecture": "X64",
+      "culture": "sv-SE",
+      "timeZone": "W. Europe Standard Time"
+    },
+    "files": [
+      {
+        "role": "artifact",
+        "path": "dependency/ApiFixture/after/DemoLibrary.deps.json",
+        "bytes": 427,
+        "sha256": "36d4454270c2ed494dec4bf8a7225424bce1c53d88eeed7bdceda6ac76a94eb3"
+      },
+      {
+        "role": "artifact",
+        "path": "dependency/ApiFixture/after/DemoLibrary.dll",
+        "bytes": 4096,
+        "sha256": "4b55fe72d7cce8c5bafdffe952752b0540950e4d3256297271481e3a39123596"
+      },
+      {
+        "role": "artifact",
+        "path": "dependency/ApiFixture/after/DemoLibrary.pdb",
+        "bytes": 10704,
+        "sha256": "939d2a99b80be0bfd5797534e01672ba05339f5a36ad11a9f9849e1c4083664c"
+      },
+      {
+        "role": "artifact",
+        "path": "dependency/ApiFixture/before/DemoLibrary.deps.json",
+        "bytes": 427,
+        "sha256": "36d4454270c2ed494dec4bf8a7225424bce1c53d88eeed7bdceda6ac76a94eb3"
+      },
+      {
+        "role": "artifact",
+        "path": "dependency/ApiFixture/before/DemoLibrary.dll",
+        "bytes": 4096,
+        "sha256": "17f6217e2d31c241814c9b732b3999962598627d17c2e55bacb7c7356fe89a04"
+      },
+      {
+        "role": "artifact",
+        "path": "dependency/ApiFixture/before/DemoLibrary.pdb",
+        "bytes": 10704,
+        "sha256": "d3d59e097f5f5ba96ac649aed2aef690d1223c2a75c6fb67d792661b9c936fcd"
+      },
+      {
+        "role": "artifact",
+        "path": "module/ISpy.Format.ps1xml",
+        "bytes": 14066,
+        "sha256": "f79b31776bc78460b117ea262aa845c986e1e3358363077f1ef4c325b78e5fb0"
+      },
+      {
+        "role": "artifact",
+        "path": "module/ISpy.nuspec",
+        "bytes": 866,
+        "sha256": "3fd8007eb7462d439e8f6e33e826646e1101858e32b35ee78eb2ce629e8c0281"
+      },
+      {
+        "role": "artifact",
+        "path": "module/ISpy.psd1",
+        "bytes": 2283,
+        "sha256": "c6390e93497eb2aa7d649fe127f56ebc8bc6db31d12d4ba18009ddf1d05572fb"
+      },
+      {
+        "role": "artifact",
+        "path": "module/[Content_Types].xml",
+        "bytes": 649,
+        "sha256": "6aa18b3f53d41710c1e97e783b78f5671c3f5061b2ddd90c4060691146b6ee87"
+      },
+      {
+        "role": "artifact",
+        "path": "module/_rels/.rels",
+        "bytes": 467,
+        "sha256": "f3d4b9feeb6bf32aedd927e7ed36e6af556762189bcbde982dfae235d6701791"
+      },
+      {
+        "role": "artifact",
+        "path": "module/en-US/ISpy.dll-Help.xml",
+        "bytes": 283270,
+        "sha256": "296c5928d620bbc758c89fd1fac32dc20b9bb0933bf203da35c9770fc29f8962"
+      },
+      {
+        "role": "artifact",
+        "path": "module/net10.0/ICSharpCode.Decompiler.dll",
+        "bytes": 3148288,
+        "sha256": "587a18e18e13acfc7fd8783a44c24c7da0781dadf6b9fb9dd5e2e38a9cdfae78"
+      },
+      {
+        "role": "artifact",
+        "path": "module/net10.0/ISpy.dll",
+        "bytes": 256000,
+        "sha256": "e00113cb5104d3892afb68c44006352dab49f04324f9695ebc9e22115bb96618"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/ICSharpCode.Decompiler.dll",
+        "bytes": 3148288,
+        "sha256": "587a18e18e13acfc7fd8783a44c24c7da0781dadf6b9fb9dd5e2e38a9cdfae78"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/ISpy.dll",
+        "bytes": 265216,
+        "sha256": "8602daedab90c2ee6c3ac90aac672dd3514214bb0048769014e7049d25c9a8db"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/System.Buffers.dll",
+        "bytes": 21376,
+        "sha256": "c65fff603b283dc966d1a8b730c11d5e5e750e8021bd24640612f6cc3f2c6fb7"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/System.Collections.Immutable.dll",
+        "bytes": 259360,
+        "sha256": "4743e42b28f1cfbc9c37b5121bc6e55e630d36afb4c2d0ad3c310daf2c56ad37"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/System.Memory.dll",
+        "bytes": 142752,
+        "sha256": "11590d8bb3b12f29f4202b3ef8593229a5cd6debb61e76cba9ac5493a82ee382"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/System.Numerics.Vectors.dll",
+        "bytes": 163712,
+        "sha256": "2324ee5a35674269225e2aa20957ce8830dbca0cffb918bd593f7a3222dee480"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/System.Reflection.Metadata.dll",
+        "bytes": 511240,
+        "sha256": "d5a84292a8eac69d1289b525cac29959e48c1e65e200585d6fb97b617f344fe8"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/System.Runtime.CompilerServices.Unsafe.dll",
+        "bytes": 18024,
+        "sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9"
+      },
+      {
+        "role": "artifact",
+        "path": "module/netstandard2.0/System.Runtime.Loader.dll",
+        "bytes": 22232,
+        "sha256": "3fe3fc7b9101a2410477f52c68bd17d15deaa2e0a78b1c242809506131ac8783"
+      },
+      {
+        "role": "artifact",
+        "path": "module/package/services/metadata/core-properties/nuget.psmdcp",
+        "bytes": 903,
+        "sha256": "a3272e0c51ea67bd02af92bffd9f9b98fd53d118c285beaa68331d5cdc9784ae"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.deps.json",
+        "bytes": 1002,
+        "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.dll",
+        "bytes": 641536,
+        "sha256": "a92fd4f8ea0fbf75940772adcaad2f51a59f9995bc1ac3af0f1c9e680789ceeb"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.format.ps1xml",
+        "bytes": 1526,
+        "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.pdb",
+        "bytes": 188380,
+        "sha256": "17025ed096c8ee0411c25ffc4d0241526c3b2ed3291e51bba5a86310ae8bff74"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/Rewind.psd1",
+        "bytes": 814,
+        "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/ZstdSharp.dll",
+        "bytes": 400384,
+        "sha256": "f996b0635b99fc314354ec7f7e4a3005482a94552ae758efbec86363843a4d4d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/conpty.dll",
+        "bytes": 116024,
+        "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/arm64/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/conpty.dll",
+        "bytes": 119608,
+        "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x64/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/arm64/OpenConsole.exe",
+        "bytes": 1151288,
+        "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/conpty.dll",
+        "bytes": 98616,
+        "sha256": "914c7eb6840a5cb477e5f2fdd26610ba4272803b96866123cb87e21a8a2366cd"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/x64/OpenConsole.exe",
+        "bytes": 1089336,
+        "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/conpty/x86/x86/OpenConsole.exe",
+        "bytes": 1046328,
+        "sha256": "6ae4b24b04947cc6c497eecd034f576fecd212ec9cd70baf113e2eabe885a103"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/en-US/Rewind.dll-Help.xml",
+        "bytes": 292256,
+        "sha256": "48d94b376703c63037bd883f35a4c6a47753ccf90ddf1ed556629e6ba48ea823"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ConPTY.MIT.txt",
+        "bytes": 1116,
+        "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ConPTY.source.json",
+        "bytes": 291,
+        "sha256": "4a70f01ee0c89027205516f4cec7ba4807c29407a9037fa2d3d397245eb56bcc"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/Contour.Apache-2.0.txt",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.MIT.txt",
+        "bytes": 1063,
+        "sha256": "a2a724807dda4571512769243d71fd77963d7c3b131fd8cbc33b9085f87458e2"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.Unicode.txt",
+        "bytes": 1353,
+        "sha256": "6c4967f6a628b1afae8ad7d206248df82b3d8bbf3ad7c82e4ea6d0851bd45ae2"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/TextMate.source.json",
+        "bytes": 1458,
+        "sha256": "5aa7294e4c2694e73a7bf353cba659886f88822054db05daddbd6a353bfd312f"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/licenses/ZstdSharp.Port.txt",
+        "bytes": 1133,
+        "sha256": "0757ace6ba8fdf6033ae8e911673a78f5b1b31ba30b131ed8e9e874f14707e9c"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/example-v1.schema.json",
+        "bytes": 3441,
+        "sha256": "c6e0cf335347777a158cf8018e57e23a6bd3802f76735599b59edc4c5d887e98"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/manifest-v1.schema.json",
+        "bytes": 1495,
+        "sha256": "37bbe594c9e2a13636f00427450d88b9982d04fcee339a2fc826587435db154d"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/schemas/docs/package-v1.schema.json",
+        "bytes": 1815,
+        "sha256": "1e8951196fc4bff883918f1b2f9cead3bf28597cc82406ad494a26660e0878c8"
+      },
+      {
+        "role": "artifact",
+        "path": "rewind/vt/contour-sequences.json",
+        "bytes": 73808,
+        "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
+      },
+      {
+        "role": "example",
+        "path": "Get-Dependency.example.json",
+        "bytes": 397,
+        "sha256": "0ab1d51ffac729c64746207d48e9d46f002f3840ef6f1f2a9cd138f559628a43"
+      },
+      {
+        "role": "example",
+        "path": "Get-Dependency.json",
+        "bytes": 596,
+        "sha256": "2974d0e3e1f80fb72ed8db2253464764b85214d73178e598515b78b3b1b9e8b8"
+      },
+      {
+        "role": "example",
+        "path": "assemblies/after/Calculator.cs",
+        "bytes": 155,
+        "sha256": "93b98cb26a7f61a93a94a479ec7766cf24ff51509206471e4f2014a3c6303d05"
+      },
+      {
+        "role": "example",
+        "path": "assemblies/after/DemoLibrary.csproj",
+        "bytes": 204,
+        "sha256": "617901046bfc3dad239ed0e9cc649efcec0d763e691ff8257bd895a04e66531f"
+      },
+      {
+        "role": "example",
+        "path": "assemblies/before/Calculator.cs",
+        "bytes": 152,
+        "sha256": "2d712a629bf91c8976f7cb5db27c88c62a74fe9f15683c4ded823e2a5b334d2c"
+      },
+      {
+        "role": "example",
+        "path": "assemblies/before/DemoLibrary.csproj",
+        "bytes": 204,
+        "sha256": "617901046bfc3dad239ed0e9cc649efcec0d763e691ff8257bd895a04e66531f"
+      },
+      {
+        "role": "example",
+        "path": "cmdlet.pre.ps1",
+        "bytes": 346,
+        "sha256": "427af6378db4e2c13f80dc09b8d45feb4de7f7d59dfa435b939890441c6fd24b"
+      },
+      {
+        "role": "help",
+        "path": "source.json",
+        "bytes": 367,
+        "sha256": "919c70f0bb14f4149128542fde7799ec0907cd88c3714e5f013f5e04d7efff6f"
+      }
+    ]
+  },
+  "outputFiles": [
+    {
+      "path": "Get-Dependency.showcase.cast",
+      "sha256": "ed3e19e175b6d58de7ea27b9679d4883ac13a09012fc7e11df5b68e2252cb9a8"
+    },
+    {
+      "path": "Get-Dependency.showcase.raw.cast",
+      "sha256": "28f398dcbcca003e2c9e4f8b8df4a4b692843bb7f1646009eb5b364402f1c727"
+    }
+  ],
+  "runId": "48c7ca049a084a4a85e1085cf4d95df8",
+  "sourceCode": "Get-Dependency -Path $assemblyPath",
+  "sourceHooks": [
+    {
+      "name": "setupScriptPath",
+      "source": "$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'api-fixture'\n$sourceFolder = Join-Path $fixtureRoot exported\n[void][IO.Directory]::CreateDirectory($sourceFolder)\n$assemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE before/DemoLibrary.dll\n$newAssemblyPath = Join-Path $env:REWIND_DOCS_DEPENDENCY_APIFIXTURE after/DemoLibrary.dll\r\n"
+    }
+  ]
+}

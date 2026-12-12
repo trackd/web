@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "sftp.TestServer.Host/1.0.0": {
+        "dependencies": {
+          "sftp.TestServer": "1.0.0"
+        },
+        "runtime": {
+          "sftp.TestServer.Host.dll": {}
+        }
+      },
+      "sftp.TestServer/1.0.0": {
+        "runtime": {
+          "sftp.TestServer.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "sftp.TestServer.Host/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "sftp.TestServer/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

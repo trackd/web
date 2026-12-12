@@ -1,0 +1,17 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Show-AzureDevOpsManager",
+  "title": "Preview a work-management view without an organization",
+  "useCase": "Inspect the interface vocabulary using fictional Azure DevOps work items.",
+  "whatToNotice": "This is a labeled replay of seeded UI frames. It does not execute Show-AzureDevOpsManager, authenticate to an organization or verify service operations.",
+  "mode": "seeded-ui-replay",
+  "followAlongCode": "Show-AzureDevOpsManager -Organization dnceng-public -Project public -View Pipelines -ReadOnly -ExcludeTab Boards,WorkItems,Stories,Tasks,PullRequests,Backlog",
+  "prerequisites": "For a live public-data recording, the current Gallery release requires an Azure CLI sign-in with an Azure DevOps token. The included preflight fails without opening a browser when that token is unavailable.",
+  "links": [
+    {
+      "label": "Public .NET pipeline project",
+      "url": "https://dev.azure.com/dnceng-public/public/_build"
+    }
+  ]
+}

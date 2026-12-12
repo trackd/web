@@ -1,0 +1,36 @@
+{
+  "name": "Disconnect-SftpServer",
+  "synopsis": "Closes a connection to an SFTP server.",
+  "description": [
+    "Closes a session opened with Connect-SftpServer. Without -Session it closes the current session, and the previously opened session becomes current again."
+  ],
+  "syntax": "sftp\\Disconnect-SftpServer (alias) -> Disconnect-SftpServer\r\n\r\nsftp\\Disconnect-SftpServer [[-Session] <SftpSession[]>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession[]",
+      "description": "The sessions to close, as session objects or names. The default is the current session.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "0"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Close the current session",
+      "code": "Disconnect-SftpServer",
+      "remarks": ""
+    },
+    {
+      "title": "Always close the connection, even if something fails",
+      "code": "Connect-SftpServer -HostName sftp.example.com -Credential (Get-Credential) -HostKeyFingerprint 'ssh-ed25519 255 X5cCJufoqU3+Or4iPYZA7O2Ztw7v49wVFfGh9+ViYOc'\ntry {\n    Send-SftpFile -Path ./ToSftp/report.csv -Destination /upload\n}\nfinally {\n    Disconnect-SftpServer\n}",
+      "remarks": ""
+    },
+    {
+      "title": "Close every open session",
+      "code": "Get-SftpSession | Disconnect-SftpServer",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

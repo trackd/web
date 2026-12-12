@@ -1,0 +1,1798 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "sftp",
+  "module": {
+    "module": "sftp",
+    "version": "0.4.0",
+    "commands": [
+      "Connect-SftpServer",
+      "Disconnect-SftpServer",
+      "Get-SftpContent",
+      "Get-SftpDiskSpace",
+      "Get-SftpFile",
+      "Get-SftpPermission",
+      "Get-SftpSession",
+      "Get-SshHostKey",
+      "Get-SshTunnel",
+      "Invoke-SshCommand",
+      "Move-SftpFile",
+      "New-SftpDirectory",
+      "New-SshTunnel",
+      "Receive-ScpFile",
+      "Receive-SftpFile",
+      "Remove-SftpFile",
+      "Remove-SshTunnel",
+      "Send-ScpFile",
+      "Send-SftpFile",
+      "Set-SftpContent",
+      "Set-SftpPermission",
+      "Start-SftpTestServer",
+      "Stop-SftpTestServer",
+      "Sync-SftpFolder",
+      "Test-SftpPath"
+    ]
+  },
+  "commands": [
+    {
+      "name": "Connect-SftpServer",
+      "help": "help/Connect-SftpServer.json",
+      "primary": "Connect-SftpServer.showcase",
+      "examples": [
+        "Connect-SftpServer.showcase"
+      ]
+    },
+    {
+      "name": "Disconnect-SftpServer",
+      "help": "help/Disconnect-SftpServer.json",
+      "primary": "Disconnect-SftpServer.showcase",
+      "examples": [
+        "Disconnect-SftpServer.showcase"
+      ]
+    },
+    {
+      "name": "Get-SftpContent",
+      "help": "help/Get-SftpContent.json",
+      "primary": "Get-SftpContent.showcase",
+      "examples": [
+        "Get-SftpContent.showcase"
+      ]
+    },
+    {
+      "name": "Get-SftpDiskSpace",
+      "help": "help/Get-SftpDiskSpace.json",
+      "primary": "Get-SftpDiskSpace.showcase",
+      "examples": [
+        "Get-SftpDiskSpace.showcase"
+      ]
+    },
+    {
+      "name": "Get-SftpFile",
+      "help": "help/Get-SftpFile.json",
+      "primary": "Get-SftpFile.showcase",
+      "examples": [
+        "Get-SftpFile.showcase"
+      ]
+    },
+    {
+      "name": "Get-SftpPermission",
+      "help": "help/Get-SftpPermission.json",
+      "primary": "Get-SftpPermission.showcase",
+      "examples": [
+        "Get-SftpPermission.showcase"
+      ]
+    },
+    {
+      "name": "Get-SftpSession",
+      "help": "help/Get-SftpSession.json",
+      "primary": "Get-SftpSession.showcase",
+      "examples": [
+        "Get-SftpSession.showcase"
+      ]
+    },
+    {
+      "name": "Get-SshHostKey",
+      "help": "help/Get-SshHostKey.json",
+      "primary": "Get-SshHostKey.showcase",
+      "examples": [
+        "Get-SshHostKey.showcase"
+      ]
+    },
+    {
+      "name": "Get-SshTunnel",
+      "help": "help/Get-SshTunnel.json",
+      "primary": "Get-SshTunnel.showcase",
+      "examples": [
+        "Get-SshTunnel.showcase"
+      ]
+    },
+    {
+      "name": "Invoke-SshCommand",
+      "help": "help/Invoke-SshCommand.json",
+      "primary": "Invoke-SshCommand.showcase",
+      "examples": [
+        "Invoke-SshCommand.showcase"
+      ]
+    },
+    {
+      "name": "Move-SftpFile",
+      "help": "help/Move-SftpFile.json",
+      "primary": "Move-SftpFile.showcase",
+      "examples": [
+        "Move-SftpFile.showcase"
+      ]
+    },
+    {
+      "name": "New-SftpDirectory",
+      "help": "help/New-SftpDirectory.json",
+      "primary": "New-SftpDirectory.showcase",
+      "examples": [
+        "New-SftpDirectory.showcase"
+      ]
+    },
+    {
+      "name": "New-SshTunnel",
+      "help": "help/New-SshTunnel.json",
+      "primary": "New-SshTunnel.showcase",
+      "examples": [
+        "New-SshTunnel.showcase"
+      ]
+    },
+    {
+      "name": "Receive-ScpFile",
+      "help": "help/Receive-ScpFile.json",
+      "primary": "Receive-ScpFile.showcase",
+      "examples": [
+        "Receive-ScpFile.showcase"
+      ]
+    },
+    {
+      "name": "Receive-SftpFile",
+      "help": "help/Receive-SftpFile.json",
+      "primary": "Receive-SftpFile.showcase",
+      "examples": [
+        "Receive-SftpFile.showcase"
+      ]
+    },
+    {
+      "name": "Remove-SftpFile",
+      "help": "help/Remove-SftpFile.json",
+      "primary": "Remove-SftpFile.showcase",
+      "examples": [
+        "Remove-SftpFile.showcase"
+      ]
+    },
+    {
+      "name": "Remove-SshTunnel",
+      "help": "help/Remove-SshTunnel.json",
+      "primary": "Remove-SshTunnel.showcase",
+      "examples": [
+        "Remove-SshTunnel.showcase"
+      ]
+    },
+    {
+      "name": "Send-ScpFile",
+      "help": "help/Send-ScpFile.json",
+      "primary": "Send-ScpFile.showcase",
+      "examples": [
+        "Send-ScpFile.showcase"
+      ]
+    },
+    {
+      "name": "Send-SftpFile",
+      "help": "help/Send-SftpFile.json",
+      "primary": "Send-SftpFile.showcase",
+      "examples": [
+        "Send-SftpFile.showcase"
+      ]
+    },
+    {
+      "name": "Set-SftpContent",
+      "help": "help/Set-SftpContent.json",
+      "primary": "Set-SftpContent.showcase",
+      "examples": [
+        "Set-SftpContent.showcase"
+      ]
+    },
+    {
+      "name": "Set-SftpPermission",
+      "help": "help/Set-SftpPermission.json",
+      "primary": "Set-SftpPermission.showcase",
+      "examples": [
+        "Set-SftpPermission.showcase"
+      ]
+    },
+    {
+      "name": "Start-SftpTestServer",
+      "help": "help/Start-SftpTestServer.json",
+      "primary": "Start-SftpTestServer.showcase",
+      "examples": [
+        "Start-SftpTestServer.showcase"
+      ]
+    },
+    {
+      "name": "Stop-SftpTestServer",
+      "help": "help/Stop-SftpTestServer.json",
+      "primary": "Stop-SftpTestServer.showcase",
+      "examples": [
+        "Stop-SftpTestServer.showcase"
+      ]
+    },
+    {
+      "name": "Sync-SftpFolder",
+      "help": "help/Sync-SftpFolder.json",
+      "primary": "Sync-SftpFolder.showcase",
+      "examples": [
+        "Sync-SftpFolder.showcase"
+      ]
+    },
+    {
+      "name": "Test-SftpPath",
+      "help": "help/Test-SftpPath.json",
+      "primary": "Test-SftpPath.showcase",
+      "examples": [
+        "Test-SftpPath.showcase"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Connect-SftpServer.showcase",
+      "commands": [
+        "Connect-SftpServer"
+      ],
+      "title": "Connect, upload, download and verify a report",
+      "description": "Complete a real SFTP round trip against an isolated loopback server, with host-key pinning and byte verification.",
+      "metadata": "recordings/Connect-SftpServer.showcase.json",
+      "sourceRoot": "examples/Connect-SftpServer.showcase",
+      "sourceState": "captured",
+      "playbook": "Connect-SftpServer.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Disconnect-SftpServer.showcase",
+      "commands": [
+        "Disconnect-SftpServer"
+      ],
+      "title": "Close the session after a transfer",
+      "description": "Release SSH resources when an upload or download completes.",
+      "metadata": "recordings/Disconnect-SftpServer.showcase.json",
+      "sourceRoot": "examples/Disconnect-SftpServer.showcase",
+      "sourceState": "captured",
+      "playbook": "Disconnect-SftpServer.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-SftpContent.showcase",
+      "commands": [
+        "Get-SftpContent"
+      ],
+      "title": "Read a remote deployment report",
+      "description": "Check a small status file without downloading it into a separate local file.",
+      "metadata": "recordings/Get-SftpContent.showcase.json",
+      "sourceRoot": "examples/Get-SftpContent.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-SftpContent.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-SftpDiskSpace.showcase",
+      "commands": [
+        "Get-SftpDiskSpace"
+      ],
+      "title": "Check capacity before an upload",
+      "description": "Inspect remote storage before copying a batch of files.",
+      "metadata": "recordings/Get-SftpDiskSpace.showcase.json",
+      "sourceRoot": "examples/Get-SftpDiskSpace.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-SftpDiskSpace.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-SftpFile.showcase",
+      "commands": [
+        "Get-SftpFile"
+      ],
+      "title": "Find only report CSV files",
+      "description": "Narrow a remote directory listing before selecting files to download.",
+      "metadata": "recordings/Get-SftpFile.showcase.json",
+      "sourceRoot": "examples/Get-SftpFile.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-SftpFile.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-SftpPermission.showcase",
+      "commands": [
+        "Get-SftpPermission"
+      ],
+      "title": "Inspect a remote script mode",
+      "description": "Check permissions before deciding whether a deployment script needs an executable bit.",
+      "metadata": "recordings/Get-SftpPermission.showcase.json",
+      "sourceRoot": "examples/Get-SftpPermission.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-SftpPermission.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-SftpSession.showcase",
+      "commands": [
+        "Get-SftpSession"
+      ],
+      "title": "Select a connection by name",
+      "description": "Keep transfer scripts explicit when more than one SSH session may be open.",
+      "metadata": "recordings/Get-SftpSession.showcase.json",
+      "sourceRoot": "examples/Get-SftpSession.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-SftpSession.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-SshHostKey.showcase",
+      "commands": [
+        "Get-SshHostKey"
+      ],
+      "title": "Inspect the host key before trusting it",
+      "description": "Collect an SSH server fingerprint for comparison with a trusted out-of-band value.",
+      "metadata": "recordings/Get-SshHostKey.showcase.json",
+      "sourceRoot": "examples/Get-SshHostKey.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-SshHostKey.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-SshTunnel.showcase",
+      "commands": [
+        "Get-SshTunnel"
+      ],
+      "title": "Inspect active forwarding definitions",
+      "description": "Review the local and remote endpoints before using an SSH tunnel.",
+      "metadata": "recordings/Get-SshTunnel.showcase.json",
+      "sourceRoot": "examples/Get-SshTunnel.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-SshTunnel.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Invoke-SshCommand.showcase",
+      "commands": [
+        "Invoke-SshCommand"
+      ],
+      "title": "Check a remote command exit status",
+      "description": "Run a small deployment probe and inspect both its output and success status.",
+      "metadata": "recordings/Invoke-SshCommand.showcase.json",
+      "sourceRoot": "examples/Invoke-SshCommand.showcase",
+      "sourceState": "captured",
+      "playbook": "Invoke-SshCommand.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Move-SftpFile.showcase",
+      "commands": [
+        "Move-SftpFile"
+      ],
+      "title": "Publish a staged report by renaming it",
+      "description": "Rename a temporary file after its contents are ready for consumers.",
+      "metadata": "recordings/Move-SftpFile.showcase.json",
+      "sourceRoot": "examples/Move-SftpFile.showcase",
+      "sourceState": "captured",
+      "playbook": "Move-SftpFile.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "New-SftpDirectory.showcase",
+      "commands": [
+        "New-SftpDirectory"
+      ],
+      "title": "Create a dated archive hierarchy",
+      "description": "Prepare nested remote folders without manually creating every parent.",
+      "metadata": "recordings/New-SftpDirectory.showcase.json",
+      "sourceRoot": "examples/New-SftpDirectory.showcase",
+      "sourceState": "captured",
+      "playbook": "New-SftpDirectory.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "New-SshTunnel.showcase",
+      "commands": [
+        "New-SshTunnel"
+      ],
+      "title": "Open an ephemeral local forwarding port",
+      "description": "Create a forwarding definition without hard-coding an available local port.",
+      "metadata": "recordings/New-SshTunnel.showcase.json",
+      "sourceRoot": "examples/New-SshTunnel.showcase",
+      "sourceState": "captured",
+      "playbook": "New-SshTunnel.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Receive-ScpFile.showcase",
+      "commands": [
+        "Receive-ScpFile"
+      ],
+      "title": "Download a report with SCP",
+      "description": "Retrieve a known remote file using the SCP transfer path.",
+      "metadata": "recordings/Receive-ScpFile.showcase.json",
+      "sourceRoot": "examples/Receive-ScpFile.showcase",
+      "sourceState": "captured",
+      "playbook": "Receive-ScpFile.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Receive-SftpFile.showcase",
+      "commands": [
+        "Receive-SftpFile"
+      ],
+      "title": "Download a report folder",
+      "description": "Copy a directory tree into a local staging area for further processing.",
+      "metadata": "recordings/Receive-SftpFile.showcase.json",
+      "sourceRoot": "examples/Receive-SftpFile.showcase",
+      "sourceState": "captured",
+      "playbook": "Receive-SftpFile.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Remove-SftpFile.showcase",
+      "commands": [
+        "Remove-SftpFile"
+      ],
+      "title": "Preview and remove disposable temporary files",
+      "description": "Check a wildcard deletion before applying it to an owned staging folder.",
+      "metadata": "recordings/Remove-SftpFile.showcase.json",
+      "sourceRoot": "examples/Remove-SftpFile.showcase",
+      "sourceState": "captured",
+      "playbook": "Remove-SftpFile.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Remove-SshTunnel.showcase",
+      "commands": [
+        "Remove-SshTunnel"
+      ],
+      "title": "Close a forwarding port explicitly",
+      "description": "Release a temporary tunnel when the dependent operation is finished.",
+      "metadata": "recordings/Remove-SshTunnel.showcase.json",
+      "sourceRoot": "examples/Remove-SshTunnel.showcase",
+      "sourceState": "captured",
+      "playbook": "Remove-SshTunnel.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Send-ScpFile.showcase",
+      "commands": [
+        "Send-ScpFile"
+      ],
+      "title": "Upload a CSV with SCP",
+      "description": "Send a local report through the SCP implementation.",
+      "metadata": "recordings/Send-ScpFile.showcase.json",
+      "sourceRoot": "examples/Send-ScpFile.showcase",
+      "sourceState": "captured",
+      "playbook": "Send-ScpFile.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Send-SftpFile.showcase",
+      "commands": [
+        "Send-SftpFile"
+      ],
+      "title": "Upload a batch selected by extension",
+      "description": "Send matching report files without including unrelated local files.",
+      "metadata": "recordings/Send-SftpFile.showcase.json",
+      "sourceRoot": "examples/Send-SftpFile.showcase",
+      "sourceState": "captured",
+      "playbook": "Send-SftpFile.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Set-SftpContent.showcase",
+      "commands": [
+        "Set-SftpContent"
+      ],
+      "title": "Write a small remote readiness marker",
+      "description": "Signal that a staged deployment is ready for its next step.",
+      "metadata": "recordings/Set-SftpContent.showcase.json",
+      "sourceRoot": "examples/Set-SftpContent.showcase",
+      "sourceState": "captured",
+      "playbook": "Set-SftpContent.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Set-SftpPermission.showcase",
+      "commands": [
+        "Set-SftpPermission"
+      ],
+      "title": "Set a deployment script mode",
+      "description": "Express a remote access policy using a Unix permission string.",
+      "metadata": "recordings/Set-SftpPermission.showcase.json",
+      "sourceRoot": "examples/Set-SftpPermission.showcase",
+      "sourceState": "captured",
+      "playbook": "Set-SftpPermission.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Start-SftpTestServer.showcase",
+      "commands": [
+        "Start-SftpTestServer"
+      ],
+      "title": "Start a disposable loopback test server",
+      "description": "Exercise transfer code locally without provisioning an external SSH host.",
+      "metadata": "recordings/Start-SftpTestServer.showcase.json",
+      "sourceRoot": "examples/Start-SftpTestServer.showcase",
+      "sourceState": "captured",
+      "playbook": "Start-SftpTestServer.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Stop-SftpTestServer.showcase",
+      "commands": [
+        "Stop-SftpTestServer"
+      ],
+      "title": "Stop a local server with pipeline input",
+      "description": "Use a finally block to release the server even when a test fails.",
+      "metadata": "recordings/Stop-SftpTestServer.showcase.json",
+      "sourceRoot": "examples/Stop-SftpTestServer.showcase",
+      "sourceState": "captured",
+      "playbook": "Stop-SftpTestServer.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Sync-SftpFolder.showcase",
+      "commands": [
+        "Sync-SftpFolder"
+      ],
+      "title": "Synchronize a local report folder upward",
+      "description": "Bring a remote staging folder up to date from local source files.",
+      "metadata": "recordings/Sync-SftpFolder.showcase.json",
+      "sourceRoot": "examples/Sync-SftpFolder.showcase",
+      "sourceState": "captured",
+      "playbook": "Sync-SftpFolder.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Test-SftpPath.showcase",
+      "commands": [
+        "Test-SftpPath"
+      ],
+      "title": "Branch on remote file availability",
+      "description": "Check for an expected report before attempting to process it.",
+      "metadata": "recordings/Test-SftpPath.showcase.json",
+      "sourceRoot": "examples/Test-SftpPath.showcase",
+      "sourceState": "captured",
+      "playbook": "Test-SftpPath.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 684,
+      "sha256": "87e2bd486a624b220de60fae5b1ab6efe854d3bb8968e4e26db2fb7039f308d9"
+    },
+    {
+      "role": "help",
+      "path": "help/Connect-SftpServer.json",
+      "bytes": 8891,
+      "sha256": "f61a815e0ec1cc65b162f66f9166f07d4b4fa8d2f5f17d02329e13ead08455ef"
+    },
+    {
+      "role": "help",
+      "path": "help/Disconnect-SftpServer.json",
+      "bytes": 1438,
+      "sha256": "2454df277715df48473d19e002428d7bd7899117f9b8e283eb5ecbf33f0809ba"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-SftpContent.json",
+      "bytes": 2913,
+      "sha256": "e2f631e98dfe4491b4f904c924e1dc3f61955a88b167eb0af03b8052670abe3f"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-SftpDiskSpace.json",
+      "bytes": 1940,
+      "sha256": "6b92dd35d2fdbabece124b63b26c8b147ae77a683ea62d157a0ca72db7580191"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-SftpFile.json",
+      "bytes": 3795,
+      "sha256": "876593f817015a7bee5b9f7f4e73786d7add07914080e06d84fabe14978d240f"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-SftpPermission.json",
+      "bytes": 2393,
+      "sha256": "1ab04f6cfafdc146a3be649cbd8e82fbaeadf78fc6e3109c7c6b048a0f41e36c"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-SftpSession.json",
+      "bytes": 1083,
+      "sha256": "2f7144feeaeef2c2cf3404a9e5f8f80d3337d7fbc5a3072658071e6af4aa1dcc"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-SshHostKey.json",
+      "bytes": 1825,
+      "sha256": "cf2cb1ac73edf2f5d14afc19ab82ba711b38ee00ef67fa6cd7372f2a46f88c59"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-SshTunnel.json",
+      "bytes": 1283,
+      "sha256": "6df25f769451a4e2666d1175afaf336b75d9fa9e529954467c19b5dcf685df4c"
+    },
+    {
+      "role": "help",
+      "path": "help/Invoke-SshCommand.json",
+      "bytes": 9098,
+      "sha256": "2997d18009ecaf47400c10d07e8c2b110f3165e250e3119d9c55e98552ae88c3"
+    },
+    {
+      "role": "help",
+      "path": "help/Move-SftpFile.json",
+      "bytes": 3347,
+      "sha256": "d1738fa0eb94028f1e8feb4bb25e92ebb31ee178d9eb574cdded76b76692c23c"
+    },
+    {
+      "role": "help",
+      "path": "help/New-SftpDirectory.json",
+      "bytes": 1955,
+      "sha256": "8ee063bfacf3e22d8199a4c8ef1b7da27a221a2eaa84ea857413c7f695f9e63d"
+    },
+    {
+      "role": "help",
+      "path": "help/New-SshTunnel.json",
+      "bytes": 3113,
+      "sha256": "c7c49a9410c76733288a8432fd0dc312747f6143956e89f121ce0faaa1f586b9"
+    },
+    {
+      "role": "help",
+      "path": "help/Receive-ScpFile.json",
+      "bytes": 2824,
+      "sha256": "0e8a9ffba3d09883da1d965c45cff3de64ff7e723ab26dd5df023fbd4c433908"
+    },
+    {
+      "role": "help",
+      "path": "help/Receive-SftpFile.json",
+      "bytes": 9753,
+      "sha256": "d10c7829ffe2ff35524241b46485be2f1f12b4dbe41273ab3f3e3c30454a5e26"
+    },
+    {
+      "role": "help",
+      "path": "help/Remove-SftpFile.json",
+      "bytes": 2801,
+      "sha256": "30652230efd83711564c3781f54699e75f478c01de380d82263cc1d819dc61dd"
+    },
+    {
+      "role": "help",
+      "path": "help/Remove-SshTunnel.json",
+      "bytes": 1503,
+      "sha256": "9c9d0d429960ec5e515493c3d66bbaf77105669f314e39505cf901d2c591dfa7"
+    },
+    {
+      "role": "help",
+      "path": "help/Send-ScpFile.json",
+      "bytes": 3017,
+      "sha256": "cc0fd60255b3c40b7b9f16449dfa564d01633adc288b28ece648b7c72fa820f8"
+    },
+    {
+      "role": "help",
+      "path": "help/Send-SftpFile.json",
+      "bytes": 10463,
+      "sha256": "b098d18f2da6f0cf976bed3a0e7674513870bb63082b18c0fc5755711875c8bf"
+    },
+    {
+      "role": "help",
+      "path": "help/Set-SftpContent.json",
+      "bytes": 3020,
+      "sha256": "f2866bb2187564ad3a6dca20ee2e0da4d7ce2fb39f752208291c9bcc2fa3d96e"
+    },
+    {
+      "role": "help",
+      "path": "help/Set-SftpPermission.json",
+      "bytes": 3685,
+      "sha256": "6a07a126fd0945aa72f3182d4f0e923028bb31b75d6e1df8b11aaa9c3a5b9671"
+    },
+    {
+      "role": "help",
+      "path": "help/Start-SftpTestServer.json",
+      "bytes": 3897,
+      "sha256": "333e3b5037da3a98cefba9a377b7d8de927b8a49b338097ae527e5a38628b255"
+    },
+    {
+      "role": "help",
+      "path": "help/Stop-SftpTestServer.json",
+      "bytes": 1372,
+      "sha256": "f0bf4ad5caefc79d39c6f849dbc4e953e590640e7d0fb1446baab3e43c3c9fc4"
+    },
+    {
+      "role": "help",
+      "path": "help/Sync-SftpFolder.json",
+      "bytes": 3112,
+      "sha256": "76f16b7f017d1442f2fd2e289c79269af85842424efd986ff7340b3ebfe8962b"
+    },
+    {
+      "role": "help",
+      "path": "help/Test-SftpPath.json",
+      "bytes": 2790,
+      "sha256": "ea5fb46d9d0e4b724a3d41f1824ae751eba74045f2cc4ff50a7e40b5c74f8852"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Connect-SftpServer.showcase.cast",
+      "bytes": 7664,
+      "sha256": "09d23a729a83fe83299bda6c0341d9e588ca174744054ef8db9677cffd336e20"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Connect-SftpServer.showcase.raw.cast",
+      "bytes": 9122,
+      "sha256": "5d7b731ef30bd252246a21b8c84f0e04aa7a1d1a8229f3395db4e3a9aac4a6f3"
+    },
+    {
+      "role": "source",
+      "path": "examples/Connect-SftpServer.showcase/Connect-SftpServer.example.json",
+      "bytes": 582,
+      "sha256": "a59df7938abdc0c95aac2527c49967ea7d3c8561e1820d922100e7f33692553e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Connect-SftpServer.showcase/Connect-SftpServer.json",
+      "bytes": 2200,
+      "sha256": "6ee3bda473360b4c01889371d8cfc35d041da5ca333da38166bd358eb9a14011"
+    },
+    {
+      "role": "source",
+      "path": "examples/Connect-SftpServer.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Connect-SftpServer.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Connect-SftpServer.showcase.json",
+      "bytes": 15564,
+      "sha256": "1890415384879ae8209ec1c9f8bb6aa3344bd83061f235d69658260a1708491f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disconnect-SftpServer.showcase.cast",
+      "bytes": 1146,
+      "sha256": "b72b73ce30e83c08248a068c5dba9229ba34907503cfeae548536795ddec7602"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Disconnect-SftpServer.showcase.raw.cast",
+      "bytes": 1564,
+      "sha256": "93be111bb83f456d4d953345f67e7f3da402b0e2708032748f07c4235f3fc225"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disconnect-SftpServer.showcase/Disconnect-SftpServer.example.json",
+      "bytes": 368,
+      "sha256": "aec077f0b0d724905dccc393160738128e74a9b85300b2fdf3625b16142eb0dc"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disconnect-SftpServer.showcase/Disconnect-SftpServer.json",
+      "bytes": 604,
+      "sha256": "1a7e4f0359112d6e364e84d8d8c15e2896aadf6b6c36a09e4c93a914e84b8244"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disconnect-SftpServer.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Disconnect-SftpServer.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Disconnect-SftpServer.showcase.json",
+      "bytes": 15037,
+      "sha256": "8060869712d758752c0b8b6027ddfb35615a44e6b6d6ec82eb36dbd177c05da1"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpContent.showcase.cast",
+      "bytes": 862,
+      "sha256": "b9eab01335c315bf75ce6213c119cba5b65f9a8cbde5d1513800ca51c97b2250"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpContent.showcase.raw.cast",
+      "bytes": 1237,
+      "sha256": "bed8f465aa0ab81d9df8c56fdad7dd712222d59c78e1bdc6d0a1bb40e28299e6"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpContent.showcase/Get-SftpContent.example.json",
+      "bytes": 371,
+      "sha256": "6b53f6f2df1d941796de6ebb43043ffd8b89dc076ef996aa5c4e9da866daa3f2"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpContent.showcase/Get-SftpContent.json",
+      "bytes": 477,
+      "sha256": "786afeec227f935368948c3a1319fb21b76a300214438753b9260ffe7e71c383"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpContent.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpContent.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-SftpContent.showcase.json",
+      "bytes": 14821,
+      "sha256": "896e2cc9bdbe8751d1f6fdc1329b3b3b335348d8a885ce8081f64f4355b8ddbd"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpDiskSpace.showcase.cast",
+      "bytes": 1542,
+      "sha256": "6faa4d1e3d36de9a0ecae07ebf9c95411076612d9da919787a605177a3b1cb98"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpDiskSpace.showcase.raw.cast",
+      "bytes": 1996,
+      "sha256": "cc31a3c84214f9bc58a3ad2cbc619690046b7a4c4ecf51a3f4df1d5243fbe161"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpDiskSpace.showcase/Get-SftpDiskSpace.example.json",
+      "bytes": 449,
+      "sha256": "fda90fe4ea6f00f7c60d250bcf478a7119d9a7dbfa5756137195f4adf887399a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpDiskSpace.showcase/Get-SftpDiskSpace.json",
+      "bytes": 695,
+      "sha256": "1c113776c5e8c42d36f4f38f9a150cc2541e8b7c5d2381c21b06c5236f6792b9"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpDiskSpace.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpDiskSpace.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-SftpDiskSpace.showcase.json",
+      "bytes": 14916,
+      "sha256": "ad069422b56584cedb9639d855aebf0582e339081a10c264e835a1755cd417ab"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpFile.showcase.cast",
+      "bytes": 1301,
+      "sha256": "848b60f4a3cf709406e6e502291498f7e247fcc0c5a63048fde03f33f53119ef"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpFile.showcase.raw.cast",
+      "bytes": 1734,
+      "sha256": "714a2a12af46e7a942dbde618b1e805451375a0cffd7f79043b514b98f04ea6c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpFile.showcase/Get-SftpFile.example.json",
+      "bytes": 340,
+      "sha256": "6907bacba392e48d7f0849298f8a821191e14d7ba303f1512cd09eed0cae50ed"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpFile.showcase/Get-SftpFile.json",
+      "bytes": 458,
+      "sha256": "d62211f87f7a297a5abb986f17ee85032bede2d8566eca006bfaf1a102ef0fb0"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpFile.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpFile.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-SftpFile.showcase.json",
+      "bytes": 14777,
+      "sha256": "fd1a81d589083100fc5e6032e558d72b5b6ac656582fcb13b1d4ca0d8d0a4ea1"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpPermission.showcase.cast",
+      "bytes": 1247,
+      "sha256": "0a720a93c6ca18eb0c3dc02d3f377d4eeed5fb144be7d5238634064a4791e00c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpPermission.showcase.raw.cast",
+      "bytes": 1657,
+      "sha256": "ce3af9492911e589717adc5d3160df4ac09e1b5c314275efd621d5eb0920c8b5"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpPermission.showcase/Get-SftpPermission.example.json",
+      "bytes": 387,
+      "sha256": "eb1ac6136b1b5da83ebf0191e773bd9df9b5899149386e1cc912da7fda00099f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpPermission.showcase/Get-SftpPermission.json",
+      "bytes": 478,
+      "sha256": "4c2e1d04737f08b8ecf308bfdf5a246e14cd818d45eb1d40756f31c74ea683c1"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpPermission.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpPermission.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-SftpPermission.showcase.json",
+      "bytes": 14855,
+      "sha256": "2c3a558dbb384d33b7d7c0cd7dcef9ca1933d60b172496f7633506b971f1b0c9"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpSession.showcase.cast",
+      "bytes": 1438,
+      "sha256": "e30c38133dbce19eaa21a31f5cd44c8d9bed513598f8c276fa3cd6a23743e593"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SftpSession.showcase.raw.cast",
+      "bytes": 1858,
+      "sha256": "65a1c0e1c98008222174f2117355621786ba6c8b9aa2ab98880989d2050ae943"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpSession.showcase/Get-SftpSession.example.json",
+      "bytes": 356,
+      "sha256": "3db423f0c7430f566f911cbff236a67f54638489373d7387d3d6d53d90f4e1b7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpSession.showcase/Get-SftpSession.json",
+      "bytes": 458,
+      "sha256": "5e3aaf6e0c668e803c11b02f12541b2519b632d0e8056557e30feea9d14638cf"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpSession.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SftpSession.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-SftpSession.showcase.json",
+      "bytes": 14824,
+      "sha256": "b723ff3dea6af31cba950a2627f4d14bd59c93f198f9e95d747652a2143e7adc"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SshHostKey.showcase.cast",
+      "bytes": 1562,
+      "sha256": "1249c2fc505ed80b912ce733176e3f96552acfc6f015ed7cd1fbfde6036328e5"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SshHostKey.showcase.raw.cast",
+      "bytes": 2021,
+      "sha256": "0f1773f90724c1909842f0048a8278f6f3ab946c7bc2b338d76a95b05d9adfc0"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshHostKey.showcase/Get-SshHostKey.example.json",
+      "bytes": 425,
+      "sha256": "daa124ab78973b9b2a87c3c05081df95311a5e17300a3835696a27918809e06b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshHostKey.showcase/Get-SshHostKey.json",
+      "bytes": 533,
+      "sha256": "0fc286ed71bf6c00485a17d7f39303be1c07c6e8a96682aeb79f5c525102be1a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshHostKey.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshHostKey.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-SshHostKey.showcase.json",
+      "bytes": 14859,
+      "sha256": "d75e3cb1963fef46daa5ca4fe27bc44a063bcdcf6ba5a0cc4dfe13952c5fe26f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SshTunnel.showcase.cast",
+      "bytes": 1478,
+      "sha256": "32a2f448e74aaf6ee92164bca78f3510b6b62413d39093972dbe73cf782fb63b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-SshTunnel.showcase.raw.cast",
+      "bytes": 1894,
+      "sha256": "a96d18b6d49f35119e3d37e091a3aa0c18f099b21a803ce02e0c3c32d095ac48"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshTunnel.showcase/Get-SshTunnel.example.json",
+      "bytes": 355,
+      "sha256": "026031f42181f747e65b1346602565b36d376885353714b1c86b3d28c1a67f3b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshTunnel.showcase/Get-SshTunnel.json",
+      "bytes": 526,
+      "sha256": "27427b2d18f5e35f21fd7a7fee88e4c78ca69e3e3b285f237feefdd1f5b52b6f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshTunnel.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-SshTunnel.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-SshTunnel.showcase.json",
+      "bytes": 14844,
+      "sha256": "d50b355e76f8da2c3e9adbd7560b515d7457ddcba5a7461d0177da8a493caa11"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Invoke-SshCommand.showcase.cast",
+      "bytes": 1520,
+      "sha256": "a407d2222fbc010f7b10a85753d2306ba997c1c06641f99686fdffc48e327bbc"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Invoke-SshCommand.showcase.raw.cast",
+      "bytes": 2027,
+      "sha256": "44a670db5c6e7cec4aec992dc2a1307f543ee0721b6b3f0632964bc8792ce74d"
+    },
+    {
+      "role": "source",
+      "path": "examples/Invoke-SshCommand.showcase/Invoke-SshCommand.example.json",
+      "bytes": 357,
+      "sha256": "48ccd81f5b8137ff0c36572120191d20fe8395acca5d80d2f4f3cd04cd258428"
+    },
+    {
+      "role": "source",
+      "path": "examples/Invoke-SshCommand.showcase/Invoke-SshCommand.json",
+      "bytes": 493,
+      "sha256": "eda633b741f84d009d1fcbba8892d2f09c6d5ff86c2b7543b4effdddc412d892"
+    },
+    {
+      "role": "source",
+      "path": "examples/Invoke-SshCommand.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Invoke-SshCommand.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Invoke-SshCommand.showcase.json",
+      "bytes": 14853,
+      "sha256": "f712a41b86ccce521a9bd467e68b0ebc90956544006d97d559680059ac8eb813"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Move-SftpFile.showcase.cast",
+      "bytes": 1459,
+      "sha256": "6fc2b994dabb7127431f13a08e931d4c88641b3cd60027c47b4fdf9ac1383f3d"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Move-SftpFile.showcase.raw.cast",
+      "bytes": 1916,
+      "sha256": "e926d0cc3a5bdb3299eb2447017ab2521544ea123e9584e7c09e4518230d53b7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Move-SftpFile.showcase/Move-SftpFile.example.json",
+      "bytes": 374,
+      "sha256": "8d2a10f84516638ec7379d022062693fc0e5971697e949824a9a867ab32df1eb"
+    },
+    {
+      "role": "source",
+      "path": "examples/Move-SftpFile.showcase/Move-SftpFile.json",
+      "bytes": 539,
+      "sha256": "9d92ddc43fa0b735a879a6ba66f72807d7e4ac48cd8fcaba662b4018cafb6cd7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Move-SftpFile.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Move-SftpFile.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Move-SftpFile.showcase.json",
+      "bytes": 14890,
+      "sha256": "e223ed018cb645ab545965a4273c7d8e1d42418bda426ed1b92eb1ab030bdca3"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-SftpDirectory.showcase.cast",
+      "bytes": 1413,
+      "sha256": "728d69f71d318c76897d7510a04ed5ff41325e9770cadfa6ef03489845aa24af"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-SftpDirectory.showcase.raw.cast",
+      "bytes": 1860,
+      "sha256": "79102a4dafdb131237ec954796833b062d066ef754ad6657d2dc066c7777387a"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SftpDirectory.showcase/New-SftpDirectory.example.json",
+      "bytes": 364,
+      "sha256": "0916ce9627fdd4d30e0a57d429e88ac2b403ee76b9c04dc4bfcfe407b6f4c4e6"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SftpDirectory.showcase/New-SftpDirectory.json",
+      "bytes": 550,
+      "sha256": "f3517e9ff668be4f2240ad603f85a0ffc0acd1b98b0aa1d11dcf1f1b2868f50c"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SftpDirectory.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SftpDirectory.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/New-SftpDirectory.showcase.json",
+      "bytes": 14913,
+      "sha256": "80426569d8cd5920dff3ab3604046846e6c238f38e71fb27af0a80d97c27069b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-SshTunnel.showcase.cast",
+      "bytes": 1481,
+      "sha256": "6fbf3c398e6c5f585bdaa60a7a5d6fd6ac0a072b9e0e811acb504ea7a51c81e4"
+    },
+    {
+      "role": "media",
+      "path": "recordings/New-SshTunnel.showcase.raw.cast",
+      "bytes": 1890,
+      "sha256": "96ba1eb96ce4177845a82f41829d141d220eaa2e1ffca0134f5b89d58bb00bba"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SshTunnel.showcase/New-SshTunnel.example.json",
+      "bytes": 381,
+      "sha256": "3ac52b78878c877e2f8fd6ceefc08e616ea5e56ee90f85e6abda7e830659e716"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SshTunnel.showcase/New-SshTunnel.json",
+      "bytes": 529,
+      "sha256": "3064bf2a91fd471e77eb92cefe04fc0a81aab953cef4430b1d575b070db274ea"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SshTunnel.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/New-SshTunnel.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/New-SshTunnel.showcase.json",
+      "bytes": 14843,
+      "sha256": "04223d31211e90f54137d41cc1e41d324013479edf6173d6ddd51ab1e994174d"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Receive-ScpFile.showcase.cast",
+      "bytes": 1561,
+      "sha256": "723eb1520acb4db36a02e448b3e98dc22f2581a8c82299a7e3bc77cfcd332294"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Receive-ScpFile.showcase.raw.cast",
+      "bytes": 1995,
+      "sha256": "664a889a1a82445282012dbe8dfadfd758743ed8e427fd204522b3cded1c15c7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-ScpFile.showcase/Receive-ScpFile.example.json",
+      "bytes": 358,
+      "sha256": "cbecf039edcb5c699ae7c5c7b6fc10602fbc6e46c7594c570b37411efb8f3ca8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-ScpFile.showcase/Receive-ScpFile.json",
+      "bytes": 555,
+      "sha256": "807f25b52bafdbb11c9bfadfe846c8647334aefd217fe35273483ad86417a8f7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-ScpFile.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-ScpFile.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Receive-ScpFile.showcase.json",
+      "bytes": 14903,
+      "sha256": "d9e218cd049e2d87389fa9a35a466d4aebda3e6bd29a3258f73d543593c3fd8e"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Receive-SftpFile.showcase.cast",
+      "bytes": 2568,
+      "sha256": "174dcc73eb8ce91e534638e300d1806589a24107bec5056a7151ad0d0086d3f7"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Receive-SftpFile.showcase.raw.cast",
+      "bytes": 3113,
+      "sha256": "e489f0278fb1f0e6badfa723559cf074bc115732f09687590fa5ed2f52baf01e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-SftpFile.showcase/Receive-SftpFile.example.json",
+      "bytes": 369,
+      "sha256": "8af473fbc8f94798cb7d943c51b71d2617d01d419fd7614e5e82ecb02ce56ecd"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-SftpFile.showcase/Receive-SftpFile.json",
+      "bytes": 686,
+      "sha256": "bc536baa3ed6dbf5744233514c6caf1b1a7a7cab796791e094eb9bc4b9bcfa30"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-SftpFile.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Receive-SftpFile.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Receive-SftpFile.showcase.json",
+      "bytes": 14928,
+      "sha256": "804d5f142e5d6247d8cdb5086ed3c3245c13615305ff1b121cc0a1a41f4f079e"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Remove-SftpFile.showcase.cast",
+      "bytes": 1054,
+      "sha256": "e6f33b3787ca896421130336d18a3b408099843e47691dd71a13825d2cff9e3d"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Remove-SftpFile.showcase.raw.cast",
+      "bytes": 1426,
+      "sha256": "eaf4b7dd15ff38b1b26d9c25b27cf7174f1409422fb49d0da66849c7bbca26d8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SftpFile.showcase/Remove-SftpFile.example.json",
+      "bytes": 378,
+      "sha256": "beda1f2ca5c031f7c3602a22fd80ebb7c81df8e9053f37faa7fb7b0afd0129f2"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SftpFile.showcase/Remove-SftpFile.json",
+      "bytes": 593,
+      "sha256": "3e596deba958cad23c6a66fbd1e41a73caab6e033d46c6dda4ba2ad9c4efe3d5"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SftpFile.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SftpFile.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Remove-SftpFile.showcase.json",
+      "bytes": 14923,
+      "sha256": "52e7740523cf03664155a97691e0d39bb1c0bcb42372be5da2ddceae8fbd012b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Remove-SshTunnel.showcase.cast",
+      "bytes": 1184,
+      "sha256": "7e1d9e6b5e40aa81a2a26f4166bc6ceb1ca087beedd7ecb048ab56928fb1c95b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Remove-SshTunnel.showcase.raw.cast",
+      "bytes": 1603,
+      "sha256": "5b206fef7ef08545adbe9aac778022be7243c7b40488f72f9ed99043290b29ad"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SshTunnel.showcase/Remove-SshTunnel.example.json",
+      "bytes": 373,
+      "sha256": "3ad23151647b32cff5ca4a280ebc050cd36f81d507ebdace16c460aca6647bf6"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SshTunnel.showcase/Remove-SshTunnel.json",
+      "bytes": 651,
+      "sha256": "e2750e018381f5c6b771c796f0da143316dbb11f0cc78310ec8870f1e644e843"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SshTunnel.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Remove-SshTunnel.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Remove-SshTunnel.showcase.json",
+      "bytes": 15034,
+      "sha256": "ecaaf0546768222911451707ed585d7261edc7618a581906a1ac72130c3ed271"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Send-ScpFile.showcase.cast",
+      "bytes": 1579,
+      "sha256": "a0af9973bfdb213f18bf22fe26f6afed18ae42cce647d4ee71df8eacf8a7d540"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Send-ScpFile.showcase.raw.cast",
+      "bytes": 2027,
+      "sha256": "7150c3ace1effdae8dfb500aaa3ed297a27a19b5d3f4cf769b58e3443d6a1469"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-ScpFile.showcase/Send-ScpFile.example.json",
+      "bytes": 343,
+      "sha256": "e14482c8e11a3c5cc7430d2c6812813b67f3b9803541b5adfc4a8886b63cc1a3"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-ScpFile.showcase/Send-ScpFile.json",
+      "bytes": 539,
+      "sha256": "9b7d552851961922bb5b09bd8232fe362337bfa4c897100911d310ccf1fe6ba3"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-ScpFile.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-ScpFile.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Send-ScpFile.showcase.json",
+      "bytes": 14878,
+      "sha256": "bde5f75e148b107845150573fc5ae51797391e44be8efb877a588ce0a6470e04"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Send-SftpFile.showcase.cast",
+      "bytes": 2347,
+      "sha256": "2c3c0c29a8544aeec90e23a1de3dce91d6d0254f53be185a616bfc705f17ca10"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Send-SftpFile.showcase.raw.cast",
+      "bytes": 2909,
+      "sha256": "d1fffd3fb106bf783e628cd44f0a2b612436dc69ba7b25ab17b14ef0cbf6297f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-SftpFile.showcase/Send-SftpFile.example.json",
+      "bytes": 362,
+      "sha256": "8e0bb96e3d9635111b2c98ede5e28f0ab7dbfeece8faf20b416fe029fedde586"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-SftpFile.showcase/Send-SftpFile.json",
+      "bytes": 690,
+      "sha256": "aa0539d165a886de3120a9f5a7a06c6fa6e2590931ae680d5cf7f2eaa67576a4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-SftpFile.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Send-SftpFile.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Send-SftpFile.showcase.json",
+      "bytes": 14863,
+      "sha256": "3730156eb81a3116a0a690a877320960c7ab053409c88fabcae045c4fc50884b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Set-SftpContent.showcase.cast",
+      "bytes": 942,
+      "sha256": "e6c0a33a6873f1a9610895b80f1f2dfc98177a2d7be5df3acd23175b8250bbbc"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Set-SftpContent.showcase.raw.cast",
+      "bytes": 1289,
+      "sha256": "5f252cff759c58740a375c6f16af9a810c83306458f4e38d44c3ce4e32b28bcc"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpContent.showcase/Set-SftpContent.example.json",
+      "bytes": 343,
+      "sha256": "3bda6c732368eeda2d6c160ff62b81a9ecd1855ed9f727ba0237396d08570884"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpContent.showcase/Set-SftpContent.json",
+      "bytes": 564,
+      "sha256": "2b0a3c32fffdace91938f6f2677db4b6336a6a1b32b8a6b1394ff7f9a002b3a2"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpContent.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpContent.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Set-SftpContent.showcase.json",
+      "bytes": 14902,
+      "sha256": "9b945d4b6576fb01df5c6de93417e4072cfcd9956247b9ccee1234e1bd8cf681"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Set-SftpPermission.showcase.cast",
+      "bytes": 1305,
+      "sha256": "643f81ef6e3c902417e4935e0fb5a8e57332e90314e1ad467a76d4ae12d223c9"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Set-SftpPermission.showcase.raw.cast",
+      "bytes": 1733,
+      "sha256": "30ce3291bbcc19f093907358eafc4a9674c6d543ed9dc98ba0459bbd315f2e09"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpPermission.showcase/Set-SftpPermission.example.json",
+      "bytes": 374,
+      "sha256": "ba31f29244b24b995ce8c2797cd061ea141d2d31bf6bf71eb1b13d9f6f76587a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpPermission.showcase/Set-SftpPermission.json",
+      "bytes": 534,
+      "sha256": "756011aef3c43db7c76ad45c84d31dc10c20f2c499630d89bcb6d5bd526b988c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpPermission.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Set-SftpPermission.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Set-SftpPermission.showcase.json",
+      "bytes": 14926,
+      "sha256": "2d4a57369f121b2ebb88e83d47a93502e8a65ac0fdcf6fcb33163fdcf2ede71a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Start-SftpTestServer.showcase.cast",
+      "bytes": 1795,
+      "sha256": "7a0f9a5188f9ac0cd7ff75f4a21a4495363cbcbc16680e60d6ec247543e0d79a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Start-SftpTestServer.showcase.raw.cast",
+      "bytes": 2257,
+      "sha256": "8766a945c364df5429c1984bd633d5fc16806aabc890c93987c8820c7b65b59c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Start-SftpTestServer.showcase/Start-SftpTestServer.example.json",
+      "bytes": 397,
+      "sha256": "977eb4b46851ab62d8ef91ece06e0445ae782d4c7b6ea623b173f00c84cba98e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Start-SftpTestServer.showcase/Start-SftpTestServer.json",
+      "bytes": 639,
+      "sha256": "0aadd0b750f7c1ee69238522d312c265fdf81d30f8672a5bb6322f41b5d1cc50"
+    },
+    {
+      "role": "source",
+      "path": "examples/Start-SftpTestServer.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Start-SftpTestServer.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Start-SftpTestServer.showcase.json",
+      "bytes": 15024,
+      "sha256": "592f267b6c1be798686eaae510a528ce310c4635e60939d21cc76eaa91c46036"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Stop-SftpTestServer.showcase.cast",
+      "bytes": 979,
+      "sha256": "c3e0e0b1fb513e3640187516b1c99c86b4653cbc4784df298d2c34dd0c33fca4"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Stop-SftpTestServer.showcase.raw.cast",
+      "bytes": 1328,
+      "sha256": "04d706f2554b409a1a6502bf021f65e00b9be87bc8f96644e665c14ece436c46"
+    },
+    {
+      "role": "source",
+      "path": "examples/Stop-SftpTestServer.showcase/Stop-SftpTestServer.example.json",
+      "bytes": 391,
+      "sha256": "d04fc839e18e53e3f6a90048c8b239402875f8decd8f4f646a3b509aa1244201"
+    },
+    {
+      "role": "source",
+      "path": "examples/Stop-SftpTestServer.showcase/Stop-SftpTestServer.json",
+      "bytes": 613,
+      "sha256": "4f9f49e40d0a20ec18832bc04c549e2e8340c8ebc133bacbe212c8a54f6bf84b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Stop-SftpTestServer.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Stop-SftpTestServer.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Stop-SftpTestServer.showcase.json",
+      "bytes": 15004,
+      "sha256": "223ac046d22e0db4f58abdbc8605b6c9b28115c22bffdc2e0aa6eb857e754540"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Sync-SftpFolder.showcase.cast",
+      "bytes": 2338,
+      "sha256": "ba0b4962712f05c25b1d5a4c60ef28bd66a4e3314d3274144d689c1d5fddac19"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Sync-SftpFolder.showcase.raw.cast",
+      "bytes": 2878,
+      "sha256": "1f0c1bdce3e3cb4d02c1234b4b62ccb5d02a55d065bc82d0708f59e050c3810e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Sync-SftpFolder.showcase/Sync-SftpFolder.example.json",
+      "bytes": 377,
+      "sha256": "48a4895c45b0d75dada7b6f9c8d56ed782990819ed2cf2dd9699d73a720f17a4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Sync-SftpFolder.showcase/Sync-SftpFolder.json",
+      "bytes": 706,
+      "sha256": "aebd15166a362b59b0689ba88a7e347a487e9a4afdb18cea4664be5fad4cc2b7"
+    },
+    {
+      "role": "source",
+      "path": "examples/Sync-SftpFolder.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Sync-SftpFolder.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Sync-SftpFolder.showcase.json",
+      "bytes": 14891,
+      "sha256": "bd879f75134607313b30a1dedefc1582e266dd7a720278123b979a3b32109c37"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Test-SftpPath.showcase.cast",
+      "bytes": 1224,
+      "sha256": "d9d837d7e6949239e6346416b7b14cbdd60bed69a9492189c14891e9d67d8c7c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Test-SftpPath.showcase.raw.cast",
+      "bytes": 1645,
+      "sha256": "2eb5346dc0dba244a6f6a07ad4279eb38d73c3a50fcbcad100149f9074d167eb"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-SftpPath.showcase/Test-SftpPath.example.json",
+      "bytes": 356,
+      "sha256": "e91bcbeb0ecdaf428f583bfe13a7f23e685cbafda5af23cfcf350a187cb83789"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-SftpPath.showcase/Test-SftpPath.json",
+      "bytes": 611,
+      "sha256": "a4712b8956d9ee8df38934538866250adc3974364b6e08ec9f107959be3a0313"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-SftpPath.showcase/cmdlet.post.ps1",
+      "bytes": 282,
+      "sha256": "76258b13a9b2c931f7c95bc4a5e9f17e7aeead7fcb7b25c485c99bf166419f0a"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-SftpPath.showcase/cmdlet.pre.ps1",
+      "bytes": 1165,
+      "sha256": "102b8cce3827946db4af8e6b4d96d88f5151ce2803ca568d9458031cdbbf600f"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Test-SftpPath.showcase.json",
+      "bytes": 14946,
+      "sha256": "4f5e7f3e0645503b49c37e565b4c095896ba8595c1b2cd7a85899db54f2e4e0c"
+    }
+  ]
+}

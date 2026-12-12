@@ -1,0 +1,52 @@
+{
+  "name": "Get-xkcd",
+  "synopsis": "",
+  "description": [
+    "displays XKCD comics in the console using Sixel images."
+  ],
+  "syntax": "sixkcd\\Get-xkcd (alias) -> Get-xkcd\r\n\r\nsixkcd\\Get-xkcd [[-Number] <int>] [[-Width] <int>] [-OnlySixel] [-Latest] [-xkcd <xkcd>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Number",
+      "type": "System.Int32",
+      "description": "The number of the XKCD comic to display.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    },
+    {
+      "name": "Width",
+      "type": "System.Int32",
+      "description": "The width of the Sixel image.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "2"
+    },
+    {
+      "name": "OnlySixel",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Only display the Sixel image.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "named"
+    },
+    {
+      "name": "Latest",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Display the latest XKCD comic.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "named"
+    },
+    {
+      "name": "xkcd",
+      "type": "xkcd",
+      "description": "The XKCD object to display.",
+      "required": "false",
+      "pipeline": "true (ByValue)",
+      "position": "named"
+    }
+  ],
+  "examples": [],
+  "aliases": []
+}

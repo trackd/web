@@ -1,0 +1,71 @@
+{
+  "name": "Test-DnsRecord",
+  "synopsis": "Tests whether DNS names resolve to at least one record.",
+  "description": [
+    "The `Test-DnsRecord` cmdlet returns `$true` for each name that resolves with a NOERROR response and at least one record of the requested type, and `$false` otherwise.\r\n",
+    "DNS failures and timeouts return `$false` instead of writing errors. Use `-Verbose` to see the response code or failure reason. An invalid `-Server` value still causes a terminating error."
+  ],
+  "syntax": "DnsResolver\\Test-DnsRecord (alias) -> Test-DnsRecord\r\n\r\nDnsResolver\\Test-DnsRecord [-Name] <string[]> [[-Type] <DnsRecordType>] [-Server <string[]>] [-TimeoutSec <int>] [-ThrottleLimit <int>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Name",
+      "type": "System.String[]",
+      "description": "The DNS names to test. When a value is an IP address and `-Type` is not specified, a reverse\n(PTR) lookup is tested.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Server",
+      "type": "System.String[]",
+      "description": "The DNS servers to query instead of the system-configured servers. Accepts an IP address\n(`1.1.1.1`), an IP address and port (`1.1.1.1:53`, `[2606:4700::1111]:53`), or a host name\n(`dns.google`), which is resolved with the system resolver. The default port is 53.\r\n\nOn Windows, only port 53 is supported. Specifying another port causes a terminating error.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ThrottleLimit",
+      "type": "System.Int32",
+      "description": "The maximum number of DNS queries that run at the same time, from 1 to 256. The default is 16.\nNames are tested concurrently, but results are always written in input order.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "TimeoutSec",
+      "type": "System.Int32",
+      "description": "The maximum time, in seconds, to wait for each query, from 1 to 3600. A query that times out\nreturns `$false`. By default, the resolver's own timeout applies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Type",
+      "type": "System.Nullable`1[[DnsResolver.DnsRecordType, DnsResolver, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "description": "The record type to test for. When omitted, the name passes if it has either an A or AAAA record,\nor a PTR record when the name is an IP address.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Test whether a host name resolves",
+      "code": "Test-DnsRecord -Name github.com",
+      "remarks": ""
+    },
+    {
+      "title": "Example 2: Test several names from the pipeline",
+      "code": "'github.com', 'does-not-exist.invalid' | Test-DnsRecord",
+      "remarks": "One Boolean is returned per name, in input order."
+    },
+    {
+      "title": "Example 3: Test whether a domain accepts mail",
+      "code": "if (Test-DnsRecord -Name contoso.com -Type MX -Server 1.1.1.1 -TimeoutSec 5) {\n    'contoso.com has MX records'\n}",
+      "remarks": ""
+    }
+  ],
+  "aliases": [
+    "Test-Dns"
+  ]
+}

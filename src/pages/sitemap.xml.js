@@ -1,0 +1,13 @@
+import {site} from '../lib/catalog.mjs';
+
+export function GET({site: origin}) {
+  const base=(process.env.DOCS_BASE_PATH??site.basePath??'').replace(/\/$/,'');
+  const paths=['/','/blog/',...site.posts.filter(post=>!post.draft).map(post=>`/blog/${post.slug}/`)];
+  for(const module of [...site.modules,...site.snapshots]) {
+    paths.push(`${module.path}/`,`${module.path}/releases/`);
+    for(const command of module.commands) paths.push(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`);
+  }
+  const escape=value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const urls=[...new Set(paths)].map(path=>`<url><loc>${escape(new URL(base+path,origin??site.url).href)}</loc></url>`).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`,{headers:{'Content-Type':'application/xml'}});
+}

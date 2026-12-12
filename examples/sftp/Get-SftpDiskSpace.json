@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Check capacity before an upload",
+      "command": "$space = Get-SftpDiskSpace -Path /upload\n$space",
+      "holdMilliseconds": 6500
+    },
+    {
+      "holdMilliseconds": 6500,
+      "title": "Read exact byte counts behind the rounded GB view",
+      "command": "$space.TotalBytes\n$space.AvailableBytes",
+      "postScriptPath": "cmdlet.post.ps1",
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 28,
+  "module": "sftp",
+  "inputPaths": [
+    "Get-SftpDiskSpace.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Get-SftpDiskSpace"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

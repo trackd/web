@@ -1,0 +1,13 @@
+---
+import {site} from '../../lib/catalog.mjs';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const posts=site.posts.filter(post=>!post.draft);
+---
+<SiteLayout title="Blog">
+  <div class="eyebrow">From the workbench</div>
+  <h1>Notes from the terminal.</h1>
+  <p class="lead">Practical examples, module updates, and how these tools fit into everyday PowerShell work.</p>
+  <div class="cards">{posts.map(post=><article class="card"><time datetime={post.date}>{post.date}</time><h2><a href={`${base}/blog/${post.slug}/`}>{post.title}</a></h2><p>{post.summary}</p><a class="card-link" href={`${base}/blog/${post.slug}/`}>Read the post</a></article>)}</div>
+  {!posts.length&&<p>New posts are on their way. In the meantime, explore the module examples.</p>}
+</SiteLayout>

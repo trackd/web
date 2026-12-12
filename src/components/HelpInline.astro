@@ -1,0 +1,5 @@
+---
+import {inlineHelp} from '../lib/help-text.mjs';
+const {text}=Astro.props;
+---
+{inlineHelp(text).map(part=>part.code?<code>{part.text}</code>:part.text)}

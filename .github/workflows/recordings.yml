@@ -1,0 +1,152 @@
+name: Refresh documentation recordings
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/**'
+      - 'recording-plan.json'
+      - 'recording-inputs.lock.json'
+      - 'tools/recording/**'
+      - 'tools/Initialize-RecordingInput.ps1'
+      - 'tools/Invoke-RecordingRefresh.ps1'
+      - 'tools/Invoke-SiteDocumentation.ps1'
+  repository_dispatch:
+    types: [recording-inputs-ready, module-release]
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Gallery module name to refresh, or all
+        type: string
+        default: all
+      bundle_url:
+        description: HTTPS URL of the reviewed recording input ZIP
+        required: false
+        type: string
+      bundle_sha256:
+        description: SHA256 of the entire ZIP, including modules, Rewind and runtime
+        required: false
+        type: string
+      publish:
+        description: Publish this reviewed refresh to GitHub Pages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: recording-refresh
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '10.0.405'
+      - name: Restore pinned inputs or verify supplied bundle
+        shell: pwsh -NoProfile -File {0}
+        env:
+          BUNDLE_URL: ${{ inputs.bundle_url || github.event.client_payload.bundle_url }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 || github.event.client_payload.bundle_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:BUNDLE_URL -and -not $env:BUNDLE_SHA256) {
+            ./tools/Initialize-RecordingInput.ps1 -Destination ./inputs
+            exit 0
+          }
+          if ($env:BUNDLE_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Expected a SHA256 digest.' }
+          $bundleUri = [uri]$env:BUNDLE_URL
+          if ($bundleUri.Scheme -ne 'https') { throw 'Bundle URL must use HTTPS.' }
+          Invoke-WebRequest -Uri $bundleUri -OutFile inputs.zip
+          if ((Get-FileHash inputs.zip).Hash -ne $env:BUNDLE_SHA256) { throw 'Bundle hash mismatch.' }
+          Expand-Archive -LiteralPath inputs.zip -DestinationPath inputs
+      - name: Record and validate module packages
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_MODULE: ${{ inputs.module || github.event.client_payload.module || 'all' }}
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/Invoke-RecordingRefresh.ps1 -BundleRoot ./inputs -Destination ./.local/recording-refresh -Module $env:DOCS_MODULE
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - name: Build and verify Astro preview
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed.' }
+          npm test
+          if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
+          ./tests/Test-RecordingInput.ps1
+          ./tests/Test-CaptureRetry.ps1
+          ./tests/Test-RecordingPersistence.ps1
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }
+          ./tools/Test-Site.ps1 -Path ./dist
+          ./tools/Test-AllPages.ps1 -Path ./dist
+          ./tools/Test-Release.ps1 -Path ./dist
+      - name: Retain preview and recording evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: documentation-recording-review
+          path: |
+            dist
+            documentation
+            site.json
+            recording-inputs.lock.json
+            inputs/inputs.sha256.json
+            inputs/restoration.json
+            inputs/modules/PublicGit/provenance.json
+            .local/recording-refresh
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Save validated source for repository persistence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: documentation-recording-source
+          path: |
+            documentation
+            site.json
+          if-no-files-found: error
+      - name: Prepare reviewed Pages artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: dist
+  persist:
+    if: github.ref == 'refs/heads/main'
+    needs: record
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: documentation-recording-source
+          path: .local/recording-source
+      - name: Commit validated recordings and generated help
+        shell: pwsh -NoProfile -File {0}
+        env:
+          RECORDING_BASE_COMMIT: ${{ github.sha }}
+        run: ./tools/Save-RecordingArtifact.ps1 -ArtifactPath ./.local/recording-source -ExpectedCommit $env:RECORDING_BASE_COMMIT
+  deploy:
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: [record, persist]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

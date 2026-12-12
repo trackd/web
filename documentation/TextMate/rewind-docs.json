@@ -1,0 +1,662 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "TextMate",
+  "module": {
+    "module": "TextMate",
+    "version": "0.4.1",
+    "commands": [
+      "Add-TextMateLanguage",
+      "Add-TextMateTheme",
+      "Format-CSharp",
+      "Format-Markdown",
+      "Format-PowerShell",
+      "Format-TextMate",
+      "Get-TextMateGrammar",
+      "Out-Page",
+      "Test-TextMate"
+    ]
+  },
+  "commands": [
+    {
+      "name": "Add-TextMateLanguage",
+      "help": "help/Add-TextMateLanguage.json",
+      "primary": "Add-TextMateLanguage.showcase",
+      "examples": [
+        "Add-TextMateLanguage.showcase"
+      ]
+    },
+    {
+      "name": "Add-TextMateTheme",
+      "help": "help/Add-TextMateTheme.json",
+      "primary": "Add-TextMateTheme.showcase",
+      "examples": [
+        "Add-TextMateTheme.showcase"
+      ]
+    },
+    {
+      "name": "Format-CSharp",
+      "help": "help/Format-CSharp.json",
+      "primary": "Format-CSharp.showcase",
+      "examples": [
+        "Format-CSharp.showcase"
+      ]
+    },
+    {
+      "name": "Format-Markdown",
+      "help": "help/Format-Markdown.json",
+      "primary": "Format-Markdown.showcase",
+      "examples": [
+        "Format-Markdown.showcase"
+      ]
+    },
+    {
+      "name": "Format-PowerShell",
+      "help": "help/Format-PowerShell.json",
+      "primary": "Format-PowerShell.showcase",
+      "examples": [
+        "Format-PowerShell.showcase"
+      ]
+    },
+    {
+      "name": "Format-TextMate",
+      "help": "help/Format-TextMate.json",
+      "primary": "Format-TextMate.showcase",
+      "examples": [
+        "Format-TextMate.showcase"
+      ]
+    },
+    {
+      "name": "Get-TextMateGrammar",
+      "help": "help/Get-TextMateGrammar.json",
+      "primary": "Get-TextMateGrammar.showcase",
+      "examples": [
+        "Get-TextMateGrammar.showcase"
+      ]
+    },
+    {
+      "name": "Out-Page",
+      "help": "help/Out-Page.json",
+      "primary": "Out-Page.showcase",
+      "examples": [
+        "Out-Page.showcase"
+      ]
+    },
+    {
+      "name": "Test-TextMate",
+      "help": "help/Test-TextMate.json",
+      "primary": "Test-TextMate.showcase",
+      "examples": [
+        "Test-TextMate.showcase"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Add-TextMateLanguage.showcase",
+      "commands": [
+        "Add-TextMateLanguage"
+      ],
+      "title": "Highlight a tiny domain-specific language",
+      "description": "Register a local grammar for configuration text that is not covered by a built-in language.",
+      "metadata": "recordings/Add-TextMateLanguage.showcase.json",
+      "sourceRoot": "examples/Add-TextMateLanguage.showcase",
+      "sourceState": "captured",
+      "playbook": "Add-TextMateLanguage.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Add-TextMateTheme.showcase",
+      "commands": [
+        "Add-TextMateTheme"
+      ],
+      "title": "Try a local color theme",
+      "description": "Experiment with code colors without replacing an installed theme file.",
+      "metadata": "recordings/Add-TextMateTheme.showcase.json",
+      "sourceRoot": "examples/Add-TextMateTheme.showcase",
+      "sourceState": "captured",
+      "playbook": "Add-TextMateTheme.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Format-CSharp.showcase",
+      "commands": [
+        "Format-CSharp"
+      ],
+      "title": "Read a C# snippet with line numbers",
+      "description": "Make a short source extract easier to discuss in a review.",
+      "metadata": "recordings/Format-CSharp.showcase.json",
+      "sourceRoot": "examples/Format-CSharp.showcase",
+      "sourceState": "captured",
+      "playbook": "Format-CSharp.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Format-Markdown.showcase",
+      "commands": [
+        "Format-Markdown"
+      ],
+      "title": "Read release notes in the terminal",
+      "description": "Inspect a Markdown table and checklist without opening a browser.",
+      "metadata": "recordings/Format-Markdown.showcase.json",
+      "sourceRoot": "examples/Format-Markdown.showcase",
+      "sourceState": "captured",
+      "playbook": "Format-Markdown.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Format-PowerShell.showcase",
+      "commands": [
+        "Format-PowerShell"
+      ],
+      "title": "Highlight code without running it",
+      "description": "Preview a script before deciding whether to execute it.",
+      "metadata": "recordings/Format-PowerShell.showcase.json",
+      "sourceRoot": "examples/Format-PowerShell.showcase",
+      "sourceState": "captured",
+      "playbook": "Format-PowerShell.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Format-TextMate.showcase",
+      "commands": [
+        "Format-TextMate"
+      ],
+      "title": "Choose a grammar explicitly",
+      "description": "Render a snippet whose language cannot be inferred from a filename.",
+      "metadata": "recordings/Format-TextMate.showcase.json",
+      "sourceRoot": "examples/Format-TextMate.showcase",
+      "sourceState": "captured",
+      "playbook": "Format-TextMate.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Get-TextMateGrammar.showcase",
+      "commands": [
+        "Get-TextMateGrammar"
+      ],
+      "title": "Discover the grammar catalog",
+      "description": "Find supported language names before building a formatting pipeline.",
+      "metadata": "recordings/Get-TextMateGrammar.showcase.json",
+      "sourceRoot": "examples/Get-TextMateGrammar.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-TextMateGrammar.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Out-Page.showcase",
+      "commands": [
+        "Out-Page"
+      ],
+      "title": "Navigate a long highlighted checklist",
+      "description": "Keep a long document readable inside the terminal instead of losing it in scrollback.",
+      "metadata": "recordings/Out-Page.showcase.json",
+      "sourceRoot": "examples/Out-Page.showcase",
+      "sourceState": "captured",
+      "playbook": "Out-Page.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Test-TextMate.showcase",
+      "commands": [
+        "Test-TextMate"
+      ],
+      "title": "Check whether a file extension is supported",
+      "description": "Choose a formatter only when a matching grammar is available.",
+      "metadata": "recordings/Test-TextMate.showcase.json",
+      "sourceRoot": "examples/Test-TextMate.showcase",
+      "sourceState": "captured",
+      "playbook": "Test-TextMate.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 291,
+      "sha256": "58ee6ddb66e0a40a17cdf46187b4553ae26d0fc12f081c645a0b34c78110617f"
+    },
+    {
+      "role": "help",
+      "path": "help/Add-TextMateLanguage.json",
+      "bytes": 4006,
+      "sha256": "03f8d266dfcdf03c44dc4c943aad7bc9e6f50831c4b6af14dd7447a7edb218af"
+    },
+    {
+      "role": "help",
+      "path": "help/Add-TextMateTheme.json",
+      "bytes": 3331,
+      "sha256": "d23def1e8267e2f44e557a8c083fb694bd62b8afaaa47611e08501b8938018c9"
+    },
+    {
+      "role": "help",
+      "path": "help/Format-CSharp.json",
+      "bytes": 4659,
+      "sha256": "2d8a031b16377624f443e0467d431a37bd81cd7cd512ce2c0fef778f83306e81"
+    },
+    {
+      "role": "help",
+      "path": "help/Format-Markdown.json",
+      "bytes": 5007,
+      "sha256": "05112e521a6fc42afec8f4f03fbab5a56b8bb5beb29439411732e01ac6e7a5f8"
+    },
+    {
+      "role": "help",
+      "path": "help/Format-PowerShell.json",
+      "bytes": 4844,
+      "sha256": "2d657a2b513dc565c1c51b77b059b8bb73b5d9ffac7d2d0ec2ccc4e13ebd5119"
+    },
+    {
+      "role": "help",
+      "path": "help/Format-TextMate.json",
+      "bytes": 5386,
+      "sha256": "a986c68f6e0482b6781aa0e5c9f06e9af0ae7c78638a85315a315e12474f11e8"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-TextMateGrammar.json",
+      "bytes": 1124,
+      "sha256": "d74939abd699976a0d187e42dfdb33d017925ec364c313c77a75779aaca44cf7"
+    },
+    {
+      "role": "help",
+      "path": "help/Out-Page.json",
+      "bytes": 4702,
+      "sha256": "d279d5ad399424686668ff977d55c85182e072c6b867c07066164da892fce6dc"
+    },
+    {
+      "role": "help",
+      "path": "help/Test-TextMate.json",
+      "bytes": 2256,
+      "sha256": "542c41203a42d4e778feef7a2240846ae66a8647d55d8a7c5ae92a3e84ec7758"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Add-TextMateLanguage.showcase.cast",
+      "bytes": 7646,
+      "sha256": "6b0d25818d93d53dc29045c9c7f47834d04c5a7c14a381253d0fdc7cb4265192"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Add-TextMateLanguage.showcase.raw.cast",
+      "bytes": 8065,
+      "sha256": "5be175b8cf63fbb3635f06804df656a258c75bfd164db296ecd0a5a39a7ea499"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateLanguage.showcase/Add-TextMateLanguage.example.json",
+      "bytes": 435,
+      "sha256": "1620b48777618a91ce67f8b08c3767fb9b263e665417d27d11db9433c019e922"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateLanguage.showcase/Add-TextMateLanguage.json",
+      "bytes": 563,
+      "sha256": "589fd09f3250c14752a4c9a1d9cd0a90a5b721be3ee35495b3b73c14451f084e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateLanguage.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateLanguage.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Add-TextMateLanguage.showcase.json",
+      "bytes": 18790,
+      "sha256": "a60d93f672fe5e730370096c372de682e64a9f799ff473a5ad03a0f0464e8fa8"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Add-TextMateTheme.showcase.cast",
+      "bytes": 7475,
+      "sha256": "fe8f46cb51fd2133757f17e7fcd444ff028b3144cd0c9f804aa3beec52917626"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Add-TextMateTheme.showcase.raw.cast",
+      "bytes": 7914,
+      "sha256": "cbc1229bd08fb0cd72ee7549d9e4dd8782fd70828e8ac52577fe8f1fd7f4e9ba"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateTheme.showcase/Add-TextMateTheme.example.json",
+      "bytes": 373,
+      "sha256": "cff1a9d2ded6b35a3888894f01085f21be3de236d10faf38df14089890cc19e4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateTheme.showcase/Add-TextMateTheme.json",
+      "bytes": 518,
+      "sha256": "e0cd4f3329a7e3bba3f85d54582db352453930340fe9c18cad614d141e39413b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateTheme.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Add-TextMateTheme.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Add-TextMateTheme.showcase.json",
+      "bytes": 18749,
+      "sha256": "2516dfc472cbb0cb848585e5143c11aced9b51c6b00d99ab6850f6d213f3f478"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-CSharp.showcase.cast",
+      "bytes": 8667,
+      "sha256": "0e3c239c2a7ed27ae27f67a564ba4073282e5219f1af295e7e1bfc06cf3fec44"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-CSharp.showcase.raw.cast",
+      "bytes": 9074,
+      "sha256": "5b113519daf863e15bacc0fb9086580e6f1df297cd062693eab53d8c5b78c4ae"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-CSharp.showcase/Format-CSharp.example.json",
+      "bytes": 357,
+      "sha256": "2266fe4c19b05f805cd9512c9f5b867a86a4e176e081004e034cc2d8e0d681b3"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-CSharp.showcase/Format-CSharp.json",
+      "bytes": 536,
+      "sha256": "56d95abf20d2557878c454ef6b07380b9e3217df31e18156f04147d0dc455146"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-CSharp.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-CSharp.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Format-CSharp.showcase.json",
+      "bytes": 18682,
+      "sha256": "ca6238c9a610632a32a3494f9607b51286338395e0e73135b3f40d27cc7481ab"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-Markdown.showcase.cast",
+      "bytes": 10616,
+      "sha256": "2116e00150402925a26fe568332469fae1ac9acd15ee22f3c92a2c5f422014d4"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-Markdown.showcase.raw.cast",
+      "bytes": 11334,
+      "sha256": "16e013c0a1c6f43c533bd8a9682ea9df6bf676ce7cdf40e938c4c662c819d09c"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-Markdown.showcase/Format-Markdown.example.json",
+      "bytes": 357,
+      "sha256": "a1f969a796e4d05efa3205d7664c76c46a499630fa539ed2dc0d3946ef2a7cd4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-Markdown.showcase/Format-Markdown.json",
+      "bytes": 427,
+      "sha256": "1d57f2bab51ab4c482b9b5a976881469a64d7dbbad1d633bceb417c5846c8df4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-Markdown.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-Markdown.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Format-Markdown.showcase.json",
+      "bytes": 18623,
+      "sha256": "a207f55790d90516cccc6c8f0d013fa756f4654921d989938105d06901e59925"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-PowerShell.showcase.cast",
+      "bytes": 8016,
+      "sha256": "266515014702ab8172259f3ac2dd267f85480dc8439d400981304316e53f5978"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-PowerShell.showcase.raw.cast",
+      "bytes": 8450,
+      "sha256": "b806d42587b4d1a6c9906b06e9a1ef8d162540c4b8ef41d4bf4908e816549184"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-PowerShell.showcase/Format-PowerShell.example.json",
+      "bytes": 362,
+      "sha256": "596e465d59128ea933468a256629872351233d44ff6a0ba8d1178f4d41167e77"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-PowerShell.showcase/Format-PowerShell.json",
+      "bytes": 442,
+      "sha256": "83dbdfd623f38dee1f2edb9bad32526d6da94fa4f077b4a95eb0741388412e7e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-PowerShell.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-PowerShell.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Format-PowerShell.showcase.json",
+      "bytes": 18649,
+      "sha256": "eb27e1eb38d602a50b01930d51a0872ccc7d03e792fc2489cbfca6a58a843d4b"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-TextMate.showcase.cast",
+      "bytes": 7610,
+      "sha256": "3ad0ba5f4a03f04c25bfeaeb0e99d9c2bce9e89a855a108215f5f18a4b9a6167"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Format-TextMate.showcase.raw.cast",
+      "bytes": 7992,
+      "sha256": "37327483af57c06024b5cb5bed62cc373957cb384c8474de8d9e2b062248cb80"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-TextMate.showcase/Format-TextMate.example.json",
+      "bytes": 340,
+      "sha256": "7a9b9eabbd0f129978058aac935d53aa7731fa76f7e57644e0cfe15901c4afd4"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-TextMate.showcase/Format-TextMate.json",
+      "bytes": 480,
+      "sha256": "c7f4c4e9b42862a12caddfc9522f89c976cf35bb52ed9a7b3f272b8354bb031e"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-TextMate.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Format-TextMate.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Format-TextMate.showcase.json",
+      "bytes": 18655,
+      "sha256": "05124d3d87194b32f58bfe4f500753a5449d191d9c456edf9ac1704bedef650f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TextMateGrammar.showcase.cast",
+      "bytes": 7358,
+      "sha256": "6313b33249161bafb44af2d7f474f2f603188b6a49ac4e87628e1f6aab5a19e4"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-TextMateGrammar.showcase.raw.cast",
+      "bytes": 7767,
+      "sha256": "3df4abd35e65780c751008879bba715f2b7eb973cf002ec630265f565242378f"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TextMateGrammar.showcase/Get-TextMateGrammar.example.json",
+      "bytes": 417,
+      "sha256": "651ddd2cbd60328a202ead5dd7db1c30f7d6e95a422949f947ae7156ff3aceb1"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TextMateGrammar.showcase/Get-TextMateGrammar.json",
+      "bytes": 479,
+      "sha256": "3ace5ed287711268d5f4fae20d15ccab88a9c8c6c654c04374f8e6bc9a69b3de"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TextMateGrammar.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-TextMateGrammar.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-TextMateGrammar.showcase.json",
+      "bytes": 18692,
+      "sha256": "1146834f383180c7580824367c6aa89a289db554b6e28909c72063e8fee23b95"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Out-Page.showcase.cast",
+      "bytes": 18695,
+      "sha256": "2411841d6765a92e98918a25a2388b3c4202b4e53bb883bcbd0807490fb7034f"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Out-Page.showcase.raw.cast",
+      "bytes": 19472,
+      "sha256": "d192f44bc6bf450927fc4153337a1b5e605ebc5e50c474f52973f84dfe44ee58"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Page.showcase/Out-Page.example.json",
+      "bytes": 426,
+      "sha256": "7300bf862b2492102d471303dfccaf6ae44c2dbcd60d01160166dfc5d08c16f6"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Page.showcase/Out-Page.json",
+      "bytes": 1124,
+      "sha256": "17baa47760dc72ca5f275b15595a55b801c0f4d1108d939d05635d973c0da0f6"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Page.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Out-Page.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Out-Page.showcase.json",
+      "bytes": 18545,
+      "sha256": "699201e31e891357e30c50f773d7dfb4a3f739efaf9937113fb941578b546e88"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Test-TextMate.showcase.cast",
+      "bytes": 6558,
+      "sha256": "59fbffcbea0e64edb3ff3a135a391436d61e88d74f63d5c2e0a6c7c97d54a4d8"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Test-TextMate.showcase.raw.cast",
+      "bytes": 6934,
+      "sha256": "b52583158e516be26759a579c6cd2a809bd52917df785114a3022368d1575b38"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-TextMate.showcase/Test-TextMate.example.json",
+      "bytes": 367,
+      "sha256": "7f978207b837bafc8655f5875c70a5e48786e11147ddd30278b6d3b382ebd8d8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-TextMate.showcase/Test-TextMate.json",
+      "bytes": 484,
+      "sha256": "52e08f2ce3b17040272cd9973dc6422f0e73b744913bd2297499a3e12689a29b"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-TextMate.showcase/cmdlet.pre.ps1",
+      "bytes": 1505,
+      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+    },
+    {
+      "role": "source",
+      "path": "examples/Test-TextMate.showcase/theme.json",
+      "bytes": 4162,
+      "sha256": "26341b132ce0d844e68ed50627e7e81c30fba3131c35ddfbf77d1d15826dbac0"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Test-TextMate.showcase.json",
+      "bytes": 18623,
+      "sha256": "3332d91dba9df72759d152469347ea0b5e0588efb7733f9a34ea529a7ad4bb82"
+    }
+  ]
+}

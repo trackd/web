@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Show-ObjectTable"
+  ],
+  "setupScriptPath": "Show-ObjectTable.3.pre.ps1",
+  "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
+  "columns": 130,
+  "rows": 36,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": "$records | Show-ObjectTable -Property ProcessName,Id,CPU,WorkingSet -Title 'Investigate worker health'",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 120,
+      "interactions": [
+        {
+          "text": "worker-",
+          "action": "WaitForText",
+          "timeoutSeconds": 30
+        },
+        {
+          "text": "Showcase start",
+          "action": "Marker"
+        },
+        {
+          "text": "Start with a native object table",
+          "action": "Marker"
+        },
+        {
+          "milliseconds": 5000,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 2500,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 2500,
+          "action": "Delay"
+        },
+        {
+          "text": "Inspect nested worker metadata",
+          "action": "Marker"
+        },
+        {
+          "y": 1,
+          "x": 20,
+          "button": "Left",
+          "action": "MouseClick"
+        },
+        {
+          "milliseconds": 6000,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3000,
+          "action": "Delay"
+        },
+        {
+          "text": "Read the same objects as JSON",
+          "action": "Marker"
+        },
+        {
+          "y": 1,
+          "x": 31,
+          "button": "Left",
+          "action": "MouseClick"
+        },
+        {
+          "milliseconds": 6500,
+          "action": "Delay"
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3500,
+          "action": "Delay"
+        },
+        {
+          "text": "Return to the table",
+          "action": "Marker"
+        },
+        {
+          "y": 1,
+          "x": 5,
+          "button": "Left",
+          "action": "MouseClick"
+        },
+        {
+          "milliseconds": 4500,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase end",
+          "action": "Marker"
+        },
+        {
+          "key": "Escape",
+          "action": "SendKey"
+        }
+      ]
+    }
+  ],
+  "inputPaths": [
+    "Show-ObjectTable.example.json"
+  ]
+}

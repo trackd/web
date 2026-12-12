@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Show-LogViewer"
+  ],
+  "setupScriptPath": "Show-LogViewer.3.pre.ps1",
+  "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
+  "columns": 110,
+  "rows": 28,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": "Show-LogViewer -LiteralPath $files -Filter timeout -Theme Monokai",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "text": "timeout",
+          "action": "WaitForText",
+          "timeoutSeconds": 30
+        },
+        {
+          "milliseconds": 300,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase start",
+          "action": "Marker"
+        },
+        {
+          "milliseconds": 1800,
+          "action": "Delay"
+        },
+        {
+          "text": "Browse only timeout entries",
+          "action": "Marker"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 1600,
+          "action": "Delay"
+        },
+        {
+          "key": "Enter",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 2400,
+          "action": "Delay"
+        },
+        {
+          "key": "Escape",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 400,
+          "action": "Delay"
+        },
+        {
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "text": " ",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 1800,
+          "action": "Delay"
+        },
+        {
+          "milliseconds": 1800,
+          "action": "Delay"
+        },
+        {
+          "text": "Showcase end",
+          "action": "Marker"
+        },
+        {
+          "text": "q",
+          "action": "SendText"
+        }
+      ]
+    }
+  ]
+}

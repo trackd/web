@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "module": "Fullscreen",
+  "commands": [
+    "Show-LogViewer"
+  ],
+  "setupScriptPath": "Show-Commander.1.pre.ps1",
+  "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
+  "columns": 110,
+  "rows": 28,
+  "typingIntervalMilliseconds": 35,
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "command": "Show-LogViewer -Path ./logs/*.log",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 150,
+      "interactions": [
+        {
+          "text": "Filter column",
+          "timeoutSeconds": 30,
+          "action": "WaitForText"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 250
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "Marker",
+          "text": "Browse merged application and worker logs"
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "Marker",
+          "text": "Inspect a log entry"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 4125
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 400
+        },
+        {
+          "action": "Marker",
+          "text": "Show only warnings and errors"
+        },
+        {
+          "action": "SendText",
+          "text": "l"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2640
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3630
+        },
+        {
+          "action": "Marker",
+          "text": "Search for timeout messages"
+        },
+        {
+          "action": "SendText",
+          "text": "/"
+        },
+        {
+          "action": "SendText",
+          "text": "timeout"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3630
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "Marker",
+          "text": "Bookmark and isolate an entry"
+        },
+        {
+          "action": "SendText",
+          "text": " "
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1980
+        },
+        {
+          "action": "SendText",
+          "text": "b"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3960
+        },
+        {
+          "action": "SendText",
+          "text": "b"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3300
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 350
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    }
+  ],
+  "inputPaths": [
+    "Show-LogViewer.example.json"
+  ]
+}

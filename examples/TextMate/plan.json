@@ -1,0 +1,60 @@
+{
+  "modules": [
+    {
+      "slug": "TextMate",
+      "manifestPath": "rewind.docs.json",
+      "modulePath": "TextMate/TextMate.psd1",
+      "dependencies": {
+        "Sixel": "Sixel/Sixel.psd1"
+      },
+      "cmdlets": [
+        {
+          "name": "Add-TextMateLanguage",
+          "playbookPath": "Add-TextMateLanguage.json",
+          "informationPath": "Add-TextMateLanguage.example.json"
+        },
+        {
+          "name": "Add-TextMateTheme",
+          "playbookPath": "Add-TextMateTheme.json",
+          "informationPath": "Add-TextMateTheme.example.json"
+        },
+        {
+          "name": "Format-CSharp",
+          "playbookPath": "Format-CSharp.json",
+          "informationPath": "Format-CSharp.example.json"
+        },
+        {
+          "name": "Format-Markdown",
+          "playbookPath": "Format-Markdown.json",
+          "informationPath": "Format-Markdown.example.json"
+        },
+        {
+          "name": "Format-PowerShell",
+          "playbookPath": "Format-PowerShell.json",
+          "informationPath": "Format-PowerShell.example.json"
+        },
+        {
+          "name": "Format-TextMate",
+          "playbookPath": "Format-TextMate.json",
+          "informationPath": "Format-TextMate.example.json"
+        },
+        {
+          "name": "Get-TextMateGrammar",
+          "playbookPath": "Get-TextMateGrammar.json",
+          "informationPath": "Get-TextMateGrammar.example.json"
+        },
+        {
+          "name": "Out-Page",
+          "playbookPath": "Out-Page.json",
+          "informationPath": "Out-Page.example.json"
+        },
+        {
+          "name": "Test-TextMate",
+          "playbookPath": "Test-TextMate.json",
+          "informationPath": "Test-TextMate.example.json"
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

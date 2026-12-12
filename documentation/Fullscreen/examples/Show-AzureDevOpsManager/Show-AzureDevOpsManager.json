@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scriptPath": "legacy-previews/Show-AzureDevOpsManager/Show-AzureDevOpsManager.ps1",
+  "steps": [
+    {
+      "action": "WaitForFile",
+      "filePath": "legacy-previews/Show-AzureDevOpsManager/.signals/SEEDED_READY",
+      "timeoutSeconds": 30
+    },
+    {
+      "text": "Showcase start",
+      "action": "Marker"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": "legacy-previews/Show-AzureDevOpsManager/.signals/EXAMPLE_COMPLETE",
+      "timeoutSeconds": 30
+    },
+    {
+      "text": "Showcase end",
+      "action": "Marker"
+    }
+  ],
+  "setupScriptPath": "legacy-previews/Show-AzureDevOpsManager/Signals.Setup.ps1",
+  "rows": 40,
+  "exitTimeoutSeconds": 8,
+  "columns": 130,
+  "workingDirectory": "legacy-previews/Show-AzureDevOpsManager"
+}

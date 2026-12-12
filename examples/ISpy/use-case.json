@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "timeoutSeconds": 60,
+      "command": "[Math]::Truncate | Expand-Type",
+      "title": "Read the implementation behind a .NET method"
+    }
+  ],
+  "columns": 100,
+  "commands": [
+    "Expand-Type"
+  ],
+  "module": "ISpy",
+  "version": 1,
+  "rows": 24
+}

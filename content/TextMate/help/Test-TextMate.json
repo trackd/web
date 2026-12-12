@@ -1,0 +1,52 @@
+{
+  "name": "Test-TextMate",
+  "synopsis": "Tests whether a language, extension, or file is supported by the module's TextMate grammars. Returns a boolean or diagnostic object indicating support.",
+  "description": [
+    "Test-TextMate verifies support for TextMate languages and extensions.\nUse the `-File` parameter to check a specific file path, `-Extension` to verify a file extension, or `-Language` to test a language identifier.\nThe cmdlet returns `true` or `false`"
+  ],
+  "syntax": "Test-TextMate [-File] <string> [<CommonParameters>]\r\n\r\nTest-TextMate -Extension <string> [<CommonParameters>]\r\n\r\nTest-TextMate -Language <string> [<CommonParameters>]",
+  "parameters": [
+    {
+      "type": "System.String",
+      "position": "Named",
+      "name": "Extension",
+      "description": "File extension to test (for example `.ps1`, `.cs`).\nWhen used the cmdlet returns whether the module has a grammar associated with that extension.",
+      "required": "true",
+      "pipeline": "true (ByPropertyName)"
+    },
+    {
+      "type": "System.String",
+      "position": "0",
+      "name": "File",
+      "description": "Path to a file to test for grammar support.\nThe path is resolved and existence is validated before checking support.",
+      "required": "true",
+      "pipeline": "true (ByPropertyName)"
+    },
+    {
+      "type": "System.String",
+      "position": "Named",
+      "name": "Language",
+      "description": "TextMate language ID to test (for example `powershell`, `csharp`, `markdown`).\nReturns whether that language ID is supported.",
+      "required": "true",
+      "pipeline": "true (ByPropertyName)"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1",
+      "code": "Test-TextMate -File .\\src\\Program.cs",
+      "remarks": "Example: test a file path for support"
+    },
+    {
+      "title": "Example 2",
+      "code": "Test-TextMate -Extension .ps1",
+      "remarks": "Example: test by extension"
+    },
+    {
+      "title": "Example 3",
+      "code": "Test-TextMate -Language powershell",
+      "remarks": "Example: test by language identifier"
+    }
+  ],
+  "aliases": []
+}

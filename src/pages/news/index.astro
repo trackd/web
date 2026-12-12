@@ -1,0 +1,6 @@
+---
+import {site} from '../../lib/catalog.mjs';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<SiteLayout title="News & notes"><div class="eyebrow">From the workbench</div><h1>News &amp; notes</h1>{site.posts.filter(post=>!post.draft).map(post=><a class="card" style="display:block;margin-bottom:16px" href={`${base}/news/${post.slug}/`}><span class="number">{post.date}</span><h3>{post.title}</h3><p>{post.summary}</p></a>)}{!site.posts.some(post=>!post.draft)&&<p class="lead">No published news yet. Explore the modules for command help, examples and release notes.</p>}</SiteLayout>

@@ -1,0 +1,68 @@
+{
+  "name": "Receive-ScpFile",
+  "synopsis": "Downloads files with SCP.",
+  "description": [
+    "Downloads files with SCP instead of SFTP, for servers that only support SCP. Use Receive-SftpFile when the server supports SFTP. Files that already exist on your computer are not replaced unless you add -Force."
+  ],
+  "syntax": "sftp\\Receive-ScpFile (alias) -> Receive-ScpFile\r\n\r\nsftp\\Receive-ScpFile [-Path] <string[]> [[-Destination] <string>] [-SessionName <string>] [-Force] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Destination",
+      "type": "System.String",
+      "description": "Where to download: an existing folder on your computer, or a new file name when you download one file. The default is the current folder.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    },
+    {
+      "name": "Force",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Replace files that already exist on your computer.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The files on the server to download, used exactly as written. SCP does not support wildcards. Accepts files piped from Get-SftpFile.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Download a file",
+      "code": "Receive-ScpFile -Path /reports/sales.csv -Destination ./FromSftp",
+      "remarks": ""
+    },
+    {
+      "title": "Download several files and replace local copies",
+      "code": "Receive-ScpFile -Path /reports/sales.csv, /reports/stock.csv -Destination ./FromSftp -Force",
+      "remarks": ""
+    },
+    {
+      "title": "Check whether a download worked",
+      "code": "(Receive-ScpFile -Path /reports/sales.csv -Destination ./FromSftp).Success",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

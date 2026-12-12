@@ -1,0 +1,26 @@
+{
+  "commands": [
+    "Get-TuiControl"
+  ],
+  "module": "Fullscreen",
+  "steps": [
+    {
+      "title": "Discover the table control",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$control = Get-TuiControl -Name FTable\n$control"
+    },
+    {
+      "title": "Tour its configurable properties",
+      "holdMilliseconds": 10000,
+      "timeoutSeconds": 90,
+      "command": "$control.PropertyDetails | Where-Object Name -In Bind,Columns,SelectionBind"
+    }
+  ],
+  "rows": 40,
+  "inputPaths": [
+    "Get-TuiControl.example.json"
+  ],
+  "columns": 120,
+  "version": 1
+}

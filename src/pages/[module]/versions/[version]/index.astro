@@ -1,0 +1,7 @@
+---
+import {site} from '../../../../lib/catalog.mjs';
+import Overview from '../../index.astro';
+export function getStaticPaths(){return site.snapshots.map(module=>({params:{module:module.slug,version:module.version},props:{module}}));}
+const {module}=Astro.props;
+---
+<Overview module={module}/>

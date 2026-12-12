@@ -1,0 +1,137 @@
+{
+  "modules": [
+    {
+      "slug": "sftp",
+      "manifestPath": "rewind.docs.json",
+      "modulePath": "sftp/sftp.psd1",
+      "cmdlets": [
+        {
+          "name": "Connect-SftpServer",
+          "playbookPath": "Connect-SftpServer.json",
+          "informationPath": "Connect-SftpServer.example.json"
+        },
+        {
+          "name": "Disconnect-SftpServer",
+          "playbookPath": "Disconnect-SftpServer.json",
+          "informationPath": "Disconnect-SftpServer.example.json"
+        },
+        {
+          "name": "Get-SftpContent",
+          "playbookPath": "Get-SftpContent.json",
+          "informationPath": "Get-SftpContent.example.json"
+        },
+        {
+          "name": "Get-SftpDiskSpace",
+          "playbookPath": "Get-SftpDiskSpace.json",
+          "informationPath": "Get-SftpDiskSpace.example.json"
+        },
+        {
+          "name": "Get-SftpFile",
+          "playbookPath": "Get-SftpFile.json",
+          "informationPath": "Get-SftpFile.example.json"
+        },
+        {
+          "name": "Get-SftpPermission",
+          "playbookPath": "Get-SftpPermission.json",
+          "informationPath": "Get-SftpPermission.example.json"
+        },
+        {
+          "name": "Get-SftpSession",
+          "playbookPath": "Get-SftpSession.json",
+          "informationPath": "Get-SftpSession.example.json"
+        },
+        {
+          "name": "Get-SshHostKey",
+          "playbookPath": "Get-SshHostKey.json",
+          "informationPath": "Get-SshHostKey.example.json"
+        },
+        {
+          "name": "Get-SshTunnel",
+          "playbookPath": "Get-SshTunnel.json",
+          "informationPath": "Get-SshTunnel.example.json"
+        },
+        {
+          "name": "Invoke-SshCommand",
+          "playbookPath": "Invoke-SshCommand.json",
+          "informationPath": "Invoke-SshCommand.example.json"
+        },
+        {
+          "name": "Move-SftpFile",
+          "playbookPath": "Move-SftpFile.json",
+          "informationPath": "Move-SftpFile.example.json"
+        },
+        {
+          "name": "New-SftpDirectory",
+          "playbookPath": "New-SftpDirectory.json",
+          "informationPath": "New-SftpDirectory.example.json"
+        },
+        {
+          "name": "New-SshTunnel",
+          "playbookPath": "New-SshTunnel.json",
+          "informationPath": "New-SshTunnel.example.json"
+        },
+        {
+          "name": "Receive-ScpFile",
+          "playbookPath": "Receive-ScpFile.json",
+          "informationPath": "Receive-ScpFile.example.json"
+        },
+        {
+          "name": "Receive-SftpFile",
+          "playbookPath": "Receive-SftpFile.json",
+          "informationPath": "Receive-SftpFile.example.json"
+        },
+        {
+          "name": "Remove-SftpFile",
+          "playbookPath": "Remove-SftpFile.json",
+          "informationPath": "Remove-SftpFile.example.json"
+        },
+        {
+          "name": "Remove-SshTunnel",
+          "playbookPath": "Remove-SshTunnel.json",
+          "informationPath": "Remove-SshTunnel.example.json"
+        },
+        {
+          "name": "Send-ScpFile",
+          "playbookPath": "Send-ScpFile.json",
+          "informationPath": "Send-ScpFile.example.json"
+        },
+        {
+          "name": "Send-SftpFile",
+          "playbookPath": "Send-SftpFile.json",
+          "informationPath": "Send-SftpFile.example.json"
+        },
+        {
+          "name": "Set-SftpContent",
+          "playbookPath": "Set-SftpContent.json",
+          "informationPath": "Set-SftpContent.example.json"
+        },
+        {
+          "name": "Set-SftpPermission",
+          "playbookPath": "Set-SftpPermission.json",
+          "informationPath": "Set-SftpPermission.example.json"
+        },
+        {
+          "name": "Start-SftpTestServer",
+          "playbookPath": "Start-SftpTestServer.json",
+          "informationPath": "Start-SftpTestServer.example.json"
+        },
+        {
+          "name": "Stop-SftpTestServer",
+          "playbookPath": "Stop-SftpTestServer.json",
+          "informationPath": "Stop-SftpTestServer.example.json"
+        },
+        {
+          "name": "Sync-SftpFolder",
+          "playbookPath": "Sync-SftpFolder.json",
+          "informationPath": "Sync-SftpFolder.example.json"
+        },
+        {
+          "name": "Test-SftpPath",
+          "playbookPath": "Test-SftpPath.json",
+          "informationPath": "Test-SftpPath.example.json"
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

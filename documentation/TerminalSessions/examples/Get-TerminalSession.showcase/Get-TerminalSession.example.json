@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Get-TerminalSession",
+  "title": "Inspect session states without names",
+  "useCase": "Find active and disconnected Windows sessions before choosing a management action.",
+  "whatToNotice": "The cmdlet returns its native module objects with their registered formatting. Identifying account, domain and client display strings are replaced with fictional names after retrieval; no Windows session is changed.",
+  "mode": "execution"
+}

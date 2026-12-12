@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "themePath": "theme.json",
+  "enableSixel": true,
+  "primary": {
+    "Format-PowerShell": "Format-PowerShell.syntax.cast",
+    "Format-TextMate": "Format-TextMate.json.cast",
+    "Format-Markdown": "Format-Markdown.document.cast",
+    "Format-CSharp": "Format-CSharp.syntax.cast"
+  },
+  "verification": {
+    "Format-Markdown.images.cast": {
+      "endingIncludes": [
+        "Sixel"
+      ],
+      "protocolsAtTimes": [
+        {
+          "seconds": 1,
+          "protocol": "kitty"
+        },
+        {
+          "seconds": 8,
+          "protocol": "iterm2"
+        },
+        {
+          "seconds": 16,
+          "protocol": "sixel"
+        }
+      ]
+    },
+    "Format-Markdown.document.cast": {
+      "endingIncludes": [
+        "Atlas",
+        "scheduler"
+      ]
+    }
+  },
+  "publishFiles": [
+    "assets/spectrum.png"
+  ],
+  "colorCommands": [
+    "Format-Markdown",
+    "Format-PowerShell",
+    "Format-CSharp",
+    "Format-TextMate"
+  ]
+}

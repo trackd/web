@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "themePath": "theme.json",
+  "enableSixel": true,
+  "primary": {
+    "Show-FileManager": "Show-FileManager.walkthrough.cast",
+    "Show-Commander": "Show-Commander.walkthrough.cast",
+    "Show-LogViewer": "Show-LogViewer.walkthrough.cast",
+    "Out-Chart": "Out-Chart.sixel.cast",
+    "Show-ObjectTable": "Show-ObjectTable.mouse.cast",
+    "Show-TuiDesigner": "Show-TuiDesigner.mouse.cast",
+    "New-TuiControl": "New-TuiControl.bound-chart.cast",
+    "Show-GitManager": "Show-GitManager.history.cast",
+    "Show-GitHubManager": "Show-GitHubManager.runs.cast",
+    "Get-FullscreenTheme": "Fullscreen.layout-workflow.cast",
+    "Get-TuiControl": "Fullscreen.layout-workflow.cast",
+    "New-TuiDefinition": "Fullscreen.layout-workflow.cast",
+    "Export-TuiDefinition": "Fullscreen.layout-workflow.cast",
+    "Import-TuiDefinition": "Fullscreen.layout-workflow.cast",
+    "Invoke-Tui": "Fullscreen.layout-workflow.cast"
+  },
+  "colorCommands": [
+    "Show-ObjectTable",
+    "Out-Chart",
+    "Show-FileManager",
+    "Show-Commander",
+    "Show-GitManager",
+    "Show-GitHubManager"
+  ],
+  "verification": {
+    "Fullscreen.layout-workflow.cast": {
+      "endingIncludes": [
+        "Alex",
+        "True"
+      ]
+    },
+    "Show-ObjectTable.nested.cast": {
+      "endingIncludes": [
+        "api",
+        "443"
+      ]
+    },
+    "Show-LogViewer.walkthrough.cast": {
+      "endingIncludes": [
+        "timeout",
+        "1 marked",
+        "Warning+"
+      ]
+    },
+    "Show-SystemMonitor.cast": {
+      "imagesAtFraction": {
+        "count": 6,
+        "fraction": 0.9
+      }
+    },
+    "Out-Chart.sixel.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": true,
+      "allowNoMidpointImages": true
+    },
+    "Out-Chart.fields.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": false,
+      "allowNoMidpointImages": true
+    },
+    "Out-Chart.compare.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": false,
+      "allowNoMidpointImages": true
+    },
+    "Out-Chart.scalars.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": false,
+      "allowNoMidpointImages": true
+    },
+    "Out-Chart.subset.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": false,
+      "allowNoMidpointImages": true
+    },
+    "New-TuiControl.bound-chart.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": true,
+      "allowNoMidpointImages": false
+    }
+  },
+  "labels": {
+    "Fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data"
+  },
+  "publishFiles": [
+    "seeded-frames/azure-devops.ansi",
+    "seeded-frames/dashboard.ansi",
+    "seeded-frames/disks.ansi",
+    "seeded-frames/github.ansi",
+    "seeded-frames/gpu.ansi",
+    "seeded-frames/network.ansi",
+    "seeded-frames/processes.ansi",
+    "seeded-frames/services.ansi",
+    "seeded-frames/users.ansi"
+  ]
+}

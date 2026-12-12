@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "title": "Inspect the native decompilation result",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$result = Get-DecompiledSource -Path $assemblyPath -TypeName DemoLibrary.Calculator\n$result"
+    },
+    {
+      "title": "Read its source member",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$result.Source"
+    }
+  ],
+  "rows": 40,
+  "module": "ISpy",
+  "inputPaths": [
+    "Get-DecompiledSource.example.json",
+    "assemblies/before/Calculator.cs",
+    "assemblies/before/DemoLibrary.csproj",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj"
+  ],
+  "columns": 120,
+  "commands": [
+    "Get-DecompiledSource"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

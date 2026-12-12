@@ -1,0 +1,144 @@
+<#
+.SYNOPSIS
+Checks recording persistence against an independent local Git remote.
+.DESCRIPTION
+Exercises real commits and pushes, rejected artifacts, WhatIf, unchanged output
+and a destination branch that advances during recording. Uses no hosted service.
+.EXAMPLE
+pwsh.exe -NoProfile -File ./tests/Test-RecordingPersistence.ps1
+.EXAMPLE
+Get-Help ./tests/Test-RecordingPersistence.ps1 -Full
+.OUTPUTS
+A passing check count, or a terminating failure.
+.NOTES
+All repositories and artifacts belong to a newly created temporary directory.
+#>
+[CmdletBinding()]
+param()
+$ErrorActionPreference = 'Stop'
+$testRoot = Join-Path ([IO.Path]::GetTempPath()) ('web-recording-save-' + [guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory($testRoot)
+$saveScript = Join-Path (Split-Path $PSScriptRoot -Parent) tools/Save-RecordingArtifact.ps1
+function Invoke-TestGit {
+    param([string]$Path, [string[]]$Argument)
+    $result = & git -C $Path @Argument 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        throw "Git test setup failed: $($result -join [Environment]::NewLine)"
+    }
+    $result
+}
+function Assert-RejectedArtifact {
+    param([string]$Expected)
+    $caught = $null
+    try {
+        & $saveScript -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $baseCommit | Out-Null
+    }
+    catch {
+        $caught = $_
+    }
+    if ($null -eq $caught -or $caught.Exception.Message -notlike "$Expected*") {
+        throw "Expected '$Expected', received '$caught'."
+    }
+    if ([IO.File]::ReadAllText((Join-Path $checkout documentation/Alpha/content.txt)).Trim() -ne 'before') {
+        throw 'Rejected artifact changed the checkout.'
+    }
+}
+try {
+    $remote = Join-Path $testRoot remote.git
+    $checkout = Join-Path $testRoot checkout
+    $artifact = Join-Path $testRoot artifact
+    [void][IO.Directory]::CreateDirectory($checkout)
+    & git init --bare --quiet $remote
+    if ($LASTEXITCODE -ne 0) { throw 'Bare repository setup failed.' }
+    Invoke-TestGit $checkout @('init', '--quiet', '--initial-branch=main') | Out-Null
+    Invoke-TestGit $checkout @('config', 'core.autocrlf', 'true') | Out-Null
+    Copy-Item -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) .gitattributes) -Destination (Join-Path $checkout .gitattributes)
+    $config = @{ modules = @(@{ slug = 'Alpha'; version = '1.0'; documentationPath = 'documentation/Alpha' }) }
+    $config | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $checkout site.json)
+    [void][IO.Directory]::CreateDirectory((Join-Path $checkout documentation/Alpha))
+    Set-Content -LiteralPath (Join-Path $checkout documentation/Alpha/content.txt) -Value before
+    Set-Content -LiteralPath (Join-Path $checkout README.md) -Value 'Authored source must be preserved.'
+    Invoke-TestGit $checkout @('add', '--force', '--', '.gitattributes', 'README.md', 'site.json', 'documentation/Alpha/content.txt') | Out-Null
+    Invoke-TestGit $checkout @('-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '--quiet', '-m', 'Initial source') | Out-Null
+    Invoke-TestGit $checkout @('remote', 'add', 'origin', $remote) | Out-Null
+    Invoke-TestGit $checkout @('push', '--quiet', 'origin', 'main') | Out-Null
+    $baseCommit = Invoke-TestGit $checkout @('rev-parse', 'HEAD')
+    [void][IO.Directory]::CreateDirectory((Join-Path $artifact documentation/Alpha))
+    Copy-Item -LiteralPath (Join-Path $checkout site.json) -Destination (Join-Path $artifact site.json)
+    $content = Join-Path $artifact documentation/Alpha/content.txt
+    [IO.File]::WriteAllText($content, "after`r`n")
+    $index = @{ format = 'rewind-docs'; version = 1; id = 'Alpha'; module = @{ version = '1.0' }; files = @(@{ path = 'content.txt'; sha256 = (Get-FileHash -LiteralPath $content).Hash.ToLowerInvariant() }) }
+    $indexPath = Join-Path $artifact documentation/Alpha/rewind-docs.json
+
+    $goodHash = $index.files[0].sha256
+    $index.files[0].sha256 = '0' * 64
+    $index | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $indexPath
+    Assert-RejectedArtifact 'Recording artifact hash mismatch'
+    $index.files[0].sha256 = $goodHash
+
+    $index.files[0].path = '../outside.txt'
+    $index | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $indexPath
+    Assert-RejectedArtifact 'Recording artifact resource escapes'
+    $index.files[0].path = 'content.txt'
+    $index | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $indexPath
+
+    Set-Content -LiteralPath (Join-Path $artifact unexpected.txt) -Value 'Do not stage extra files'
+    Assert-RejectedArtifact 'Unexpected recording artifact resource'
+    Remove-Item -LiteralPath (Join-Path $artifact unexpected.txt)
+
+    & $saveScript -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $baseCommit -WhatIf | Out-Null
+    if ((Invoke-TestGit $checkout @('rev-parse', 'HEAD')) -ne $baseCommit -or (Invoke-TestGit $checkout @('status', '--porcelain'))) {
+        throw 'WhatIf changed source or committed output.'
+    }
+
+    $result = & $saveScript -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $baseCommit
+    if ($result[-1].Changed -ne $true) {
+        throw 'Expected a recording commit.'
+    }
+    $savedCommit = Invoke-TestGit $checkout @('rev-parse', 'HEAD')
+    $remoteContent = Invoke-TestGit $remote @('show', 'refs/heads/main:documentation/Alpha/content.txt')
+    if ($remoteContent -ne 'after') {
+        throw 'Recording was not saved to the independent remote.'
+    }
+    $changedPaths = @(Invoke-TestGit $checkout @('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD'))
+    if ($changedPaths | Where-Object { $_ -notlike 'documentation/*' -and $_ -ne 'site.json' }) {
+        throw 'Commit included authored source or runtime files.'
+    }
+    $result = & $saveScript -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $savedCommit
+    if ($result[-1].Changed -ne $false -or (Invoke-TestGit $checkout @('rev-parse', 'HEAD')) -ne $savedCommit) {
+        throw 'Unchanged artifact created a duplicate commit.'
+    }
+
+    $writer = Join-Path $testRoot writer
+    & git clone --quiet --branch main --config core.autocrlf=false $remote $writer
+    if ($LASTEXITCODE -ne 0) { throw 'Concurrent writer setup failed.' }
+    if ((Get-FileHash -LiteralPath (Join-Path $writer documentation/Alpha/content.txt)).Hash -cne (Get-FileHash -LiteralPath $content).Hash) {
+        throw 'Fresh checkout changed indexed recording bytes.'
+    }
+    Set-Content -LiteralPath (Join-Path $writer README.md) -Value 'A newer authored change.'
+    Invoke-TestGit $writer @('add', 'README.md') | Out-Null
+    Invoke-TestGit $writer @('-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '--quiet', '-m', 'Newer source') | Out-Null
+    Invoke-TestGit $writer @('push', '--quiet', 'origin', 'main') | Out-Null
+    $caught = $null
+    try {
+        & $saveScript -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $savedCommit | Out-Null
+    }
+    catch {
+        $caught = $_
+    }
+    if ($null -eq $caught -or $caught.Exception.Message -notlike 'Destination branch changed*') {
+        throw 'A stale recording job must not overwrite newer source.'
+    }
+    if ((Invoke-TestGit $remote @('show', 'refs/heads/main:README.md')) -ne 'A newer authored change.') {
+        throw 'Concurrent source was not preserved.'
+    }
+    Write-Output 'PASS 8 recording persistence checks against an independent local Git remote'
+}
+finally {
+    $resolvedRoot = [IO.Path]::GetFullPath($testRoot)
+    $temporaryRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+    if (-not $resolvedRoot.StartsWith($temporaryRoot, [StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($resolvedRoot) -notlike 'web-recording-save-*') {
+        throw 'Refusing cleanup outside the owned persistence test root.'
+    }
+    Remove-Item -LiteralPath $resolvedRoot -Recurse -Force
+}

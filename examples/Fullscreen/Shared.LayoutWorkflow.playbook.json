@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "scriptPath": "Shared.LayoutWorkflow.ps1",
+  "setupScriptPath": "Long.Setup.ps1",
+  "teardownScriptPath": "Long.Teardown.ps1",
+  "columns": 110,
+  "rows": 28,
+  "typingIntervalMilliseconds": 30,
+  "steps": [
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/workflow-done-1",
+      "timeoutSeconds": 30
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase start"
+    },
+    {
+      "action": "Marker",
+      "text": "Discover themes and reusable controls"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2200
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/workflow-done-2"
+    },
+    {
+      "action": "Marker",
+      "text": "Compose a bound native layout"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2400
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/workflow-done-3"
+    },
+    {
+      "action": "Marker",
+      "text": "Export, import and clone without overwriting handlers"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2800
+    },
+    {
+      "action": "Marker",
+      "text": "Preparation start"
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/workflow-frame",
+      "timeoutSeconds": 30
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 300
+    },
+    {
+      "action": "Marker",
+      "text": "Preparation end"
+    },
+    {
+      "action": "Marker",
+      "text": "Run the saved layout with a customized palette"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "SendKey",
+      "key": "Ctrl+A"
+    },
+    {
+      "action": "SendText",
+      "text": "Alex"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendKey",
+      "key": "Tab"
+    },
+    {
+      "action": "Marker",
+      "text": "Approve and return the edited native object"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": ".signals/workflow-done-4"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2000
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase end"
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    }
+  ]
+}

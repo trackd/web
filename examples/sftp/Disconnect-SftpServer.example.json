@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Disconnect-SftpServer",
+  "title": "Close the session after a transfer",
+  "useCase": "Release SSH resources when an upload or download completes.",
+  "whatToNotice": "Only the named fixture connection is closed. The final session count demonstrates cleanup.",
+  "mode": "execution"
+}

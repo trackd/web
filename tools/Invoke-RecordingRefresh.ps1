@@ -1,0 +1,118 @@
+<#
+.SYNOPSIS
+Refreshes the Astro site's portable documentation from a reviewed input bundle.
+.DESCRIPTION
+Runs the bundle's pinned PowerShell runtime and Rewind artifacts, then copies
+validated packages into this site. No publishing is performed.
+.PARAMETER BundleRoot
+Extracted bundle with powershell, Rewind, modules, examples and plan.json.
+.PARAMETER Destination
+New directory for package outputs and coverage evidence.
+.PARAMETER RecordingPath
+Optional root for reusable per-module recording caches.
+.PARAMETER Module
+One configured module to refresh, or all to use the plan index.
+.EXAMPLE
+./tools/Invoke-RecordingRefresh.ps1 -BundleRoot ./inputs -Destination ./.local/review-1
+.EXAMPLE
+Get-Help ./Invoke-RecordingRefresh.ps1 -Full
+Re-run with a new destination to retain the previous review outputs.
+.OUTPUTS
+Rewind coverage objects and native process output.
+.NOTES
+Use a Windows runner. Bundle archives must be verified before extraction.
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)]
+    [string]$BundleRoot,
+    [string]$Destination = './.local/recording-refresh',
+    [string]$RecordingPath,
+    [string]$Module = 'all'
+)
+
+$ErrorActionPreference = 'Stop'
+$bundle = (Resolve-Path -LiteralPath $BundleRoot).Path
+$inputIndex = Get-Content -LiteralPath (Join-Path $bundle inputs.sha256.json) -Raw | ConvertFrom-Json
+if (@($inputIndex).Count -eq 0) {
+    throw 'Recording input index is empty.'
+}
+foreach ($resource in $inputIndex) {
+    $filePath = [IO.Path]::GetFullPath((Join-Path $bundle $resource.path))
+    $relative = [IO.Path]::GetRelativePath($bundle, $filePath)
+    if ([IO.Path]::IsPathRooted($relative) -or $relative -eq '..' -or $relative.StartsWith('..' + [IO.Path]::DirectorySeparatorChar)) {
+        throw 'Recording input escapes its bundle.'
+    }
+    if ((Get-FileHash -LiteralPath $filePath).Hash -ine $resource.sha256) {
+        throw "Recording input integrity failed: $($resource.path)"
+    }
+}
+if (-not $IsWindows) {
+    throw 'Recording refresh requires Windows; TerminalSessions is Windows-only and the pinned capture runtime is Windows.'
+}
+$siteRoot = Split-Path $PSScriptRoot -Parent
+$runtime = Join-Path $bundle powershell/pwsh.exe
+$runner = Join-Path $PSScriptRoot Invoke-SiteDocumentation.ps1
+$outputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
+$planFile = Join-Path $bundle plan.json
+if ($Module -ne 'all') {
+    $siteConfig = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+    if ($Module -notin $siteConfig.modules.slug) {
+        throw 'Choose a configured Gallery module.'
+    }
+    $planFile = Join-Path $bundle "examples/$Module/plan.json"
+}
+$arguments = @('-NoProfile', '-File', $runner, '-PlanPath', $planFile, '-ArtifactRoot', (Join-Path $bundle modules), '-RewindModule', (Join-Path $bundle Rewind/Rewind.psd1), '-Destination', $outputDirectory)
+if ($RecordingPath) {
+    $arguments += @('-RecordingPath', $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RecordingPath))
+}
+& $runtime @arguments
+if ($LASTEXITCODE -ne 0) {
+    throw 'Recording refresh failed. Retained outputs have not been applied to the site.'
+}
+$coverage = Get-Content -LiteralPath (Join-Path $outputDirectory coverage.json) -Raw | ConvertFrom-Json
+$config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+foreach ($entry in $coverage) {
+    $entry | Add-Member -NotePropertyName slug -NotePropertyValue $entry.Module -Force
+    if ($entry.slug -notin $config.modules.slug) {
+        throw "Unknown site module: $($entry.slug)"
+    }
+    $package = Join-Path $outputDirectory "$($entry.slug)/package"
+    $index = Get-Content -LiteralPath (Join-Path $package rewind-docs.json) -Raw | ConvertFrom-Json
+    $siteModule = $config.modules | Where-Object slug -EQ $entry.slug
+    $target = Join-Path $siteRoot $siteModule.documentationPath
+    [void][IO.Directory]::CreateDirectory($target)
+    foreach ($resource in $index.files) {
+        $source = Join-Path $package $resource.path
+        $destinationFile = Join-Path $target $resource.path
+        [void][IO.Directory]::CreateDirectory((Split-Path $destinationFile -Parent))
+        $inputStream = [IO.File]::OpenRead($source)
+        try {
+            $outputStream = [IO.File]::Open($destinationFile, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None)
+            try {
+                $inputStream.CopyTo($outputStream)
+                $outputStream.Flush($true)
+            }
+            finally {
+                $outputStream.Dispose()
+            }
+        }
+        finally {
+            $inputStream.Dispose()
+        }
+        if ((Get-FileHash -LiteralPath $destinationFile).Hash.ToLowerInvariant() -ne $resource.sha256) {
+            throw "Copied package resource failed validation: $($entry.slug)/$($resource.path)"
+        }
+    }
+    [IO.File]::WriteAllBytes((Join-Path $target rewind-docs.json), [IO.File]::ReadAllBytes((Join-Path $package rewind-docs.json)))
+    $siteModule.version = $index.module.version
+    # Current packages already supply their version routes. Retain older versions.
+    $siteModule.documentationVersions = @($siteModule.documentationVersions | Where-Object {
+        $archive = Join-Path $siteRoot "$_/rewind-docs.json"
+        (Get-Content -LiteralPath $archive -Raw | ConvertFrom-Json).module.version -ne $index.module.version
+    })
+}
+$config | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $siteRoot site.json)
+
+
+

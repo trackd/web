@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "scriptPath": "../scripts/Images.ps1",
+  "setupScriptPath": "../Setup.ps1",
+  "teardownScriptPath": "../Teardown.ps1",
+  "workingDirectory": "..",
+  "columns": 100,
+  "rows": 14,
+  "argumentList": [],
+  "steps": [
+    {
+      "filePath": "../.signals/image-Kitty",
+      "timeoutSeconds": 30,
+      "action": "WaitForFile"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 200
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase start"
+    },
+    {
+      "action": "Marker",
+      "text": "Kitty image"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 6500
+    },
+    {
+      "action": "Marker",
+      "text": "Preparation start"
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "filePath": "../.signals/image-InlineImage",
+      "timeoutSeconds": 30,
+      "action": "WaitForFile"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 200
+    },
+    {
+      "action": "Marker",
+      "text": "Preparation end"
+    },
+    {
+      "action": "Marker",
+      "text": "Inline image"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 6500
+    },
+    {
+      "action": "Marker",
+      "text": "Preparation start"
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "filePath": "../.signals/image-Sixel",
+      "timeoutSeconds": 30,
+      "action": "WaitForFile"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 200
+    },
+    {
+      "action": "Marker",
+      "text": "Preparation end"
+    },
+    {
+      "action": "Marker",
+      "text": "SIXEL image"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 6500
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase end"
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    }
+  ]
+}

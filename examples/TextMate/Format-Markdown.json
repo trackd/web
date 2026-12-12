@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Read release notes in the terminal",
+      "command": "$markdown | Format-Markdown",
+      "holdMilliseconds": 10000
+    }
+  ],
+  "rows": 38,
+  "module": "TextMate",
+  "inputPaths": [
+    "Format-Markdown.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Format-Markdown"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

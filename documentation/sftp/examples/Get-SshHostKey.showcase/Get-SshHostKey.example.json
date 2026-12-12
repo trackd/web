@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Get-SshHostKey",
+  "title": "Inspect the host key before trusting it",
+  "useCase": "Collect an SSH server fingerprint for comparison with a trusted out-of-band value.",
+  "whatToNotice": "Discovery alone does not establish trust. The fixture supplies the expected host key separately when its session is connected.",
+  "mode": "execution"
+}

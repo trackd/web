@@ -1,0 +1,60 @@
+{
+  "name": "Get-TerminalClientInfo",
+  "synopsis": "Retrieves client information for a session on a Windows host.",
+  "description": [
+    "The Get-TerminalClientInfo cmdlet retrieves detailed client connection information for a specific Terminal Services session using the WTSQueryClientInfo API. This includes client computer details, display settings, encryption level, network information, and device identifiers."
+  ],
+  "syntax": "TerminalSessions\\Get-TerminalClientInfo (alias) -> Get-TerminalClientInfo\r\n\r\nTerminalSessions\\Get-TerminalClientInfo -SessionInfo <SessionInfo> [<CommonParameters>]\r\n\r\nTerminalSessions\\Get-TerminalClientInfo -ComputerName <string> -SessionId <uint> [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "ComputerName",
+      "type": "System.String",
+      "description": "ComputerName to connect to (requires SessionId)",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionId",
+      "type": "System.UInt32",
+      "description": "SessionId to get information about.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionInfo",
+      "type": "TerminalSessions.SessionInfo",
+      "description": "Specifies the session information object to query.\nThis parameter accepts SessionInfo objects from Get-TerminalSession and is mandatory.\nThe object must contain the ComputerName and SessionId properties.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Get client info for all remote sessions",
+      "code": "PS C:\\> Get-TerminalSession | Where-Object ClientName -ne $null | Get-TerminalClientInfo",
+      "remarks": "This command retrieves client information for all remote desktop sessions (excluding console sessions)."
+    },
+    {
+      "title": "Example 2: Get client info for a specific user",
+      "code": "PS C:\\> $session = Get-TerminalSession | Where-Object UserName -eq \"admin\"\nPS C:\\> Get-TerminalClientInfo -SessionInfo $session",
+      "remarks": "This command retrieves client information for all remote desktop sessions (excluding console sessions)."
+    },
+    {
+      "title": "Example 3: View client display resolution",
+      "code": "PS C:\\> Get-TerminalSession | Get-TerminalClientInfo | Select-Object ClientName, HRes, VRes, ColorDepth",
+      "remarks": ""
+    },
+    {
+      "title": "Example 3: Check client IP addresses",
+      "code": "PS C:\\> Get-TerminalSession | Get-TerminalClientInfo | Select-Object UserName, ClientName, ClientAddress",
+      "remarks": ""
+    }
+  ],
+  "aliases": [
+    "Get-WTSClientInfo",
+    "gtc"
+  ]
+}

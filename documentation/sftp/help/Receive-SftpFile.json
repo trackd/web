@@ -1,0 +1,221 @@
+{
+  "name": "Receive-SftpFile",
+  "synopsis": "Downloads files from the server.",
+  "description": [
+    "Downloads files from the server to a folder on your computer. Files that already exist on your computer are not replaced unless you add -Force.\r\n",
+    "Each file returns a result; check its Success property to see whether it was downloaded.\r\n",
+    "To connect just for this command, give the server with -HostName (and -Credential or -KeyFile if needed) instead of -Session."
+  ],
+  "syntax": "sftp\\Receive-SftpFile (alias) -> Receive-SftpFile\r\n\r\nsftp\\Receive-SftpFile [-Path] <string[]> [[-Destination] <string>] [-Force] [-PreserveTimestamp] [-Recurse] [-HostName <string>] [-Port <int>] [-Credential <pscredential>] [-UserName <string>] [-KeyFile <string[]>] [-PrivateKey <securestring[]>] [-KeyPassphrase <securestring>] [-HostKeyFingerprint <string[]>] [-KnownHostsFile <string>] [-SkipHostKeyCheck] [-ConfigFile <string>] [-IgnoreSshConfig] [-ConnectTimeout <int>] [-KeepAliveInterval <int>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Receive-SftpFile [[-Destination] <string>] -LiteralPath <string[]> [-SessionName <string>] [-Force] [-PreserveTimestamp] [-Recurse] [-HostName <string>] [-Port <int>] [-Credential <pscredential>] [-UserName <string>] [-KeyFile <string[]>] [-PrivateKey <securestring[]>] [-KeyPassphrase <securestring>] [-HostKeyFingerprint <string[]>] [-KnownHostsFile <string>] [-SkipHostKeyCheck] [-ConfigFile <string>] [-IgnoreSshConfig] [-ConnectTimeout <int>] [-KeepAliveInterval <int>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "ConfigFile",
+      "type": "System.String",
+      "description": "The OpenSSH client config file to read. The default is ~/.ssh/config.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ConnectTimeout",
+      "type": "System.Int32",
+      "description": "How many seconds to wait for the server. The default is 30.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Credential",
+      "type": "System.Management.Automation.PSCredential",
+      "description": "User name and password, with -HostName.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Destination",
+      "type": "System.String",
+      "description": "Where to download: an existing folder on your computer, or a new file name when you download one file. The default is the current folder.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    },
+    {
+      "name": "Force",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Replace files that already exist on your computer.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "HostKeyFingerprint",
+      "type": "System.String[]",
+      "description": "Accepted host key fingerprints, with -HostName. Without a host key option, ~/.ssh/known_hosts is used, as with Connect-SftpServer.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "HostName",
+      "type": "System.String",
+      "description": "Connect to this server for this command only, instead of using an open session. Accepts a name, an IP address, user@host or a Host alias from ~/.ssh/config, the same as Connect-SftpServer. The connection is closed when the command finishes, fails or is stopped, and does not become the current session.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "IgnoreSshConfig",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Do not read ~/.ssh/config.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KeepAliveInterval",
+      "type": "System.Int32",
+      "description": "Sends a keep-alive message every this many seconds, so long idle connections are not dropped. The default, 0, sends none.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KeyFile",
+      "type": "System.String[]",
+      "description": "Private key files, with -HostName. Without it, the keys from ~/.ssh/config and the default keys in ~/.ssh are tried.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KeyPassphrase",
+      "type": "System.Security.SecureString",
+      "description": "The passphrase for encrypted private keys, with -HostName.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "KnownHostsFile",
+      "type": "System.String",
+      "description": "An OpenSSH known_hosts file to check the host key against, with -HostName.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "The same as -Path, but used exactly as written, so characters like [ and ] are not treated as wildcards. Accepts files piped from Get-SftpFile.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The files on the server to download. Wildcards are allowed, for example /reports/*.csv. A path on an Sftp drive, such as prod:\\reports\\*.csv, uses that drive's session.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Port",
+      "type": "System.Int32",
+      "description": "The server port, with -HostName. Defaults to the port in ~/.ssh/config, or 22.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PreserveTimestamp",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Keep each file's modification time from the server.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PrivateKey",
+      "type": "System.Security.SecureString[]",
+      "description": "The private key itself, as a secure string, for example from a secret vault. Use instead of -KeyFile.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Recurse",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Download folders with everything in them, keeping the folder structure.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SkipHostKeyCheck",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Accept any host key, with -HostName. Only for testing: you cannot tell whether you reached the real server.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "UserName",
+      "type": "System.String",
+      "description": "The user name for key login, with -HostName. Defaults to the user in -HostName or ~/.ssh/config, or your local user name.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Download one file to the current folder",
+      "code": "Receive-SftpFile -Path /reports/sales.csv",
+      "remarks": ""
+    },
+    {
+      "title": "Download a whole folder",
+      "code": "Receive-SftpFile -Path /reports -Destination ./FromSftp -Recurse",
+      "remarks": ""
+    },
+    {
+      "title": "Download all CSV files in a folder",
+      "code": "Receive-SftpFile -Path /reports/*.csv -Destination ./FromSftp",
+      "remarks": ""
+    },
+    {
+      "title": "Download files, then delete them from the server",
+      "code": "Get-SftpFile -Path /reports -File |\n    Receive-SftpFile -Destination ./FromSftp |\n    Where-Object Success |\n    Remove-SftpFile",
+      "remarks": "Only files that downloaded successfully are deleted."
+    },
+    {
+      "title": "Download without connecting first",
+      "code": "Receive-SftpFile -HostName backup@nas -Path /backup/latest.tar.gz -Destination ./Backups",
+      "remarks": "The connection is opened for this command and closed when it finishes, even if the download fails."
+    },
+    {
+      "title": "Download from an Sftp drive",
+      "code": "New-PSDrive -Name logs -PSProvider Sftp -Root /var/log -Session web01\nReceive-SftpFile -Path logs:\\nginx\\*.log -Destination ./Logs",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

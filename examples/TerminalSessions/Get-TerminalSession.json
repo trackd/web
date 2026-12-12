@@ -1,0 +1,21 @@
+{
+  "commands": [
+    "Get-TerminalSession"
+  ],
+  "module": "TerminalSessions",
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Inspect session states without names",
+      "command": "Get-TerminalSession | Protect-DocumentationIdentity",
+      "holdMilliseconds": 9000
+    }
+  ],
+  "rows": 36,
+  "inputPaths": [
+    "Get-TerminalSession.example.json"
+  ],
+  "columns": 100,
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Resolve-DnsRecord",
+  "synopsis": "Resolves DNS records for one or more names using the cross-platform .NET DNS resolver.",
+  "description": [
+    "The `Resolve-DnsRecord` cmdlet queries DNS servers for records of the requested types by using `System.Net.DnsResolver`, which is available in .NET 11 on Windows, Linux, and macOS.\r\n",
+    "When `-Type` is omitted, the cmdlet queries A and AAAA records. When the name is an IP address, it performs a reverse (PTR) lookup instead.\r\n",
+    "Each record is returned as a typed object that derives from `DnsResolver.DnsRecord` and exposes `Name`, `Type`, `Ttl`, and `Data`, plus properties specific to the record type.\r\n",
+    "DNS failures such as NXDOMAIN or SERVFAIL are written as non-terminating errors. The exception is a `DnsResolver.DnsResponseException` whose `ResponseCode` property contains the DNS response code. An NXDOMAIN response is reported once per name, even when several record types were requested.\r\n",
+    "Queries for all names and record types run concurrently, up to `-ThrottleLimit` at a time. Results are written in input order."
+  ],
+  "syntax": "DnsResolver\\Resolve-DnsRecord (alias) -> Resolve-DnsRecord\r\n\r\nDnsResolver\\Resolve-DnsRecord [-Name] <string[]> [[-Type] <DnsRecordType[]>] [-Server <string[]>] [-TimeoutSec <int>] [-ThrottleLimit <int>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Name",
+      "type": "System.String[]",
+      "description": "The DNS names to resolve. When a value is an IP address and `-Type` is not specified, a reverse\n(PTR) lookup is performed.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Server",
+      "type": "System.String[]",
+      "description": "The DNS servers to query instead of the system-configured servers. Accepts an IP address\n(`1.1.1.1`), an IP address and port (`1.1.1.1:53`, `[2606:4700::1111]:53`), or a host name\n(`dns.google`), which is resolved with the system resolver. The default port is 53.\r\n\nOn Windows, only port 53 is supported. Specifying another port causes a terminating error.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ThrottleLimit",
+      "type": "System.Int32",
+      "description": "The maximum number of DNS queries that run at the same time, from 1 to 256. The default is 16.\nQueries for all names and record types run concurrently, but results are always written in input\norder.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "TimeoutSec",
+      "type": "System.Int32",
+      "description": "The maximum time, in seconds, to wait for each query, from 1 to 3600. A query that times out writes\na non-terminating `System.TimeoutException` error. By default, the resolver's own timeout applies.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Type",
+      "type": "DnsResolver.DnsRecordType[]",
+      "description": "The record types to query. When omitted, A and AAAA records are queried, or PTR when the name is\nan IP address. When both A and AAAA are specified, they are resolved in a single query.\r\n\n`All` queries every applicable type concurrently: A, AAAA, CNAME, MX, NS, and TXT, plus SRV for\nservice names that start with an underscore, or only PTR for IP addresses and `.arpa` names. It\ncan be combined with other types.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Resolve the addresses of a host",
+      "code": "Resolve-DnsRecord -Name github.com",
+      "remarks": "Queries A and AAAA records with the system-configured DNS servers."
+    },
+    {
+      "title": "Example 2: Query several record types against a specific server",
+      "code": "Resolve-DnsRecord -Name google.com -Type MX, NS, TXT -Server 1.1.1.1",
+      "remarks": "Queries MX, NS, and TXT records from Cloudflare's public resolver."
+    },
+    {
+      "title": "Example 3: Query all record types for a name",
+      "code": "Resolve-DnsRecord -Name google.com -Type All",
+      "remarks": "Queries A, AAAA, CNAME, MX, NS, and TXT records concurrently and returns every record found."
+    },
+    {
+      "title": "Example 4: Perform a reverse lookup",
+      "code": "Resolve-DnsRecord -Name 1.1.1.1",
+      "remarks": "An IP address is resolved with a PTR query when `-Type` is not specified."
+    },
+    {
+      "title": "Example 5: Resolve names from the pipeline and use typed properties",
+      "code": "'contoso.com', 'fabrikam.com' | Resolve-DnsRecord -Type MX |\n    Sort-Object Preference |\n    Select-Object Name, Preference, Exchange",
+      "remarks": "MX records expose `Exchange` and `Preference` properties that can be sorted and selected."
+    },
+    {
+      "title": "Example 6: Find the endpoints of a service",
+      "code": "Resolve-DnsRecord -Name _ldap._tcp.contoso.com -Type SRV | Select-Object Target, Port, Priority, Weight",
+      "remarks": "SRV records expose `Target`, `Port`, `Priority`, `Weight`, and `Addresses`."
+    },
+    {
+      "title": "Example 7: Handle a nonexistent name",
+      "code": "Resolve-DnsRecord -Name does-not-exist.invalid -ErrorAction SilentlyContinue -ErrorVariable dnsError\n$dnsError[0].Exception.ResponseCode",
+      "remarks": ""
+    }
+  ],
+  "aliases": [
+    "Resolve-Dns"
+  ]
+}

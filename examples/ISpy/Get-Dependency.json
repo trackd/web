@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Review declared assembly references",
+      "command": "Get-Dependency -Path $assemblyPath",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "ISpy",
+  "inputPaths": [
+    "Get-Dependency.example.json",
+    "assemblies/before/Calculator.cs",
+    "assemblies/before/DemoLibrary.csproj",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj"
+  ],
+  "columns": 100,
+  "commands": [
+    "Get-Dependency"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

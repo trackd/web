@@ -1,0 +1,7 @@
+---
+import {site} from '../../lib/catalog.mjs';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
+const {module}=Astro.props;
+---
+<SiteLayout title={`${module.name} releases`} module={module}><div class="eyebrow">Module history</div><h1>Release notes</h1><p class="lead">Saved release notes for {module.name}. These may cover a different version from the v{module.version} reference snapshot.</p>{module.releases.length===0&&<p>No release notes have been added to this site yet. <a href={`${module.repository}/releases`}>Browse releases on GitHub</a>.</p>}{module.releases.map(release=><article class="release"><span class="pill">{release.tag_name}</span><small>{release.published_at?.slice(0,10)}</small><h2>{release.tag_name}</h2><pre>{release.body}</pre><a href={release.html_url}>Release on GitHub</a></article>)}</SiteLayout>

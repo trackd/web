@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "command": "Receive-SftpFile -Path /reports -Destination $downloadFolder -Recurse",
+      "title": "Download a report folder",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "postScriptPath": "cmdlet.post.ps1",
+      "command": "Get-ChildItem $downloadFolder -Recurse -File",
+      "title": "Download a report folder",
+      "timeoutSeconds": 90
+    }
+  ],
+  "rows": 36,
+  "module": "sftp",
+  "inputPaths": [
+    "Receive-SftpFile.example.json"
+  ],
+  "columns": 120,
+  "commands": [
+    "Receive-SftpFile"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

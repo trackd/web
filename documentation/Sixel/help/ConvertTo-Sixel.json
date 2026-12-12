@@ -1,0 +1,105 @@
+{
+  "name": "ConvertTo-Sixel",
+  "synopsis": "Converts an image to Sixel, Kitty, InlineImage or Blocks.\nTo display in the console",
+  "description": [
+    "The `ConvertTo-Sixel` converts an image to display in the console."
+  ],
+  "syntax": "Sixel\\ConvertTo-Sixel (alias) -> ConvertTo-Sixel\r\n\r\nSixel\\ConvertTo-Sixel [-Path] <string> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-Sixel -InputObject <string> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-Sixel [-Url] <uri> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [-Timeout <timespan>] [<CommonParameters>]\r\n\r\nSixel\\ConvertTo-Sixel [-Stream] <Stream> [-MaxColors <int>] [-Width <int>] [-Height <int>] [-Force] [-Protocol <ImageProtocol>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Force",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Force the command to attempt to output sixel data even if the terminal does not support sixel.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Height",
+      "type": "System.Int32",
+      "description": "Height of the image in character cells, the width will be scaled to maintain aspect ratio.\nif both Width and Height are given then it will clamp to the smaller.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "InputObject",
+      "type": "System.String",
+      "description": "InputObject from Pipeline, can be filepath or base64 encoded string of an image.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "MaxColors",
+      "type": "System.Int32",
+      "description": "The maximum number of colors to use in a sixel image.\nMax is 256 colors.\n(only applicable to sixel protocol)",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String",
+      "description": "A path to a local image.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Protocol",
+      "type": "Sixel.Terminal.Models.ImageProtocol",
+      "description": "Select the image protocol to output.\nSupports Sixel, InlineImageProtocol, KittyGraphicsProtocol, Block\r\n\nIt will attempt to autoselect the supported image protocol for your terminal.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Stream",
+      "type": "System.IO.Stream",
+      "description": "A stream of an image.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Timeout",
+      "type": "System.TimeSpan",
+      "description": "Timeout for webrequest",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Url",
+      "type": "System.Uri",
+      "description": "A URL of the image.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Width",
+      "type": "System.Int32",
+      "description": "Width of the image in character cells, the height will be scaled to maintain aspect ratio.\r\n\nif both Width and Height are given then it will clamp to the smaller.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "EXAMPLE 1",
+      "code": "PS C:\\> ConvertTo-Sixel -Url 'https://imgs.xkcd.com/comics/git_commit.png'",
+      "remarks": "Converts the xkcd."
+    },
+    {
+      "title": "EXAMPLE 2",
+      "code": "PS C:\\> ConvertTo-Sixel -Path C:\\files\\smiley.png",
+      "remarks": "Converts a local file."
+    }
+  ],
+  "aliases": [
+    "cts"
+  ]
+}

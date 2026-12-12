@@ -1,0 +1,63 @@
+{
+  "Format-Markdown": [
+    {
+      "title": "Read a local Markdown document",
+      "description": "Synthetic deployment notes, tables, links and Unicode, followed by alternate rendering at a narrower width.",
+      "id": "markdown",
+      "cast": "Format-Markdown.document.cast",
+      "presentation": true,
+      "playbook": "playbooks/Markdown.json"
+    },
+    {
+      "cast": "Format-Markdown.images.cast",
+      "title": "Kitty, inline and SIXEL images",
+      "presentation": true,
+      "id": "images",
+      "playbook": "playbooks/Images.json",
+      "requiresSixel": true,
+      "description": "The same staged local PNG rendered through three explicit virtual terminal graphics profiles.",
+      "inputPaths": [
+        "assets/spectrum.png"
+      ]
+    }
+  ],
+  "Format-PowerShell": [
+    {
+      "title": "Highlight a deployment function",
+      "description": "A fictional function shown with line numbers and then without them.",
+      "id": "powershell",
+      "cast": "Format-PowerShell.syntax.cast",
+      "presentation": true,
+      "playbook": "playbooks/PowerShell.json",
+      "inputPaths": [
+        "scripts/Syntax.ps1"
+      ]
+    }
+  ],
+  "Format-CSharp": [
+    {
+      "title": "Highlight a small C# model",
+      "description": "A record and formatter shown with and without line numbers.",
+      "id": "csharp",
+      "cast": "Format-CSharp.syntax.cast",
+      "presentation": true,
+      "playbook": "playbooks/CSharp.json",
+      "inputPaths": [
+        "scripts/Syntax.ps1"
+      ]
+    }
+  ],
+  "Format-TextMate": [
+    {
+      "title": "Choose a grammar explicitly",
+      "description": "Syntax highlighting a synthetic JSON configuration with the JSON grammar.",
+      "id": "json",
+      "cast": "Format-TextMate.json.cast",
+      "presentation": true,
+      "playbook": "playbooks/Json.json",
+      "inputPaths": [
+        "scripts/Syntax.ps1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Read a C# snippet with line numbers",
+      "command": "@'\npublic class Deployment {\n    public bool IsReady(int checks) {\n        return checks >= 3;\n    }\n}\n'@ | Format-CSharp -LineNumbers",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "TextMate",
+  "inputPaths": [
+    "Format-CSharp.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Format-CSharp"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

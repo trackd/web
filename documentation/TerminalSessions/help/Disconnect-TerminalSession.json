@@ -1,0 +1,50 @@
+{
+  "name": "Disconnect-TerminalSession",
+  "synopsis": "Disconnects a user session from a Windows Terminal Services host without logging off the user.",
+  "description": [
+    "The Disconnect-TerminalSession cmdlet disconnects a user session on a local or remote Windows Terminal Services host. Disconnecting a session leaves the user logged in, but their session is no longer active on the client. You can specify the target session either by passing a SessionInfo object from the pipeline or by providing the computer name and session ID manually."
+  ],
+  "syntax": "TerminalSessions\\Disconnect-TerminalSession (alias) -> Disconnect-TerminalSession\r\n\r\nTerminalSessions\\Disconnect-TerminalSession -SessionInfo <SessionInfo> [<CommonParameters>]\r\n\r\nTerminalSessions\\Disconnect-TerminalSession -ComputerName <string> -SessionId <uint> [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "ComputerName",
+      "type": "System.String",
+      "description": "Specifies the target computer name.\nRequired for ByManual parameter set.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionId",
+      "type": "System.UInt32",
+      "description": "SessionId to disconnect.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionInfo",
+      "type": "TerminalSessions.SessionInfo",
+      "description": "Specifies the session information object to query.\nThis parameter accepts SessionInfo objects from Get-TerminalSession and is mandatory.\nThe object must contain the ComputerName and SessionId properties.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Disconnect a session by manual parameters",
+      "code": "PS C:\\> Disconnect-TerminalSession -ComputerName \"SERVER01\" -SessionId 5",
+      "remarks": "Disconnect SessionId 5 on SERVER01"
+    },
+    {
+      "title": "Example 2: Disconnect a session using a SessionInfo object from the pipeline",
+      "code": "PS C:\\> Get-TerminalSession -ComputerName \"SERVER01\" | Where-Object UserName -eq \"jdoe\" | Disconnect-TerminalSession",
+      "remarks": "Disconnects the session for user \"jdoe\" on SERVER01."
+    }
+  ],
+  "aliases": [
+    "dcts",
+    "Disconnect-WTSSession"
+  ]
+}

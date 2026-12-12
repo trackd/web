@@ -1,0 +1,63 @@
+{
+  "name": "Show-Prompt",
+  "synopsis": "Previews a prompt without enabling it.",
+  "description": [
+    "Returns a styled prompt preview as a string without installing hooks, starting the statusline updater, or selecting a terminal display. Due refreshes for script blocks and slow providers start together, and the preview waits up to the configured BlockTimeoutMilliseconds for them; values that are still not ready are omitted. Script output is cached for the block's IntervalMilliseconds, so an immediately repeated preview with different -ExitCode or -Duration values can show the earlier result."
+  ],
+  "syntax": "StatusLine\\Show-Prompt (alias) -> Show-Prompt\r\n\r\nStatusLine\\Show-Prompt [[-Configuration] <PromptConfiguration>] [-Width <int>] [-Transient] [-ExitCode <int>] [-Duration <timespan>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Configuration",
+      "type": "StatusLine.PromptConfiguration",
+      "description": "Typed settings to preview. Defaults match the corresponding Enable command's defaults, not the currently enabled configuration. Settings are validated before rendering.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Duration",
+      "type": "System.Nullable`1[[System.TimeSpan, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+      "description": "Optional last-command duration for a deterministic Duration block preview.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "ExitCode",
+      "type": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+      "description": "Optional last-command exit code for Status and Duration blocks.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Transient",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Preview the compact transient form instead of the full prompt.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Width",
+      "type": "System.Int32",
+      "description": "Available terminal columns. Default 120; maximum 32767. Minimum 2 for Show-Prompt and 1 for Show-StatusLine.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1",
+      "code": "Show-Prompt -Width 80",
+      "remarks": "Renders the default prompt configuration at 80 columns. Pass `[StatusLine.Prompt]::Configuration`\nto preview the prompt enabled in the current runspace."
+    },
+    {
+      "title": "Example 2: Preview a failed, slow command",
+      "code": "Show-Prompt -Width 100 -ExitCode 1 -Duration ([timespan]::FromSeconds(12))",
+      "remarks": "Previews how status and duration blocks look after a failing command that took twelve seconds."
+    }
+  ],
+  "aliases": []
+}

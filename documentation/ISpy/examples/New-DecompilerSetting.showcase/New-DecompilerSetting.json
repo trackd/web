@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Keep braces in decompiled output",
+      "command": "$settings = New-DecompilerSetting -AlwaysUseBraces\n    [Math]::Truncate | Expand-Type -Settings $settings",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "ISpy",
+  "inputPaths": [
+    "New-DecompilerSetting.example.json",
+    "assemblies/before/Calculator.cs",
+    "assemblies/before/DemoLibrary.csproj",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj"
+  ],
+  "columns": 100,
+  "commands": [
+    "New-DecompilerSetting"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

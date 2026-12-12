@@ -1,0 +1,36 @@
+{
+  "name": "Get-TuiControl",
+  "synopsis": "Discover reusable fullscreen controls as native PowerShell data.",
+  "description": [
+    "Lists the controls that can be used in custom TUI layouts, with their category,\nstate binding, events and properties. Use it to discover what a control does and\nwhich properties it accepts before adding it with New-TuiControl or in the\ndesigner. Discovery never opens a terminal.\n\nThe default view groups controls by category and shows Name, Binding and\nDescription. Use Format-List * for the full metadata: PropertyDetails gives each\nproperty's type, default and allowed values, and NativeProperties lists the\nsettings a native widget accepts in Options. An unknown literal name writes an\nObjectNotFound error; an unmatched wildcard returns nothing.\n\nDiscovery caches the control catalog. Detailed property collections are created\nonly when accessed, then retained by that result; editing them does not change\nlater discovery results.\n\nNative widgets keep their XenoAtom names. FTable and FLogView are fullscreen's\nobject table and log view; Table and LogControl are the native widgets. Grid\naccepts Options.Rows and Options.Columns arrays such as @('Auto', '*', '2*').\nUserList shows login sessions; set IncludeProcesses to add account processes and\nprocess actions. Use New-TuiControl to compose controls with native sample data."
+  ],
+  "syntax": "Get-TuiControl [[-Name] <string[]>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "type": "System.String[]",
+      "pipeline": "false",
+      "required": "false",
+      "name": "Name",
+      "description": "Control names or wildcard patterns. Defaults to all controls. Literal names complete without I/O.",
+      "position": "0"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: List reusable controls",
+      "code": "Get-TuiControl",
+      "remarks": "Inspect the catalog without opening a terminal."
+    },
+    {
+      "title": "Example 2: Inspect table properties and events",
+      "code": "Get-TuiControl -Name FTable | Select-Object -Property *\n\n(Get-TuiControl FTable).PropertyDetails |\n    Format-Table Name, Type, DefaultValue, Choices, Description -Wrap",
+      "remarks": "Find the native binding and event contract before composing a table.\r\n\n\r\n\n\r\n\n\r\n\nExpand property details to see allowed values without collection truncation:"
+    },
+    {
+      "title": "Example 3: Find controls by name",
+      "code": "Get-TuiControl -Name '*View', '*Monitor'",
+      "remarks": "Wildcard matching is case-insensitive and literal names support tab completion."
+    }
+  ],
+  "aliases": []
+}

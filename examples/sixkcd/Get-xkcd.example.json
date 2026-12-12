@@ -1,0 +1,19 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Get-xkcd",
+  "title": "Open a selected comic from a search result",
+  "useCase": "Separate finding a comic from displaying its image.",
+  "whatToNotice": "The Gallery release accepts typed xkcd pipeline input. This tour retains the native search object and passes it explicitly to -xkcd, then renders a larger comic in a taller terminal so the image and alt text fit. No projection replaces the typed result.",
+  "mode": "execution",
+  "links": [
+    {
+      "url": "https://xkcd.com/353/",
+      "label": "Python (#353), by Randall Munroe"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-nc/2.5/",
+      "label": "Comic license: CC BY-NC 2.5"
+    }
+  ]
+}

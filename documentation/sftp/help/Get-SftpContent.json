@@ -1,0 +1,76 @@
+{
+  "name": "Get-SftpContent",
+  "synopsis": "Reads text files on the server.",
+  "description": [
+    "Reads a text file on the server and returns it one line at a time, or as one string with -Raw. Useful for checking log or status files without downloading them."
+  ],
+  "syntax": "sftp\\Get-SftpContent (alias) -> Get-SftpContent\r\n\r\nsftp\\Get-SftpContent [-Path] <string[]> [-Raw] [-Encoding <string>] [-Session <SftpSession>] [<CommonParameters>]\r\n\r\nsftp\\Get-SftpContent -LiteralPath <string[]> [-SessionName <string>] [-Raw] [-Encoding <string>] [-Session <SftpSession>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Encoding",
+      "type": "System.String",
+      "description": "The text encoding of the file. The default is UTF-8.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "The same as -Path, but used exactly as written. Accepts files piped from Get-SftpFile.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The files on the server to read. Wildcards are allowed.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Raw",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Return the whole file as one string instead of one string per line.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Show a file",
+      "code": "Get-SftpContent -Path /reports/status.txt",
+      "remarks": ""
+    },
+    {
+      "title": "Show the last 20 lines of a log",
+      "code": "Get-SftpContent -Path /logs/import.log | Select-Object -Last 20",
+      "remarks": ""
+    },
+    {
+      "title": "Read a JSON file",
+      "code": "Get-SftpContent -Path /config/settings.json -Raw | ConvertFrom-Json",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

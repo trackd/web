@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "module": "TextMate",
+  "commands": [
+    "Format-Markdown"
+  ],
+  "setupScriptPath": "Format-Markdown.2.pre.ps1",
+  "teardownScriptPath": "Format-Markdown.1.post.ps1",
+  "inputPaths": [
+    "assets/spectrum.png"
+  ],
+  "columns": 100,
+  "rows": 14,
+  "steps": [
+    {
+      "command": "\"# TextMate / $protocol`n`n![Local spectrum](assets/spectrum.png)`n`nA staged local image rendered by TextMate.\" | Format-Markdown -Width 94 | Out-Default",
+      "preScriptPath": "Format-Markdown.2.scene-1.pre.ps1",
+      "postScriptPath": "Format-Markdown.2.image.post.ps1",
+      "clear": false,
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "timeoutSeconds": 60,
+          "name": "Scene1Done",
+          "action": "WaitSignal"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 200
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Kitty image"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 6500
+        },
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        }
+      ]
+    },
+    {
+      "command": "\"# TextMate / $protocol`n`n![Local spectrum](assets/spectrum.png)`n`nA staged local image rendered by TextMate.\" | Format-Markdown -Width 94 | Out-Default",
+      "preScriptPath": "Format-Markdown.2.scene-2.pre.ps1",
+      "postScriptPath": "Format-Markdown.2.image.post.ps1",
+      "clear": false,
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "timeoutSeconds": 60,
+          "name": "Scene2Done",
+          "action": "WaitSignal"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 200
+        },
+        {
+          "action": "Marker",
+          "text": "Preparation end"
+        },
+        {
+          "action": "Marker",
+          "text": "Inline image"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 6500
+        },
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        }
+      ]
+    },
+    {
+      "command": "\"# TextMate / $protocol`n`n![Local spectrum](assets/spectrum.png)`n`nA staged local image rendered by TextMate.\" | Format-Markdown -Width 94 | Out-Default",
+      "preScriptPath": "Format-Markdown.2.scene-3.pre.ps1",
+      "postScriptPath": "Format-Markdown.2.image.post.ps1",
+      "clear": false,
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "timeoutSeconds": 60,
+          "name": "Scene3Done",
+          "action": "WaitSignal"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 200
+        },
+        {
+          "action": "Marker",
+          "text": "Preparation end"
+        },
+        {
+          "action": "Marker",
+          "text": "SIXEL image"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 6500
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        }
+      ]
+    }
+  ]
+}

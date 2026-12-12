@@ -1,0 +1,81 @@
+{
+  "exitTimeoutSeconds": 8,
+  "steps": [
+    {
+      "text": "settings.json",
+      "action": "WaitForText",
+      "timeoutSeconds": 30
+    },
+    {
+      "milliseconds": 300,
+      "action": "Delay"
+    },
+    {
+      "text": "Showcase start",
+      "action": "Marker"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "text": "Navigate the compact layout",
+      "action": "Marker"
+    },
+    {
+      "key": "Down",
+      "action": "SendKey"
+    },
+    {
+      "milliseconds": 1600,
+      "action": "Delay"
+    },
+    {
+      "key": "Down",
+      "action": "SendKey"
+    },
+    {
+      "milliseconds": 1600,
+      "action": "Delay"
+    },
+    {
+      "text": "/",
+      "action": "SendText"
+    },
+    {
+      "text": "settings",
+      "action": "SendText"
+    },
+    {
+      "milliseconds": 2200,
+      "action": "Delay"
+    },
+    {
+      "key": "Enter",
+      "action": "SendKey"
+    },
+    {
+      "milliseconds": 2000,
+      "action": "Delay"
+    },
+    {
+      "milliseconds": 1800,
+      "action": "Delay"
+    },
+    {
+      "text": "Showcase end",
+      "action": "Marker"
+    },
+    {
+      "text": "q",
+      "action": "SendText"
+    }
+  ],
+  "columns": 110,
+  "version": 1,
+  "teardownScriptPath": "Long.Teardown.ps1",
+  "setupScriptPath": "Long.Setup.ps1",
+  "scriptPath": "Help.files-compact.ps1",
+  "rows": 28,
+  "typingIntervalMilliseconds": 0
+}

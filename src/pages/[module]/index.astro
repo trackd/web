@@ -1,0 +1,20 @@
+---
+import {site} from '../../lib/catalog.mjs';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
+const {module}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const showcases=(module.showcaseCommands??[]).map(name=>module.commands.find(command=>command.help.name===name)).filter(command=>command?.primary);
+---
+<SiteLayout title={module.name} module={module} sections={[['overview','Overview'],['install','Install'],['start','First example'],['examples','Command reference']]}>
+  <section class="hero module-hero" id="overview"><div class="eyebrow"><a href={`${base}/`}>Modules</a> / <a href={`${base}${module.path}/`}>{module.name}</a></div><h1>{module.name}</h1><p class="lead">{module.description}</p><div class="actions"><a class="button" href="#examples">Explore the commands</a><a href={module.repository}>View source</a></div></section>
+  {module.status&&<p class="notice">{module.status}</p>}
+  <p>{module.commands.length} commands · {module.packageIndex.recordings.length} recorded examples</p>
+  <h2 id="install">Install</h2><p>{module.isLatest?'Install from your configured PowerShell repository.':'Install this version to follow its command help and examples.'}</p>
+  <pre><code>{module.install??`Install-PSResource ${module.package??module.name}${module.isLatest?'':` -Version ${module.version}`}\nImport-Module ${module.package??module.name}${module.isLatest?'':` -RequiredVersion ${module.version}`}`}</code></pre>
+  {module.quickStart&&module.commands.some(command=>command.help.name===module.quickStartCommand)&&<section id="start"><h2>Your first example</h2><p>{module.quickStartDescription}</p><pre><code>{module.quickStart}</code></pre><a class="button secondary" href={`${base}${module.path}/cmdlets/${module.quickStartCommand.toLowerCase()}/`}>Read command help and examples</a></section>}
+  {showcases.length>0&&<section id="watch"><h2>Start with a walkthrough</h2><p>Explore the output and interactions, then use the command reference for the details.</p><div class="cards">{showcases.map(({help,primary})=><a class="card" href={`${base}${module.path}/cmdlets/${help.name.toLowerCase()}/#examples`}><span class="number">{Math.round(primary.meta.duration)} seconds · {help.name}</span><h3>{primary.title}</h3><p>{primary.information?.useCase??primary.description}</p></a>)}</div></section>}
+  <h2 id="examples">Command reference</h2><div class="cards">{module.commands.map(({help})=><a class="card" href={`${base}${module.path}/cmdlets/${help.name.toLowerCase()}/`}><span class="number">{help.name.split('-')[0]}</span><h3>{help.name}</h3><p>{help.synopsis}</p></a>)}</div>
+  <h2>Release history</h2><a href={`${base}${module.path}/releases/`}>Read release notes</a>
+</SiteLayout>
+

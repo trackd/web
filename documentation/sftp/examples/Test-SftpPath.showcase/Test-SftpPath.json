@@ -1,0 +1,22 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "postScriptPath": "cmdlet.post.ps1",
+      "title": "Branch on remote file availability",
+      "command": "[pscustomobject]@{\n        ReportAvailable = Test-SftpPath -Path /reports/sales.csv -PathType Leaf\n        MissingReport = Test-SftpPath -Path /reports/not-created.csv\n    }",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "sftp",
+  "inputPaths": [
+    "Test-SftpPath.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Test-SftpPath"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

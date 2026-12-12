@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Get-TerminalClientInfo",
+  "title": "Inspect remote-display characteristics",
+  "useCase": "Check the resolution and color depth reported for a Windows session client.",
+  "whatToNotice": "The native client view retains its module formatting. This is a local console session, so remote resolution and color-depth fields are unavailable and reported as zero.",
+  "mode": "execution"
+}

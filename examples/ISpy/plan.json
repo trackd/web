@@ -1,0 +1,70 @@
+{
+  "modules": [
+    {
+      "slug": "ISpy",
+      "manifestPath": "rewind.docs.json",
+      "modulePath": "ISpy/ISpy.psd1",
+      "cmdlets": [
+        {
+          "name": "Compare-Assembly",
+          "playbookPath": "Compare-Assembly.json",
+          "informationPath": "Compare-Assembly.example.json"
+        },
+        {
+          "name": "Expand-Type",
+          "playbookPath": "Expand-Type.json",
+          "informationPath": "Expand-Type.example.json"
+        },
+        {
+          "name": "Export-DecompiledSource",
+          "playbookPath": "Export-DecompiledSource.json",
+          "informationPath": "Export-DecompiledSource.example.json"
+        },
+        {
+          "name": "Get-AssemblyInfo",
+          "playbookPath": "Get-AssemblyInfo.json",
+          "informationPath": "Get-AssemblyInfo.example.json"
+        },
+        {
+          "name": "Get-DecompiledSource",
+          "playbookPath": "Get-DecompiledSource.json",
+          "informationPath": "Get-DecompiledSource.example.json"
+        },
+        {
+          "name": "Get-Dependency",
+          "playbookPath": "Get-Dependency.json",
+          "informationPath": "Get-Dependency.example.json"
+        },
+        {
+          "name": "Get-Type",
+          "playbookPath": "Get-Type.json",
+          "informationPath": "Get-Type.example.json"
+        },
+        {
+          "name": "New-Decompiler",
+          "playbookPath": "New-Decompiler.json",
+          "informationPath": "New-Decompiler.example.json"
+        },
+        {
+          "name": "New-DecompilerFormattingOption",
+          "playbookPath": "New-DecompilerFormattingOption.json",
+          "informationPath": "New-DecompilerFormattingOption.example.json"
+        },
+        {
+          "name": "New-DecompilerSetting",
+          "playbookPath": "New-DecompilerSetting.json",
+          "informationPath": "New-DecompilerSetting.example.json"
+        },
+        {
+          "name": "Test-AssemblyCompatibility",
+          "playbookPath": "Test-AssemblyCompatibility.json",
+          "informationPath": "Test-AssemblyCompatibility.example.json"
+        }
+      ],
+      "dependencies": {
+        "ApiFixture": "ApiFixture"
+      }
+    }
+  ],
+  "version": 1
+}

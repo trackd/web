@@ -1,0 +1,147 @@
+{
+  "format": "rewind-docs",
+  "version": 1,
+  "id": "sixkcd",
+  "module": {
+    "module": "sixkcd",
+    "version": "0.1.5",
+    "commands": [
+      "Get-xkcd",
+      "Search-xkcd"
+    ]
+  },
+  "commands": [
+    {
+      "name": "Get-xkcd",
+      "help": "help/Get-xkcd.json",
+      "primary": "Get-xkcd.showcase",
+      "examples": [
+        "Get-xkcd.showcase"
+      ]
+    },
+    {
+      "name": "Search-xkcd",
+      "help": "help/Search-xkcd.json",
+      "primary": "Search-xkcd.showcase",
+      "examples": [
+        "Search-xkcd.showcase"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Get-xkcd.showcase",
+      "commands": [
+        "Get-xkcd"
+      ],
+      "title": "Open a selected comic from a search result",
+      "description": "Separate finding a comic from displaying its image.",
+      "metadata": "recordings/Get-xkcd.showcase.json",
+      "sourceRoot": "examples/Get-xkcd.showcase",
+      "sourceState": "captured",
+      "playbook": "Get-xkcd.json",
+      "checks": null,
+      "label": null
+    },
+    {
+      "id": "Search-xkcd.showcase",
+      "commands": [
+        "Search-xkcd"
+      ],
+      "title": "Find a comic and keep its metadata",
+      "description": "Search a comic catalog by title without rendering every matching image.",
+      "metadata": "recordings/Search-xkcd.showcase.json",
+      "sourceRoot": "examples/Search-xkcd.showcase",
+      "sourceState": "captured",
+      "playbook": "Search-xkcd.json",
+      "checks": null,
+      "label": null
+    }
+  ],
+  "files": [
+    {
+      "role": "help",
+      "path": "help/source.json",
+      "bytes": 108,
+      "sha256": "573e72969cf3b321542d19642540f619fd8dd43fee5a3f85fd83f8853b7b5853"
+    },
+    {
+      "role": "help",
+      "path": "help/Get-xkcd.json",
+      "bytes": 1478,
+      "sha256": "78d2ebfe7998377272d09c344f5b56f15b821a60c4ee9fe0863dc4b5e86aba40"
+    },
+    {
+      "role": "help",
+      "path": "help/Search-xkcd.json",
+      "bytes": 1751,
+      "sha256": "ec01258ffb3d50801366fbf52c5c59d864b34445027bef054d577f422fc58e34"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-xkcd.showcase.cast",
+      "bytes": 219899,
+      "sha256": "436b4bd6ead6205ec9c885a51aa1efd5fa550d52fcd6f49cbc41d2a6bbd3aa8c"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-xkcd.showcase.raw.cast",
+      "bytes": 220490,
+      "sha256": "8eec94fa7f416f61444bdbc306963470bb1c744a470f5b90237797056a151b8a"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Get-xkcd.showcase.rewind.zst",
+      "bytes": 165793,
+      "sha256": "272aeb85cb0af4eadea0eedf91fdd7d1083087df252c4a977392ba0aa2db73f8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-xkcd.showcase/Get-xkcd.example.json",
+      "bytes": 768,
+      "sha256": "1fe46028d89097f692f329404ab4d4a2bf29b1be86da2e6ada452a3aad6d33f9"
+    },
+    {
+      "role": "source",
+      "path": "examples/Get-xkcd.showcase/Get-xkcd.json",
+      "bytes": 597,
+      "sha256": "0c4cef45abddc4d1a44479e24d6f56c23554b1dda5d2646186f86cf61300123b"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Get-xkcd.showcase.json",
+      "bytes": 15537,
+      "sha256": "53ccf061f8f4a66dd88491819c6ecc8ddd853f08b7b5e661742a5ef3b9334993"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Search-xkcd.showcase.cast",
+      "bytes": 1675,
+      "sha256": "fdf422241128c6f5a80dc8f07dc7a513867c91ce4dff41e2166d35fd98b28eab"
+    },
+    {
+      "role": "media",
+      "path": "recordings/Search-xkcd.showcase.raw.cast",
+      "bytes": 2166,
+      "sha256": "294b1be58dd3714602b1fec9dbd65a86154a65a94802edb2f835d3eac6b31fa8"
+    },
+    {
+      "role": "source",
+      "path": "examples/Search-xkcd.showcase/Search-xkcd.example.json",
+      "bytes": 402,
+      "sha256": "2fce439795c67d174b373229fcd855a3c9be7a44d6c0be24b3839f632e5de6e3"
+    },
+    {
+      "role": "source",
+      "path": "examples/Search-xkcd.showcase/Search-xkcd.json",
+      "bytes": 573,
+      "sha256": "7b2ccf28831f1e20c7698648a8d59355edf73210cd670a79775d687efba7449b"
+    },
+    {
+      "role": "provenance",
+      "path": "recordings/Search-xkcd.showcase.json",
+      "bytes": 15366,
+      "sha256": "c9a16b83f549acdffc8d53c01af54b6765fd1698c2b3101697a40f2fd36cc7ff"
+    }
+  ]
+}

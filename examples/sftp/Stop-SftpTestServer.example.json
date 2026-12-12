@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Stop-SftpTestServer",
+  "title": "Stop a local server with pipeline input",
+  "useCase": "Use a finally block to release the server even when a test fails.",
+  "whatToNotice": "The example stops an extra fixture server and reports completion. It does not stop a system SSH service.",
+  "mode": "execution"
+}

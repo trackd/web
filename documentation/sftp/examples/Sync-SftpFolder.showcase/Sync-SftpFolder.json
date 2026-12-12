@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "command": "Sync-SftpFolder -LocalPath $localFolder -RemotePath /upload -Direction Upload",
+      "title": "Synchronize a local report folder upward",
+      "timeoutSeconds": 90
+    },
+    {
+      "holdMilliseconds": 6500,
+      "postScriptPath": "cmdlet.post.ps1",
+      "command": "Get-SftpFile -Path /upload",
+      "title": "Synchronize a local report folder upward",
+      "timeoutSeconds": 90
+    }
+  ],
+  "rows": 36,
+  "module": "sftp",
+  "inputPaths": [
+    "Sync-SftpFolder.example.json"
+  ],
+  "columns": 120,
+  "commands": [
+    "Sync-SftpFolder"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "module": "TextMate",
+  "commands": [
+    "Format-TextMate"
+  ],
+  "setupScriptPath": "Format-TextMate.1.pre.ps1",
+  "teardownScriptPath": "Format-Markdown.1.post.ps1",
+  "columns": 100,
+  "rows": 14,
+  "steps": [
+    {
+      "command": "$source | Format-TextMate -Language json -LineNumbers:$true -Width 94 | Out-Default",
+      "clear": true,
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "timeoutSeconds": 60,
+          "name": "Scene1Done",
+          "action": "WaitSignal"
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Syntax with line numbers"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 6500
+        },
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        }
+      ]
+    },
+    {
+      "command": "$source | Format-TextMate -Language json -LineNumbers:$false -Width 94 | Out-Default",
+      "clear": true,
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "timeoutSeconds": 60,
+          "name": "Scene2Done",
+          "action": "WaitSignal"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 200
+        },
+        {
+          "action": "Marker",
+          "text": "Preparation end"
+        },
+        {
+          "action": "Marker",
+          "text": "The same code without line numbers"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 6500
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Follow a live workload across five monitor tabs",
+  "version": 1,
+  "command": "Show-SystemMonitor",
+  "whatToNotice": "A small bounded local CPU workload produces real changing metrics. The full tab bar and keyboard hints remain visible. F6 changes sorting, T shows the process tree, and G changes the dashboard graph style. GPU availability varies by runner; no telemetry is invented. Account names and command lines are excluded.",
+  "useCase": "Start with PowerShell CPU and memory, then follow the same machine through Dashboard, Network, GPU and Disks without leaving ftop.",
+  "mode": "execution",
+  "format": "rewind-example-information"
+}

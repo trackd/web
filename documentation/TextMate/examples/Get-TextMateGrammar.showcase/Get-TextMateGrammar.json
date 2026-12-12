@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Discover the grammar catalog",
+      "command": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "TextMate",
+  "inputPaths": [
+    "Get-TextMateGrammar.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Get-TextMateGrammar"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

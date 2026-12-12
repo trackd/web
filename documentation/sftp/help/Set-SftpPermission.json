@@ -1,0 +1,84 @@
+{
+  "name": "Set-SftpPermission",
+  "synopsis": "Changes the Unix permissions of files and folders on the server, like chmod.",
+  "description": [
+    "Sets permissions from an octal mode (0644, 755) or a symbolic mode like chmod uses (u+x, go-w, u=rw,go=r). In symbolic modes, u is the owner, g the group, o everyone else and a all three; leaving out who means all three. Use -Recurse to change folders and everything in them, and -WhatIf to see what would change."
+  ],
+  "syntax": "sftp\\Set-SftpPermission (alias) -> Set-SftpPermission\r\n\r\nsftp\\Set-SftpPermission [-Path] <string[]> [-Mode] <string> [-Recurse] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Set-SftpPermission [-Mode] <string> -LiteralPath <string[]> [-SessionName <string>] [-Recurse] [-PassThru] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "The same as -Path, but used exactly as written. Accepts files piped from Get-SftpFile.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Mode",
+      "type": "System.String",
+      "description": "The new permissions: octal like 0644 or 755, or symbolic like u+x, go-w or u=rw,go=r. Symbolic modes can also use X (execute only for folders and files that are already executable), s (setuid or setgid) and t (sticky).",
+      "required": "true",
+      "pipeline": "false",
+      "position": "1"
+    },
+    {
+      "name": "PassThru",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Return the permissions of each item after the change.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The paths on the server. Wildcards are allowed.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Recurse",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Also change everything inside the folders. Symbolic links are not followed.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Make a script executable for its owner",
+      "code": "Set-SftpPermission -Path /upload/run.sh -Mode u+x",
+      "remarks": ""
+    },
+    {
+      "title": "Give a folder and its contents fixed permissions",
+      "code": "Set-SftpPermission -Path /data/shared -Mode 0750 -Recurse",
+      "remarks": ""
+    },
+    {
+      "title": "See which files would lose write access for others",
+      "code": "Set-SftpPermission -Path /upload/* -Mode o-w -WhatIf",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

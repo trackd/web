@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "title": "Highlight code without running it",
+      "command": "$source | Format-PowerShell -LineNumbers",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "TextMate",
+  "inputPaths": [
+    "Format-PowerShell.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Format-PowerShell"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

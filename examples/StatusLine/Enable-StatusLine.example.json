@@ -1,0 +1,9 @@
+{
+  "format": "rewind-example-information",
+  "version": 1,
+  "command": "Enable-StatusLine",
+  "title": "Start and inspect a colored background status row",
+  "useCase": "Feed a host-managed status area, then inspect multiple real updates from its background worker.",
+  "whatToNotice": "Blocks use explicit foreground and background colors. Readiness requires the configured Atlas release text, rather than an initial empty ANSI frame. File is the host-managed target; Show-StatusLine previews the active row in the recording.",
+  "mode": "execution"
+}

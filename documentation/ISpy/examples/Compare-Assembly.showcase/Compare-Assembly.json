@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "title": "Review the native change summary",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$changes = Compare-Assembly -ReferencePath $assemblyPath -DifferencePath $newAssemblyPath -AllowNameMismatch -IncludeSource\n$changes"
+    },
+    {
+      "title": "Tour the declarations behind the changes",
+      "holdMilliseconds": 10000,
+      "timeoutSeconds": 90,
+      "command": "$changes.Differences"
+    },
+    {
+      "title": "Focus on the removed overload",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$changes[0].Differences"
+    },
+    {
+      "title": "Read the complete before and after method bodies",
+      "command": "$changes[0].Differences.Before.Source\n$changes[1].Differences.After.Source",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 40,
+  "module": "ISpy",
+  "inputPaths": [
+    "Compare-Assembly.example.json",
+    "assemblies/before/Calculator.cs",
+    "assemblies/before/DemoLibrary.csproj",
+    "assemblies/after/Calculator.cs",
+    "assemblies/after/DemoLibrary.csproj"
+  ],
+  "columns": 120,
+  "commands": [
+    "Compare-Assembly"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

@@ -1,0 +1,26 @@
+{
+  "commands": [
+    "New-TuiDefinition"
+  ],
+  "module": "Fullscreen",
+  "steps": [
+    {
+      "title": "Create a native layout definition",
+      "holdMilliseconds": 8000,
+      "timeoutSeconds": 90,
+      "command": "$rootControl = New-TuiControl TextBlock -Id heading -Text 'Atlas deployment review'\n$layout = New-TuiDefinition -Title 'Deployment review' -Root $rootControl\n$layout"
+    },
+    {
+      "title": "Inspect the root control",
+      "holdMilliseconds": 7000,
+      "timeoutSeconds": 90,
+      "command": "$layout.Root.Type\n$layout.Root.Text"
+    }
+  ],
+  "rows": 40,
+  "inputPaths": [
+    "New-TuiDefinition.example.json"
+  ],
+  "columns": 120,
+  "version": 1
+}

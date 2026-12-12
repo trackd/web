@@ -1,0 +1,22 @@
+{
+  "steps": [
+    {
+      "timeoutSeconds": 60,
+      "postScriptPath": "cmdlet.post.ps1",
+      "title": "Read a remote deployment report",
+      "command": "Get-SftpContent -Path /reports/status.txt",
+      "holdMilliseconds": 6500
+    }
+  ],
+  "rows": 28,
+  "module": "sftp",
+  "inputPaths": [
+    "Get-SftpContent.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Get-SftpContent"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

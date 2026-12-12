@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "timeoutSeconds": 60,
+      "command": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT 'sample.png') -Width 16 -Protocol Sixel",
+      "title": "Show a local image in the terminal"
+    }
+  ],
+  "columns": 100,
+  "commands": [
+    "ConvertTo-Sixel"
+  ],
+  "module": "Sixel",
+  "version": 1,
+  "rows": 24,
+  "inputPaths": [
+    "sample.png",
+    "PNG-LICENSE.txt"
+  ]
+}

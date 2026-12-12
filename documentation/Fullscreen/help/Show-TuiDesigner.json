@@ -1,0 +1,70 @@
+{
+  "name": "Show-TuiDesigner",
+  "synopsis": "Design a custom fullscreen TUI with a live visual preview.",
+  "description": [
+    "Build custom TUI layouts visually by adding controls to the canvas and editing\ntheir properties. Preview changes without running PowerShell handlers; undo and\nredo are supported.\n\nRight-click or press F7 for control actions. F2 focuses the palette, F3 shows\nproperties, F5 rebuilds the preview and F10 closes the designer.\n\nSave layouts as PSD1 or JSON, or export a runnable script. A companion script\nprovides a starting point for application behavior and is never overwritten.\nLinked layouts allow later design changes without replacing custom code.\nUnsaved changes require confirmation before closing."
+  ],
+  "syntax": "fullscreen\\Show-TuiDesigner (alias) -> Show-TuiDesigner\r\n\r\nfullscreen\\Show-TuiDesigner [[-Path] <string>] [-Definition <psobject>] [-PassThru] [-Theme <Object>] [-Minimal] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Definition",
+      "type": "System.Management.Automation.PSObject",
+      "description": "One version-1 definition as a hashtable, PSCustomObject or JSON string, directly or from the pipeline.\nWith Path, this definition takes precedence and Path is the save target.",
+      "required": "false",
+      "pipeline": "true (ByValue)",
+      "position": "Named"
+    },
+    {
+      "name": "Minimal",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Hide surrounding designer chrome while editing the layout.\nF4 toggles this presentation during the session; existing view shortcuts remain available.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "PassThru",
+      "type": "System.Management.Automation.SwitchParameter",
+      "description": "Return the current valid layout as a plain PowerShell object after the designer closes, including edits not saved to disk.\nNo XenoAtom or Fullscreen-specific CLR instance is emitted.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String",
+      "description": "Literal local layout file to load and save.\nIf missing, opens a starter document targeted at this path.\nWithout Path, Save prompts for a filename.\nLiteralPath is an alias.\nThe parent directory must exist.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Theme",
+      "type": "System.Object",
+      "description": "Built-in theme name or hashtable of palette colors.\nTab completes built-in names.\nDefault preserves the current fullscreen colors.\nHashtable keys: Base (built-in name, default Default), Name, Background, Foreground, Panel, Muted, Accent, Selection, SelectedText, Success, Warning, Error and Purple.\nIndividual syntax and chart colors can also be overridden; unspecified colors inherit from Base.\nFor example: `-Theme @{ Base = 'Monokai'; Keyword = '#ff79c6'; ChartBlue = '#58d5e6' }`.\nUse `(Get-FullscreenTheme Monokai).Colors` to discover all editable keys. See Get-FullscreenTheme for the syntax, series, grid/axis/label and ramp roles.\nColors accept #RGB or #RRGGBB.\nGet-FullscreenTheme returns editable Colors hashtables.\nTheme files are not supported.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Design a new layout",
+      "code": "Show-TuiDesigner -Path ./tool.tui.json",
+      "remarks": "Save targets the supplied literal path."
+    },
+    {
+      "title": "Example 2: Edit an existing layout",
+      "code": "New-TuiDefinition -Title 'Editable tool' | Export-TuiDefinition -Path ./editable-tool.tui.json -Script:$false -Force\nShow-TuiDesigner -Path ./editable-tool.tui.json -Theme 'Light Modern'",
+      "remarks": "F5 rebuilds the live preview."
+    },
+    {
+      "title": "Example 3: Edit native PowerShell data",
+      "code": "$layout = New-TuiDefinition -Title 'My form'\n$edited = $layout | Show-TuiDesigner -PassThru\n$edited | Export-TuiDefinition -Path ./edited.tui.json",
+      "remarks": "PassThru returns the current valid definition after the designer closes."
+    }
+  ],
+  "aliases": [
+    "fdesign"
+  ]
+}

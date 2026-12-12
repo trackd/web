@@ -1,0 +1,4 @@
+/* Preserve selectable glyph text and its color; replace only its visible ink. */
+.ap-term-text .ap-row [data-rewind-box]{-webkit-text-fill-color:transparent}
+.ap-term-text .ap-row i[data-rewind-box]{display:inline-block;position:relative;font-style:inherit;width:1ch;height:100%;vertical-align:top}
+.ap-term-text .ap-row [data-rewind-box]::after{content:"";position:absolute;inset:0;background:currentColor;mask-image:var(--rewind-box-mask);mask-size:100% 100%;mask-repeat:no-repeat;pointer-events:none}

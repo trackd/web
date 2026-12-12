@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "timeoutSeconds": 60,
+      "command": "Search-xkcd -Title '^Python$' -List -MaxResults 1",
+      "title": "Find a comic by title"
+    }
+  ],
+  "columns": 100,
+  "commands": [
+    "Search-xkcd"
+  ],
+  "module": "sixkcd",
+  "version": 1,
+  "rows": 24
+}

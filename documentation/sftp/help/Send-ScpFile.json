@@ -1,0 +1,69 @@
+{
+  "name": "Send-ScpFile",
+  "synopsis": "Uploads files with SCP.",
+  "description": [
+    "Uploads files with SCP instead of SFTP, for servers that only support SCP. Use Send-SftpFile when the server supports SFTP.\r\n",
+    "SCP always replaces files that already exist on the server."
+  ],
+  "syntax": "sftp\\Send-ScpFile (alias) -> Send-ScpFile\r\n\r\nsftp\\Send-ScpFile [-Path] <string[]> [[-Destination] <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]\r\n\r\nsftp\\Send-ScpFile [[-Destination] <string>] -LiteralPath <string[]> [-SessionName <string>] [-Session <SftpSession>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Destination",
+      "type": "System.String",
+      "description": "Where to upload on the server: an existing folder, or a new file name when you upload one file. The default is your home folder, or the current folder when your location is on an Sftp drive of the same session (after Set-Location prod:\\upload).",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    },
+    {
+      "name": "LiteralPath",
+      "type": "System.String[]",
+      "description": "The files on your computer to upload, used exactly as written. Accepts files piped from Get-ChildItem.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String[]",
+      "description": "The files on your computer to upload. Wildcards are allowed.",
+      "required": "true",
+      "pipeline": "false",
+      "position": "0"
+    },
+    {
+      "name": "Session",
+      "type": "sftp.SftpSession",
+      "description": "The session to use: the object from Connect-SftpServer, or its name. By default the session the piped files came from is used, then the session of the Sftp drive in the path or of the current location, otherwise the most recent connection.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "SessionName",
+      "type": "System.String",
+      "description": "The name of the session to use. You rarely type this: it is filled in from the files and results you pipe in, so they go back to the server they came from.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Upload a file",
+      "code": "Send-ScpFile -Path ./ToSftp/report.csv -Destination /upload",
+      "remarks": ""
+    },
+    {
+      "title": "Upload the files GetChildItem finds",
+      "code": "Get-ChildItem ./ToSftp -Filter *.csv | Send-ScpFile -Destination /upload",
+      "remarks": ""
+    },
+    {
+      "title": "Show files that failed to upload",
+      "code": "Send-ScpFile -Path ./ToSftp/a.csv, ./ToSftp/b.csv -Destination /upload -ErrorAction SilentlyContinue | Where-Object { -not $_.Success }",
+      "remarks": ""
+    }
+  ],
+  "aliases": []
+}

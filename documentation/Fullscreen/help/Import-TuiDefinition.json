@@ -1,0 +1,41 @@
+{
+  "name": "Import-TuiDefinition",
+  "synopsis": "Load and validate a saved TUI definition as native PowerShell data.",
+  "description": [
+    "Reads versioned layout JSON or a .psd1 PowerShell data file into a plain PowerShell\nobject suitable for editing, Invoke-Tui, the designer or Export-TuiDefinition.\nValidates the layout using the same schema and size limits as Invoke-Tui.\nDoes not open a terminal or execute handlers."
+  ],
+  "syntax": "fullscreen\\Import-TuiDefinition (alias) -> Import-TuiDefinition\r\n\r\nfullscreen\\Import-TuiDefinition [-Path] <string> [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Path",
+      "type": "System.String",
+      "description": "Literal local FileSystem path.\nLiteralPath and FullName are aliases.\nAccepts pipeline input by property name, including FileInfo.FullName.",
+      "required": "true",
+      "pipeline": "true (ByPropertyName)",
+      "position": "0"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Load a native PowerShell layout",
+      "code": "New-TuiDefinition -Title 'Native layout' | Export-TuiDefinition -Path ./MyTool.tui.psd1 -Script:$false -Force\n$layout = Import-TuiDefinition -LiteralPath ./MyTool.tui.psd1\n$layout | Show-TuiDesigner",
+      "remarks": ""
+    },
+    {
+      "title": "Example 1: Load a saved layout",
+      "code": "New-TuiDefinition -Title 'Saved layout' | Export-TuiDefinition -Path ./tool.tui.json -Script:$false -Force\n$layout = Import-TuiDefinition -Path ./tool.tui.json",
+      "remarks": "The path is literal and the file contains data, not executable handlers."
+    },
+    {
+      "title": "Example 2: Import FileInfo objects",
+      "code": "$directory = Join-Path ([IO.Path]::GetTempPath()) (\"fullscreen-layouts-{0}\" -f [guid]::NewGuid())\n$null = New-Item -ItemType Directory -Path $directory\nNew-TuiDefinition -Title 'Sample' | Export-TuiDefinition -Path (Join-Path $directory 'sample.tui.json') -Script:$false\nGet-ChildItem -LiteralPath $directory -Filter '*.tui.json' |\n    Import-TuiDefinition |\n    Select-Object Title, Version",
+      "remarks": "FullName binds to Path by property name."
+    },
+    {
+      "title": "Example 3: Edit and run a layout",
+      "code": "New-TuiDefinition -Title 'Editable layout' | Export-TuiDefinition -Path ./editable-tool.tui.json -Script:$false -Force\n$layout = Import-TuiDefinition -Path ./editable-tool.tui.json\n$layout.Title = 'My customized tool'\n$layout | Invoke-Tui -Theme 'Dark Modern'",
+      "remarks": "Imported layouts use native PowerShell data."
+    }
+  ],
+  "aliases": []
+}

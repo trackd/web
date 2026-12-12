@@ -1,0 +1,53 @@
+{
+  "steps": [
+    {
+      "title": "Navigate a long highlighted checklist",
+      "closeKey": "Escape",
+      "holdMilliseconds": 0,
+      "command": "$longMarkdown | Format-Markdown | Out-Page",
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "action": "Delay",
+          "milliseconds": 5000
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 6000
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 5000
+        },
+        {
+          "key": "Home",
+          "action": "SendKey"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 4000
+        }
+      ],
+      "waitForText": "Deployment checklist"
+    }
+  ],
+  "rows": 28,
+  "module": "TextMate",
+  "inputPaths": [
+    "Out-Page.example.json"
+  ],
+  "columns": 100,
+  "commands": [
+    "Out-Page"
+  ],
+  "version": 1,
+  "setupScriptPath": "cmdlet.pre.ps1"
+}

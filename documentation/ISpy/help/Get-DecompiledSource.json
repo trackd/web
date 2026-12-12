@@ -1,0 +1,62 @@
+{
+  "name": "Get-DecompiledSource",
+  "synopsis": "Returns decompiled C# source and type information.",
+  "description": [
+    "Decompile a library into source objects, one per type. Use -TypeName to select a single type; without -Path, the type is found among loaded assemblies. Each result contains Source, TypeName, AssemblyPath, and Success. Use Expand-Type for interactive method inspection, or Export-DecompiledSource to write separate source files."
+  ],
+  "syntax": "ISpy\\Get-DecompiledSource (alias) -> Get-DecompiledSource\r\n\r\nISpy\\Get-DecompiledSource [[-Path] <string>] [[-TypeName] <string>] [-Settings <DecompilerSettings>] [-Decompiler <CSharpDecompiler>] [<CommonParameters>]",
+  "parameters": [
+    {
+      "name": "Decompiler",
+      "type": "ICSharpCode.Decompiler.CSharp.CSharpDecompiler",
+      "description": "A decompiler from New-Decompiler to reuse for this assembly.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "Path",
+      "type": "System.String",
+      "description": "Accepts an assembly path, file, reflection assembly or type, binary cmdlet/module, or an ISpy result that identifies an assembly file.",
+      "required": "false",
+      "pipeline": "true (ByValue, ByPropertyName)",
+      "position": "0"
+    },
+    {
+      "name": "Settings",
+      "type": "ICSharpCode.Decompiler.DecompilerSettings",
+      "description": "Settings from New-DecompilerSetting to control C# syntax and formatting.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "Named"
+    },
+    {
+      "name": "TypeName",
+      "type": "System.String",
+      "description": "The full name of a type to decompile. Omit to decompile all types in the assembly. Without -Path, searches loaded types.",
+      "required": "false",
+      "pipeline": "false",
+      "position": "1"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example 1: Read source from a library",
+      "code": "Get-DecompiledSource -Path ./Library.dll | Select-Object TypeName, Success",
+      "remarks": "Decompiles the library and lists the types processed."
+    },
+    {
+      "title": "Example 2: Save a type's source",
+      "code": "Get-DecompiledSource -Path ./Library.dll -TypeName MyLibrary.Service | Select-Object -ExpandProperty Source | Set-Content ./Service.cs",
+      "remarks": "Writes the selected type's C# source to a file."
+    },
+    {
+      "title": "Example 3: Read a loaded type's source",
+      "code": "Get-DecompiledSource -TypeName System.Management.Automation.PSObject",
+      "remarks": "Finds PSObject in the current PowerShell session and returns its source result."
+    }
+  ],
+  "aliases": [
+    "gds"
+  ]
+}

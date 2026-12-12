@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {
+      "holdMilliseconds": 6500,
+      "timeoutSeconds": 60,
+      "command": "Show-Prompt -Configuration $promptPreview -Width 80",
+      "title": "Preview a prompt without changing your profile"
+    }
+  ],
+  "columns": 100,
+  "commands": [
+    "Show-Prompt"
+  ],
+  "module": "StatusLine",
+  "version": 1,
+  "rows": 24,
+  "setupScriptPath": "use-case.pre.ps1"
+}

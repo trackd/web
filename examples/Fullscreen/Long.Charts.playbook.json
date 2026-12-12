@@ -1,0 +1,150 @@
+{
+  "scriptPath": "Long.Charts.ps1",
+  "version": 1,
+  "exitTimeoutSeconds": 8,
+  "columns": 110,
+  "teardownScriptPath": "Long.Teardown.ps1",
+  "setupScriptPath": "Long.Setup.ps1",
+  "rows": 28,
+  "steps": [
+    {
+      "text": "Changing synthetic load",
+      "timeoutSeconds": 30,
+      "action": "WaitForText"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 250
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase start"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "Marker",
+      "text": "Watch the synthetic load change every half second"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 4500
+    },
+    {
+      "action": "Marker",
+      "text": "Select workers and inspect their values"
+    },
+    {
+      "action": "SendKey",
+      "key": "Right"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendKey",
+      "key": "Right"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendText",
+      "text": "d"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2400
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 400
+    },
+    {
+      "action": "Marker",
+      "text": "View the underlying objects"
+    },
+    {
+      "action": "SendText",
+      "text": "t"
+    },
+    {
+      "text": "Filtered chart data",
+      "timeoutSeconds": 30,
+      "action": "WaitForText"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2200
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1600
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 400
+    },
+    {
+      "action": "Marker",
+      "text": "Choose a different chart type"
+    },
+    {
+      "action": "SendText",
+      "text": "g"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 1800
+    },
+    {
+      "action": "SendKey",
+      "key": "Down"
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 4000
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 2000
+    },
+    {
+      "action": "Marker",
+      "text": "Showcase end"
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    },
+    {
+      "action": "Delay",
+      "milliseconds": 350
+    },
+    {
+      "action": "SendKey",
+      "key": "Escape"
+    }
+  ],
+  "typingIntervalMilliseconds": 35
+}
