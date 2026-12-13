@@ -83,16 +83,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Disconnect-TerminalSession.showcase.cast.zst",
-        "sha256": "23e6445f8bb9e64dd37aa8f952bf09773afa264051df689743c69713fa4b09f3",
+        "sha256": "5fee71b1a83c72d885fe110c4ecfe3599c02bbeaa089bc77b8584baaf906ed6c",
         "playbookSha256": "6deab469463fd64679090d6e4c2b2321bd2e1a434a8fc87a769d734690b62012",
         "exitCode": 0,
-        "duration": 6.5923064,
+        "duration": 6.5949501999999995,
         "presentation": {
-          "sourceSha256": "59e6e086530694930713e867a4cccc2dddfc8b0e153350eef32a8982834c47f5",
-          "sourceDuration": 7.1832494,
-          "startSeconds": 0.5042579999999999,
-          "endSeconds": 7.0965644,
-          "duration": 6.5923064,
+          "sourceSha256": "129e414a352a2b00b9a0c041a1ec6d4081174fc49e8d3a64761a3b18dda496bd",
+          "sourceDuration": 7.307635,
+          "startSeconds": 0.625105,
+          "endSeconds": 7.2200552,
+          "duration": 6.5949501999999995,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -105,17 +105,17 @@
           "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7513.6564,
+          "wallMilliseconds": 7663.2436,
           "outputBytes": 396,
           "captureAllocatedBytes": 264,
-          "presentationPreparationMilliseconds": 18.6836
+          "presentationPreparationMilliseconds": 18.2544
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Disconnect-TerminalSession.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "2004b013fccf4d567d46995f1cbe891d315faed70637e7c3eb4eb4e866c350aa",
+          "sha256": "f4c53412c25e9bcf814886fb8d53ae69e2c22e63da71cd10017dfaea8d2fabad",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Disconnect-TerminalSession.showcase",
@@ -139,8 +139,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
             "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Microsoft Windows 10.0.26100",
             "architecture": "X64",
             "culture": "en-US",
@@ -464,10 +464,10 @@
         "outputFiles": [
           {
             "path": "Disconnect-TerminalSession.showcase.cast.zst",
-            "sha256": "23e6445f8bb9e64dd37aa8f952bf09773afa264051df689743c69713fa4b09f3"
+            "sha256": "5fee71b1a83c72d885fe110c4ecfe3599c02bbeaa089bc77b8584baaf906ed6c"
           }
         ],
-        "runId": "510205a1c36642baa92403fc39fef7cf",
+        "runId": "db45b6b9d3144f898e005e6e8f384e20",
         "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Disconnect-TerminalSession -SessionInfo $selectedSession\n    }\n    else {\n        'No session selected. No disconnect was attempted.'\n    }",
         "sourceHooks": [
           {
@@ -476,7 +476,7 @@
           }
         ],
         "captureCast": "Disconnect-TerminalSession.showcase.cast",
-        "captureSha256": "18be3f6a8e7bcd14c2b9f6853dfc9ff5d8340510c802ae379cc03b8cf5687751"
+        "captureSha256": "adba9da01988d0346c01578937097865226447e71dafc25dc4c3bbc654b8874a"
       },
       "sourceRoot": "examples/Disconnect-TerminalSession.showcase",
       "sourceState": "captured",
@@ -502,16 +502,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TerminalClientInfo.showcase.cast.zst",
-        "sha256": "69a5f9eab7b3aaf0d731c1478a57cfcca7150891f914bb6c236abae853e1b5cb",
+        "sha256": "fc1df5b67471d4904b767e3878f253a629720883749c432677646c2df5f1df1f",
         "playbookSha256": "cbbcf72ab2343be969de90cd9436cab5f08172521b09520ceef18cad0716aa43",
         "exitCode": 0,
-        "duration": 9.1828371,
+        "duration": 9.1867057,
         "presentation": {
-          "sourceSha256": "89c1319baa4a174a7cd589ccc3842989a99ff0f95d9a21cb95ab91c485aa3b81",
-          "sourceDuration": 9.7554848,
-          "startSeconds": 0.4913533,
-          "endSeconds": 9.6741904,
-          "duration": 9.1828371,
+          "sourceSha256": "31e35b2214390cc24c0f70f8dec5b8e8dbf0001a713aa69ba31f7276c65beb0d",
+          "sourceDuration": 9.8675083,
+          "startSeconds": 0.5995045,
+          "endSeconds": 9.7862102,
+          "duration": 9.1867057,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -524,17 +524,17 @@
           "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
         },
         "captureMetrics": {
-          "wallMilliseconds": 10013.4228,
+          "wallMilliseconds": 10141.5704,
           "outputBytes": 736,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.6795
+          "presentationPreparationMilliseconds": 2.8929
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TerminalClientInfo.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "62e573803e2666812c5d60edfcd39228d7c0e81a0b0a529760699f7ae1549103",
+          "sha256": "2cdfc308c6b182be7dd5ffa93d58c7cf73422d0f81d1e0f1571deeb385a53f54",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Get-TerminalClientInfo.showcase",
@@ -558,8 +558,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
             "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Microsoft Windows 10.0.26100",
             "architecture": "X64",
             "culture": "en-US",
@@ -883,10 +883,10 @@
         "outputFiles": [
           {
             "path": "Get-TerminalClientInfo.showcase.cast.zst",
-            "sha256": "69a5f9eab7b3aaf0d731c1478a57cfcca7150891f914bb6c236abae853e1b5cb"
+            "sha256": "fc1df5b67471d4904b767e3878f253a629720883749c432677646c2df5f1df1f"
           }
         ],
-        "runId": "712984d56f0f45448edd959ebafeb3e6",
+        "runId": "d7c13b1eca9d4a76baea52edb12b6b7e",
         "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Get-TerminalClientInfo",
         "sourceHooks": [
           {
@@ -895,7 +895,7 @@
           }
         ],
         "captureCast": "Get-TerminalClientInfo.showcase.cast",
-        "captureSha256": "5502577718f7044e8cc2bd4775ce354bf68c107b54cd14fb1d339224704cd34f"
+        "captureSha256": "2a3ca75e154866c79231d6207b09b27d2ea07208d982a006f9a1c6db64380074"
       },
       "sourceRoot": "examples/Get-TerminalClientInfo.showcase",
       "sourceState": "captured",
@@ -921,16 +921,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TerminalInfo.showcase.cast.zst",
-        "sha256": "d2bcea9bd30ec3f142853f91ba98352e5f4be06caf817fce10591bd1756d1a37",
+        "sha256": "98d2950c127a1f4fba8814d7eeceb7b2f22a22df4b2b4b30563d5877d559489e",
         "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
         "exitCode": 0,
-        "duration": 14.2766654,
+        "duration": 14.2829119,
         "presentation": {
-          "sourceSha256": "aab2c910e21c879267a5b8c0e9623c04602f1dbd1316f5f39e2fdbec633a2ccb",
-          "sourceDuration": 14.9525713,
-          "startSeconds": 0.5950773,
-          "endSeconds": 14.8717427,
-          "duration": 14.2766654,
+          "sourceSha256": "5ca57ea0df50238a8b3fcba2714c5e90a83ed221da25f8c848367c1c13689922",
+          "sourceDuration": 14.9599485,
+          "startSeconds": 0.5965686,
+          "endSeconds": 14.8794805,
+          "duration": 14.2829119,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -943,17 +943,17 @@
           "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
         },
         "captureMetrics": {
-          "wallMilliseconds": 15259.92,
+          "wallMilliseconds": 15251.9463,
           "outputBytes": 961,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.0765
+          "presentationPreparationMilliseconds": 2.1478
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TerminalInfo.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "8c1bcd78f90d4248dd7d79e3efb0377d596809f64a2ddf661237a18a223f038c",
+          "sha256": "32a1e7f59f349c4a98c4b61529dfd1bd98824922038517bad59798acf02f17ea",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Get-TerminalInfo.showcase",
@@ -977,8 +977,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
             "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Microsoft Windows 10.0.26100",
             "architecture": "X64",
             "culture": "en-US",
@@ -1302,10 +1302,10 @@
         "outputFiles": [
           {
             "path": "Get-TerminalInfo.showcase.cast.zst",
-            "sha256": "d2bcea9bd30ec3f142853f91ba98352e5f4be06caf817fce10591bd1756d1a37"
+            "sha256": "98d2950c127a1f4fba8814d7eeceb7b2f22a22df4b2b4b30563d5877d559489e"
           }
         ],
-        "runId": "ef22d1a7d0154a8984bf74085df7c13f",
+        "runId": "50b96c5fc4324dbca92279856f788ded",
         "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo\n$details\n\n$details.IncomingBytes",
         "sourceHooks": [
           {
@@ -1314,7 +1314,7 @@
           }
         ],
         "captureCast": "Get-TerminalInfo.showcase.cast",
-        "captureSha256": "b824698c915222ac094f1cfd654f2550627c690fd0ea8d0b674f00c31d379b04"
+        "captureSha256": "0efeee7b62204436490effb6333908e85b064cd920536da5971712dec526b6cd"
       },
       "sourceRoot": "examples/Get-TerminalInfo.showcase",
       "sourceState": "captured",
@@ -1340,16 +1340,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TerminalSession.showcase.cast.zst",
-        "sha256": "469a4168adb702be7244924dd75e64929a36a7dd44b48a03067b83dbb21a8e42",
+        "sha256": "714843019ed6a8ffbed07c643fa39cb1395754f837d2bcef571fb891d6e23d7a",
         "playbookSha256": "67370247f7a023d72c877bdb447771d39341606b113062a84c7ffb7ffc0482c4",
         "exitCode": 0,
-        "duration": 9.1965171,
+        "duration": 9.1896906,
         "presentation": {
-          "sourceSha256": "8e0b8f06baef8cd252e236a2c7d4163b7a00467cc428561872cb8aa21501fe97",
-          "sourceDuration": 9.8960956,
-          "startSeconds": 0.618828,
-          "endSeconds": 9.8153451,
-          "duration": 9.1965171,
+          "sourceSha256": "7aa98aca34b60df0b179ee85666e5c5b3f5241bc09ab501d752aec0dc554050e",
+          "sourceDuration": 9.7917595,
+          "startSeconds": 0.5067354,
+          "endSeconds": 9.696426,
+          "duration": 9.1896906,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -1362,17 +1362,17 @@
           "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
         },
         "captureMetrics": {
-          "wallMilliseconds": 10181.8594,
+          "wallMilliseconds": 10060.3744,
           "outputBytes": 563,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.3924
+          "presentationPreparationMilliseconds": 2.3988
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TerminalSession.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "4a1ac6eb9713bc760d5a23b970a7558ebf1972087328e24b7b5f401b5d0255a9",
+          "sha256": "e5f2b18f0cc022ed3afe7287881da15f6d6885823bd3afe16f37cd057e0dfcd5",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Get-TerminalSession.showcase",
@@ -1396,8 +1396,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
             "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Microsoft Windows 10.0.26100",
             "architecture": "X64",
             "culture": "en-US",
@@ -1721,10 +1721,10 @@
         "outputFiles": [
           {
             "path": "Get-TerminalSession.showcase.cast.zst",
-            "sha256": "469a4168adb702be7244924dd75e64929a36a7dd44b48a03067b83dbb21a8e42"
+            "sha256": "714843019ed6a8ffbed07c643fa39cb1395754f837d2bcef571fb891d6e23d7a"
           }
         ],
-        "runId": "620b5dc9b0204645a3602ee1e1f0e08f",
+        "runId": "1f4f1596152e483eb5b8cb3c3d9dacb0",
         "sourceCode": "Get-TerminalSession",
         "sourceHooks": [
           {
@@ -1733,7 +1733,7 @@
           }
         ],
         "captureCast": "Get-TerminalSession.showcase.cast",
-        "captureSha256": "a28d74eda4fe76fef759b6e87c1052cdb3c3cc8a38322ae37a56e4def882abd6"
+        "captureSha256": "27658ddae0030a4536ac1898b5ba3aa1a66a910321270b3948eb51d37f243641"
       },
       "sourceRoot": "examples/Get-TerminalSession.showcase",
       "sourceState": "captured",
@@ -1759,16 +1759,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Remove-TerminalSession.showcase.cast.zst",
-        "sha256": "6084bed6e2d3f85d44b524753e57784c9f8d8dcabd15348224727192b210351a",
+        "sha256": "552b6485424b2ecb9a40bd03fa830904c42070f0b62e68dd7106d238adf56010",
         "playbookSha256": "19bf26d53dd0501d46c96b8cbd8047d2dc8e4e60eb7b054f369333955ec43def",
         "exitCode": 0,
-        "duration": 6.6850581,
+        "duration": 6.6819293,
         "presentation": {
-          "sourceSha256": "36088c6d1ed39a0dbf9e72c0560defa8c76e62a35a823da0688f80d0736266d1",
-          "sourceDuration": 7.3824056,
-          "startSeconds": 0.6015977,
-          "endSeconds": 7.2866558,
-          "duration": 6.6850581,
+          "sourceSha256": "5c7514aaff747ff93bd938f8a0f4a38da3042d8c669dd7151b807fe6805a132b",
+          "sourceDuration": 7.2613861,
+          "startSeconds": 0.4831592,
+          "endSeconds": 7.1650885,
+          "duration": 6.6819293,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -1781,17 +1781,17 @@
           "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7684.0163,
+          "wallMilliseconds": 7556.4907,
           "outputBytes": 425,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.4845
+          "presentationPreparationMilliseconds": 2.5138
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Remove-TerminalSession.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "bbebf995703f74eee1dfe4efe41d4cfcc869609f74d1bcb0fab7a3b3c9c8d1ce",
+          "sha256": "ac1bd45e94656e2bc4ff23c15bd75112d23e70394ecb27c602ad607bc5cb9230",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Remove-TerminalSession.showcase",
@@ -1815,8 +1815,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
             "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Microsoft Windows 10.0.26100",
             "architecture": "X64",
             "culture": "en-US",
@@ -2140,10 +2140,10 @@
         "outputFiles": [
           {
             "path": "Remove-TerminalSession.showcase.cast.zst",
-            "sha256": "6084bed6e2d3f85d44b524753e57784c9f8d8dcabd15348224727192b210351a"
+            "sha256": "552b6485424b2ecb9a40bd03fa830904c42070f0b62e68dd7106d238adf56010"
           }
         ],
-        "runId": "7e3c3f1089ba47b69a45470c533ba0bd",
+        "runId": "6d9555deb64e4dc1a0bbed0e6a2a1f42",
         "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Remove-TerminalSession -WhatIf",
         "sourceHooks": [
           {
@@ -2152,7 +2152,7 @@
           }
         ],
         "captureCast": "Remove-TerminalSession.showcase.cast",
-        "captureSha256": "b866b041488af5347e56d92723d6669d9ebee0cbb2667447d4b5456671c7e9ec"
+        "captureSha256": "81934b2ad0f8a82d4a7ef183be5a19bbdd9f7228fc05b8b53afbc161b8a75087"
       },
       "sourceRoot": "examples/Remove-TerminalSession.showcase",
       "sourceState": "captured",
@@ -2178,16 +2178,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Send-TerminalMessage.showcase.cast.zst",
-        "sha256": "43403e8d0d77627e84877f9f52d3fc31e59c8484dd17f08e4c84faf4d838305e",
+        "sha256": "7e6303b45fc57d1c5f074520a267b1b308a2440ca8d1edfb304b5a593d6b25a0",
         "playbookSha256": "12a5c4dc37307516cb558bc2bd3adb9eb26ccad5520e4bff446a4cf46f375c89",
         "exitCode": 0,
-        "duration": 6.571838,
+        "duration": 6.576467699999999,
         "presentation": {
-          "sourceSha256": "2f27459e6d8e65a75507b2f23dc5965bd4f9de59194d50b145f744c7e254a199",
-          "sourceDuration": 7.2603211,
-          "startSeconds": 0.607768,
-          "endSeconds": 7.179606,
-          "duration": 6.571838,
+          "sourceSha256": "b919b72c78bf6e081036e2e0053b4cd923539a6feb79e5d2ca94fd768c44e415",
+          "sourceDuration": 7.1350178,
+          "startSeconds": 0.4778928,
+          "endSeconds": 7.0543605,
+          "duration": 6.576467699999999,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -2200,17 +2200,17 @@
           "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7540.7319,
+          "wallMilliseconds": 7400.2874,
           "outputBytes": 474,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.5919
+          "presentationPreparationMilliseconds": 1.7196
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Send-TerminalMessage.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "b535200cdf286189f5d35dbf27986a9ac26761e6f92afd148a7f6402d9e26234",
+          "sha256": "41ac841108cdd6a4b07ecff5f1dfe379bd07ac52d59b53c4838b81a2d66a2a16",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Send-TerminalMessage.showcase",
@@ -2234,8 +2234,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
             "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Microsoft Windows 10.0.26100",
             "architecture": "X64",
             "culture": "en-US",
@@ -2559,10 +2559,10 @@
         "outputFiles": [
           {
             "path": "Send-TerminalMessage.showcase.cast.zst",
-            "sha256": "43403e8d0d77627e84877f9f52d3fc31e59c8484dd17f08e4c84faf4d838305e"
+            "sha256": "7e6303b45fc57d1c5f074520a267b1b308a2440ca8d1edfb304b5a593d6b25a0"
           }
         ],
-        "runId": "f7cde208532049eca6417ed9f24e05fb",
+        "runId": "4f8943fb2f16467393da5a72d203facb",
         "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
         "sourceHooks": [
           {
@@ -2571,7 +2571,7 @@
           }
         ],
         "captureCast": "Send-TerminalMessage.showcase.cast",
-        "captureSha256": "c255db8e060aed6f6450b6f3de26b0a91f92ac49399d84f295fdf5bf1d5925af"
+        "captureSha256": "94786320a7d809a56804808369b171a33d25fe6f8b430446532ce5f9c45c4cdb"
       },
       "sourceRoot": "examples/Send-TerminalMessage.showcase",
       "sourceState": "captured",
@@ -2627,7 +2627,7 @@
       "role": "media",
       "path": "recordings/Disconnect-TerminalSession.showcase.cast.zst",
       "bytes": 1354,
-      "sha256": "23e6445f8bb9e64dd37aa8f952bf09773afa264051df689743c69713fa4b09f3"
+      "sha256": "5fee71b1a83c72d885fe110c4ecfe3599c02bbeaa089bc77b8584baaf906ed6c"
     },
     {
       "role": "source",
@@ -2644,8 +2644,8 @@
     {
       "role": "media",
       "path": "recordings/Get-TerminalClientInfo.showcase.cast.zst",
-      "bytes": 1520,
-      "sha256": "69a5f9eab7b3aaf0d731c1478a57cfcca7150891f914bb6c236abae853e1b5cb"
+      "bytes": 1522,
+      "sha256": "fc1df5b67471d4904b767e3878f253a629720883749c432677646c2df5f1df1f"
     },
     {
       "role": "source",
@@ -2662,8 +2662,8 @@
     {
       "role": "media",
       "path": "recordings/Get-TerminalInfo.showcase.cast.zst",
-      "bytes": 1694,
-      "sha256": "d2bcea9bd30ec3f142853f91ba98352e5f4be06caf817fce10591bd1756d1a37"
+      "bytes": 1688,
+      "sha256": "98d2950c127a1f4fba8814d7eeceb7b2f22a22df4b2b4b30563d5877d559489e"
     },
     {
       "role": "source",
@@ -2681,7 +2681,7 @@
       "role": "media",
       "path": "recordings/Get-TerminalSession.showcase.cast.zst",
       "bytes": 1437,
-      "sha256": "469a4168adb702be7244924dd75e64929a36a7dd44b48a03067b83dbb21a8e42"
+      "sha256": "714843019ed6a8ffbed07c643fa39cb1395754f837d2bcef571fb891d6e23d7a"
     },
     {
       "role": "source",
@@ -2699,7 +2699,7 @@
       "role": "media",
       "path": "recordings/Remove-TerminalSession.showcase.cast.zst",
       "bytes": 1413,
-      "sha256": "6084bed6e2d3f85d44b524753e57784c9f8d8dcabd15348224727192b210351a"
+      "sha256": "552b6485424b2ecb9a40bd03fa830904c42070f0b62e68dd7106d238adf56010"
     },
     {
       "role": "source",
@@ -2716,8 +2716,8 @@
     {
       "role": "media",
       "path": "recordings/Send-TerminalMessage.showcase.cast.zst",
-      "bytes": 1430,
-      "sha256": "43403e8d0d77627e84877f9f52d3fc31e59c8484dd17f08e4c84faf4d838305e"
+      "bytes": 1429,
+      "sha256": "7e6303b45fc57d1c5f074520a267b1b308a2440ca8d1edfb304b5a593d6b25a0"
     },
     {
       "role": "source",
