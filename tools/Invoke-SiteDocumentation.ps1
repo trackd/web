@@ -82,24 +82,24 @@ foreach ($entry in $entries) {
     }
 }
 $previousModulePath = $env:PSModulePath
-if ($RecorderRoot) {
-    # Rewind.Docs requires Rewind; both come from the same pinned recorder.
-    $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
-}
-Import-Module Rewind.Docs -ErrorAction Stop
-function Resolve-ArtifactPath([string]$Path, [switch]$Contained) {
-    $full = [IO.Path]::GetFullPath($Path, $artifactDirectory)
-    if (-not $Contained) { return $full }
-    $relative = [IO.Path]::GetRelativePath($artifactDirectory, $full)
-    if ([IO.Path]::IsPathRooted($Path) -or $relative -eq '..' -or $relative.StartsWith('..' + [IO.Path]::DirectorySeparatorChar)) {
-        throw "Module artifact escapes the artifact root: $Path"
-    }
-    $full
-}
-$env:PSModulePath = $artifactDirectory + [IO.Path]::PathSeparator + $env:PSModulePath
-[void][IO.Directory]::CreateDirectory($outputDirectory)
-$coverage = [Collections.Generic.List[object]]::new()
 try {
+    if ($RecorderRoot) {
+        # Rewind.Docs requires Rewind; both come from the same pinned recorder.
+        $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
+    }
+    Import-Module Rewind.Docs -ErrorAction Stop
+    function Resolve-ArtifactPath([string]$Path, [switch]$Contained) {
+        $full = [IO.Path]::GetFullPath($Path, $artifactDirectory)
+        if (-not $Contained) { return $full }
+        $relative = [IO.Path]::GetRelativePath($artifactDirectory, $full)
+        if ([IO.Path]::IsPathRooted($Path) -or $relative -eq '..' -or $relative.StartsWith('..' + [IO.Path]::DirectorySeparatorChar)) {
+            throw "Module artifact escapes the artifact root: $Path"
+        }
+        $full
+    }
+    $env:PSModulePath = $artifactDirectory + [IO.Path]::PathSeparator + $env:PSModulePath
+    [void][IO.Directory]::CreateDirectory($outputDirectory)
+    $coverage = [Collections.Generic.List[object]]::new()
     foreach ($entry in $entries) {
         $moduleFile = Resolve-ArtifactPath $entry.modulePath -Contained
         $moduleOutput = Join-Path $outputDirectory $entry.slug
@@ -161,16 +161,16 @@ try {
             throw "A curated showcase needs one primary recording per exported command: $($entry.slug)"
         }
         $coverage.Add([pscustomobject]@{
-            Module = $entry.slug
-            Version = $package.module.version
-            Commands = @($package.commands).Count
-            Recordings = @($package.recordings).Count
-            CommandsWithRecordings = @($package.commands | Where-Object { @($_.examples).Count -gt 0 }).Count
-            PrimaryRecordings = $primary.Count
-            ModuleManifestSha256 = (Get-FileHash -LiteralPath $moduleFile).Hash.ToLowerInvariant()
-            CatalogPath = $catalog
-            PackagePath = $packagePath
-        })
+                Module = $entry.slug
+                Version = $package.module.version
+                Commands = @($package.commands).Count
+                Recordings = @($package.recordings).Count
+                CommandsWithRecordings = @($package.commands | Where-Object { @($_.examples).Count -gt 0 }).Count
+                PrimaryRecordings = $primary.Count
+                ModuleManifestSha256 = (Get-FileHash -LiteralPath $moduleFile).Hash.ToLowerInvariant()
+                CatalogPath = $catalog
+                PackagePath = $packagePath
+            })
         ConvertTo-Json -InputObject @($coverage.ToArray()) -Depth 6 | Set-Content -LiteralPath (Join-Path $outputDirectory coverage.json)
     }
     $coverage.ToArray()
