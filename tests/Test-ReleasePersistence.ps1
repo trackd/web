@@ -70,6 +70,9 @@ if (-not $rejected -or (Invoke-CheckedGit $checkout @('status', '--porcelain')))
     throw 'Tampered lock was accepted or changed source.'
 }
 Copy-Item -LiteralPath (Join-Path $checkout input/runtime.lock.json) -Destination (Join-Path $artifact input/runtime.lock.json) -Force
+$runtimeText = [IO.File]::ReadAllText((Join-Path $artifact input/runtime.lock.json)).Replace("`r`n", "`n")
+if (-not $IsWindows) { $runtimeText = $runtimeText.Replace("`n", "`r`n") }
+[IO.File]::WriteAllText((Join-Path $artifact input/runtime.lock.json), $runtimeText)
 $lock | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $artifact input/Demo/module.lock.json)
 $result = & $save -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $baseCommit -ModuleName Demo
 if (-not $result[-1].Changed) {

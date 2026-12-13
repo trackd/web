@@ -157,7 +157,10 @@ if (Test-Path -LiteralPath $artifactInputs) {
         $relative = [IO.Path]::GetRelativePath($artifactRoot, $file.FullName).Replace('\', '/')
         if ($relative -in @($copies | ForEach-Object { [IO.Path]::GetRelativePath($repositoryRoot, $_.Target).Replace('\', '/') })) { continue }
         $original = Join-Path $repositoryRoot $relative
-        if (-not (Test-Path -LiteralPath $original) -or (Get-FileHash -LiteralPath $file.FullName).Hash -cne (Get-FileHash -LiteralPath $original).Hash) {
+        # Windows captures and Linux persistence check out the same JSON with different EOLs.
+        # Compare source text here; generated package resources still require exact hashes.
+        if (-not (Test-Path -LiteralPath $original) -or
+            [IO.File]::ReadAllText($file.FullName).Replace("`r`n", "`n") -cne [IO.File]::ReadAllText($original).Replace("`r`n", "`n")) {
             throw 'Release artifact changes unrelated recording inputs.'
         }
     }

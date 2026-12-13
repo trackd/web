@@ -24,7 +24,8 @@ content/posts/                  Blog posts
 
 Each module owns its input directory and all its output versions. There is no
 second module registration in `site.json`: that file contains site settings only.
-Recordings use `.cast.zst` for ordinary terminal output and `.rewind.zst` for
+The shared runtime lock pins a stable PowerShell release and archive hashes for
+reproducible captures. Recordings use `.cast.zst` for ordinary terminal output and `.rewind.zst` for
 Rewind graphics and status-line playback.
 
 ## Record examples
