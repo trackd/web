@@ -110,16 +110,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Add-TextMateLanguage.showcase.cast.zst",
-        "sha256": "686f73566c2bb121d5d62a6c06c7b1ad1be10f3ad0eda8b597a5e4fbac1ed104",
+        "sha256": "bb77f5978a8761d066bec19fb3f4a16ff9f9ed9676fdeae4b623f64ea3409c51",
         "playbookSha256": "323c09bab336d258c87a620d7c31050e1acb72036522a7193b1791d47ea17985",
         "exitCode": 0,
-        "duration": 6.774985200000001,
+        "duration": 6.7752428,
         "presentation": {
-          "sourceSha256": "9e8a9525e89f34de9fdb15ea38a41bd6176756aad1b6d6ad6fa0a18fb89ca401",
-          "sourceDuration": 7.560463900000001,
-          "startSeconds": 0.7085894,
-          "endSeconds": 7.483574600000001,
-          "duration": 6.774985200000001,
+          "sourceSha256": "87e69167e5e97abfa77bada9e867afe9e729f241319aff4822a97274e54204b2",
+          "sourceDuration": 7.5439215,
+          "startSeconds": 0.6921185,
+          "endSeconds": 7.4673613,
+          "duration": 6.7752428,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -132,17 +132,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7953.1793,
+          "wallMilliseconds": 7903.4501,
           "outputBytes": 883,
           "captureAllocatedBytes": 832,
-          "presentationPreparationMilliseconds": 50.7144
+          "presentationPreparationMilliseconds": 36.042
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Add-TextMateLanguage.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "586acc84c4785cc7d33eccf0f1cb0e9f6a77a6bbfe7247c35e448b2e59c6d7ce",
+          "sha256": "e59ba2d5eb73865d45273e2ec992032c27971c308ab3d24668ed6f5bc503309f",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Add-TextMateLanguage.showcase",
@@ -166,8 +166,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -641,10 +641,10 @@
         "outputFiles": [
           {
             "path": "Add-TextMateLanguage.showcase.cast.zst",
-            "sha256": "686f73566c2bb121d5d62a6c06c7b1ad1be10f3ad0eda8b597a5e4fbac1ed104"
+            "sha256": "bb77f5978a8761d066bec19fb3f4a16ff9f9ed9676fdeae4b623f64ea3409c51"
           }
         ],
-        "runId": "028395d3594b4426b48140259d63c934",
+        "runId": "7f62acdecadc4027b8650783aada96b4",
         "sourceCode": "Add-TextMateLanguage -Path $grammarPath -Name widget -Extension .widget -PassThru\n    'deploy api region north' | Format-TextMate -Language widget",
         "sourceHooks": [
           {
@@ -653,7 +653,7 @@
           }
         ],
         "captureCast": "Add-TextMateLanguage.showcase.cast",
-        "captureSha256": "91c12f088049bbfab518ede5338c1f5a9fe60682d535ed9d45699bbbf385fcbc"
+        "captureSha256": "6a9fc103f533ed08854d389c256905beb09a9b4cf70fe6879def6038c5a30554"
       },
       "sourceRoot": "examples/Add-TextMateLanguage.showcase",
       "sourceState": "captured",
@@ -685,16 +685,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Add-TextMateTheme.showcase.cast.zst",
-        "sha256": "8c6316f203e58b91f6ea07567f29c6a1743a1dd9d2926bc9b1957269a073a12d",
+        "sha256": "d55a6109796c289d6caddcda30a0750dcd202656ae0b09792d9cd68980f3875f",
         "playbookSha256": "62f20e6afd642ba40ebbff2b91e3f389cf8fc7edfef12d97444a62d07ad6e172",
         "exitCode": 0,
-        "duration": 6.8799414,
+        "duration": 6.7759952000000006,
         "presentation": {
-          "sourceSha256": "db77a34cf75e39dcb8a7ab6515941b561f3e4441801f5f1c46f64bf45cf7e3da",
-          "sourceDuration": 7.635092,
-          "startSeconds": 0.6795364,
-          "endSeconds": 7.5594778,
-          "duration": 6.8799414,
+          "sourceSha256": "862f7bdbd6f5fd521d26a7f5cae9e088a582335057c4335f1d30780e31c245b7",
+          "sourceDuration": 7.4262365,
+          "startSeconds": 0.5745475,
+          "endSeconds": 7.3505427,
+          "duration": 6.7759952000000006,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -707,17 +707,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7962.1373,
+          "wallMilliseconds": 7709.9556,
           "outputBytes": 738,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 3.1639
+          "presentationPreparationMilliseconds": 3.5098
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Add-TextMateTheme.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a5778d067a6667dfe921a5b8d30328fee1d0ffade12a5da0b2c192a6a23dda0e",
+          "sha256": "6bf81dc4d8742a31a939b5ce7ce03c0fda60245bf233b5f9b95ff142bbf199f6",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Add-TextMateTheme.showcase",
@@ -741,8 +741,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -1216,10 +1216,10 @@
         "outputFiles": [
           {
             "path": "Add-TextMateTheme.showcase.cast.zst",
-            "sha256": "8c6316f203e58b91f6ea07567f29c6a1743a1dd9d2926bc9b1957269a073a12d"
+            "sha256": "d55a6109796c289d6caddcda30a0750dcd202656ae0b09792d9cd68980f3875f"
           }
         ],
-        "runId": "30df209ac8824817a6914a22aca58b4f",
+        "runId": "7c92885be01b48fa9209a45689042459",
         "sourceCode": "Add-TextMateTheme -Path $themePath -Name DocumentationMint -PassThru\n    $source | Format-PowerShell -Theme DocumentationMint",
         "sourceHooks": [
           {
@@ -1228,7 +1228,7 @@
           }
         ],
         "captureCast": "Add-TextMateTheme.showcase.cast",
-        "captureSha256": "3cfefd76d9f099254bd6c231f0928ccf71929a480de70969152b22a593445e41"
+        "captureSha256": "f9d32d274c5d96da5207cdce46073b9d5073917893ef1effa11b09d9a3d595df"
       },
       "sourceRoot": "examples/Add-TextMateTheme.showcase",
       "sourceState": "captured",
@@ -1260,16 +1260,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-CSharp.showcase.cast.zst",
-        "sha256": "73fff7370f8095a72f1d288bc29db61d8c6aef3fd5caa496c7f18426afc90ef5",
+        "sha256": "113bd4b41be1f6b199b03164c4e95f644f5182d889d24c2d4df398b8a192a0d4",
         "playbookSha256": "87e55cde4e30888408bbee3296eabdf96796de36a746ae2fa1e2af86da40887e",
         "exitCode": 0,
-        "duration": 6.8900463,
+        "duration": 6.7739126,
         "presentation": {
-          "sourceSha256": "7d21bd6aec4ec61a3a179044027990e75f6874b94e2a778406cba97246e8bb3c",
-          "sourceDuration": 7.6455876,
-          "startSeconds": 0.6799315,
-          "endSeconds": 7.5699778,
-          "duration": 6.8900463,
+          "sourceSha256": "fecc092a87dd073b3ebd57c10e151ed5b933d362af5f0c4000d705c635e9c59a",
+          "sourceDuration": 7.5313082,
+          "startSeconds": 0.6818191,
+          "endSeconds": 7.4557317,
+          "duration": 6.7739126,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -1282,17 +1282,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7890.5061,
+          "wallMilliseconds": 7764.2154,
           "outputBytes": 1724,
           "captureAllocatedBytes": 10288,
-          "presentationPreparationMilliseconds": 33.2314
+          "presentationPreparationMilliseconds": 2.926
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-CSharp.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "fd7bd20251cbf1dcc060586ab7df67ef141d51a3433320b4d1cef7aa2aa3a3fa",
+          "sha256": "b83e25051bb57b002bde9e230b29dbfb5b4f35e9ad888586c56ac8bc963c8aef",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-CSharp.showcase",
@@ -1316,8 +1316,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -1791,10 +1791,10 @@
         "outputFiles": [
           {
             "path": "Format-CSharp.showcase.cast.zst",
-            "sha256": "73fff7370f8095a72f1d288bc29db61d8c6aef3fd5caa496c7f18426afc90ef5"
+            "sha256": "113bd4b41be1f6b199b03164c4e95f644f5182d889d24c2d4df398b8a192a0d4"
           }
         ],
-        "runId": "25cb17e105bf4480a9df94e80d7202ed",
+        "runId": "34ee5503fe2e4eb8b38bdbe47b9fe968",
         "sourceCode": "@'\npublic class Deployment {\n    public bool IsReady(int checks) {\n        return checks >= 3;\n    }\n}\n'@ | Format-CSharp -LineNumbers",
         "sourceHooks": [
           {
@@ -1803,7 +1803,7 @@
           }
         ],
         "captureCast": "Format-CSharp.showcase.cast",
-        "captureSha256": "928943c4d901164c4dd2de8f15c73b9bf006a8ccd00185349e36b9dda60c4d02"
+        "captureSha256": "064fb2e7de22541a923d279f66fc630a88aef7e1023a775d06250c03d1376156"
       },
       "sourceRoot": "examples/Format-CSharp.showcase",
       "sourceState": "captured",
@@ -1835,16 +1835,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-Markdown.showcase.cast.zst",
-        "sha256": "7690443f1ca64ffcfc5c6631909ea1638de6ee440a59fee6d7426709b731e89d",
+        "sha256": "1c28121f080dfba8091303a40d44e563df6f02dcda721dc5d6bf64f426c10a76",
         "playbookSha256": "c0d0f13b8d1eec439beebda9da94030506b698370d6537b104ad707f902f1fae",
         "exitCode": 0,
-        "duration": 10.391501600000002,
+        "duration": 10.2855601,
         "presentation": {
-          "sourceSha256": "2f9cda2132447dfa0aff80ca8b68037c135e81173e409a3fc10a9dd7cf1ee0ce",
-          "sourceDuration": 11.1468373,
-          "startSeconds": 0.6797993,
-          "endSeconds": 11.0713009,
-          "duration": 10.391501600000002,
+          "sourceSha256": "893eabc37fb39fcf2edbe71dc8e64af1c921cbff8d671d13e1ae650e62c7ed4d",
+          "sourceDuration": 10.9356943,
+          "startSeconds": 0.5745579,
+          "endSeconds": 10.860118,
+          "duration": 10.2855601,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -1857,17 +1857,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 11419.8149,
+          "wallMilliseconds": 11172.313,
           "outputBytes": 3163,
-          "captureAllocatedBytes": 104,
-          "presentationPreparationMilliseconds": 1.9307
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 3.3486
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-Markdown.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "d0096aa19e7617c46502fa605466aec456353ed964691bc6f2163a386976ba07",
+          "sha256": "fea89dd9fc26af30555425391a8d4acc4d28aa4812b2d76373d51c1a9225c36d",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-Markdown.showcase",
@@ -1891,8 +1891,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -2366,10 +2366,10 @@
         "outputFiles": [
           {
             "path": "Format-Markdown.showcase.cast.zst",
-            "sha256": "7690443f1ca64ffcfc5c6631909ea1638de6ee440a59fee6d7426709b731e89d"
+            "sha256": "1c28121f080dfba8091303a40d44e563df6f02dcda721dc5d6bf64f426c10a76"
           }
         ],
-        "runId": "02d4e11213884f3085a0175b65bcc74b",
+        "runId": "ccb9d0021b0f4ced9a895f0180481fd3",
         "sourceCode": "$markdown | Format-Markdown",
         "sourceHooks": [
           {
@@ -2378,7 +2378,7 @@
           }
         ],
         "captureCast": "Format-Markdown.showcase.cast",
-        "captureSha256": "bb1de43b392473f83572181f2f31e08fa97c37596d4f0b34ae4f944a7ee12abf"
+        "captureSha256": "01f65d820866e823a43676dfb292253488c52ad1e2c212e82521f3d354de09e4"
       },
       "sourceRoot": "examples/Format-Markdown.showcase",
       "sourceState": "captured",
@@ -2410,16 +2410,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-PowerShell.showcase.cast.zst",
-        "sha256": "de1a8ed30ac77ccc5c741e8b51a262e789d94ad7f2763c59cf60f04d3c5b5642",
+        "sha256": "2e6b62ccdcc4783b7d19a4bc045783e7566056aa0c2b383c45861651b0919959",
         "playbookSha256": "5b9e0f603d77cd542121e9f07070ac7a5682bce51c6dd39a8d8dedcf6bac5a0b",
         "exitCode": 0,
-        "duration": 6.8922935999999995,
+        "duration": 6.781674499999999,
         "presentation": {
-          "sourceSha256": "b9c4d95c19df580a9ac0d66b4b774f20f95d33e2d9592fe56aa00b2c00ccedf6",
-          "sourceDuration": 7.6506922,
-          "startSeconds": 0.682832,
-          "endSeconds": 7.5751256,
-          "duration": 6.8922935999999995,
+          "sourceSha256": "2e8c6909b3d9facc46aad5d420fb1ebc5467d0016bf94317ac42dd0dde2ae9f6",
+          "sourceDuration": 7.432396,
+          "startSeconds": 0.5751106,
+          "endSeconds": 7.3567851,
+          "duration": 6.781674499999999,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -2432,17 +2432,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7913.4602,
+          "wallMilliseconds": 7670.2416,
           "outputBytes": 1162,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.9515
+          "presentationPreparationMilliseconds": 2.395
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-PowerShell.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "c094c5d17316906ade139d54e6ac42dcc0adb25d416788252ceada767ebe8c1d",
+          "sha256": "cc24ce7e3fd80eb53d010ed82634f0616d09f3913b40e92f5398eeb6ad2ff21d",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-PowerShell.showcase",
@@ -2466,8 +2466,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -2941,10 +2941,10 @@
         "outputFiles": [
           {
             "path": "Format-PowerShell.showcase.cast.zst",
-            "sha256": "de1a8ed30ac77ccc5c741e8b51a262e789d94ad7f2763c59cf60f04d3c5b5642"
+            "sha256": "2e6b62ccdcc4783b7d19a4bc045783e7566056aa0c2b383c45861651b0919959"
           }
         ],
-        "runId": "3d5af1e917134627808da209af9a25a7",
+        "runId": "45ad05a764fc42879fb872bfb651d558",
         "sourceCode": "$source | Format-PowerShell -LineNumbers",
         "sourceHooks": [
           {
@@ -2953,7 +2953,7 @@
           }
         ],
         "captureCast": "Format-PowerShell.showcase.cast",
-        "captureSha256": "022e2af3c84169d9c0715155ce8ecfbb6af6cd5f68ea684dc2515081e93a033c"
+        "captureSha256": "4c9ab1bf78ebd80646ef045fee3bec1b59f157cf3dc29c9a00b4e95fe7c6fd0a"
       },
       "sourceRoot": "examples/Format-PowerShell.showcase",
       "sourceState": "captured",
@@ -2985,16 +2985,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-TextMate.showcase.cast.zst",
-        "sha256": "5c29fc9146495d34936659739d95a8e9a40459fcc2ed207b516b45638a0afa1d",
+        "sha256": "4cb122bdb1c61b792546fb1905859b6793e91bfd5187476bf5e4d11a9b60cb1f",
         "playbookSha256": "148d52fe0d8386483dcba66218e10153eda70e6793042ccd0c1f694079b7ecea",
         "exitCode": 0,
-        "duration": 6.7736142,
+        "duration": 6.7817498,
         "presentation": {
-          "sourceSha256": "1ff22af8a431c9fb93af58765b93d5909235bd35b7406a766cd3495d8cd135e1",
-          "sourceDuration": 7.42354,
-          "startSeconds": 0.5742654,
-          "endSeconds": 7.3478796,
-          "duration": 6.7736142,
+          "sourceSha256": "ed7c54fd045d576cfbcccd2974e818c4c4922fd25095961eb3793b221948b38a",
+          "sourceDuration": 7.4321529,
+          "startSeconds": 0.574816,
+          "endSeconds": 7.3565658,
+          "duration": 6.7817498,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -3007,17 +3007,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7680.5045,
+          "wallMilliseconds": 7668.0272,
           "outputBytes": 879,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.5011
+          "presentationPreparationMilliseconds": 2.2079
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-TextMate.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "216d650481a463e91ba492e2f6f51aa391cb07f46979cf84a50b737f5e4df972",
+          "sha256": "d2988ac9130506da00b34994c90a9c69aa57a62446405ef04f0a2bf6c3a672a3",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-TextMate.showcase",
@@ -3041,8 +3041,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -3516,10 +3516,10 @@
         "outputFiles": [
           {
             "path": "Format-TextMate.showcase.cast.zst",
-            "sha256": "5c29fc9146495d34936659739d95a8e9a40459fcc2ed207b516b45638a0afa1d"
+            "sha256": "4cb122bdb1c61b792546fb1905859b6793e91bfd5187476bf5e4d11a9b60cb1f"
           }
         ],
-        "runId": "42bfd3add9bb47988c6788705f1e0493",
+        "runId": "01f784abf74c434581c1d642acb92a37",
         "sourceCode": "'{\"service\":\"api\",\"replicas\":3,\"healthy\":true}' | Format-TextMate -Language json",
         "sourceHooks": [
           {
@@ -3528,7 +3528,7 @@
           }
         ],
         "captureCast": "Format-TextMate.showcase.cast",
-        "captureSha256": "e7253ea327cd8562fd4122e6f04582986d3172873b78372add95d31a92bb13c2"
+        "captureSha256": "671cdf74083a04d9c6467a30945feaf4da4539bf5d815cabd0cc5d293a1cab70"
       },
       "sourceRoot": "examples/Format-TextMate.showcase",
       "sourceState": "captured",
@@ -3560,16 +3560,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TextMateGrammar.showcase.cast.zst",
-        "sha256": "40b9b0a2a591a87faa228dc27aa0fe385994de96bda5da4a0b490cfca30b6047",
+        "sha256": "289dbb27ea6d25010e830cebad229e45dac86eed777c72dfc329fa36b2eceed1",
         "playbookSha256": "b45cb6b95d237de09172de83a3514c5d60e489b9ab06c8b769c9156a06efb293",
         "exitCode": 0,
-        "duration": 6.6669507,
+        "duration": 6.676664000000001,
         "presentation": {
-          "sourceSha256": "b534a979ffd3dd709dcc40b5a56a18015c28df1622e21d0d0230c9a3e19282ad",
-          "sourceDuration": 7.3175161,
-          "startSeconds": 0.574518,
-          "endSeconds": 7.2414687,
-          "duration": 6.6669507,
+          "sourceSha256": "2383b4a53b85a5e4a166d424c4646bfa3802d4e158feeeecb6690479993eb8ad",
+          "sourceDuration": 7.326852,
+          "startSeconds": 0.5745789,
+          "endSeconds": 7.2512429,
+          "duration": 6.676664000000001,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -3582,17 +3582,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7554.3462,
+          "wallMilliseconds": 7554.1181,
           "outputBytes": 784,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.8672
+          "captureAllocatedBytes": 32,
+          "presentationPreparationMilliseconds": 0.8612
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TextMateGrammar.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "211c11acd4e3f0ca4e19d901eb90a64763e824e2dd0d95b23bb3d8832da4238a",
+          "sha256": "f272245e9f99f3dfc2a85502b8aecd188eceeeb756c043bf2374769f2a4d3978",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Get-TextMateGrammar.showcase",
@@ -3616,8 +3616,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -4091,10 +4091,10 @@
         "outputFiles": [
           {
             "path": "Get-TextMateGrammar.showcase.cast.zst",
-            "sha256": "40b9b0a2a591a87faa228dc27aa0fe385994de96bda5da4a0b490cfca30b6047"
+            "sha256": "289dbb27ea6d25010e830cebad229e45dac86eed777c72dfc329fa36b2eceed1"
           }
         ],
-        "runId": "259c6c7849f54edcb83e88e5b1c91846",
+        "runId": "e31dc5c6104f4fd8ab4d1ca36dbb7571",
         "sourceCode": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
         "sourceHooks": [
           {
@@ -4103,7 +4103,7 @@
           }
         ],
         "captureCast": "Get-TextMateGrammar.showcase.cast",
-        "captureSha256": "49d9b8ccb1270b4193b274b0a55d90f3050951a16fbff1ba56a83647f6e860ea"
+        "captureSha256": "930e3b0849513fdb30bd6bd4a6cea3a8d9fc73c2862ac9aeb18d10058bf92b55"
       },
       "sourceRoot": "examples/Get-TextMateGrammar.showcase",
       "sourceState": "captured",
@@ -4135,16 +4135,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Out-Page.showcase.cast.zst",
-        "sha256": "458e4fc584c566fa291fa0db938fd1eb4e012af211b99ccb7478c409cde5b717",
+        "sha256": "1a3b716704d4a9ec9823fbd7c39931afc6976cbca8fd95ef1bc67f59c94ef035",
         "playbookSha256": "a61efc2d86ba2b8791c60dacc3db747da5efabe8bd8e3a9b282023b5175f5a8a",
         "exitCode": 0,
-        "duration": 20.2332315,
+        "duration": 20.213732399999998,
         "presentation": {
-          "sourceSha256": "ba56376724c090c491af251ca9f7f760ec716e74214c26ed5ed2e7db19776084",
-          "sourceDuration": 20.9146249,
-          "startSeconds": 0.5755446,
-          "endSeconds": 20.8087761,
-          "duration": 20.2332315,
+          "sourceSha256": "b8d8a46dbe3cc010533d2730a8c50b31a28421c8f6e7f78dfe8355e6b9eae496",
+          "sourceDuration": 21.0006096,
+          "startSeconds": 0.5751835,
+          "endSeconds": 20.7889159,
+          "duration": 20.213732399999998,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -4157,17 +4157,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 21181.3372,
+          "wallMilliseconds": 21232.0468,
           "outputBytes": 8604,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 1.8278
+          "presentationPreparationMilliseconds": 2.4118
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Out-Page.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "0833cec83cb9a3cae1829f0761cc1ef90e6207b6960bd9b1228e173a3e349802",
+          "sha256": "b31faf42b53380bc4fcbd57c5adb3775bcf8892c083e561a3e5c2d6c5e2a013d",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Out-Page.showcase",
@@ -4191,8 +4191,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -4666,10 +4666,10 @@
         "outputFiles": [
           {
             "path": "Out-Page.showcase.cast.zst",
-            "sha256": "458e4fc584c566fa291fa0db938fd1eb4e012af211b99ccb7478c409cde5b717"
+            "sha256": "1a3b716704d4a9ec9823fbd7c39931afc6976cbca8fd95ef1bc67f59c94ef035"
           }
         ],
-        "runId": "12d63f3207694431abb3c6120ddbc653",
+        "runId": "34feb7f9c1664c12807f11c944d5f15d",
         "sourceCode": "$longMarkdown | Format-Markdown | Out-Page",
         "sourceHooks": [
           {
@@ -4678,7 +4678,7 @@
           }
         ],
         "captureCast": "Out-Page.showcase.cast",
-        "captureSha256": "b5aa908715659fc0edba228d79449de854704bd735f99a9e39d89bb68ee4c08e"
+        "captureSha256": "2b0e4ae9edd216fc15de0dfc385c2fff3a333cd473d8344827100b77a0e1a01f"
       },
       "sourceRoot": "examples/Out-Page.showcase",
       "sourceState": "captured",
@@ -4710,16 +4710,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Test-TextMate.showcase.cast.zst",
-        "sha256": "bff550e36977999e9306a99a887d4eee9c3ad9f90ae0fee560735d21e2d318d9",
+        "sha256": "5eb36bfa34a73af433c106e1baf4ab9759119566f823135769f03ae3effdf0b8",
         "playbookSha256": "7f39d45601e2f755bc0dddba0f498395c5abe42d9bd30b726befe2a821967904",
         "exitCode": 0,
-        "duration": 6.6661739,
+        "duration": 6.675773899999999,
         "presentation": {
-          "sourceSha256": "29efafedc0c80485746e936d08a19d9c6d79cd85b08fa27136aa37650f7b5fe6",
-          "sourceDuration": 7.316039,
-          "startSeconds": 0.5742904,
-          "endSeconds": 7.2404643,
-          "duration": 6.6661739,
+          "sourceSha256": "840c04f061b9b3a32e1c7b32124a0bf7ecc83b3b30c98c7e7a627a50a97c2fb5",
+          "sourceDuration": 7.3253371,
+          "startSeconds": 0.5737671,
+          "endSeconds": 7.249541,
+          "duration": 6.675773899999999,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -4732,17 +4732,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7569.3783,
+          "wallMilliseconds": 7548.3064,
           "outputBytes": 114,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6701
+          "presentationPreparationMilliseconds": 0.7146
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Test-TextMate.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a0da1708fa581a2efe2cc63823b981a2cbac0b1980eb7781212e9f12ee86852a",
+          "sha256": "a4cf766b87c6add2dbcc8be3ce4ea6b5cf5d796cfb08799c9e943e7976b250a0",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Test-TextMate.showcase",
@@ -4766,8 +4766,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -5241,10 +5241,10 @@
         "outputFiles": [
           {
             "path": "Test-TextMate.showcase.cast.zst",
-            "sha256": "bff550e36977999e9306a99a887d4eee9c3ad9f90ae0fee560735d21e2d318d9"
+            "sha256": "5eb36bfa34a73af433c106e1baf4ab9759119566f823135769f03ae3effdf0b8"
           }
         ],
-        "runId": "dab8e283c8a043d894ed36b7a4435d8b",
+        "runId": "056d9fffdf4647b08176f70abd840015",
         "sourceCode": "Test-TextMate -Extension .ps1\n    Test-TextMate -Extension .not-a-real-language",
         "sourceHooks": [
           {
@@ -5253,7 +5253,7 @@
           }
         ],
         "captureCast": "Test-TextMate.showcase.cast",
-        "captureSha256": "5b7ab71f676fee01c8086668608bb536d8ac11eaee66db1bbdd8938d5e06c7c6"
+        "captureSha256": "abd2eea0dde3b62fee3f3ba388ef460cd60199dcfd8be6e4837c5911a6e0c31e"
       },
       "sourceRoot": "examples/Test-TextMate.showcase",
       "sourceState": "captured",
@@ -5332,8 +5332,8 @@
     {
       "role": "media",
       "path": "recordings/Add-TextMateLanguage.showcase.cast.zst",
-      "bytes": 1528,
-      "sha256": "686f73566c2bb121d5d62a6c06c7b1ad1be10f3ad0eda8b597a5e4fbac1ed104"
+      "bytes": 1527,
+      "sha256": "bb77f5978a8761d066bec19fb3f4a16ff9f9ed9676fdeae4b623f64ea3409c51"
     },
     {
       "role": "source",
@@ -5350,8 +5350,8 @@
     {
       "role": "media",
       "path": "recordings/Add-TextMateTheme.showcase.cast.zst",
-      "bytes": 1484,
-      "sha256": "8c6316f203e58b91f6ea07567f29c6a1743a1dd9d2926bc9b1957269a073a12d"
+      "bytes": 1485,
+      "sha256": "d55a6109796c289d6caddcda30a0750dcd202656ae0b09792d9cd68980f3875f"
     },
     {
       "role": "source",
@@ -5368,8 +5368,8 @@
     {
       "role": "media",
       "path": "recordings/Format-CSharp.showcase.cast.zst",
-      "bytes": 1632,
-      "sha256": "73fff7370f8095a72f1d288bc29db61d8c6aef3fd5caa496c7f18426afc90ef5"
+      "bytes": 1627,
+      "sha256": "113bd4b41be1f6b199b03164c4e95f644f5182d889d24c2d4df398b8a192a0d4"
     },
     {
       "role": "source",
@@ -5386,8 +5386,8 @@
     {
       "role": "media",
       "path": "recordings/Format-Markdown.showcase.cast.zst",
-      "bytes": 1935,
-      "sha256": "7690443f1ca64ffcfc5c6631909ea1638de6ee440a59fee6d7426709b731e89d"
+      "bytes": 1937,
+      "sha256": "1c28121f080dfba8091303a40d44e563df6f02dcda721dc5d6bf64f426c10a76"
     },
     {
       "role": "source",
@@ -5404,8 +5404,8 @@
     {
       "role": "media",
       "path": "recordings/Format-PowerShell.showcase.cast.zst",
-      "bytes": 1540,
-      "sha256": "de1a8ed30ac77ccc5c741e8b51a262e789d94ad7f2763c59cf60f04d3c5b5642"
+      "bytes": 1525,
+      "sha256": "2e6b62ccdcc4783b7d19a4bc045783e7566056aa0c2b383c45861651b0919959"
     },
     {
       "role": "source",
@@ -5422,8 +5422,8 @@
     {
       "role": "media",
       "path": "recordings/Format-TextMate.showcase.cast.zst",
-      "bytes": 1451,
-      "sha256": "5c29fc9146495d34936659739d95a8e9a40459fcc2ed207b516b45638a0afa1d"
+      "bytes": 1450,
+      "sha256": "4cb122bdb1c61b792546fb1905859b6793e91bfd5187476bf5e4d11a9b60cb1f"
     },
     {
       "role": "source",
@@ -5440,8 +5440,8 @@
     {
       "role": "media",
       "path": "recordings/Get-TextMateGrammar.showcase.cast.zst",
-      "bytes": 1511,
-      "sha256": "40b9b0a2a591a87faa228dc27aa0fe385994de96bda5da4a0b490cfca30b6047"
+      "bytes": 1512,
+      "sha256": "289dbb27ea6d25010e830cebad229e45dac86eed777c72dfc329fa36b2eceed1"
     },
     {
       "role": "source",
@@ -5458,8 +5458,8 @@
     {
       "role": "media",
       "path": "recordings/Out-Page.showcase.cast.zst",
-      "bytes": 2064,
-      "sha256": "458e4fc584c566fa291fa0db938fd1eb4e012af211b99ccb7478c409cde5b717"
+      "bytes": 2051,
+      "sha256": "1a3b716704d4a9ec9823fbd7c39931afc6976cbca8fd95ef1bc67f59c94ef035"
     },
     {
       "role": "source",
@@ -5476,8 +5476,8 @@
     {
       "role": "media",
       "path": "recordings/Test-TextMate.showcase.cast.zst",
-      "bytes": 1157,
-      "sha256": "bff550e36977999e9306a99a887d4eee9c3ad9f90ae0fee560735d21e2d318d9"
+      "bytes": 1160,
+      "sha256": "5eb36bfa34a73af433c106e1baf4ab9759119566f823135769f03ae3effdf0b8"
     },
     {
       "role": "source",
