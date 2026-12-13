@@ -19,10 +19,9 @@
   ],
   "rows": 44,
   "inputPaths": [
-    "DemoHarness",
     "Get-xkcd.example.json"
   ],
   "columns": 110,
   "version": 1,
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1"
 }
