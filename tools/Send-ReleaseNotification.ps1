@@ -27,7 +27,7 @@ param(
     [string]$Action = 'manual'
 )
 $ErrorActionPreference = 'Stop'
-$config = Get-Content -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) site.json) -Raw | ConvertFrom-Json
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1)
 $knownRepositories = @($config.modules | ForEach-Object { ([uri]$_.repository).AbsolutePath.Trim('/') })
 if ($SourceRepository -notin $knownRepositories) {
     throw 'The source repository is not a configured documentation module.'

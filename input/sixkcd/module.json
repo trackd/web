@@ -1,0 +1,19 @@
+{
+  "slug": "sixkcd",
+  "name": "sixkcd",
+  "description": "Search the xkcd catalog and display comics in a capable terminal.",
+  "tagline": "Search the xkcd catalog and display comics in a capable terminal.",
+  "repository": "https://github.com/trackd/sixkcd",
+  "accent": "#64dfc3",
+  "package": "sixkcd",
+  "quickStartCommand": "Search-xkcd",
+  "quickStart": "Search-xkcd -Title '^Python$' -List -MaxResults 1",
+  "quickStartDescription": "Find a comic by title",
+  "showcaseCommands": [
+    "Get-xkcd"
+  ],
+  "dependencies": {
+    "Sixel": "Sixel/Sixel.psd1"
+  },
+  "order": 6
+}

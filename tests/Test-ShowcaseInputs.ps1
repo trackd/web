@@ -23,7 +23,7 @@ param([string]$RecorderRoot, [string]$BaselinePath)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ('showcase-inputs-' + [guid]::NewGuid().ToString('N'))
-$config = Get-Content (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+$config = & (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1)
 if ($config.modules | Where-Object { $_.dependencies.Presentation -or $_.recordingProfilePath }) {
     throw 'Module registrations must inherit presentation settings rather than repeating them.'
 }
@@ -33,28 +33,30 @@ if ($RecorderRoot) {
 }
 $modules = 0
 $examples = 0
-$sharedRoot = Join-Path $siteRoot examples/presentation
+$sharedRoot = Join-Path $siteRoot input/shared-presentation
 $theme = Get-Content (Join-Path $sharedRoot theme.json) -Raw | ConvertFrom-Json
 if ($theme.palette.Count -ne 256 -or $theme.palette[0] -cne '#3B4252' -or $theme.palette[16] -cne '#000000' -or $theme.palette[255] -cne '#eeeeee') {
     throw 'The shared captured palette changed.'
 }
 try {
-    foreach ($directory in Get-ChildItem (Join-Path $siteRoot examples) -Directory) {
+    foreach ($registration in $config.modules) {
+        $identity = $registration.documentationId ?? $registration.slug
+        $directory = Get-Item -LiteralPath (Join-Path $siteRoot "input/$identity/examples")
         $catalogPath = Join-Path $directory.FullName rewind.docs.json
         if (-not (Test-Path -LiteralPath $catalogPath)) { continue }
         $catalog = Get-Content $catalogPath -Raw | ConvertFrom-Json
-        if ($catalog.id -cne $directory.Name -or $catalog.themePath -or (Test-Path (Join-Path $directory.FullName presentation))) {
-            throw "Showcase identity differs or shared presentation was copied: $($directory.Name)"
+        if ($catalog.id -cne $identity -or $catalog.themePath -or (Test-Path (Join-Path $directory.FullName presentation))) {
+            throw "Showcase identity differs or shared presentation was copied: $($identity)"
         }
-        $plan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module $directory.Name
-        if ($plan.modules[0].dependencies.Presentation -cne '../examples/presentation' -or $plan.modules[0].recordingProfilePath -cne '../examples/presentation/recording-profile.json') {
+        $plan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module $identity
+        if ($plan.modules[0].dependencies.Presentation -cne '../input/shared-presentation' -or $plan.modules[0].recordingProfilePath -cne '../input/shared-presentation/recording-profile.json') {
             throw 'Showcases must reference the one shared dependency and recording profile.'
         }
-        $published = Get-Content (Join-Path $siteRoot "documentation/$($directory.Name)/rewind-docs.json") -Raw | ConvertFrom-Json
-        $baseline = if ($BaselinePath) { Get-Content (Join-Path $BaselinePath "$($directory.Name)/rewind.docs.json") -Raw | ConvertFrom-Json }
+        $published = Get-Content (Join-Path $siteRoot "$($registration.documentationPath)/rewind-docs.json") -Raw | ConvertFrom-Json
+        $baseline = if ($BaselinePath) { Get-Content (Join-Path $BaselinePath "$($identity)/rewind.docs.json") -Raw | ConvertFrom-Json }
         foreach ($example in $catalog.examples) {
             if ($example.id -cnotin $published.recordings.id) {
-                throw "A recording URL changed: $($directory.Name)/$($example.id)"
+                throw "A recording URL changed: $($identity)/$($example.id)"
             }
             $bookPath = Join-Path $directory.FullName $example.playbook
             $book = Get-Content $bookPath -Raw | ConvertFrom-Json
@@ -63,7 +65,7 @@ try {
                 if ($original.Count -ne 1 -or (ConvertTo-Json $original[0] -Depth 100 -Compress) -cne (ConvertTo-Json $example -Depth 100 -Compress)) {
                     throw "Catalog associations, verification or presentation changed: $($example.id)"
                 }
-                $previous = Get-Content (Join-Path $BaselinePath "$($directory.Name)/$($example.playbook)") -Raw | ConvertFrom-Json
+                $previous = Get-Content (Join-Path $BaselinePath "$($identity)/$($example.playbook)") -Raw | ConvertFrom-Json
                 if ((ConvertTo-Json $previous.steps -Depth 100 -Compress) -cne (ConvertTo-Json $book.steps -Depth 100 -Compress)) {
                     throw "Commands or interactions changed: $($example.id)"
                 }
@@ -73,7 +75,7 @@ try {
                     throw "An authored example is missing its explicit fixture: $($example.id)"
                 }
                 if ($RecorderRoot) {
-                    $compiled = Join-Path $temporaryRoot "$($directory.Name)/$($example.id)"
+                    $compiled = Join-Path $temporaryRoot "$($identity)/$($example.id)"
                     Export-RewindExample -Path $bookPath -Destination $compiled
                     if (Test-Path (Join-Path $compiled presentation/Initialize.ps1)) {
                         throw "Rewind copied the shared dependency into an example: $($example.id)"

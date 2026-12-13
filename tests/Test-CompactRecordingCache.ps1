@@ -20,7 +20,8 @@ try {
     $env:PSModulePath = $recorder + [IO.Path]::PathSeparator + $env:PSModulePath
     Import-Module Rewind.Docs -ErrorAction Stop
     foreach ($module in @('TerminalSessions', 'Sixel')) {
-        $package = Join-Path $root "documentation/$module"
+        $registration = (& (Join-Path $root tools/Get-SiteConfiguration.ps1) -Module $module).modules[0]
+        $package = Join-Path $root $registration.documentationPath
         $cache = Join-Path $temporary $module
         Import-RewindDocumentation -Path $package -Destination $cache
         $index = Get-Content (Join-Path $package 'rewind-docs.json') -Raw | ConvertFrom-Json

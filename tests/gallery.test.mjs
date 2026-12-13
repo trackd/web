@@ -4,13 +4,15 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {site} from '../src/lib/catalog.mjs';
 
 test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
-  const verified=JSON.parse(readFileSync(new URL('../content/gallery-packages.json',import.meta.url),'utf8'));
-  assert.equal(verified.repository,'PSGallery');
   for(const module of site.modules){
-    assert.ok(verified.packages.some(item=>item.name.toLowerCase()===module.package.toLowerCase()&&item.version===module.version),`Verify ${module.name} ${module.version} on PowerShell Gallery before including it`);
+    const identity=module.documentationId??module.slug;
+    const lock=JSON.parse(readFileSync(new URL('../input/'+identity+'/module.lock.json',import.meta.url),'utf8'));
+    const packageInput=lock.packages.find(item=>item.slug===identity);
+    assert.equal(packageInput.name.toLowerCase(),module.package.toLowerCase());
+    assert.match(packageInput.sha256,/^[a-f0-9]{64}$/);
+    assert.equal(packageInput.url,`https://www.powershellgallery.com/api/v2/package/${packageInput.name}/${packageInput.version}`);
   }
-  for(const entry of readdirSync(new URL('../examples/',import.meta.url),{withFileTypes:true}).filter(entry=>entry.isDirectory()&&entry.name!=='presentation'))assert.ok(site.modules.some(module=>(module.documentationId??module.slug)===entry.name),'Showcase folders must belong to registered modules');
-  assert.equal(verified.packages.length,site.modules.length);
+  for(const entry of readdirSync(new URL('../input/',import.meta.url),{withFileTypes:true}).filter(entry=>entry.isDirectory()&&entry.name!=='shared-presentation'))assert.ok(site.modules.some(module=>(module.documentationId??module.slug)===entry.name),'Module inputs must have one registration');
 });
 
 test('FullscreenUsesItsPublishedLowercaseNameAndLowercaseRoutes',()=>{

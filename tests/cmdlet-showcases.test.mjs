@@ -8,7 +8,7 @@ const json=path=>JSON.parse(readFileSync(path,'utf8'));
 test('CuratedShowcasesKeepEveryCommandAndItsExplainedPlaybook',()=>{
   for(const module of site.modules){
     // A curated showcase is examples/<identity>/rewind.docs.json; its primary map names every exported command.
-    const folder=resolve(root,'examples',module.documentationId??module.slug),suite=json(resolve(folder,'rewind.docs.json'));
+    const folder=resolve(root,'input',module.documentationId??module.slug,'examples'),suite=json(resolve(folder,'rewind.docs.json'));
     const names=Object.keys(suite.primary);
     assert.deepEqual(names.sort(),module.commands.map(item=>item.help.name).sort());
     for(const name of names){
@@ -26,7 +26,7 @@ test('CuratedShowcasesKeepEveryCommandAndItsExplainedPlaybook',()=>{
 });
 
 test('GitAndGitHubExamplesUsePowerShellReadOnly',()=>{
-  const folder=resolve(root,'examples/Fullscreen');
+  const folder=resolve(root,'input/Fullscreen/examples');
   const provenance=json(resolve(folder,'PowerShell.repository.json'));
   assert.equal(provenance.repository,'https://github.com/PowerShell/PowerShell');
   assert.match(provenance.commit,/^[a-f0-9]{40}$/);

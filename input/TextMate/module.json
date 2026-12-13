@@ -1,0 +1,21 @@
+{
+  "slug": "TextMate",
+  "name": "TextMate",
+  "package": "TextMate",
+  "tagline": "Syntax highlighting, Markdown and images in the terminal.",
+  "description": "Display code, Markdown and images in the terminal, with syntax highlighting and a pager.",
+  "quickStartCommand": "Format-PowerShell",
+  "quickStart": "'Get-Process | Where-Object CPU -GT 10' | Format-PowerShell",
+  "quickStartDescription": "Highlight a PowerShell snippet without executing it.",
+  "repository": "https://github.com/trackd/TextMate",
+  "accent": "#b7a5ef",
+  "showcaseCommands": [
+    "Format-Markdown",
+    "Out-Page",
+    "Format-PowerShell"
+  ],
+  "dependencies": {
+    "Sixel": "Sixel/Sixel.psd1"
+  },
+  "order": 1
+}

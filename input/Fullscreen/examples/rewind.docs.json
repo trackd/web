@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "id": "Fullscreen",
+  "enableSixel": true,
+  "primary": {
+    "Export-TuiDefinition": "Export-TuiDefinition.showcase.cast",
+    "Get-FullscreenTheme": "Get-FullscreenTheme.showcase.cast",
+    "Get-TuiControl": "Get-TuiControl.showcase.cast",
+    "Import-TuiDefinition": "Import-TuiDefinition.showcase.cast",
+    "Invoke-Tui": "Fullscreen.layout-workflow.cast",
+    "New-TuiControl": "New-TuiControl.showcase.cast",
+    "New-TuiDefinition": "New-TuiDefinition.showcase.cast",
+    "Out-Chart": "Out-Chart.sixel.cast",
+    "Show-AzureDevOpsManager": "Show-AzureDevOpsManager.cast",
+    "Show-Commander": "Show-Commander.walkthrough.cast",
+    "Show-FileManager": "Show-FileManager.walkthrough.cast",
+    "Show-GitHubManager": "Show-GitHubManager.pullrequests.cast",
+    "Show-GitManager": "Show-GitManager.history.cast",
+    "Show-LogViewer": "Show-LogViewer.walkthrough.cast",
+    "Show-ObjectTable": "Show-ObjectTable.help-3.cast",
+    "Show-SystemMonitor": "Show-SystemMonitor.showcase.cast",
+    "Show-TuiDesigner": "Show-TuiDesigner.mouse.cast"
+  },
+  "verification": {
+    "Fullscreen.layout-workflow.cast": {
+      "endingIncludes": [
+        "Alex",
+        "True"
+      ]
+    },
+    "Show-LogViewer.walkthrough.cast": {
+      "endingIncludes": [
+        "timeout",
+        "1 marked",
+        "Warning+"
+      ]
+    },
+    "Out-Chart.sixel.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": true,
+      "allowNoMidpointImages": true
+    },
+    "Show-SystemMonitor.showcase.cast": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        2,
+        10,
+        52
+      ],
+      "changingImages": true,
+      "allowNoMidpointImages": true
+    }
+  },
+  "labels": {
+    "Fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data"
+  },
+  "examples": [
+    {
+      "id": "Show-SystemMonitor.showcase",
+      "commands": [
+        "Show-SystemMonitor"
+      ],
+      "cast": "Show-SystemMonitor.showcase.cast",
+      "playbook": "Show-SystemMonitor.json",
+      "title": "Tour all seven ftop tabs with live SIXEL graphs",
+      "description": "Open on populated histories, then visit Processes, Services, Network, GPU, Disks and Users before returning to Dashboard.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "local-system"
+    },
+    {
+      "id": "Show-GitManager.history",
+      "commands": [
+        "Show-GitManager"
+      ],
+      "cast": "Show-GitManager.history.cast",
+      "playbook": "Show-GitManager.json",
+      "title": "Explore PowerShell history, diffs, branches and worktrees",
+      "description": "Inspect real PowerShell commits, branches and working-tree context without changing the repository.",
+      "presentation": true,
+      "dataSource": "public-github-repository"
+    },
+    {
+      "id": "Show-GitHubManager.pullrequests",
+      "commands": [
+        "Show-GitHubManager"
+      ],
+      "cast": "Show-GitHubManager.pullrequests.cast",
+      "playbook": "Show-GitHubManager.json",
+      "title": "Tour PowerShell pull requests, issues, runs and workflows",
+      "description": "Inspect development activity for a public GitHub repository without opening separate browser tabs.",
+      "presentation": true,
+      "dataSource": "public-github-readonly"
+    },
+    {
+      "id": "Show-Commander.walkthrough",
+      "commands": [
+        "Show-Commander"
+      ],
+      "cast": "Show-Commander.walkthrough.cast",
+      "playbook": "Show-Commander.json",
+      "title": "Compare two project folders side by side",
+      "description": "Use a dual-pane interface to navigate a pair of disposable project folders.",
+      "presentation": true
+    },
+    {
+      "id": "Show-LogViewer.walkthrough",
+      "commands": [
+        "Show-LogViewer"
+      ],
+      "cast": "Show-LogViewer.walkthrough.cast",
+      "playbook": "Show-LogViewer.json",
+      "title": "Follow and inspect a fictional application log",
+      "description": "Keep a growing application log readable through a terminal interface.",
+      "presentation": true
+    },
+    {
+      "id": "Show-FileManager.walkthrough",
+      "commands": [
+        "Show-FileManager"
+      ],
+      "cast": "Show-FileManager.walkthrough.cast",
+      "playbook": "Show-FileManager.json",
+      "title": "Browse a project with rich file previews",
+      "description": "Inspect local source and data files while keeping directory context visible.",
+      "presentation": true
+    },
+    {
+      "id": "Fullscreen.layout-workflow",
+      "commands": [
+        "Invoke-Tui"
+      ],
+      "cast": "Fullscreen.layout-workflow.cast",
+      "playbook": "Invoke-Tui.json",
+      "title": "Run an approval dialog with typed state",
+      "description": "Connect a saved layout to application state and return a decision to the calling script.",
+      "presentation": true
+    },
+    {
+      "id": "Show-TuiDesigner.mouse",
+      "commands": [
+        "Show-TuiDesigner"
+      ],
+      "cast": "Show-TuiDesigner.mouse.cast",
+      "playbook": "Show-TuiDesigner.json",
+      "title": "Design, save and run a terminal form",
+      "description": "Move from a visual control layout to a saved definition that a script can run.",
+      "presentation": true
+    },
+    {
+      "id": "New-TuiDefinition.showcase",
+      "commands": [
+        "New-TuiDefinition"
+      ],
+      "cast": "New-TuiDefinition.showcase.cast",
+      "playbook": "New-TuiDefinition.json",
+      "title": "Inspect a native layout and its root",
+      "description": "Keep a terminal application definition separate from its execution.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Show-AzureDevOpsManager",
+      "commands": [
+        "Show-AzureDevOpsManager"
+      ],
+      "cast": "Show-AzureDevOpsManager.cast",
+      "playbook": "Show-AzureDevOpsManager.json",
+      "title": "Preview a work-management view without an organization",
+      "description": "Inspect the interface vocabulary using fictional Azure DevOps work items.",
+      "kind": "seeded-ui-replay",
+      "dataSource": "synthetic",
+      "presentation": true,
+      "inputPaths": [
+        "fixtures/azure-preview/screen.ansi",
+        "Show-AzureDevOpsManager.example.json"
+      ]
+    },
+    {
+      "id": "Export-TuiDefinition.showcase",
+      "commands": [
+        "Export-TuiDefinition"
+      ],
+      "cast": "Export-TuiDefinition.showcase.cast",
+      "playbook": "Export-TuiDefinition.json",
+      "title": "Save a layout without generating a launcher",
+      "description": "Check a TUI definition into a project as a portable JSON document.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Get-FullscreenTheme.showcase",
+      "commands": [
+        "Get-FullscreenTheme"
+      ],
+      "cast": "Get-FullscreenTheme.showcase.cast",
+      "playbook": "Get-FullscreenTheme.json",
+      "title": "Inspect a palette before customizing it",
+      "description": "Start a custom theme from a built-in palette instead of guessing color names.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Get-TuiControl.showcase",
+      "commands": [
+        "Get-TuiControl"
+      ],
+      "cast": "Get-TuiControl.showcase.cast",
+      "playbook": "Get-TuiControl.json",
+      "title": "Discover a table control before composing it",
+      "description": "Inspect a reusable control and its supported properties before authoring a layout.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Import-TuiDefinition.showcase",
+      "commands": [
+        "Import-TuiDefinition"
+      ],
+      "cast": "Import-TuiDefinition.showcase.cast",
+      "playbook": "Import-TuiDefinition.json",
+      "title": "Import and inspect a native layout definition",
+      "description": "Validate a saved application definition before opening its interface.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "New-TuiControl.showcase",
+      "commands": [
+        "New-TuiControl"
+      ],
+      "cast": "New-TuiControl.showcase.cast",
+      "playbook": "New-TuiControl.json",
+      "title": "Compose and inspect native control definitions",
+      "description": "Compose controls as data before connecting them to application behavior.",
+      "presentation": true,
+      "kind": "cmdlet",
+      "dataSource": "synthetic"
+    },
+    {
+      "id": "Out-Chart.sixel",
+      "commands": [
+        "Out-Chart"
+      ],
+      "cast": "Out-Chart.sixel.cast",
+      "playbook": "Out-Chart.json",
+      "title": "Investigate service latency and inspect the underlying objects",
+      "description": "Compare several fictional worker measurements in a chart without leaving PowerShell.",
+      "presentation": true,
+      "requiresSixel": true
+    },
+    {
+      "id": "Show-ObjectTable.help-3",
+      "commands": [
+        "Show-ObjectTable"
+      ],
+      "cast": "Show-ObjectTable.help-3.cast",
+      "playbook": "Show-ObjectTable.json",
+      "title": "Investigate worker health in Table, Inspect and JSON views",
+      "description": "Explore a fictional worker inventory, inspect nested health metadata, then read the same native objects as JSON.",
+      "presentation": true
+    }
+  ],
+  "enableKitty": true
+}

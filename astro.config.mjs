@@ -10,7 +10,7 @@ export default defineConfig({
   output: 'static',
   site: process.env.DOCS_SITE_URL ?? site.url ?? 'https://x64.se',
   base: process.env.DOCS_BASE_PATH ?? site.basePath ?? '/',
-  outDir: process.env.DOCS_OUTPUT ?? './dist',
+  outDir: process.env.DOCS_OUTPUT ?? './output/site',
   publicDir: './.generated/public',
   integrations: [{name:'documentation-inputs',hooks:{'astro:config:setup':async()=>{stageAssets(process.cwd(),site,player);await stageSharing(process.cwd(),site);}}}]
 });

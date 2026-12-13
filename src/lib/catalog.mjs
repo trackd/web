@@ -31,15 +31,27 @@ function newestFirst(a,b) {
 }
 export function loadCatalog(directory) {
   const config=json(join(directory,'site.json')),slugs=new Set();
-  const snapshots=config.modules.flatMap(module=>{
+  const inputs=join(directory,'input');
+  const registrations=readdirSync(inputs,{withFileTypes:true}).filter(entry=>entry.isDirectory()&&existsSync(join(inputs,entry.name,'module.json'))).map(entry=>{
+    const module=json(join(inputs,entry.name,'module.json'));
+    if((module.documentationId??module.slug)!==entry.name)throw Error('Module registration identity must match its input directory');
+    return {...module,inputPath:'input/'+entry.name};
+  }).sort((a,b)=>(a.order??0)-(b.order??0)||a.slug.localeCompare(b.slug));
+  for(const module of registrations){
     if(!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(module.slug)||slugs.has(module.slug.toLowerCase()))throw Error('Invalid or duplicate module slug');
     slugs.add(module.slug.toLowerCase());
-    if(!module.documentationPath)throw Error('Configure a Rewind.Docs package for '+module.slug);
-    const paths=[...new Set([module.documentationPath,...(module.documentationVersions??[])])];
+  }
+  const snapshots=registrations.flatMap(module=>{
+    const output='output/modules/'+(module.documentationId??module.slug);
+    const paths=readdirSync(within(directory,output),{withFileTypes:true}).filter(entry=>entry.isDirectory()&&existsSync(join(directory,output,entry.name,'rewind-docs.json'))).map(entry=>output+'/'+entry.name);
+    if(paths.length===0)throw Error('Generate a versioned Rewind.Docs package for '+module.slug);
+    const latest=paths.map(path=>({path,version:json(join(directory,path,'rewind-docs.json')).module.version})).sort(newestFirst)[0].path;
+    module.documentationPath=latest;
     const loaded=paths.map(documentationPath=>{
     const packageRoot=within(directory,documentationPath),index=json(join(packageRoot,'rewind-docs.json'));
     if(index.format!=='rewind-docs'||![1,2].includes(index.version))throw Error('Unsupported Rewind.Docs package');
     versionParts(index.module.version);
+    if(index.module.version!==documentationPath.split('/').at(-1))throw Error('Package version differs from its output directory');
     if(index.id!==(module.documentationId??module.slug))throw Error('Documentation package module identity mismatch');
     const indexed=new Set();
     for(const file of index.files) {
@@ -69,7 +81,7 @@ export function loadCatalog(directory) {
       const source=meta.sourceCode??(book.scriptPath?readFileSync(sourcePath(book.scriptPath),'utf8'):'');
       const hooks=meta.sourceHooks??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readFileSync(sourcePath(book[key]),'utf8')}));
       const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';
-      const authoredInformationPath=join(directory,'examples',index.id,(command??entry.commands[0])+'.example.json');
+      const authoredInformationPath=join(directory,module.inputPath,'examples',(command??entry.commands[0])+'.example.json');
       const information=documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):indexed.has(informationPath)?readIndexed(informationPath):null;
       return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataPath:typeof entry.metadata==='string'?entry.metadata:'rewind-docs.json'};
     }

@@ -7,7 +7,7 @@ the Gallery lock, and the frozen recorder digest. Does not contact production.
 .PARAMETER Path
 Built static site directory.
 .EXAMPLE
-pwsh.exe -NoProfile -File ./tools/Test-Release.ps1 -Path ./dist
+pwsh.exe -NoProfile -File ./tools/Test-Release.ps1 -Path ./output/site
 .EXAMPLE
 pwsh.exe -NoProfile -File ./tools/Test-Release.ps1 -Path ./preview
 .OUTPUTS
@@ -23,22 +23,20 @@ param(
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $buildRoot = (Resolve-Path -LiteralPath $Path).Path
-$config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1)
 if ($config.url -ne 'https://x64.se' -or $config.basePath -ne '/') {
     throw 'Production must target https://x64.se/.'
 }
-$lock = Get-Content -LiteralPath (Join-Path $siteRoot recording-inputs.lock.json) -Raw | ConvertFrom-Json
-if (@($lock.packages).Count -ne @($config.modules).Count) {
-    throw 'Recording lock does not cover every module.'
-}
+$runtimeLock = Get-Content -LiteralPath (Join-Path $siteRoot input/runtime.lock.json) -Raw | ConvertFrom-Json
 foreach ($module in $config.modules) {
     $identity = if ($module.documentationId) { $module.documentationId } else { $module.slug }
+    $lock = & (Join-Path $PSScriptRoot Get-RecordingLock.ps1) -Module $identity
     $package = @($lock.packages | Where-Object slug -EQ $identity)
     if ($package.Count -ne 1 -or $package[0].name -ine $module.package -or $package[0].version -ne $module.version -or $package[0].sha256 -notmatch '^[a-f0-9]{64}$') {
         throw "Release package lock mismatch: $($module.slug)"
     }
 }
-if ((Get-FileHash -LiteralPath (Join-Path $siteRoot $lock.recorder.path)).Hash -ine $lock.recorder.sha256) {
+if ((Get-FileHash -LiteralPath (Join-Path $siteRoot $runtimeLock.recorder.path)).Hash -ine $runtimeLock.recorder.sha256) {
     throw 'Frozen recorder digest mismatch.'
 }
 foreach ($excluded in 'PSTvnu', 'PSFuzzyMatcher', 'PSHelpspot', 'Codepoint') {
@@ -107,4 +105,4 @@ $urls += $feedUrls
     recorderSha256 = $lock.recorder.sha256
     passed = $true
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $buildRoot release-validation.json)
-Write-Host "PASS release checks: $pageCount HTML pages, $($urls.Count) sitemap/feed URLs, locked inputs and module exclusions"
+Write-Output "PASS release checks: $pageCount HTML pages, $($urls.Count) sitemap/feed URLs, locked inputs and module exclusions"

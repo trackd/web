@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scriptPath": "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
+  "steps": [
+    {
+      "action": "WaitForFile",
+      "filePath": "fixtures/azure-preview/.signals/SEEDED_READY",
+      "timeoutSeconds": 30
+    },
+    {
+      "text": "Showcase start",
+      "action": "Marker"
+    },
+    {
+      "action": "WaitForFile",
+      "filePath": "fixtures/azure-preview/.signals/EXAMPLE_COMPLETE",
+      "timeoutSeconds": 30
+    },
+    {
+      "text": "Showcase end",
+      "action": "Marker"
+    }
+  ],
+  "setupScriptPath": "fixtures/azure-preview/Signals.Setup.ps1",
+  "rows": 40,
+  "exitTimeoutSeconds": 8,
+  "columns": 130,
+  "workingDirectory": "fixtures/azure-preview"
+}

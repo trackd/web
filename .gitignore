@@ -1,7 +1,9 @@
 # Include authored inputs and generated packages even with global media ignores.
-!documentation/**
-!documentation-versions/**
-!examples/**
+!output/
+!output/modules/
+!output/modules/**
+!input/**
+
 !src/**
 !assets/**
 !tools/**
@@ -11,12 +13,10 @@
 dist/
 preview/
 .dependencies/
-examples/Fullscreen/.sandbox/
 recordings/**/*.failed-*
 recordings/**/*.partial*
 recordings/**/.*
 .local/
-examples/Fullscreen/.signals/
 
 node_modules/
 .astro/
@@ -26,3 +26,6 @@ node_modules/
 inputs/
 **/bin/
 **/obj/
+
+output/site/
+.cache/

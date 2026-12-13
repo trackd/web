@@ -1,0 +1,17 @@
+{
+  "slug": "sftp",
+  "name": "sftp",
+  "description": "Work with files over SFTP and run SSH commands from PowerShell.",
+  "tagline": "Work with files over SFTP and run SSH commands from PowerShell.",
+  "repository": "https://github.com/trackd/sftp",
+  "accent": "#64dfc3",
+  "package": "sftp",
+  "quickStartCommand": "Get-SftpFile",
+  "quickStart": "Connect-SftpServer deploy@sftp.example.com\nGet-SftpFile -Path /reports\nGet-SftpContent -Path /reports/status.txt",
+  "quickStartDescription": "Read a report over SFTP",
+  "showcaseCommands": [
+    "Connect-SftpServer",
+    "Sync-SftpFolder"
+  ],
+  "order": 4
+}

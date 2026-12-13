@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $testRoot = Join-Path $siteRoot ('.local/defaults-' + [guid]::NewGuid().ToString('N'))
 $moduleRoot = Join-Path $testRoot modules/docs-demo
-$authorRoot = Join-Path $testRoot examples/docs-demo
+$authorRoot = Join-Path $testRoot input/docs-demo/examples
 [void][IO.Directory]::CreateDirectory($moduleRoot)
 [void][IO.Directory]::CreateDirectory($authorRoot)
 @'
@@ -51,8 +51,9 @@ Export-ModuleMember -Function Get-DemoItem, Get-DemoStatus
 "@{ RootModule = 'DocsDemo.psm1'; ModuleVersion = '1.0.0'; FunctionsToExport = @('Get-DemoItem','Get-DemoStatus') }" |
     Set-Content -LiteralPath (Join-Path $moduleRoot DocsDemo.psd1)
 @{ modules = @(@{ slug = 'docs-demo'; package = 'DocsDemo' }) } |
-    ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $testRoot site.json)
-$presentationRoot = Join-Path $testRoot examples/presentation
+    ConvertTo-Json -Depth 5 | Out-Null
+& (Join-Path $PSScriptRoot Set-TestRegistration.ps1) -Root $testRoot -Module @(@{ slug = 'docs-demo'; package = 'DocsDemo' })
+$presentationRoot = Join-Path $testRoot input/shared-presentation
 [void][IO.Directory]::CreateDirectory($presentationRoot)
 '# One shared fixture dependency.' | Set-Content (Join-Path $presentationRoot Initialize.ps1)
 @{
@@ -63,9 +64,9 @@ $presentationRoot = Join-Path $testRoot examples/presentation
     ConvertTo-Json | Set-Content (Join-Path $presentationRoot recording-profile.json)
 @{
     version = 1
-    recordingProfilePath = '../examples/presentation/recording-profile.json'
-    dependencies = @{ Presentation = '../examples/presentation' }
-} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $testRoot recording-plan.json)
+    recordingProfilePath = '../input/shared-presentation/recording-profile.json'
+    dependencies = @{ Presentation = '../input/shared-presentation' }
+} | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $testRoot input/defaults.json)
 '$demoName = ''Fixture value''' | Set-Content -LiteralPath (Join-Path $authorRoot prepare.ps1)
 @{
     setupScriptPath = 'prepare.ps1'

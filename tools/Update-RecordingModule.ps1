@@ -30,11 +30,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $plan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module -SiteRoot $SiteRoot
 $identity = $plan.modules[0].slug
-$configPath = Join-Path $SiteRoot site.json
-$lockPath = Join-Path $SiteRoot recording-inputs.lock.json
-$config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
+$lockPath = Join-Path $SiteRoot "input/$identity/module.lock.json"
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot
 $registration = $config.modules | Where-Object { $_.slug -ieq $Module -or $_.documentationId -ieq $Module }
-$lock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
+$lock = if (Test-Path -LiteralPath $lockPath) { Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json } else { [pscustomobject]@{ version = 1; packages = @() } }
 if ($lock.version -ne 1) {
     throw 'Unsupported recording input lock.'
 }
@@ -83,20 +82,7 @@ try {
         sha256 = (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant()
     }
     $lock.packages = @($lock.packages | Where-Object slug -INE $identity) + @($package)
-    $registration.version = $Version
-    $galleryPath = Join-Path $SiteRoot content/gallery-packages.json
-    if (Test-Path -LiteralPath $galleryPath) {
-        $gallery = Get-Content -LiteralPath $galleryPath -Raw | ConvertFrom-Json
-        $gallery.packages = @($gallery.packages | Where-Object name -INE $registration.package) + @([pscustomobject]@{
-            name = $registration.package
-            version = $Version
-            url = "https://www.powershellgallery.com/packages/$($registration.package)/$Version"
-        })
-        $gallery.verifiedAt = [DateTimeOffset]::UtcNow.ToString('O')
-        $gallery | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $galleryPath -Encoding utf8NoBOM
-    }
     $lock | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $lockPath -Encoding utf8NoBOM
-    $config | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $configPath -Encoding utf8NoBOM
     $package
 }
 finally {

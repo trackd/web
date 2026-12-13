@@ -31,7 +31,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
-$config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1)
 if ($Version -and ($Module -eq 'all' -or $CommandName)) {
     throw 'A release refresh requires one whole module.'
 }
@@ -59,7 +59,8 @@ if ($Module -eq 'all' -and $BeforeCommit -and $BeforeCommit -notmatch '^0+$') {
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not inspect the changed recording inputs.'
     }
-    $shared = @($paths | Where-Object { $_ -notmatch '^examples/([^/]+)/' -or ($_ -split '/')[1] -notin $modules })
+    $paths = @($paths | Where-Object { -not $_.StartsWith('output/', [StringComparison]::Ordinal) })
+    $shared = @($paths | Where-Object { $_ -notmatch '^input/([^/]+)/' -or ($_ -split '/')[1] -notin $modules })
     if ($shared.Count -eq 0) {
         $changed = @($paths | ForEach-Object { ($_ -split '/')[1] } | Sort-Object -Unique)
         $modules = @($modules | Where-Object { $_ -in $changed })

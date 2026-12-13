@@ -1,0 +1,21 @@
+{
+  "slug": "ISpy",
+  "name": "ISpy",
+  "description": "Inspect .NET assemblies and decompile types and methods from PowerShell.",
+  "tagline": "Inspect .NET assemblies and decompile types and methods from PowerShell.",
+  "repository": "https://github.com/trackd/ISpy",
+  "accent": "#64dfc3",
+  "package": "ISpy",
+  "quickStartCommand": "Expand-Type",
+  "quickStart": "[Math]::Truncate | Expand-Type",
+  "quickStartDescription": "Read the implementation behind a .NET method",
+  "showcaseCommands": [
+    "Compare-Assembly",
+    "Test-AssemblyCompatibility",
+    "Expand-Type"
+  ],
+  "dependencies": {
+    "ApiFixture": "ApiFixture"
+  },
+  "order": 3
+}

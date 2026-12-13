@@ -2,7 +2,7 @@
 .SYNOPSIS
 Commits validated CI recording packages back to the documentation repository.
 .DESCRIPTION
-Accepts only indexed documentation packages and site.json. Verifies all hashes,
+Accepts versioned module packages and module-scoped release locks. Verifies all hashes,
 requires a clean checkout at the recording run's source commit, and pushes a
 normal fast-forward commit. Never stages runtime downloads or recorder binaries.
 .PARAMETER ArtifactPath
@@ -40,6 +40,13 @@ param(
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path -LiteralPath $RepositoryPath).Path
 $artifactRoot = (Resolve-Path -LiteralPath $ArtifactPath).Path
+function Test-IndependentModuleChange {
+    param([string]$Path)
+    if ($Path -match '^output/modules/([^/]+)/' -or $Path -match '^input/([^/]+)/module\.lock\.json$') {
+        return $Matches[1] -ine $ModuleName
+    }
+    return $false
+}
 $gitRoot = & git -C $repositoryRoot rev-parse --show-toplevel
 if ($LASTEXITCODE -ne 0 -or [IO.Path]::GetFullPath($gitRoot) -ne [IO.Path]::GetFullPath($repositoryRoot)) {
     throw 'RepositoryPath must be the site repository root.'
@@ -77,7 +84,7 @@ if ($remoteHead -ine $ExpectedCommit -and $ModuleName) {
                 continue
             }
         }
-        if (-not $changedPath.StartsWith('documentation/', [StringComparison]::Ordinal) -or $changedPath.StartsWith("documentation/$ModuleName/", [StringComparison]::OrdinalIgnoreCase)) {
+        if (-not (Test-IndependentModuleChange $changedPath)) {
             throw 'Destination branch changed recording inputs or this module during recording. Rerun from its latest commit.'
         }
     }
@@ -86,97 +93,74 @@ elseif ($remoteHead -ine $ExpectedCommit) {
     throw 'Destination branch changed during recording. Rerun the refresh against its latest commit.'
 }
 foreach ($item in Get-ChildItem -LiteralPath $artifactRoot -Force) {
-    if ($item.Name -cnotin @('documentation', 'site.json', 'recording-inputs.lock.json', 'gallery-packages.json')) {
+    if ($item.Name -cnotin @('output', 'input')) {
         throw "Unexpected recording artifact resource: $($item.Name)"
     }
 }
-$config = Get-Content -LiteralPath (Join-Path $artifactRoot site.json) -Raw | ConvertFrom-Json
-$existing = Get-Content -LiteralPath (Join-Path $repositoryRoot site.json) -Raw | ConvertFrom-Json
-if ((($config.modules.slug | Sort-Object) -join ',') -cne (($existing.modules.slug | Sort-Object) -join ',')) {
-    throw 'Recording artifact changes the configured module set.'
-}
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $repositoryRoot
 $copies = [Collections.Generic.List[object]]::new()
 $obsolete = [Collections.Generic.List[string]]::new()
-if ($ModuleName -and -not @($config.modules | Where-Object { $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName }).Count) {
-    throw 'Recording artifact does not contain the selected module.'
-}
-foreach ($module in $config.modules) {
-    if ($ModuleName -and $module.slug -ine $ModuleName -and $module.documentationId -ine $ModuleName) {
-        continue
+$selectedModules = @($config.modules | Where-Object { -not $ModuleName -or $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName })
+if ($selectedModules.Count -eq 0) { throw 'Recording artifact does not contain the selected module.' }
+foreach ($module in $selectedModules) {
+    $identity = $module.documentationId ?? $module.slug
+    $lockRelative = "input/$identity/module.lock.json"
+    $artifactLock = Join-Path $artifactRoot $lockRelative
+    $currentLock = Get-Content -LiteralPath (Join-Path $repositoryRoot $lockRelative) -Raw | ConvertFrom-Json -AsHashtable
+    $nextLock = if (Test-Path -LiteralPath $artifactLock) { Get-Content -LiteralPath $artifactLock -Raw | ConvertFrom-Json -AsHashtable } else { $currentLock }
+    $selected = @($nextLock.packages | Where-Object slug -IEQ $identity)
+    if ($nextLock.version -ne 1 -or $selected.Count -ne 1 -or $selected[0].name -ine $module.package -or $selected[0].sha256 -notmatch '^[a-f0-9]{64}$' -or $selected[0].url -cne "https://www.powershellgallery.com/api/v2/package/$($module.package)/$($selected[0].version)") {
+        throw 'Release lock differs from the validated module package.'
     }
-    $current = $existing.modules | Where-Object slug -CEQ $module.slug
-    $documentationId = if ($module.documentationId) { $module.documentationId } else { $module.slug }
-    $currentDocumentationId = if ($current.documentationId) { $current.documentationId } else { $current.slug }
-    if ($documentationId -cne $currentDocumentationId -or $module.documentationPath -cne $current.documentationPath -or $module.documentationPath -cne "documentation/$documentationId") {
-        throw 'Recording package destination is not an owned module directory.'
+    $previousDependencies = @($currentLock.packages | Where-Object slug -INE $identity | Sort-Object slug)
+    $nextDependencies = @($nextLock.packages | Where-Object slug -INE $identity | Sort-Object slug)
+    if ((ConvertTo-Json -InputObject $previousDependencies -Depth 40 -Compress) -cne (ConvertTo-Json -InputObject $nextDependencies -Depth 40 -Compress)) {
+        throw 'Release artifact changes unrelated recording inputs.'
     }
-    $packageRoot = Join-Path $artifactRoot $module.documentationPath
+    $version = $selected[0].version
+    if ($version -notmatch '^\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$') { throw 'Invalid package version.' }
+    $packageRelative = "output/modules/$identity/$version"
+    if ($version -cne (Split-Path $module.documentationPath -Leaf) -and (Test-Path (Join-Path $repositoryRoot "$packageRelative/rewind-docs.json"))) {
+        throw 'Refusing to overwrite an archived module version.'
+    }
+    $packageRoot = Join-Path $artifactRoot $packageRelative
     $indexPath = Join-Path $packageRoot rewind-docs.json
     $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json
-    if ($index.format -ne 'rewind-docs' -or $index.version -notin @(1, 2) -or $index.id -cne $documentationId -or $index.module.version -cne $module.version) {
+    if ($index.format -ne 'rewind-docs' -or $index.version -notin @(1, 2) -or $index.id -cne $identity -or $index.module.version -cne $version) {
         throw 'Recording package identity differs from site configuration.'
     }
+    $kept = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    [void]$kept.Add('rewind-docs.json')
     foreach ($resource in $index.files) {
         $source = [IO.Path]::GetFullPath($resource.path, $packageRoot)
         $relative = [IO.Path]::GetRelativePath($packageRoot, $source)
         if ([IO.Path]::IsPathRooted($resource.path) -or $relative -eq '..' -or $relative.StartsWith('..\') -or $relative.StartsWith('../')) {
             throw 'Recording artifact resource escapes its package.'
         }
-        if ((Get-FileHash -LiteralPath $source).Hash -ine $resource.sha256) {
-            throw 'Recording artifact hash mismatch.'
-        }
-        $copies.Add(@{ Source = $source; Target = Join-Path $repositoryRoot "$($module.documentationPath)/$($resource.path)" })
+        if (-not $kept.Add($resource.path)) { throw 'Duplicate recording artifact resource.' }
+        if ((Get-FileHash -LiteralPath $source).Hash -ine $resource.sha256) { throw 'Recording artifact hash mismatch.' }
+        $copies.Add(@{ Source = $source; Target = Join-Path $repositoryRoot "$packageRelative/$($resource.path)" })
     }
-    $copies.Add(@{ Source = $indexPath; Target = Join-Path $repositoryRoot "$($module.documentationPath)/rewind-docs.json" })
-    $kept = @($index.files.path) + 'rewind-docs.json'
-    $tracked = & git -C $repositoryRoot ls-files -- "$($module.documentationPath)/"
+    $copies.Add(@{ Source = $indexPath; Target = Join-Path $repositoryRoot "$packageRelative/rewind-docs.json" })
+    if (Test-Path -LiteralPath $artifactLock) { $copies.Add(@{ Source = $artifactLock; Target = Join-Path $repositoryRoot $lockRelative }) }
+    $tracked = & git -C $repositoryRoot ls-files -- "$packageRelative/"
     if ($LASTEXITCODE -ne 0) { throw 'Could not inspect previous generated package files.' }
     foreach ($path in $tracked) {
-        if (-not $path.StartsWith($module.documentationPath + '/', [StringComparison]::Ordinal)) { throw 'Unexpected generated package path.' }
-        if ($path.Substring($module.documentationPath.Length + 1) -cnotin $kept) { $obsolete.Add($path) }
+        if (-not $path.StartsWith($packageRelative + '/', [StringComparison]::Ordinal)) { throw 'Unexpected generated package path.' }
+        if (-not $kept.Contains($path.Substring($packageRelative.Length + 1))) { $obsolete.Add($path) }
     }
 }
-$copies.Add(@{ Source = Join-Path $artifactRoot site.json; Target = Join-Path $repositoryRoot site.json })
-$artifactLock = Join-Path $artifactRoot recording-inputs.lock.json
-if (Test-Path -LiteralPath $artifactLock) {
-    if (-not $ModuleName) {
-        throw 'Release lock persistence requires one selected module.'
+# Every uploaded input except the selected release lock must match the checkout.
+$artifactInputs = Join-Path $artifactRoot input
+if (Test-Path -LiteralPath $artifactInputs) {
+    foreach ($file in Get-ChildItem -LiteralPath $artifactInputs -File -Recurse) {
+        $relative = [IO.Path]::GetRelativePath($artifactRoot, $file.FullName).Replace('\', '/')
+        if ($relative -in @($copies | ForEach-Object { [IO.Path]::GetRelativePath($repositoryRoot, $_.Target).Replace('\', '/') })) { continue }
+        $original = Join-Path $repositoryRoot $relative
+        if (-not (Test-Path -LiteralPath $original) -or (Get-FileHash -LiteralPath $file.FullName).Hash -cne (Get-FileHash -LiteralPath $original).Hash) {
+            throw 'Release artifact changes unrelated recording inputs.'
+        }
     }
-    $existingLockPath = Join-Path $repositoryRoot recording-inputs.lock.json
-    $oldLock = Get-Content -LiteralPath $existingLockPath -Raw | ConvertFrom-Json -AsHashtable
-    $newLock = Get-Content -LiteralPath $artifactLock -Raw | ConvertFrom-Json -AsHashtable
-    $selected = @($newLock.packages | Where-Object slug -IEQ $ModuleName)
-    $registration = $config.modules | Where-Object { $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName }
-    if ($selected.Count -ne 1 -or $selected[0].name -ine $registration.package -or $selected[0].version -cne $registration.version -or $selected[0].sha256 -notmatch '^[a-f0-9]{64}$' -or $selected[0].url -cne "https://www.powershellgallery.com/api/v2/package/$($registration.package)/$($registration.version)") {
-        throw 'Release lock differs from the validated module package.'
-    }
-    $oldLock.packages = @($oldLock.packages | Where-Object slug -INE $ModuleName | Sort-Object slug)
-    $newLock.packages = @($newLock.packages | Where-Object slug -INE $ModuleName | Sort-Object slug)
-    if (($oldLock | ConvertTo-Json -Depth 40 -Compress) -cne ($newLock | ConvertTo-Json -Depth 40 -Compress)) {
-        throw 'Release artifact changes unrelated recording inputs.'
-    }
-    $copies.Add(@{ Source = $artifactLock; Target = $existingLockPath })
-}
-$artifactGallery = Join-Path $artifactRoot gallery-packages.json
-if (Test-Path -LiteralPath $artifactGallery) {
-    if (-not (Test-Path -LiteralPath $artifactLock)) {
-        throw 'Gallery evidence requires a validated release lock.'
-    }
-    $existingGalleryPath = Join-Path $repositoryRoot content/gallery-packages.json
-    $oldGallery = Get-Content -LiteralPath $existingGalleryPath -Raw | ConvertFrom-Json -AsHashtable
-    $newGallery = Get-Content -LiteralPath $artifactGallery -Raw | ConvertFrom-Json -AsHashtable
-    $selectedEvidence = @($newGallery.packages | Where-Object name -IEQ $registration.package)
-    if ($selectedEvidence.Count -ne 1 -or $selectedEvidence[0].version -cne $registration.version -or $selectedEvidence[0].url -cne "https://www.powershellgallery.com/packages/$($registration.package)/$($registration.version)") {
-        throw 'Gallery evidence differs from the validated release.'
-    }
-    [void]$oldGallery.Remove('verifiedAt')
-    [void]$newGallery.Remove('verifiedAt')
-    $oldGallery.packages = @($oldGallery.packages | Where-Object name -INE $registration.package | Sort-Object name)
-    $newGallery.packages = @($newGallery.packages | Where-Object name -INE $registration.package | Sort-Object name)
-    if (($oldGallery | ConvertTo-Json -Depth 30 -Compress) -cne ($newGallery | ConvertTo-Json -Depth 30 -Compress)) {
-        throw 'Release artifact changes unrelated Gallery evidence.'
-    }
-    $copies.Add(@{ Source = $artifactGallery; Target = $existingGalleryPath })
 }
 if (-not $PSCmdlet.ShouldProcess("$repositoryRoot -> origin/$Branch", 'Commit and push validated documentation recordings')) {
     return
@@ -233,7 +217,7 @@ for ($attempt = 1; $attempt -le 5; $attempt++) {
         throw 'Could not compare concurrent recording changes.'
     }
     foreach ($changedPath in $changedPaths) {
-        if (-not $changedPath.StartsWith('documentation/', [StringComparison]::Ordinal) -or $changedPath.StartsWith("documentation/$ModuleName/", [StringComparison]::OrdinalIgnoreCase)) {
+        if (-not (Test-IndependentModuleChange $changedPath)) {
             throw 'Concurrent changes affect recording inputs or this module. Rerun from the current branch head.'
         }
     }

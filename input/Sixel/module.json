@@ -1,0 +1,16 @@
+{
+  "slug": "Sixel",
+  "name": "Sixel",
+  "description": "Render local images in terminals with Sixel, Kitty or inline-image support.",
+  "tagline": "Render local images in terminals with Sixel, Kitty or inline-image support.",
+  "repository": "https://github.com/trackd/Sixel",
+  "accent": "#64dfc3",
+  "package": "Sixel",
+  "quickStartCommand": "ConvertTo-Sixel",
+  "quickStart": "ConvertTo-Sixel -Path ./image.png -Width 16 -Protocol Sixel",
+  "quickStartDescription": "Show a local image in the terminal",
+  "showcaseCommands": [
+    "ConvertTo-SixelGif"
+  ],
+  "order": 5
+}

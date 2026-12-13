@@ -1,0 +1,24 @@
+{
+  "slug": "fullscreen",
+  "documentationId": "Fullscreen",
+  "name": "fullscreen",
+  "tagline": "Tables, charts and terminal interfaces for PowerShell.",
+  "description": "Tables, charts, file browsers and other terminal interfaces for PowerShell objects.",
+  "quickStartCommand": "Show-ObjectTable",
+  "quickStart": "Get-Process | Show-ObjectTable",
+  "quickStartDescription": "Sort, filter and inspect the processes running on your machine.",
+  "repository": "https://github.com/trackd/fullscreen",
+  "accent": "#64dfc3",
+  "package": "fullscreen",
+  "showcaseCommands": [
+    "Show-SystemMonitor",
+    "Show-ObjectTable",
+    "Show-GitManager",
+    "Show-TuiDesigner",
+    "Out-Chart"
+  ],
+  "dependencies": {
+    "PublicGit": "PublicGit"
+  },
+  "order": 0
+}

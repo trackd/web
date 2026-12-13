@@ -1,9 +1,8 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$Path)
 $ErrorActionPreference = 'Stop'
-$sourceRoot = Split-Path $PSScriptRoot -Parent
 $siteRoot = (Resolve-Path $Path).Path
-$config = Get-Content (Join-Path $sourceRoot site.json) -Raw | ConvertFrom-Json
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1)
 $prefix = (Get-Content (Join-Path $siteRoot build.json) -Raw | ConvertFrom-Json).basePath
 $checks = [Collections.Generic.List[object]]::new()
 foreach ($module in $config.modules) {
@@ -80,4 +79,4 @@ foreach ($file in Get-ChildItem $siteRoot -Filter *.html -Recurse) {
 $checks.Add(@{name='LocalLinksAndAssets';passed=$true})
 $checks.Add(@{name='AllPackageHashesAndRecordings';passed=$true})
 $checks | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $siteRoot validation.json) -Encoding utf8NoBOM
-Write-Host "PASS $($checks.Count) site checks"
+Write-Output "PASS $($checks.Count) site checks"

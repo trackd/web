@@ -2,14 +2,14 @@
 .SYNOPSIS
 Resolves a module registration to a recording plan.
 .DESCRIPTION
-Derives everything from site.json and the examples folder: a curated showcase is
-examples/<identity>/rewind.docs.json; without one, Rewind discovers the module's
+Derives the plan from a standalone module input: a curated showcase is
+input/<identity>/examples/rewind.docs.json; without one, Rewind discovers the module's
 help examples, with optional numbered overrides in that folder. Shared defaults
-come from recording-plan.json.
+come from input/defaults.json.
 .PARAMETER Module
 Site slug or documentation identity of one registered module.
 .PARAMETER SiteRoot
-Directory containing site.json and examples.
+Directory containing site.json and input.
 .EXAMPLE
 ./tools/Get-RecordingPlan.ps1 -Module TextMate
 .EXAMPLE
@@ -27,7 +27,7 @@ param(
     [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent)
 )
 $ErrorActionPreference = 'Stop'
-$config = Get-Content -LiteralPath (Join-Path $SiteRoot site.json) -Raw | ConvertFrom-Json
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot -Module $Module
 $registrations = @($config.modules | Where-Object { $_.slug -ieq $Module -or $_.documentationId -ieq $Module })
 if ($registrations.Count -ne 1) {
     throw "Choose one registered module: $Module"
@@ -41,14 +41,14 @@ $entry = [ordered]@{
     slug = $identity
     modulePath = $registration.modulePath ?? "$identity/$($registration.package).psd1"
 }
-$catalog = Join-Path $SiteRoot "examples/$identity/rewind.docs.json"
+$catalog = Join-Path $SiteRoot "input/$identity/examples/rewind.docs.json"
 if (Test-Path -LiteralPath $catalog) {
     $entry.manifestPath = [IO.Path]::GetFullPath($catalog)
 }
 else {
-    $entry.examplesPath = [IO.Path]::GetFullPath((Join-Path $SiteRoot "examples/$identity"))
+    $entry.examplesPath = [IO.Path]::GetFullPath((Join-Path $SiteRoot "input/$identity/examples"))
 }
-$defaults = Join-Path $SiteRoot recording-plan.json
+$defaults = Join-Path $SiteRoot input/defaults.json
 $defaults = if (Test-Path -LiteralPath $defaults) { Get-Content -LiteralPath $defaults -Raw | ConvertFrom-Json }
 if ($defaults.recordingProfilePath) {
     $entry.recordingProfilePath = $defaults.recordingProfilePath

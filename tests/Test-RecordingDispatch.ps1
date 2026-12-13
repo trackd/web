@@ -11,7 +11,7 @@ param()
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $dispatcher = Join-Path $siteRoot tools/Start-ModuleRecording.ps1
-$config = Get-Content (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+$config = & (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1)
 $expected = @($config.modules | ForEach-Object { $_.documentationId ?? $_.slug })
 $requests = [Collections.Generic.List[string]]::new()
 $changedPaths = @()
@@ -53,10 +53,10 @@ try {
     $env:GITHUB_REPOSITORY = 'trackd/web'
     $env:GITHUB_REF_NAME = 'main'
     foreach ($case in @(
-        @{ Paths = @('examples/presentation/Initialize.ps1'); Expected = $expected }
-        @{ Paths = @('examples/presentation/theme.json'); Expected = $expected }
-        @{ Paths = @('examples/TextMate/Out-Page.json'); Expected = @('TextMate') }
-        @{ Paths = @('examples/Fullscreen/Out-Chart.json', 'examples/TextMate/Out-Page.json'); Expected = @('Fullscreen', 'TextMate') }
+        @{ Paths = @('input/shared-presentation/Initialize.ps1'); Expected = $expected }
+        @{ Paths = @('input/shared-presentation/theme.json'); Expected = $expected }
+        @{ Paths = @('input/TextMate/examples/Out-Page.json'); Expected = @('TextMate') }
+        @{ Paths = @('input/Fullscreen/examples/Out-Chart.json', 'input/TextMate/examples/Out-Page.json'); Expected = @('Fullscreen', 'TextMate') }
     )) {
         $changedPaths = $case.Paths
         $requests.Clear()

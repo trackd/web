@@ -18,12 +18,7 @@ $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $testRoot = Join-Path $siteRoot ('.local/release-test-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory((Join-Path $testRoot content))
-@{ modules = @(@{ slug = 'demo'; documentationId = 'Demo'; package = 'Demo'; version = '1.0.0' }) } |
-    ConvertTo-Json -Depth 5 | Set-Content (Join-Path $testRoot site.json)
-@{ version = 1; packages = @(@{ slug = 'Demo'; name = 'Demo'; version = '1.0.0'; sha256 = ('0' * 64) }) } |
-    ConvertTo-Json -Depth 5 | Set-Content (Join-Path $testRoot recording-inputs.lock.json)
-@{ repository = 'PSGallery'; verifiedAt = 'before'; packages = @(@{ name = 'Demo'; version = '1.0.0' }) } |
-    ConvertTo-Json -Depth 5 | Set-Content (Join-Path $testRoot content/gallery-packages.json)
+& (Join-Path $PSScriptRoot Set-TestRegistration.ps1) -Root $testRoot -Module @(@{ slug = 'demo'; documentationId = 'Demo'; package = 'Demo'; version = '1.0.0' })
 $packageRoot = Join-Path $testRoot package
 [void][IO.Directory]::CreateDirectory($packageRoot)
 $releaseState = @{ Fixture = (Join-Path $testRoot package.zip); Downloads = 0 }
@@ -36,7 +31,7 @@ function Invoke-WebRequest {
     [IO.File]::Copy($releaseState.Fixture, $OutFile)
 }
 $update = Join-Path $siteRoot tools/Update-RecordingModule.ps1
-$before = Get-FileHash (Join-Path $testRoot site.json),(Join-Path $testRoot recording-inputs.lock.json)
+$before = Get-FileHash (Join-Path $testRoot site.json),(Join-Path $testRoot input/Demo/module.lock.json)
 & $update -Module demo -Version 1.1.0 -SiteRoot $testRoot -WhatIf
 if ($releaseState.Downloads -ne 0) {
     throw 'WhatIf downloaded a package.'
@@ -70,9 +65,9 @@ $result = & $update -Module demo -Version 1.1.0 -SiteRoot $testRoot
 if ($result.sha256 -ine (Get-FileHash $releaseState.Fixture).Hash) {
     throw 'Release digest differs from the downloaded bytes.'
 }
-$config = Get-Content (Join-Path $testRoot site.json) -Raw | ConvertFrom-Json
-$gallery = Get-Content (Join-Path $testRoot content/gallery-packages.json) -Raw | ConvertFrom-Json
-if ($config.modules[0].version -cne '1.1.0' -or $gallery.packages[0].version -cne '1.1.0') {
+$config = & (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1) -SiteRoot $testRoot
+
+if ($config.modules[0].version -cne '1.1.0') {
     throw 'Release metadata was not updated.'
 }
 Write-Host 'PASS release WhatIf, rejected identity, unchanged failed inputs, digest and metadata'

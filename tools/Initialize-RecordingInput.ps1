@@ -9,6 +9,8 @@ PowerShell/PowerShell snapshot. All outputs stay in a new destination directory.
 One configured module, or all. TerminalSessions requires Windows.
 .PARAMETER Destination
 New directory for runtime, recorder, modules, plan, examples and integrity evidence.
+.PARAMETER SiteRoot
+Website checkout containing the standalone module inputs.
 .EXAMPLE
 pwsh.exe -NoProfile -File ./tools/Initialize-RecordingInput.ps1 -Destination ./.local/inputs
 .EXAMPLE
@@ -23,7 +25,8 @@ Does not upload, publish or modify module repositories.
 param(
     [Parameter(Mandatory)]
     [string]$Destination,
-    [string]$Module = 'all'
+    [string]$Module = 'all',
+    [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent)
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,33 +36,18 @@ if (-not $IsWindows -and -not $IsLinux) {
 if ($Module -eq 'TerminalSessions' -and -not $IsWindows) {
     throw 'TerminalSessions requires a Windows recording runner.'
 }
-$siteRoot = Split-Path $PSScriptRoot -Parent
 $destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 if (Test-Path -LiteralPath $destinationPath) {
     throw 'Choose a new input destination.'
 }
-$lock = Get-Content -LiteralPath (Join-Path $siteRoot recording-inputs.lock.json) -Raw | ConvertFrom-Json
-if ($lock.version -ne 1) {
-    throw 'Unsupported recording input lock.'
-}
-$config = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
-if (@($lock.packages).Count -ne @($config.modules).Count) {
-    throw 'Gallery input lock does not match the site module set.'
-}
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot -Module $(if ($Module -ne 'all') { $Module })
 if ($Module -ne 'all') {
-    $resolvedPlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module
+    $resolvedPlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module -SiteRoot $SiteRoot
     $Module = $resolvedPlan.modules[0].slug
 }
-$requiredPackages = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
-if ($Module -ne 'all') {
-    [void]$requiredPackages.Add($Module)
-    $selectedPlan = $resolvedPlan
-    foreach ($dependencyPath in $selectedPlan.modules[0].dependencies.PSObject.Properties.Value) {
-        $dependencyName = ($dependencyPath -split '[/\\]')[0]
-        if ($dependencyName -in $config.modules.slug) {
-            [void]$requiredPackages.Add($dependencyName)
-        }
-    }
+$lock = & (Join-Path $PSScriptRoot Get-RecordingLock.ps1) -Module $Module -SiteRoot $SiteRoot
+if ($lock.version -ne 1) {
+    throw 'Unsupported recording input lock.'
 }
 [void][IO.Directory]::CreateDirectory($destinationPath)
 $downloadRoot = Join-Path $destinationPath downloads
@@ -74,15 +62,12 @@ $downloads = @([pscustomobject]@{
     Output = (Join-Path $destinationPath powershell)
 })
 foreach ($package in $lock.packages) {
-    if ($Module -ne 'all' -and -not $requiredPackages.Contains($package.slug)) {
-        continue
-    }
-    $siteModule = $config.modules | Where-Object { $_.slug -ieq $package.slug -or $_.documentationId -ieq $package.slug }
-    if (-not $siteModule -or $siteModule.package -ine $package.name -or $siteModule.version -ne $package.version -or $package.slug -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$') {
+    if ($package.slug -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$' -or $package.name -notmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$') {
         throw 'A locked package does not match its configured Gallery module.'
     }
-    $modulePlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $package.slug
-    $manifestPath = [IO.Path]::GetFullPath((Join-Path $moduleRoot $modulePlan.modules[0].modulePath))
+    $registration = $config.modules | Where-Object { ($_.documentationId ?? $_.slug) -ieq $package.slug }
+    $packageModulePath = $registration.modulePath ?? "$($package.slug)/$($package.name).psd1"
+    $manifestPath = [IO.Path]::GetFullPath((Join-Path $moduleRoot $packageModulePath))
     if (-not $manifestPath.StartsWith($moduleRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
         throw 'A module plan escapes the restored artifact root.'
     }
@@ -144,10 +129,14 @@ if ((Get-FileHash -LiteralPath $recorderPath).Hash -ine $lock.recorder.sha256) {
 }
 # The recorder archive holds the Rewind and Rewind.Docs module folders.
 [IO.Compression.ZipFile]::ExtractToDirectory($recorderPath, (Join-Path $destinationPath recorder))
-Copy-Item -LiteralPath (Join-Path $siteRoot examples) -Destination (Join-Path $destinationPath examples) -Recurse
+$bundleInputs = Join-Path $destinationPath input
+[void][IO.Directory]::CreateDirectory($bundleInputs)
+Copy-Item -LiteralPath (Join-Path $siteRoot input/shared-presentation) -Destination $bundleInputs -Recurse
 # One self-contained plan; catalog and example paths are relative to the bundle.
-$entries = foreach ($registration in $config.modules) {
-    $entry = (& (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $registration.slug).modules[0]
+$entries = foreach ($registration in $config.modules | Where-Object { $Module -eq 'all' -or ($_.documentationId ?? $_.slug) -ieq $Module }) {
+    $identity = $registration.documentationId ?? $registration.slug
+    Copy-Item -LiteralPath (Join-Path $siteRoot "input/$identity") -Destination $bundleInputs -Recurse
+    $entry = (& (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $registration.slug -SiteRoot $SiteRoot).modules[0]
     foreach ($name in 'manifestPath', 'examplesPath') {
         if ($entry.$name) {
             $entry.$name = [IO.Path]::GetRelativePath($siteRoot, $entry.$name).Replace('\', '/')
@@ -156,16 +145,16 @@ $entries = foreach ($registration in $config.modules) {
     $entry
 }
 @{ version = 1; modules = @($entries) } | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $destinationPath plan.json) -Encoding utf8NoBOM
-Copy-Item -LiteralPath (Join-Path $siteRoot recording-inputs.lock.json) -Destination $destinationPath
+$lock | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $destinationPath recording-inputs.lock.json)
 foreach ($variant in $(if ($Module -in @('all', 'ISpy')) { 'before', 'after' })) {
-    $projectPath = Join-Path $destinationPath "examples/ISpy/assemblies/$variant/DemoLibrary.csproj"
+    $projectPath = Join-Path $destinationPath "input/ISpy/examples/assemblies/$variant/DemoLibrary.csproj"
     & dotnet build $projectPath --configuration Release --output (Join-Path $moduleRoot "ApiFixture/$variant")
     if ($LASTEXITCODE -ne 0) {
         throw "API fixture build failed: $variant"
     }
 }
 if ($Module -in @('all', 'Fullscreen')) {
-    $provenance = Get-Content -LiteralPath (Join-Path $siteRoot examples/Fullscreen/PowerShell.repository.json) -Raw | ConvertFrom-Json
+    $provenance = Get-Content -LiteralPath (Join-Path $siteRoot input/Fullscreen/examples/PowerShell.repository.json) -Raw | ConvertFrom-Json
     & (Join-Path $PSScriptRoot New-PowerShellRepositorySnapshot.ps1) -Commit $provenance.commit -Branch master -HistoryDepth $provenance.historyDepth -Destination (Join-Path $moduleRoot PublicGit)
 }
 foreach ($entry in $entries) {

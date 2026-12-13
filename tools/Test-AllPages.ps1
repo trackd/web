@@ -7,7 +7,7 @@ Does not execute recordings or contact external sites.
 .PARAMETER Path
 The generated Astro output directory.
 .EXAMPLE
-pwsh.exe -NoProfile -File ./tools/Test-AllPages.ps1 -Path ./dist
+pwsh.exe -NoProfile -File ./tools/Test-AllPages.ps1 -Path ./output/site
 .OUTPUTS
 A page and link count; a JSON report is written in the build directory.
 .NOTES

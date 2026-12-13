@@ -20,9 +20,25 @@ concurrency:
   group: recording-${{ inputs.module }}
   cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      runner: ${{ steps.module.outputs.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: module
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_MODULE: ${{ inputs.module }}
+        run: |
+          $module = (& ./tools/Get-SiteConfiguration.ps1 -Module $env:DOCS_MODULE).modules[0]
+          if (-not $module) { throw 'Unknown module input.' }
+          $runner = if ('Windows' -in $module.platforms) { 'windows-latest' } else { 'ubuntu-latest' }
+          "runner=$runner" >> $env:GITHUB_OUTPUT
   record:
+    needs: plan
     name: Record ${{ inputs.module }}${{ inputs.command && format(' / {0}', inputs.command) || '' }}
-    runs-on: ${{ inputs.module == 'TerminalSessions' && 'windows-latest' || 'ubuntu-latest' }}
+    runs-on: ${{ needs.plan.outputs.runner }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -63,6 +79,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dependency audit failed.' }
           npm test
           if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
+          ./tests/Test-ModuleIsolation.ps1
           ./tests/Test-RecordingInput.ps1
           ./tests/Test-RecordingDispatch.ps1
           ./tests/Test-ControllerCleanup.ps1
@@ -73,37 +90,46 @@ jobs:
           ./tests/Test-RecordingPersistence.ps1
           npm run build
           if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }
-          ./tools/Test-Site.ps1 -Path ./dist
-          ./tools/Test-AllPages.ps1 -Path ./dist
-          ./tools/Test-Release.ps1 -Path ./dist
+          ./tools/Test-Site.ps1 -Path ./output/site
+          ./tools/Test-AllPages.ps1 -Path ./output/site
+          ./tools/Test-Release.ps1 -Path ./output/site
       - name: Retain preview and recording evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: documentation-recording-review-${{ inputs.module }}
           path: |
-            dist
-            documentation
-            site.json
-            recording-inputs.lock.json
+            output/site
+            output/modules
+            input/*/module.lock.json
+            input/runtime.lock.json
             inputs/inputs.sha256.json
             inputs/restoration.json
             inputs/modules/PublicGit/provenance.json
             .local/recording-refresh
           include-hidden-files: true
           if-no-files-found: error
-      - name: Save validated source for repository persistence
+      - name: Select this module's validated output for persistence
         shell: pwsh -NoProfile -File {0}
-        run: Copy-Item ./content/gallery-packages.json ./gallery-packages.json
+        env:
+          DOCS_MODULE: ${{ inputs.module }}
+        run: |
+          $module = (& ./tools/Get-SiteConfiguration.ps1 -Module $env:DOCS_MODULE).modules[0]
+          $identity = $module.documentationId ?? $module.slug
+          $relative = "output/modules/$identity/$($module.version)"
+          $target = Join-Path .local/persist $relative
+          [void][IO.Directory]::CreateDirectory((Split-Path $target -Parent))
+          Copy-Item -LiteralPath $relative -Destination $target -Recurse
+          $inputTarget = Join-Path .local/persist "input/$identity"
+          [void][IO.Directory]::CreateDirectory($inputTarget)
+          Copy-Item -LiteralPath "input/$identity/module.lock.json" -Destination $inputTarget
+          Copy-Item -LiteralPath input/runtime.lock.json -Destination .local/persist/input
       - name: Upload validated source for repository persistence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: documentation-recording-source-${{ inputs.module }}
-          path: |
-            documentation
-            site.json
-            recording-inputs.lock.json
-            gallery-packages.json
+          path: .local/persist
+          include-hidden-files: true
           if-no-files-found: error
   persist:
     if: github.ref == 'refs/heads/main'

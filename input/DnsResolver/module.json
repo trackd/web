@@ -1,0 +1,18 @@
+{
+  "slug": "DnsResolver",
+  "name": "DnsResolver",
+  "description": "Resolve and test DNS records using .NET 11. Requires PowerShell 7.7 preview or newer.",
+  "tagline": "Resolve and test DNS records using .NET 11. Requires PowerShell 7.7 preview or newer.",
+  "repository": "https://github.com/trackd/DnsResolver",
+  "accent": "#64dfc3",
+  "package": "DnsResolver",
+  "status": "Requires PowerShell 7.7 preview",
+  "quickStartCommand": "Resolve-DnsRecord",
+  "quickStart": "Resolve-DnsRecord -Name example.com -Type A -TimeoutSec 10",
+  "quickStartDescription": "Look up a DNS address record",
+  "showcaseCommands": [
+    "Resolve-DnsRecord"
+  ],
+  "modulePath": "DnsResolver/0.1/DnsResolver.psd1",
+  "order": 2
+}
