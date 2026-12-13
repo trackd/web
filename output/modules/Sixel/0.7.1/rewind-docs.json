@@ -47,16 +47,16 @@
         "player": "addon",
         "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
         "cast": "ConvertTo-Sixel.showcase.rewind.zst",
-        "sha256": "2871b72b86b4a4177036d053c9c51e24d970462ae4079f9f2de2a7b40ffb0903",
+        "sha256": "3711676ee1a07c1276f567e9e428494599587763d58d6bb295a60c7980fe2e30",
         "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
         "exitCode": 0,
-        "duration": 16.6935036,
+        "duration": 16.7719351,
         "presentation": {
-          "sourceSha256": "c35a83d5f70e0a7fa320fcd7aef2bd3597230a0f550aa7fd2b7cfcf3cb8ffc67",
-          "sourceDuration": 17.4595929,
-          "startSeconds": 0.6895005,
-          "endSeconds": 17.3830041,
-          "duration": 16.6935036,
+          "sourceSha256": "5e80750dcd4b406f600e1737febb0fead02c69c1b5ab7dde2ffcbeccaad05c19",
+          "sourceDuration": 17.6497831,
+          "startSeconds": 0.8009882,
+          "endSeconds": 17.5729233,
+          "duration": 16.7719351,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -69,10 +69,10 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 17889.1797,
+          "wallMilliseconds": 18134.1016,
           "outputBytes": 222780,
           "captureAllocatedBytes": 280,
-          "presentationPreparationMilliseconds": 275.7415
+          "presentationPreparationMilliseconds": 283.6822
         },
         "presentationFeatures": [
           "images"
@@ -81,7 +81,7 @@
         "playbook": "ConvertTo-Sixel.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "66d4d2ea900f5bb2192b2ad339e3583af243ae027c050f857f97971e7e1d0169",
+          "sha256": "54884cf8bfdd10c82bf73730466e02efeda1710f92a55a3c109c69a39a0d4765",
           "policy": {
             "documentationId": "Sixel",
             "exampleId": "ConvertTo-Sixel.showcase",
@@ -105,8 +105,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -508,10 +508,10 @@
         "outputFiles": [
           {
             "path": "ConvertTo-Sixel.showcase.rewind.zst",
-            "sha256": "2871b72b86b4a4177036d053c9c51e24d970462ae4079f9f2de2a7b40ffb0903"
+            "sha256": "3711676ee1a07c1276f567e9e428494599587763d58d6bb295a60c7980fe2e30"
           }
         ],
-        "runId": "c6c91b5335a4455db87553aafcfe74af",
+        "runId": "83bcce71efac4ed78782455b2026bdd1",
         "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
         "sourceHooks": [
           {
@@ -520,7 +520,7 @@
           }
         ],
         "captureCast": "ConvertTo-Sixel.showcase.cast",
-        "captureSha256": "1082ad636251eace2c63333455910b58e56cda3eb5a2f825f09ed5feab744912"
+        "captureSha256": "68d5d20c1c9572c5b38456f48842e7dfb6c4e3483fbeb94dded068ac87d66e74"
       },
       "sourceRoot": "examples/ConvertTo-Sixel.showcase",
       "sourceState": "captured",
@@ -560,16 +560,16 @@
         "player": "addon",
         "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
         "cast": "ConvertTo-SixelGif.showcase.rewind.zst",
-        "sha256": "763a18bdc361219b06874adde18d183f2628f458363b99c90f16b31ed53c7ad7",
+        "sha256": "807cf9a484c677ce93da38f6d30bc3a689be6d9b5fa10c5c8ce9618975fc536b",
         "playbookSha256": "985c915359ffd2b55f2a45f65f465c1bfd02a6f2a29b0df16cf80a15c86bb59d",
         "exitCode": 0,
-        "duration": 17.2044777,
+        "duration": 17.3006238,
         "presentation": {
-          "sourceSha256": "8eae98483258257e8246e679c029fa697ef6e32ffd3d5fa958102901c2119b02",
-          "sourceDuration": 17.9602969,
-          "startSeconds": 0.6802104,
-          "endSeconds": 17.8846881,
-          "duration": 17.2044777,
+          "sourceSha256": "f5a7ec0eadd0d24d3a22d49b90a89c64684619bfcfc822c42c5231b14168f30f",
+          "sourceDuration": 18.1631114,
+          "startSeconds": 0.7869029,
+          "endSeconds": 18.0875267,
+          "duration": 17.3006238,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -582,10 +582,10 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 18226.1183,
+          "wallMilliseconds": 18497.2787,
           "outputBytes": 2976507,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 951.7563
+          "presentationPreparationMilliseconds": 871.9859
         },
         "presentationFeatures": [
           "images"
@@ -594,7 +594,7 @@
         "playbook": "ConvertTo-SixelGif.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "cf4beb3733cc8c3bf5119ab428006a4b5a0ac5302b2c9838d7a096e4c4830603",
+          "sha256": "142c9c68688a1132e7dc44869d7835e50a3143a8a5713e72b5f2f21ddc2f5948",
           "policy": {
             "documentationId": "Sixel",
             "exampleId": "ConvertTo-SixelGif.showcase",
@@ -618,8 +618,8 @@
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
             "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
-            "powerShell": "7.7.0",
-            "runtime": ".NET 11.0.0-rc.3.26522.148",
+            "powerShell": "7.7.1",
+            "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
             "architecture": "X64",
             "culture": "",
@@ -1021,10 +1021,10 @@
         "outputFiles": [
           {
             "path": "ConvertTo-SixelGif.showcase.rewind.zst",
-            "sha256": "763a18bdc361219b06874adde18d183f2628f458363b99c90f16b31ed53c7ad7"
+            "sha256": "807cf9a484c677ce93da38f6d30bc3a689be6d9b5fa10c5c8ce9618975fc536b"
           }
         ],
-        "runId": "f5420f938c9646c28c8be7c531967772",
+        "runId": "c6dad67463c249f387e79065b7df1be2",
         "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
         "sourceHooks": [
           {
@@ -1033,7 +1033,7 @@
           }
         ],
         "captureCast": "ConvertTo-SixelGif.showcase.cast",
-        "captureSha256": "c85be9309680404282ae06ddcfe4f94ffc8ca2b2a79d22cbfe35aa2c79fe241d"
+        "captureSha256": "de963cd2d9595fa277c0f8298d55abffdc63d52a2f2dcd3767dc7b80229cf0c8"
       },
       "sourceRoot": "examples/ConvertTo-SixelGif.showcase",
       "sourceState": "captured",
@@ -1078,8 +1078,8 @@
     {
       "role": "media",
       "path": "recordings/ConvertTo-Sixel.showcase.rewind.zst",
-      "bytes": 89274,
-      "sha256": "2871b72b86b4a4177036d053c9c51e24d970462ae4079f9f2de2a7b40ffb0903"
+      "bytes": 89060,
+      "sha256": "3711676ee1a07c1276f567e9e428494599587763d58d6bb295a60c7980fe2e30"
     },
     {
       "role": "source",
@@ -1096,8 +1096,8 @@
     {
       "role": "media",
       "path": "recordings/ConvertTo-SixelGif.showcase.rewind.zst",
-      "bytes": 765404,
-      "sha256": "763a18bdc361219b06874adde18d183f2628f458363b99c90f16b31ed53c7ad7"
+      "bytes": 762614,
+      "sha256": "807cf9a484c677ce93da38f6d30bc3a689be6d9b5fa10c5c8ce9618975fc536b"
     },
     {
       "role": "source",
