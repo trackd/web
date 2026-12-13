@@ -110,34 +110,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Add-TextMateLanguage.showcase.cast.zst",
-        "sha256": "ab73944c299ae42ac4b8020f36f8f20427f3057a05d086f2cec48c9067a1361e",
+        "sha256": "bda6808ec94e05d888165b9a0ee49c1aea729039d5af57d87c6fe2cb0146c77e",
         "playbookSha256": "323c09bab336d258c87a620d7c31050e1acb72036522a7193b1791d47ea17985",
         "exitCode": 0,
-        "duration": 6.7793664,
+        "duration": 6.7750425000000005,
         "presentation": {
-          "sourceSha256": "6e3f1f60a38414f0e3aacd4f131f2d3035a6e5c4db9ba184e9fd85ef42aebbdd",
-          "sourceDuration": 7.554699,
-          "startSeconds": 0.6988771,
-          "endSeconds": 7.4782435,
-          "duration": 6.7793664,
+          "sourceSha256": "73c0d977469cbe3a12f3a13b18a93a182d5446d08f218fe84d6ebfedd9a01803",
+          "sourceDuration": 7.5431029,
+          "startSeconds": 0.6915736,
+          "endSeconds": 7.4666161,
+          "duration": 6.7750425000000005,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 7930.7767,
+          "wallMilliseconds": 7968.7904,
           "outputBytes": 883,
-          "captureAllocatedBytes": 808,
-          "presentationPreparationMilliseconds": 40.274
+          "captureAllocatedBytes": 832,
+          "presentationPreparationMilliseconds": 48.1682
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Add-TextMateLanguage.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "faabc2a7499dbb38d7fe57e25fb9186033182cc1dc97c960c4e918b605a2cc82",
+          "sha256": "323ab7e98a4f922a23ecab74fabdcee629401ac4eedb7da77dcc9aae6906f0d3",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Add-TextMateLanguage.showcase",
@@ -159,8 +164,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -169,6 +174,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -369,6 +392,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -376,8 +453,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -388,8 +465,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -472,8 +549,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -519,30 +596,6 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
@@ -556,57 +609,51 @@
             {
               "role": "example",
               "path": "Add-TextMateLanguage.json",
-              "bytes": 695,
-              "sha256": "88b9d6399f714d5bd96b7d8f1882d4d6ad077484beae4b14478d3cfd194f8c71"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+              "bytes": 542,
+              "sha256": "5150382ca845d20ac1118e081be1aee5e14fdda8666f4e8153ef29ad39f1863c"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Add-TextMateLanguage.showcase.cast.zst",
-            "sha256": "ab73944c299ae42ac4b8020f36f8f20427f3057a05d086f2cec48c9067a1361e"
+            "sha256": "bda6808ec94e05d888165b9a0ee49c1aea729039d5af57d87c6fe2cb0146c77e"
           }
         ],
-        "runId": "3170e4def3f54a0c9ea75c6d9f16fff5",
+        "runId": "7a9aa29fee9c4313af58ea0e82893c86",
         "sourceCode": "Add-TextMateLanguage -Path $grammarPath -Name widget -Extension .widget -PassThru\n    'deploy api region north' | Format-TextMate -Language widget",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Add-TextMateLanguage.showcase.cast",
-        "captureSha256": "9616b02bc5eabc4815de09218d8392dd0b92269529debe73504535a5ea1c7674"
+        "captureSha256": "9ce91273e6c9f6c5fd32a8106bb1a1b9d3a15b1e9e44c837cc4fdfc0adcafa2b"
       },
       "sourceRoot": "examples/Add-TextMateLanguage.showcase",
       "sourceState": "captured",
@@ -614,18 +661,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -650,34 +685,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Add-TextMateTheme.showcase.cast.zst",
-        "sha256": "abf9925183932ae1e59661631ffcbe5c963b271c0cbfe9669576eec9ed0c519c",
+        "sha256": "e3c2969a8b4ef9b7ea1c4c0eac89e8cd9506d30f02e541604c0dd829ccfd64fe",
         "playbookSha256": "62f20e6afd642ba40ebbff2b91e3f389cf8fc7edfef12d97444a62d07ad6e172",
         "exitCode": 0,
-        "duration": 6.7743906,
+        "duration": 6.8806145999999995,
         "presentation": {
-          "sourceSha256": "d56d7e4eaeafe6ae9617fb4a846a302faeefc9b29541f8d3060a1f7def5340ec",
-          "sourceDuration": 7.6053137,
-          "startSeconds": 0.679949,
-          "endSeconds": 7.4543396,
-          "duration": 6.7743906,
+          "sourceSha256": "75d561b6805390c7307d7c9ef31d1fbc3ad535e36bb24e26be9c45bf3bb3f20e",
+          "sourceDuration": 7.6364354,
+          "startSeconds": 0.6801871,
+          "endSeconds": 7.5608017,
+          "duration": 6.8806145999999995,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 7914.1125,
+          "wallMilliseconds": 7955.3339,
           "outputBytes": 738,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 28.2868
+          "presentationPreparationMilliseconds": 4.2376
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Add-TextMateTheme.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "b88d5c825e1f248b9c32f9071015c4cd01a867a8ee2331e17de2920d7ae154a1",
+          "sha256": "7e24ed3727c8087dbd4abcd7d9cd6b39c9ced1b9104c7e577ff689a525a54d7b",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Add-TextMateTheme.showcase",
@@ -699,8 +739,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -709,6 +749,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -909,6 +967,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -916,8 +1028,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -928,8 +1040,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -1012,8 +1124,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -1059,30 +1171,6 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
@@ -1096,57 +1184,51 @@
             {
               "role": "example",
               "path": "Add-TextMateTheme.json",
-              "bytes": 650,
-              "sha256": "d3ad666bc9b6c7a4e73fd13305dfee34448d1cb5b89157e0500f4a646af432cd"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
+              "bytes": 497,
+              "sha256": "5b3fc3c819465b715a51124c47c73c9d3b46158919da9c78a833fb57abaee5ac"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Add-TextMateTheme.showcase.cast.zst",
-            "sha256": "abf9925183932ae1e59661631ffcbe5c963b271c0cbfe9669576eec9ed0c519c"
+            "sha256": "e3c2969a8b4ef9b7ea1c4c0eac89e8cd9506d30f02e541604c0dd829ccfd64fe"
           }
         ],
-        "runId": "308c7ed0b48b4a0fb846ab07c1b9b965",
+        "runId": "b7b3194528f8418ab38a41304e699029",
         "sourceCode": "Add-TextMateTheme -Path $themePath -Name DocumentationMint -PassThru\n    $source | Format-PowerShell -Theme DocumentationMint",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Add-TextMateTheme.showcase.cast",
-        "captureSha256": "e24f8af47473ed28f2e976b33795ff6fdfda93a5a6ac2cb1a427c2c0df6b00a0"
+        "captureSha256": "92953c8a6ea03ac656ac0bffc4985252404798e3523bd12982d4bb30ffbcd573"
       },
       "sourceRoot": "examples/Add-TextMateTheme.showcase",
       "sourceState": "captured",
@@ -1154,18 +1236,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -1190,34 +1260,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-CSharp.showcase.cast.zst",
-        "sha256": "e23d69ddebbd35b9284f82e4019300bef5c34e4a173963678c6c49a2e2995b64",
+        "sha256": "12691475403cda3c115530860aca99a620ebac11706b5967e788d6f6337dadc7",
         "playbookSha256": "87e55cde4e30888408bbee3296eabdf96796de36a746ae2fa1e2af86da40887e",
         "exitCode": 0,
-        "duration": 6.880167800000001,
+        "duration": 6.8918684,
         "presentation": {
-          "sourceSha256": "5eade54eecb6f9e418f41a5043acf5352b763e25f9af7aafa4daeb6885d8e417",
-          "sourceDuration": 7.6523277,
-          "startSeconds": 0.6816121,
-          "endSeconds": 7.5617799,
-          "duration": 6.880167800000001,
+          "sourceSha256": "f89c8c760e55e45f2e37ec4eec5998db2f291ba35305f199e0450d15bcfe2baf",
+          "sourceDuration": 7.6478473,
+          "startSeconds": 0.6804103,
+          "endSeconds": 7.5722787,
+          "duration": 6.8918684,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 7885.425,
+          "wallMilliseconds": 7888.8742,
           "outputBytes": 1724,
           "captureAllocatedBytes": 10288,
-          "presentationPreparationMilliseconds": 31.5157
+          "presentationPreparationMilliseconds": 3.2799
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-CSharp.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "1a535ba2df921425bed5ae5a93d8fb4e754757f7b5d3a9b4867850817c00a1d4",
+          "sha256": "bb0c6cfd78f72f6d5d95ecb115ec59ab8ef77bc50cf0ab04159576a24f8f1a57",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-CSharp.showcase",
@@ -1239,8 +1314,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -1249,6 +1324,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -1449,6 +1542,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -1456,8 +1603,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -1468,8 +1615,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -1552,8 +1699,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -1599,51 +1746,9 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
             },
             {
               "role": "example",
@@ -1654,39 +1759,51 @@
             {
               "role": "example",
               "path": "Format-CSharp.json",
-              "bytes": 668,
-              "sha256": "043d2b6c354d1015955247b304a2e27c98fd934561fe684de62f0a8318ad3fcb"
+              "bytes": 515,
+              "sha256": "2187062a7297c8f69f4b37456aea23c82691b39895cec80058be55fbe703ac73"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Format-CSharp.showcase.cast.zst",
-            "sha256": "e23d69ddebbd35b9284f82e4019300bef5c34e4a173963678c6c49a2e2995b64"
+            "sha256": "12691475403cda3c115530860aca99a620ebac11706b5967e788d6f6337dadc7"
           }
         ],
-        "runId": "115c9b9d4e264b628d40b1d7ab2bd028",
+        "runId": "a58e6ab445a14987a2b443681c4c01d4",
         "sourceCode": "@'\npublic class Deployment {\n    public bool IsReady(int checks) {\n        return checks >= 3;\n    }\n}\n'@ | Format-CSharp -LineNumbers",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Format-CSharp.showcase.cast",
-        "captureSha256": "bd61be2bd3eca62e519c709b0207e0d35b88463c8de2d14f3e12d1314a0391bf"
+        "captureSha256": "7b9018fdd0ad8f99b044da17ca1accf8ab65f52eaca33eec6f476c87bf99d6f1"
       },
       "sourceRoot": "examples/Format-CSharp.showcase",
       "sourceState": "captured",
@@ -1694,18 +1811,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -1730,34 +1835,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-Markdown.showcase.cast.zst",
-        "sha256": "72a9ea7175dd766bf3d45c8aee664dcc6d598c50357cac62ba90742abf55706a",
+        "sha256": "ad075c9d0e0220e8de6fbe299845dd2547a9fe4a32ad78c6ad106d5b4d236926",
         "playbookSha256": "c0d0f13b8d1eec439beebda9da94030506b698370d6537b104ad707f902f1fae",
         "exitCode": 0,
-        "duration": 10.2757303,
+        "duration": 10.3891354,
         "presentation": {
-          "sourceSha256": "9f4d9e177fbd75273964c7cc270171269759742b08aaa4e10fb17bfd39278d60",
-          "sourceDuration": 11.033157,
-          "startSeconds": 0.6818749,
-          "endSeconds": 10.9576052,
-          "duration": 10.2757303,
+          "sourceSha256": "7679825f3656e1451b763acf5a6ebcf58bb2922e9c0916d194d740e7b54f8a87",
+          "sourceDuration": 11.1454287,
+          "startSeconds": 0.6807433,
+          "endSeconds": 11.0698787,
+          "duration": 10.3891354,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 11303.5432,
+          "wallMilliseconds": 11381.9148,
           "outputBytes": 3163,
           "captureAllocatedBytes": 104,
-          "presentationPreparationMilliseconds": 1.695
+          "presentationPreparationMilliseconds": 1.7523
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-Markdown.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "12f7bdd815a33d3726bcdcbc43197993f3bd15a0a5fb4fc214d82fdd180e549f",
+          "sha256": "ae353050fe3033f327c3b74f3fe151054cde9c30ea7907f3b329682010c3a5e7",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-Markdown.showcase",
@@ -1779,8 +1889,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -1789,6 +1899,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -1989,6 +2117,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -1996,8 +2178,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -2008,8 +2190,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -2092,8 +2274,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -2139,51 +2321,9 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
             },
             {
               "role": "example",
@@ -2194,39 +2334,51 @@
             {
               "role": "example",
               "path": "Format-Markdown.json",
-              "bytes": 559,
-              "sha256": "0dd8adfb730a6fa5c67072248b9e198327fea2d254fce506fde09632a6ab0799"
+              "bytes": 406,
+              "sha256": "e009f4b53164e62eab2fd92da46f883560effe5c63d92d5b6cd4aaa9d53b1ac6"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Format-Markdown.showcase.cast.zst",
-            "sha256": "72a9ea7175dd766bf3d45c8aee664dcc6d598c50357cac62ba90742abf55706a"
+            "sha256": "ad075c9d0e0220e8de6fbe299845dd2547a9fe4a32ad78c6ad106d5b4d236926"
           }
         ],
-        "runId": "7bd951d70be345f9a89d1678deabc307",
+        "runId": "a3a6f447778f409ab1d17983af8090d7",
         "sourceCode": "$markdown | Format-Markdown",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Format-Markdown.showcase.cast",
-        "captureSha256": "74cfd6811c0fbfd4a7e077892cb2fc474fc5d60f01941b21ee6b1721175d02b3"
+        "captureSha256": "ed1ea7d5092f20fde5205443b474bae1a39658c6e216ed48c3cd69fb195b6c9a"
       },
       "sourceRoot": "examples/Format-Markdown.showcase",
       "sourceState": "captured",
@@ -2234,18 +2386,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -2270,34 +2410,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-PowerShell.showcase.cast.zst",
-        "sha256": "891fc972ff32eccc3592088dc040af666217c827905d9f36c820267d32031964",
+        "sha256": "97d15317656262c36c91ed775e47831573dc4a65175db45fa450d71203ade6c9",
         "playbookSha256": "5b9e0f603d77cd542121e9f07070ac7a5682bce51c6dd39a8d8dedcf6bac5a0b",
         "exitCode": 0,
-        "duration": 6.7751461,
+        "duration": 6.8824942,
         "presentation": {
-          "sourceSha256": "7d0c557884ebac309784400b3afa783465acbf804e974588574e3964fdc005b8",
-          "sourceDuration": 7.5307495,
-          "startSeconds": 0.6800616,
-          "endSeconds": 7.4552077,
-          "duration": 6.7751461,
+          "sourceSha256": "c84bd157d5a9dfb22d753b9b2fcbc35f8845b76116c8080bc9470a59d2492b0f",
+          "sourceDuration": 7.63837,
+          "startSeconds": 0.6803597,
+          "endSeconds": 7.5628539,
+          "duration": 6.8824942,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 7759.5095,
+          "wallMilliseconds": 7905.781,
           "outputBytes": 1162,
-          "captureAllocatedBytes": 8024,
-          "presentationPreparationMilliseconds": 1.5535
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 1.3107
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-PowerShell.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a653ca3989e2111f8b51af7773e2b8cce4e1a09840d2cb995baf399c24449284",
+          "sha256": "c5e0149af975adc7f1b8d26cde57330ea4e50304f09c085c0bd9086ac39bda99",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-PowerShell.showcase",
@@ -2319,8 +2464,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -2329,6 +2474,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -2529,6 +2692,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -2536,8 +2753,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -2548,8 +2765,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -2632,8 +2849,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -2679,51 +2896,9 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
             },
             {
               "role": "example",
@@ -2734,39 +2909,51 @@
             {
               "role": "example",
               "path": "Format-PowerShell.json",
-              "bytes": 574,
-              "sha256": "069156c061e0b64021cf8418f4b911cbbefe80f7e6ad1859050c8af2d4bcee53"
+              "bytes": 421,
+              "sha256": "ec12c2333e2c2d1c294d621164d737ae9ec3e5c16f07068b4fd27247b74872e2"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Format-PowerShell.showcase.cast.zst",
-            "sha256": "891fc972ff32eccc3592088dc040af666217c827905d9f36c820267d32031964"
+            "sha256": "97d15317656262c36c91ed775e47831573dc4a65175db45fa450d71203ade6c9"
           }
         ],
-        "runId": "943184e5ddf540bb94e6b0ddc553d44c",
+        "runId": "da389392d83e41a38391644649e4486c",
         "sourceCode": "$source | Format-PowerShell -LineNumbers",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Format-PowerShell.showcase.cast",
-        "captureSha256": "f9fd8ee7f7a65e40318e63aac50bc3da292f205bf10e5b450e248557549d76c4"
+        "captureSha256": "44aefc5f31f2c6964f7f99520e890debdf5f9124330e383da62361c9f0766712"
       },
       "sourceRoot": "examples/Format-PowerShell.showcase",
       "sourceState": "captured",
@@ -2774,18 +2961,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -2810,34 +2985,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-TextMate.showcase.cast.zst",
-        "sha256": "19fe2419566b48fd7b61acb24af8f3c0fc6c10858146cb03013dbf1925ba1e64",
+        "sha256": "42963ebe7b2c2a3f264ba3dcfc1090897f4d97dacbf21dc14d2d05ff2db08885",
         "playbookSha256": "148d52fe0d8386483dcba66218e10153eda70e6793042ccd0c1f694079b7ecea",
         "exitCode": 0,
-        "duration": 6.774817,
+        "duration": 6.7751282,
         "presentation": {
-          "sourceSha256": "bd2787b896d9fd6b3150185c440f64aa792b491b24644431a2630937a041099c",
-          "sourceDuration": 7.4257805,
-          "startSeconds": 0.575427,
-          "endSeconds": 7.350244,
-          "duration": 6.774817,
+          "sourceSha256": "d8d35655a73d868c813531720abcb3f9ea5cd6921c68095bde732215a25affd7",
+          "sourceDuration": 7.5305724,
+          "startSeconds": 0.6798627,
+          "endSeconds": 7.4549909,
+          "duration": 6.7751282,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 7657.6264,
+          "wallMilliseconds": 7771.9181,
           "outputBytes": 879,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.5488
+          "presentationPreparationMilliseconds": 1.2027
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-TextMate.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "8a358d9e3dcadb0915c9e69f19557d95d1634bf7f4a6c6f5a0cf45cec09ac3ec",
+          "sha256": "7bf93116313fc6038b4f71c70c3400bf8a84b0a6794336ffb290185656c4b06b",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-TextMate.showcase",
@@ -2859,8 +3039,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -2869,6 +3049,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -3069,6 +3267,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -3076,8 +3328,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -3088,8 +3340,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -3172,8 +3424,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -3219,51 +3471,9 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
             },
             {
               "role": "example",
@@ -3274,39 +3484,51 @@
             {
               "role": "example",
               "path": "Format-TextMate.json",
-              "bytes": 612,
-              "sha256": "3c58b8fd3f189dca5633fb756a575d8ae03529e2fedb772b1adc0bce9319d990"
+              "bytes": 459,
+              "sha256": "50783375c305401c8333425744731b63a6c4346cb78d26a3ea339b03cddc694c"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Format-TextMate.showcase.cast.zst",
-            "sha256": "19fe2419566b48fd7b61acb24af8f3c0fc6c10858146cb03013dbf1925ba1e64"
+            "sha256": "42963ebe7b2c2a3f264ba3dcfc1090897f4d97dacbf21dc14d2d05ff2db08885"
           }
         ],
-        "runId": "a602d1b312204a21a776ea18ceced7e4",
+        "runId": "95a5322e7a2c4f50b1bbf3bcfbc9ebb5",
         "sourceCode": "'{\"service\":\"api\",\"replicas\":3,\"healthy\":true}' | Format-TextMate -Language json",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Format-TextMate.showcase.cast",
-        "captureSha256": "de8601804160ec0f740af0c5e4efece7e7439be0552d69c6f67ad205defbb023"
+        "captureSha256": "3ce271f144b93ab367fddecdab6429784b43e235ca5ca986321fd90d2f26b485"
       },
       "sourceRoot": "examples/Format-TextMate.showcase",
       "sourceState": "captured",
@@ -3314,18 +3536,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -3350,34 +3560,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TextMateGrammar.showcase.cast.zst",
-        "sha256": "842d3a81b524dd152fec7abacbb463b37c4ffdc2879a08861214b6ee5b61164b",
+        "sha256": "01107e8d990924173f9ca578d0d4be578ebfc60e0e0fb51cd94fcc0c1ff68500",
         "playbookSha256": "b45cb6b95d237de09172de83a3514c5d60e489b9ab06c8b769c9156a06efb293",
         "exitCode": 0,
-        "duration": 6.6697432,
+        "duration": 6.6676257,
         "presentation": {
-          "sourceSha256": "ac983e9d85fefffd8f80f742fc24a84ee21827cab74053b8e3aa48a278b9e860",
-          "sourceDuration": 7.3202913,
-          "startSeconds": 0.5748951,
-          "endSeconds": 7.2446383,
-          "duration": 6.6697432,
+          "sourceSha256": "2edddf3c8ded65a4a450b28bdb63cd4bdf9fbe172eba7edc29e79065a13c878e",
+          "sourceDuration": 7.4984437,
+          "startSeconds": 0.5740826,
+          "endSeconds": 7.2417083,
+          "duration": 6.6676257,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 7556.4721,
+          "wallMilliseconds": 7741.9876,
           "outputBytes": 784,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.2234
+          "presentationPreparationMilliseconds": 0.8884
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TextMateGrammar.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a7e2743742acaa8a79564f163526d5e865c1c9649b6813edfb4121f862707f64",
+          "sha256": "8713c0a7dee92ccb4a1650942f9ddb1f669283f2ab223f8b9ea0218c18cbeb52",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Get-TextMateGrammar.showcase",
@@ -3399,8 +3614,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -3409,6 +3624,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -3609,6 +3842,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -3616,8 +3903,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -3628,8 +3915,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -3712,8 +3999,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -3759,51 +4046,9 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
             },
             {
               "role": "example",
@@ -3814,39 +4059,51 @@
             {
               "role": "example",
               "path": "Get-TextMateGrammar.json",
-              "bytes": 611,
-              "sha256": "d7500e972e0424349dacd2cbf99fe091d628de0c6017a67e41e8ff002c0ee05e"
+              "bytes": 458,
+              "sha256": "9b2e6fd83e7d5d16ea99dbdce5e8ec0588a1d35899f7301fb2f7fbe5ee5b14ca"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-TextMateGrammar.showcase.cast.zst",
-            "sha256": "842d3a81b524dd152fec7abacbb463b37c4ffdc2879a08861214b6ee5b61164b"
+            "sha256": "01107e8d990924173f9ca578d0d4be578ebfc60e0e0fb51cd94fcc0c1ff68500"
           }
         ],
-        "runId": "10b97f3f4d064741880530517379047e",
+        "runId": "ec1101f2f8b345fba7591670de78bad1",
         "sourceCode": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Get-TextMateGrammar.showcase.cast",
-        "captureSha256": "21ff68a6c058f20e340cdd301df4d303830547d202eb6242bce7daed983108d4"
+        "captureSha256": "95153eb994195bcc8945b036ba6e735b0073ab0e9163abc59d98cb9143590f89"
       },
       "sourceRoot": "examples/Get-TextMateGrammar.showcase",
       "sourceState": "captured",
@@ -3854,18 +4111,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -3890,34 +4135,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Out-Page.showcase.cast.zst",
-        "sha256": "c1f8cfe40b2e0cd4f63ac8b38073e8df56e99cc54127b47ced947a8a7d43066c",
+        "sha256": "9e154066205ee015cbec667439c0b9255b846a9af11f7b751f32c1f70e79cc2b",
         "playbookSha256": "a61efc2d86ba2b8791c60dacc3db747da5efabe8bd8e3a9b282023b5175f5a8a",
         "exitCode": 0,
-        "duration": 20.21969,
+        "duration": 20.2881793,
         "presentation": {
-          "sourceSha256": "d135652bc1efad7859fc5bd30ea0f4c270863bd7c978aae44314218098c5a8f5",
-          "sourceDuration": 20.8996484,
-          "startSeconds": 0.574246,
-          "endSeconds": 20.793936,
-          "duration": 20.21969,
+          "sourceSha256": "9b7b225dbc7a53aaf20180af1890d34df046b1045a18753cedb6136f62b3f77e",
+          "sourceDuration": 20.9681654,
+          "startSeconds": 0.5741546,
+          "endSeconds": 20.8623339,
+          "duration": 20.2881793,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 21127.7546,
+          "wallMilliseconds": 21214.518,
           "outputBytes": 8604,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 1.8569
+          "presentationPreparationMilliseconds": 1.7578
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Out-Page.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "0f6ba87f9bdee957c5b292804b5f6ee5ff2237a5120c537a4f31bf30dcd1f474",
+          "sha256": "71be23bfe04616f8c2c1b7bee30c24554a6955bdd34e92f5793b35b636090c0b",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Out-Page.showcase",
@@ -3939,8 +4189,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -3949,6 +4199,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -4149,6 +4417,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -4156,8 +4478,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -4168,8 +4490,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -4252,8 +4574,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -4299,51 +4621,9 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
             },
             {
               "role": "example",
@@ -4354,39 +4634,51 @@
             {
               "role": "example",
               "path": "Out-Page.json",
-              "bytes": 1224,
-              "sha256": "a18149f88335fba1f3adc88c72ccc12cc7bc25e05b9f93b65ef6c91d68947331"
+              "bytes": 1071,
+              "sha256": "90fe80a4bdaf6f54616a78f35a00481e73d144e6c6568c75f7066deb01d987dd"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Out-Page.showcase.cast.zst",
-            "sha256": "c1f8cfe40b2e0cd4f63ac8b38073e8df56e99cc54127b47ced947a8a7d43066c"
+            "sha256": "9e154066205ee015cbec667439c0b9255b846a9af11f7b751f32c1f70e79cc2b"
           }
         ],
-        "runId": "697306de700745548fbe52e29323051f",
+        "runId": "ac589cd820814faf8df3f1ba1d16bcdb",
         "sourceCode": "$longMarkdown | Format-Markdown | Out-Page",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Out-Page.showcase.cast",
-        "captureSha256": "9608bac89ced9ec9592031429fc4fe9ad88cc6922885546eefa7d758c74bb3ff"
+        "captureSha256": "353b1b8c7ae0355ce81143ac609a5b0d20e9b773741eae6bf5da8e0ac624c548"
       },
       "sourceRoot": "examples/Out-Page.showcase",
       "sourceState": "captured",
@@ -4394,18 +4686,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -4430,34 +4710,39 @@
         "player": "official",
         "bundle": null,
         "cast": "Test-TextMate.showcase.cast.zst",
-        "sha256": "46cd58d5eb7f9b8266093fed73504b4c0133fb1e1e6cf838989210782dfa2ce6",
+        "sha256": "fec92e52a1970d2efe6e917afee019ed7ebb97a5e19d7795bc17a4743a09a46e",
         "playbookSha256": "7f39d45601e2f755bc0dddba0f498395c5abe42d9bd30b726befe2a821967904",
         "exitCode": 0,
-        "duration": 6.6704812,
+        "duration": 6.6807666,
         "presentation": {
-          "sourceSha256": "95d89730ea467b946a8f2699e47fdeef43f10ad93f9b3fe718ce69f3a4f35156",
-          "sourceDuration": 7.3201116,
-          "startSeconds": 0.5738632,
-          "endSeconds": 7.2443444,
-          "duration": 6.6704812,
+          "sourceSha256": "ac065b8d28d2c60a42a833327e210bfaa8d72818659c96e955074817e0429b10",
+          "sourceDuration": 7.3307227,
+          "startSeconds": 0.5742514,
+          "endSeconds": 7.255018,
+          "duration": 6.6807666,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
         "imageCount": 0,
-        "recordingProfile": null,
+        "recordingProfile": {
+          "path": "recording-profile.json",
+          "environmentKeys": [],
+          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+        },
         "captureMetrics": {
-          "wallMilliseconds": 7564.7306,
+          "wallMilliseconds": 7588.1195,
           "outputBytes": 114,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.7977
+          "presentationPreparationMilliseconds": 0.5915
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Test-TextMate.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "7e9080b148ebc96be9e11245e535532be11c4c80cb9a454ca5a146754741a816",
+          "sha256": "5b3497fa28d33f4606fcc7260e3b8d6c77ad8bbd28a75054485d82972b3871c5",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Test-TextMate.showcase",
@@ -4479,8 +4764,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": null,
-            "recordingThemeSha256": null,
+            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
+            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -4489,6 +4774,24 @@
             "timeZone": "Etc/UTC"
           },
           "files": [
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/Initialize.ps1",
+              "bytes": 1363,
+              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "artifact",
+              "path": "dependency/Presentation/theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+            },
             {
               "role": "artifact",
               "path": "dependency/Sixel/Sixel.format.ps1xml",
@@ -4689,6 +4992,60 @@
             },
             {
               "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.deps.json",
+              "bytes": 941,
+              "sha256": "b7947e544841bb079cc3b42a7326d17f453733cec37ebebe36854067746d73bc"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.dll",
+              "bytes": 180224,
+              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/Rewind.Docs.psd1",
+              "bytes": 699,
+              "sha256": "bcbaf645d6d11f8318cf89f205d8da065cd875c4541c39fda52e229b1a58068b"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/en-US/Rewind.Docs.dll-Help.xml",
+              "bytes": 93493,
+              "sha256": "dcf208d4c4a8548ff2c5213e429d59cb0babbecf2c30d738c438e0a8b499158c"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/capture-report-v1.schema.json",
+              "bytes": 960,
+              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/example-v1.schema.json",
+              "bytes": 4132,
+              "sha256": "51dcb8542ea6f1059655c29ac3d8ccdd9bdabb4c5678476acec85f80bfe66a02"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/manifest-v1.schema.json",
+              "bytes": 1998,
+              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v1.schema.json",
+              "bytes": 1931,
+              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
+            },
+            {
+              "role": "artifact",
+              "path": "rewind-docs/schemas/docs/package-v2.schema.json",
+              "bytes": 4515,
+              "sha256": "bdb52b1a6b89b8bfe35a92348e854ff1bd1c8048516ed726a6da14043cfb1f51"
+            },
+            {
+              "role": "artifact",
               "path": "rewind/Rewind.deps.json",
               "bytes": 1002,
               "sha256": "565ae7db318f21dd54861c36faa7c3cd7b7acba8531953f9abf390219b2fcdb6"
@@ -4696,8 +5053,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 683008,
-              "sha256": "fd2562a7d17d3bff166d814d4d7d6351387476198359842d66a15e851cf79999"
+              "bytes": 543744,
+              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
             },
             {
               "role": "artifact",
@@ -4708,8 +5065,8 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.psd1",
-              "bytes": 814,
-              "sha256": "959622e291e004767b52caab0e210ea311583d956d21e827c3c8800918d87b42"
+              "bytes": 639,
+              "sha256": "eaa9addaff689760b0daa7ebd02a97c5c08f68ec9f176e0bcefb93b34139decb"
             },
             {
               "role": "artifact",
@@ -4792,8 +5149,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 316359,
-              "sha256": "ce98e509decbb1b3f6b6ab3d56c32582a2076d1920eff77ddc9a527d8a5090a0"
+              "bytes": 233730,
+              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
             },
             {
               "role": "artifact",
@@ -4839,51 +5196,9 @@
             },
             {
               "role": "artifact",
-              "path": "rewind/schemas/docs/capture-report-v1.schema.json",
-              "bytes": 960,
-              "sha256": "c44085f2ba001e9dcb523646a0170112ae7aad874899834c5cfea73d55b8c778"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/example-v1.schema.json",
-              "bytes": 3969,
-              "sha256": "15939989bbed618767da5ce28e037e4225186b4f14609f0df90ca19413ea2164"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/manifest-v1.schema.json",
-              "bytes": 1998,
-              "sha256": "de38af215ab1c802e3f2a73f491d715b985ba625473c2e997912351f3b2a1cf3"
-            },
-            {
-              "role": "artifact",
-              "path": "rewind/schemas/docs/package-v1.schema.json",
-              "bytes": 1931,
-              "sha256": "b4861941f62aa0d539c39c93be2e2f315a3dbc4c0e483027d18fb951f6273840"
-            },
-            {
-              "role": "artifact",
               "path": "rewind/vt/contour-sequences.json",
               "bytes": 73808,
               "sha256": "b36dfdd1cba763c33a5ae751717da88579b9b065c6f8352a2925467d70052596"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Initialize-DemoSession.ps1",
-              "bytes": 1327,
-              "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/Nord.json",
-              "bytes": 535,
-              "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-            },
-            {
-              "role": "example",
-              "path": "DemoHarness/terminal-theme.json",
-              "bytes": 3900,
-              "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
             },
             {
               "role": "example",
@@ -4894,39 +5209,51 @@
             {
               "role": "example",
               "path": "Test-TextMate.json",
-              "bytes": 616,
-              "sha256": "2e14a7e9e17b32ab853d47134b69d31f8275d104b55929bbe142037c2a658af3"
+              "bytes": 463,
+              "sha256": "d184fa14ea95587396db7e82b4054c7dd4d65bc8dda839ea5c76858fe59685ea"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1505,
-              "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+              "bytes": 1577,
+              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
             },
             {
               "role": "help",
               "path": "source.json",
               "bytes": 277,
               "sha256": "d463d9bedfca5aa7c45ca398449b7430717e1b7fb70c7cd1d6d9f6933bd0c783"
+            },
+            {
+              "role": "profile",
+              "path": "recording-profile.json",
+              "bytes": 52,
+              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+            },
+            {
+              "role": "profile",
+              "path": "theme.json",
+              "bytes": 4162,
+              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Test-TextMate.showcase.cast.zst",
-            "sha256": "46cd58d5eb7f9b8266093fed73504b4c0133fb1e1e6cf838989210782dfa2ce6"
+            "sha256": "fec92e52a1970d2efe6e917afee019ed7ebb97a5e19d7795bc17a4743a09a46e"
           }
         ],
-        "runId": "ce88eb8f021047a3b5c27f48975e1605",
+        "runId": "c136f4bd32bc4b929e2e389b90579a36",
         "sourceCode": "Test-TextMate -Extension .ps1\n    Test-TextMate -Extension .not-a-real-language",
         "sourceHooks": [
           {
-            "name": "setup",
-            "source": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+            "name": "setupScriptPath",
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
           }
         ],
         "captureCast": "Test-TextMate.showcase.cast",
-        "captureSha256": "df3e9b89ea0c5b0d6336e44e712c959fe3a2e13abde7c34286b533de03f9df35"
+        "captureSha256": "d06bc7c148101c85768c771cd5af5d21158f9facd7b173731a10f612ef4b823a"
       },
       "sourceRoot": "examples/Test-TextMate.showcase",
       "sourceState": "captured",
@@ -4934,18 +5261,6 @@
       "checks": null,
       "label": null,
       "sharedInputs": [
-        {
-          "path": "DemoHarness/Initialize-DemoSession.ps1",
-          "resource": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1"
-        },
-        {
-          "path": "DemoHarness/Nord.json",
-          "resource": "examples/_shared/1/DemoHarness/Nord.json"
-        },
-        {
-          "path": "DemoHarness/terminal-theme.json",
-          "resource": "examples/_shared/1/DemoHarness/terminal-theme.json"
-        },
         {
           "path": "cmdlet.pre.ps1",
           "resource": "examples/_shared/1/cmdlet.pre.ps1"
@@ -5017,8 +5332,8 @@
     {
       "role": "media",
       "path": "recordings/Add-TextMateLanguage.showcase.cast.zst",
-      "bytes": 1534,
-      "sha256": "ab73944c299ae42ac4b8020f36f8f20427f3057a05d086f2cec48c9067a1361e"
+      "bytes": 1529,
+      "sha256": "bda6808ec94e05d888165b9a0ee49c1aea729039d5af57d87c6fe2cb0146c77e"
     },
     {
       "role": "source",
@@ -5029,14 +5344,14 @@
     {
       "role": "source",
       "path": "examples/Add-TextMateLanguage.showcase/Add-TextMateLanguage.json",
-      "bytes": 695,
-      "sha256": "88b9d6399f714d5bd96b7d8f1882d4d6ad077484beae4b14478d3cfd194f8c71"
+      "bytes": 542,
+      "sha256": "5150382ca845d20ac1118e081be1aee5e14fdda8666f4e8153ef29ad39f1863c"
     },
     {
       "role": "media",
       "path": "recordings/Add-TextMateTheme.showcase.cast.zst",
-      "bytes": 1490,
-      "sha256": "abf9925183932ae1e59661631ffcbe5c963b271c0cbfe9669576eec9ed0c519c"
+      "bytes": 1485,
+      "sha256": "e3c2969a8b4ef9b7ea1c4c0eac89e8cd9506d30f02e541604c0dd829ccfd64fe"
     },
     {
       "role": "source",
@@ -5047,14 +5362,14 @@
     {
       "role": "source",
       "path": "examples/Add-TextMateTheme.showcase/Add-TextMateTheme.json",
-      "bytes": 650,
-      "sha256": "d3ad666bc9b6c7a4e73fd13305dfee34448d1cb5b89157e0500f4a646af432cd"
+      "bytes": 497,
+      "sha256": "5b3fc3c819465b715a51124c47c73c9d3b46158919da9c78a833fb57abaee5ac"
     },
     {
       "role": "media",
       "path": "recordings/Format-CSharp.showcase.cast.zst",
-      "bytes": 1642,
-      "sha256": "e23d69ddebbd35b9284f82e4019300bef5c34e4a173963678c6c49a2e2995b64"
+      "bytes": 1634,
+      "sha256": "12691475403cda3c115530860aca99a620ebac11706b5967e788d6f6337dadc7"
     },
     {
       "role": "source",
@@ -5065,14 +5380,14 @@
     {
       "role": "source",
       "path": "examples/Format-CSharp.showcase/Format-CSharp.json",
-      "bytes": 668,
-      "sha256": "043d2b6c354d1015955247b304a2e27c98fd934561fe684de62f0a8318ad3fcb"
+      "bytes": 515,
+      "sha256": "2187062a7297c8f69f4b37456aea23c82691b39895cec80058be55fbe703ac73"
     },
     {
       "role": "media",
       "path": "recordings/Format-Markdown.showcase.cast.zst",
-      "bytes": 1942,
-      "sha256": "72a9ea7175dd766bf3d45c8aee664dcc6d598c50357cac62ba90742abf55706a"
+      "bytes": 1953,
+      "sha256": "ad075c9d0e0220e8de6fbe299845dd2547a9fe4a32ad78c6ad106d5b4d236926"
     },
     {
       "role": "source",
@@ -5083,14 +5398,14 @@
     {
       "role": "source",
       "path": "examples/Format-Markdown.showcase/Format-Markdown.json",
-      "bytes": 559,
-      "sha256": "0dd8adfb730a6fa5c67072248b9e198327fea2d254fce506fde09632a6ab0799"
+      "bytes": 406,
+      "sha256": "e009f4b53164e62eab2fd92da46f883560effe5c63d92d5b6cd4aaa9d53b1ac6"
     },
     {
       "role": "media",
       "path": "recordings/Format-PowerShell.showcase.cast.zst",
-      "bytes": 1549,
-      "sha256": "891fc972ff32eccc3592088dc040af666217c827905d9f36c820267d32031964"
+      "bytes": 1542,
+      "sha256": "97d15317656262c36c91ed775e47831573dc4a65175db45fa450d71203ade6c9"
     },
     {
       "role": "source",
@@ -5101,14 +5416,14 @@
     {
       "role": "source",
       "path": "examples/Format-PowerShell.showcase/Format-PowerShell.json",
-      "bytes": 574,
-      "sha256": "069156c061e0b64021cf8418f4b911cbbefe80f7e6ad1859050c8af2d4bcee53"
+      "bytes": 421,
+      "sha256": "ec12c2333e2c2d1c294d621164d737ae9ec3e5c16f07068b4fd27247b74872e2"
     },
     {
       "role": "media",
       "path": "recordings/Format-TextMate.showcase.cast.zst",
-      "bytes": 1457,
-      "sha256": "19fe2419566b48fd7b61acb24af8f3c0fc6c10858146cb03013dbf1925ba1e64"
+      "bytes": 1451,
+      "sha256": "42963ebe7b2c2a3f264ba3dcfc1090897f4d97dacbf21dc14d2d05ff2db08885"
     },
     {
       "role": "source",
@@ -5119,14 +5434,14 @@
     {
       "role": "source",
       "path": "examples/Format-TextMate.showcase/Format-TextMate.json",
-      "bytes": 612,
-      "sha256": "3c58b8fd3f189dca5633fb756a575d8ae03529e2fedb772b1adc0bce9319d990"
+      "bytes": 459,
+      "sha256": "50783375c305401c8333425744731b63a6c4346cb78d26a3ea339b03cddc694c"
     },
     {
       "role": "media",
       "path": "recordings/Get-TextMateGrammar.showcase.cast.zst",
-      "bytes": 1525,
-      "sha256": "842d3a81b524dd152fec7abacbb463b37c4ffdc2879a08861214b6ee5b61164b"
+      "bytes": 1522,
+      "sha256": "01107e8d990924173f9ca578d0d4be578ebfc60e0e0fb51cd94fcc0c1ff68500"
     },
     {
       "role": "source",
@@ -5137,14 +5452,14 @@
     {
       "role": "source",
       "path": "examples/Get-TextMateGrammar.showcase/Get-TextMateGrammar.json",
-      "bytes": 611,
-      "sha256": "d7500e972e0424349dacd2cbf99fe091d628de0c6017a67e41e8ff002c0ee05e"
+      "bytes": 458,
+      "sha256": "9b2e6fd83e7d5d16ea99dbdce5e8ec0588a1d35899f7301fb2f7fbe5ee5b14ca"
     },
     {
       "role": "media",
       "path": "recordings/Out-Page.showcase.cast.zst",
-      "bytes": 2037,
-      "sha256": "c1f8cfe40b2e0cd4f63ac8b38073e8df56e99cc54127b47ced947a8a7d43066c"
+      "bytes": 2031,
+      "sha256": "9e154066205ee015cbec667439c0b9255b846a9af11f7b751f32c1f70e79cc2b"
     },
     {
       "role": "source",
@@ -5155,32 +5470,14 @@
     {
       "role": "source",
       "path": "examples/Out-Page.showcase/Out-Page.json",
-      "bytes": 1224,
-      "sha256": "a18149f88335fba1f3adc88c72ccc12cc7bc25e05b9f93b65ef6c91d68947331"
+      "bytes": 1071,
+      "sha256": "90fe80a4bdaf6f54616a78f35a00481e73d144e6c6568c75f7066deb01d987dd"
     },
     {
       "role": "media",
       "path": "recordings/Test-TextMate.showcase.cast.zst",
-      "bytes": 1170,
-      "sha256": "46cd58d5eb7f9b8266093fed73504b4c0133fb1e1e6cf838989210782dfa2ce6"
-    },
-    {
-      "role": "source",
-      "path": "examples/_shared/1/DemoHarness/Nord.json",
-      "bytes": 535,
-      "sha256": "6686124e1059247325fdda37e1e36d73c0f1a5755de566fc25b8a8b6a3f9c79a"
-    },
-    {
-      "role": "source",
-      "path": "examples/_shared/1/DemoHarness/terminal-theme.json",
-      "bytes": 3900,
-      "sha256": "c86621ee0a2576622981a1478a3184d3025860f0ab1021692b22ed30ed19bb53"
-    },
-    {
-      "role": "source",
-      "path": "examples/_shared/1/cmdlet.pre.ps1",
-      "bytes": 1505,
-      "sha256": "d8fdcfa4f3e474e0b229ec051dbf93850bcf91dcccc7f94c535bbf6e3a951b85"
+      "bytes": 1160,
+      "sha256": "fec92e52a1970d2efe6e917afee019ed7ebb97a5e19d7795bc17a4743a09a46e"
     },
     {
       "role": "source",
@@ -5191,14 +5488,14 @@
     {
       "role": "source",
       "path": "examples/Test-TextMate.showcase/Test-TextMate.json",
-      "bytes": 616,
-      "sha256": "2e14a7e9e17b32ab853d47134b69d31f8275d104b55929bbe142037c2a658af3"
+      "bytes": 463,
+      "sha256": "d184fa14ea95587396db7e82b4054c7dd4d65bc8dda839ea5c76858fe59685ea"
     },
     {
       "role": "source",
-      "path": "examples/_shared/1/DemoHarness/Initialize-DemoSession.ps1",
-      "bytes": 1327,
-      "sha256": "49a3e61685933f8a1c936ccea45f43a774d39a3bf19c53c7e203cdd73e31ed54"
+      "path": "examples/_shared/1/cmdlet.pre.ps1",
+      "bytes": 1577,
+      "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
     }
   ],
   "captureStatus": "Complete"

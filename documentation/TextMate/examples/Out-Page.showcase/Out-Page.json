@@ -42,8 +42,6 @@
   "rows": 28,
   "module": "TextMate",
   "inputPaths": [
-    "cmdlet.pre.ps1",
-    "DemoHarness",
     "Out-Page.example.json"
   ],
   "columns": 100,
@@ -51,5 +49,5 @@
     "Out-Page"
   ],
   "version": 1,
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+  "setupScriptPath": "cmdlet.pre.ps1"
 }
