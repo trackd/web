@@ -47,16 +47,16 @@
         "player": "addon",
         "bundle": "Get-xkcd.showcase.rewind.zst",
         "cast": "Get-xkcd.showcase.rewind.zst",
-        "sha256": "fb3dfde0924067d23dc7ba0475ddcd313f7191ce9adefa61a2eaed02d0ffbdec",
+        "sha256": "b09ab71766b78f2090bd5eb795293a434ed5a26b989b7b11880a6b6cd0875b49",
         "playbookSha256": "23f0cd2141ee3c49ebc26389add43803ab27585ccb09efd38ada9c96ea231537",
         "exitCode": 0,
-        "duration": 21.102271799999997,
+        "duration": 21.309675600000002,
         "presentation": {
-          "sourceSha256": "af4ff3f340927d8a9ca35a8f2efacc24580ba9e18d57b30fe0fd5624acc08cfe",
-          "sourceDuration": 22.189830599999997,
-          "startSeconds": 1.0110375,
-          "endSeconds": 22.113309299999997,
-          "duration": 21.102271799999997,
+          "sourceSha256": "1b9c99c8a3736098f01b5f1fb24acdf228a0185231a02ac6b3221e38581b08ad",
+          "sourceDuration": 22.1893223,
+          "startSeconds": 0.8031239,
+          "endSeconds": 22.1127995,
+          "duration": 21.309675600000002,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -65,14 +65,14 @@
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
-          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+          "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 22577.9767,
+          "wallMilliseconds": 22470.1364,
           "outputBytes": 218402,
-          "captureAllocatedBytes": 10496,
-          "presentationPreparationMilliseconds": 294.329
+          "captureAllocatedBytes": 10808,
+          "presentationPreparationMilliseconds": 229.9921
         },
         "presentationFeatures": [
           "images"
@@ -81,7 +81,7 @@
         "playbook": "Get-xkcd.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "5e7bd880f45a6b1b0e02b04f526b28295dff4c2a508ae3445660cb9d2f6c5040",
+          "sha256": "ffe16a9f23db273b800ac48ddc31e8b21c0c6f7c12e43bd7bee0906d5b03a374",
           "policy": {
             "documentationId": "sixkcd",
             "exampleId": "Get-xkcd.showcase",
@@ -103,8 +103,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
+            "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -116,20 +116,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/Initialize.ps1",
-              "bytes": 1363,
-              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+              "bytes": 1328,
+              "sha256": "30808aa875eece88b554618e1bf947101462b476be173132b2998f29ad03ebcb"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             },
             {
               "role": "artifact",
@@ -272,8 +272,8 @@
             {
               "role": "artifact",
               "path": "module/sixkcd.json",
-              "bytes": 1020957,
-              "sha256": "51211bdecd8db1ca9a4e38b1b31e785c3a201e78f8b99c65a9b9c91e3a7894f8"
+              "bytes": 1020943,
+              "sha256": "581f5fc3a7cd60a7a704e48b45bc4860443a995617cb31c9870f1298ec70d0e0"
             },
             {
               "role": "artifact",
@@ -524,33 +524,33 @@
             {
               "role": "profile",
               "path": "recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-xkcd.showcase.rewind.zst",
-            "sha256": "fb3dfde0924067d23dc7ba0475ddcd313f7191ce9adefa61a2eaed02d0ffbdec"
+            "sha256": "b09ab71766b78f2090bd5eb795293a434ed5a26b989b7b11880a6b6cd0875b49"
           }
         ],
-        "runId": "0b313197e71946d0beffe8d5530e6e99",
+        "runId": "de413450d8f9421caecabafb9b22f117",
         "sourceCode": "$comic = Search-xkcd -Title '^Python$' -List -MaxResults 1\n$comic\n\nGet-xkcd -xkcd $comic -Width 44",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "<#\r\n.SYNOPSIS\r\nApplies the shared demo formatting and interactive input colors.\r\n.DESCRIPTION\r\nDot-source inside each recorded PowerShell process. The recording catalog supplies\r\nthe Nord terminal palette separately; this script configures PowerShell itself.\r\n.EXAMPLE\r\n. ./presentation/Initialize.ps1\r\n.OUTPUTS\r\nNone.\r\n.NOTES\r\nUses the bundled PSReadLine when available. Does not load a user profile.\r\n#>\r\n$PSStyle.OutputRendering = 'Ansi'\r\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\r\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\r\nif (Test-Path -LiteralPath $demoReadLineManifest) {\r\n    Import-Module $demoReadLineManifest -ErrorAction Stop\r\n    Set-PSReadLineOption -Colors @{\r\n        ContinuationPrompt = '#5a5a5a'\r\n        Keyword = '#c586c0'\r\n        Emphasis = '#ff0000'\r\n        InlinePrediction = 'Gray'\r\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\r\n        Type = '#4ec9b0'\r\n        Variable = '#7cdcfe'\r\n        String = '#ce9178'\r\n        Comment = '#608b4e'\r\n        Number = '#93cea8'\r\n        Error = '#8b0000'\r\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\r\n    }\r\n}\r\n"
+            "source": "<#\n.SYNOPSIS\nApplies the shared demo formatting and interactive input colors.\n.DESCRIPTION\nDot-source inside each recorded PowerShell process. The recording catalog supplies\nthe Nord terminal palette separately; this script configures PowerShell itself.\n.EXAMPLE\n. ./presentation/Initialize.ps1\n.OUTPUTS\nNone.\n.NOTES\nUses the bundled PSReadLine when available. Does not load a user profile.\n#>\n$PSStyle.OutputRendering = 'Ansi'\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\nif (Test-Path -LiteralPath $demoReadLineManifest) {\n    Import-Module $demoReadLineManifest -ErrorAction Stop\n    Set-PSReadLineOption -Colors @{\n        ContinuationPrompt = '#5a5a5a'\n        Keyword = '#c586c0'\n        Emphasis = '#ff0000'\n        InlinePrediction = 'Gray'\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\n        Type = '#4ec9b0'\n        Variable = '#7cdcfe'\n        String = '#ce9178'\n        Comment = '#608b4e'\n        Number = '#93cea8'\n        Error = '#8b0000'\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\n    }\n}\n"
           }
         ],
         "captureCast": "Get-xkcd.showcase.cast",
-        "captureSha256": "58849c526e77926db1034967c637257d24c9dc7ec2fce329ee74ba6475b215ac"
+        "captureSha256": "8c722d647148009fb2b4ddaed40ea1fabe1ea5463d17516da4e9c829ec0b69ca"
       },
       "sourceRoot": "examples/Get-xkcd.showcase",
       "sourceState": "captured",
@@ -576,16 +576,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Search-xkcd.showcase.cast.zst",
-        "sha256": "e86c412ad0319851f279eefaf05185a0ce89305b60c76f08837b9ba6c28a6b96",
+        "sha256": "7a4e11d5efe91eb767d690aaf731c2a64cbd22ba331584ccc3831ff89a5ab8f1",
         "playbookSha256": "87a50d11c98fe83d9ca6dd702485b1b939b0087992b823a4738c87d098b2bb3d",
         "exitCode": 0,
-        "duration": 16.243917200000002,
+        "duration": 16.259373399999998,
         "presentation": {
-          "sourceSha256": "63d03f11785bcbf96e301ba85e3012c1177f1cbc3dcba9b86db7e679c30aedf4",
-          "sourceDuration": 17.3180078,
-          "startSeconds": 0.9984619,
-          "endSeconds": 17.2423791,
-          "duration": 16.243917200000002,
+          "sourceSha256": "70e7b84e39ed2a5c3b046ca9dbd7a07702d3a38f411c3b11f09d7fbfdf934636",
+          "sourceDuration": 17.1210912,
+          "startSeconds": 0.7856981,
+          "endSeconds": 17.0450715,
+          "duration": 16.259373399999998,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -594,21 +594,21 @@
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
-          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+          "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 17644.6636,
+          "wallMilliseconds": 17337.595,
           "outputBytes": 545,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.8703
+          "presentationPreparationMilliseconds": 1.9382
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Search-xkcd.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "862539367404b039ba7cdfcee607271c84a513262c4a20a2a6954b980beff105",
+          "sha256": "dfcacc4614444cbac4341be7337a1053ab886fcee59f025eb4fd0660dbd613fc",
           "policy": {
             "documentationId": "sixkcd",
             "exampleId": "Search-xkcd.showcase",
@@ -630,8 +630,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
+            "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -643,20 +643,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/Initialize.ps1",
-              "bytes": 1363,
-              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+              "bytes": 1328,
+              "sha256": "30808aa875eece88b554618e1bf947101462b476be173132b2998f29ad03ebcb"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             },
             {
               "role": "artifact",
@@ -799,8 +799,8 @@
             {
               "role": "artifact",
               "path": "module/sixkcd.json",
-              "bytes": 1020957,
-              "sha256": "51211bdecd8db1ca9a4e38b1b31e785c3a201e78f8b99c65a9b9c91e3a7894f8"
+              "bytes": 1020943,
+              "sha256": "581f5fc3a7cd60a7a704e48b45bc4860443a995617cb31c9870f1298ec70d0e0"
             },
             {
               "role": "artifact",
@@ -1051,33 +1051,33 @@
             {
               "role": "profile",
               "path": "recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Search-xkcd.showcase.cast.zst",
-            "sha256": "e86c412ad0319851f279eefaf05185a0ce89305b60c76f08837b9ba6c28a6b96"
+            "sha256": "7a4e11d5efe91eb767d690aaf731c2a64cbd22ba331584ccc3831ff89a5ab8f1"
           }
         ],
-        "runId": "77a16275bcac4f368533f16f75750a38",
+        "runId": "3a45f6368fbb4f9580e8bf5eea94c1dd",
         "sourceCode": "$comic = Search-xkcd -Title '^Python$' -List -MaxResults 1\n$comic\n\n$comic.Alt",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "<#\r\n.SYNOPSIS\r\nApplies the shared demo formatting and interactive input colors.\r\n.DESCRIPTION\r\nDot-source inside each recorded PowerShell process. The recording catalog supplies\r\nthe Nord terminal palette separately; this script configures PowerShell itself.\r\n.EXAMPLE\r\n. ./presentation/Initialize.ps1\r\n.OUTPUTS\r\nNone.\r\n.NOTES\r\nUses the bundled PSReadLine when available. Does not load a user profile.\r\n#>\r\n$PSStyle.OutputRendering = 'Ansi'\r\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\r\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\r\nif (Test-Path -LiteralPath $demoReadLineManifest) {\r\n    Import-Module $demoReadLineManifest -ErrorAction Stop\r\n    Set-PSReadLineOption -Colors @{\r\n        ContinuationPrompt = '#5a5a5a'\r\n        Keyword = '#c586c0'\r\n        Emphasis = '#ff0000'\r\n        InlinePrediction = 'Gray'\r\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\r\n        Type = '#4ec9b0'\r\n        Variable = '#7cdcfe'\r\n        String = '#ce9178'\r\n        Comment = '#608b4e'\r\n        Number = '#93cea8'\r\n        Error = '#8b0000'\r\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\r\n    }\r\n}\r\n"
+            "source": "<#\n.SYNOPSIS\nApplies the shared demo formatting and interactive input colors.\n.DESCRIPTION\nDot-source inside each recorded PowerShell process. The recording catalog supplies\nthe Nord terminal palette separately; this script configures PowerShell itself.\n.EXAMPLE\n. ./presentation/Initialize.ps1\n.OUTPUTS\nNone.\n.NOTES\nUses the bundled PSReadLine when available. Does not load a user profile.\n#>\n$PSStyle.OutputRendering = 'Ansi'\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\nif (Test-Path -LiteralPath $demoReadLineManifest) {\n    Import-Module $demoReadLineManifest -ErrorAction Stop\n    Set-PSReadLineOption -Colors @{\n        ContinuationPrompt = '#5a5a5a'\n        Keyword = '#c586c0'\n        Emphasis = '#ff0000'\n        InlinePrediction = 'Gray'\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\n        Type = '#4ec9b0'\n        Variable = '#7cdcfe'\n        String = '#ce9178'\n        Comment = '#608b4e'\n        Number = '#93cea8'\n        Error = '#8b0000'\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\n    }\n}\n"
           }
         ],
         "captureCast": "Search-xkcd.showcase.cast",
-        "captureSha256": "56c3f9bd52915f3f025ba477923b5cef253ad3271ad459de737d4891310449e2"
+        "captureSha256": "70a9afa00c2d9c31db0bc850fdfb535643a3b8d5c62aac79809451545ef65cbb"
       },
       "sourceRoot": "examples/Search-xkcd.showcase",
       "sourceState": "captured",
@@ -1108,8 +1108,8 @@
     {
       "role": "media",
       "path": "recordings/Get-xkcd.showcase.rewind.zst",
-      "bytes": 166907,
-      "sha256": "fb3dfde0924067d23dc7ba0475ddcd313f7191ce9adefa61a2eaed02d0ffbdec"
+      "bytes": 167817,
+      "sha256": "b09ab71766b78f2090bd5eb795293a434ed5a26b989b7b11880a6b6cd0875b49"
     },
     {
       "role": "source",
@@ -1126,8 +1126,8 @@
     {
       "role": "media",
       "path": "recordings/Search-xkcd.showcase.cast.zst",
-      "bytes": 1462,
-      "sha256": "e86c412ad0319851f279eefaf05185a0ce89305b60c76f08837b9ba6c28a6b96"
+      "bytes": 1457,
+      "sha256": "7a4e11d5efe91eb767d690aaf731c2a64cbd22ba331584ccc3831ff89a5ab8f1"
     },
     {
       "role": "source",
