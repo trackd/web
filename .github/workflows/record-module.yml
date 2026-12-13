@@ -64,10 +64,12 @@ jobs:
           npm test
           if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
           ./tests/Test-RecordingInput.ps1
+          ./tests/Test-RecordingDispatch.ps1
+          ./tests/Test-ControllerCleanup.ps1
           ./tests/Test-CaptureRetry.ps1
           ./tests/Test-RecordingRelease.ps1
           ./tests/Test-ReleasePersistence.ps1
-          ./tests/Test-DocumentationDefaults.ps1 -RewindModule ./inputs/Rewind/Rewind.psd1
+          ./tests/Test-DocumentationDefaults.ps1 -RecorderRoot ./inputs/recorder
           ./tests/Test-RecordingPersistence.ps1
           npm run build
           if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }

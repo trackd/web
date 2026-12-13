@@ -25,7 +25,10 @@
         "Show-GitManager",
         "Show-TuiDesigner",
         "Out-Chart"
-      ]
+      ],
+      "dependencies": {
+        "PublicGit": "PublicGit"
+      }
     },
     {
       "slug": "TextMate",
@@ -45,7 +48,10 @@
         "Format-Markdown",
         "Out-Page",
         "Format-PowerShell"
-      ]
+      ],
+      "dependencies": {
+        "Sixel": "Sixel/Sixel.psd1"
+      }
     },
     {
       "slug": "DnsResolver",
@@ -64,7 +70,8 @@
       "quickStartDescription": "Look up a DNS address record",
       "showcaseCommands": [
         "Resolve-DnsRecord"
-      ]
+      ],
+      "modulePath": "DnsResolver/0.1/DnsResolver.psd1"
     },
     {
       "slug": "ISpy",
@@ -84,7 +91,10 @@
         "Compare-Assembly",
         "Test-AssemblyCompatibility",
         "Expand-Type"
-      ]
+      ],
+      "dependencies": {
+        "ApiFixture": "ApiFixture"
+      }
     },
     {
       "slug": "sftp",
@@ -139,7 +149,10 @@
       "quickStartDescription": "Find a comic by title",
       "showcaseCommands": [
         "Get-xkcd"
-      ]
+      ],
+      "dependencies": {
+        "Sixel": "Sixel/Sixel.psd1"
+      }
     },
     {
       "slug": "StatusLine",

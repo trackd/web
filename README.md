@@ -91,7 +91,8 @@ gh workflow run record-module.yml --repo trackd/web --ref main -f module=Fullscr
 
 **Refresh documentation recordings** is the dispatcher: selecting `all` starts
 nine independent module runs. Changes limited to `examples/<module>/` refresh
-that module; shared recording inputs refresh all modules. A release workflow
+that module; shared recording inputs, including `examples/presentation/`, refresh
+all modules. A release workflow
 can send a `module-release` repository event with an exact published version,
 for example `{"module":"Fullscreen","version":"0.5.0"}`. The site downloads
 that Gallery package, validates its identity and locks its hash before recording.
@@ -125,12 +126,15 @@ Recording jobs have read-only credentials; only persistence can write.
 
 Inputs are in `recording-inputs.lock.json`. Runtime and Gallery packages are
 installed on the runner, not checked in. `tools/recording/Rewind.zip` is a
-reviewed, hash-pinned temporary recorder until its Gallery release. The pinned
+reviewed, hash-pinned temporary recorder until its Gallery release: it holds the
+`Rewind` recorder and the `Rewind.Docs` documentation module side by side.
+A single-command refresh seeds its cache from the committed package with
+`Import-RewindDocumentation`, so every other example keeps its published media. The pinned
 PowerShell preview is needed by the published DnsResolver module.
 TerminalSessions capture is Windows-only. ISpy preparation freezes its published
 manifest's existing Core branch; its binaries are unchanged.
 
-For recordings outside this website, Rewind needs only a module and a new output
+For recordings outside this website, Rewind.Docs needs only a module and a new output
 directory. A folder of numbered playbooks is optional:
 
 ```powershell
@@ -155,8 +159,11 @@ identity/path and presentation metadata) and one lock command:
 ./tools/Update-RecordingModule.ps1 -Module MyModule -Version 1.0.0
 ```
 
-No command inventory or recording workflow menu needs editing. If there is no
-curated `examples/<identity>/plan.json`, Rewind discovers the restored module's
+No command inventory or recording workflow menu needs editing. Optional
+registration fields are `dependencies` (named artifacts such as another module),
+`platforms` and `modulePath` when the package layout is not
+`<identity>/<package>.psd1`. If there is no curated
+`examples/<identity>/rewind.docs.json`, Rewind.Docs discovers the restored module's
 help examples. Review those commands before the first recording: help can use
 credentials, mutate state or require input. Discovery does not make them safe.
 Drop in `examples/<identity>/Get-Thing.1.json` to replace example 1, or use a new
@@ -171,7 +178,7 @@ the commands being demonstrated stay visible in its steps:
 }
 ```
 
-Existing curated plans remain supported. Commands without examples retain help
+Curated catalogs list one primary example per command. Commands without examples retain help
 without an invented recording; `discovery.json` reports preparation outcomes.
 Interactive examples use Rewind's profileless host and PSReadLine; fixture hooks
 stay separate from the visible commands. Rewind selects the player and prepares

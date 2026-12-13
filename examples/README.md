@@ -4,14 +4,15 @@ Fixture scripts prepare isolated data. The single shared `presentation/` folder
 supplies the terminal palette and PowerShell preferences through a recording
 profile and a named Rewind dependency. Module folders do not copy this setup.
 The root `recording-plan.json` binds those shared inputs once for the website;
-individual module plans inherit them.
+every module inherits them. Module-specific dependencies live on its `site.json`
+registration.
 No website startup script or source rewriting is required.
 
-For example, with Rewind, TextMate and Sixel installed, run this from the repository
+For example, with Rewind, Rewind.Docs, TextMate and Sixel installed, run this from the repository
 root in a new `pwsh -NoProfile` process:
 
 ```powershell
-Import-Module Rewind
+Import-Module Rewind.Docs # also loads Rewind
 $textMate = (Get-Module TextMate -ListAvailable | Sort-Object Version -Descending | Select-Object -First 1).Path
 $sixel = (Get-Module Sixel -ListAvailable | Sort-Object Version -Descending | Select-Object -First 1).Path
 Export-RewindModuleHelp -ModulePath $textMate -Destination ./build/help
@@ -28,9 +29,10 @@ be present before a complete-package check can pass.
 Edit a playbook's command, readiness condition, key/mouse interactions or fixture
 script to replace the demonstration. Keep the catalog's `id` and `cast` values to
 preserve published links. The `*.example.json` files supply website explanations;
-they do not control recording execution. Per-module `plan.json` files describe the
-website's pinned artifacts and coverage expectations and are unnecessary for the
-direct Rewind commands above.
+they do not control recording execution. The website derives everything else from
+`site.json` and this folder; the direct Rewind.Docs commands above need neither.
+`Invoke-RewindDocumentation -PackagePath ./build/package` combines the capture,
+export and complete-package check in one call.
 
 A shared child-session hook can use
 `"setupScriptPath": "dependency:Presentation/Initialize.ps1"`. Rewind resolves it

@@ -59,7 +59,7 @@ if ($Module -eq 'all' -and $BeforeCommit -and $BeforeCommit -notmatch '^0+$') {
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not inspect the changed recording inputs.'
     }
-    $shared = @($paths | Where-Object { $_ -notmatch '^examples/([^/]+)/' })
+    $shared = @($paths | Where-Object { $_ -notmatch '^examples/([^/]+)/' -or ($_ -split '/')[1] -notin $modules })
     if ($shared.Count -eq 0) {
         $changed = @($paths | ForEach-Object { ($_ -split '/')[1] } | Sort-Object -Unique)
         $modules = @($modules | Where-Object { $_ -in $changed })

@@ -3,27 +3,33 @@
 Checks the portable inputs used by the module showcases.
 .DESCRIPTION
 Validates catalog identities, published recording URLs, explicit presentation
-fixtures and PowerShell syntax. Optionally compiles authored examples with Rewind.
-.PARAMETER RewindModule
-Manifest of a built recorder for compilation checks. No recordings are started.
+fixtures and PowerShell syntax. Optionally compiles authored examples with Rewind.Docs.
+.PARAMETER RecorderRoot
+Directory holding built Rewind and Rewind.Docs modules, for compilation checks.
+No recordings are started.
 .PARAMETER BaselinePath
 Optional pre-migration catalogs for checking preserved commands and interactions.
 .EXAMPLE
 ./tests/Test-ShowcaseInputs.ps1
 .EXAMPLE
-./tests/Test-ShowcaseInputs.ps1 -RewindModule ../Rewind/Rewind.psd1
+./tests/Test-ShowcaseInputs.ps1 -RecorderRoot ../Rewind/output
 .OUTPUTS
 A summary of checked modules and examples.
 .NOTES
 Local checks only; does not install modules or publish content.
 #>
 [CmdletBinding()]
-param([string]$RewindModule, [string]$BaselinePath)
+param([string]$RecorderRoot, [string]$BaselinePath)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ('showcase-inputs-' + [guid]::NewGuid().ToString('N'))
-if ($RewindModule) {
-    Import-Module $RewindModule -ErrorAction Stop
+$config = Get-Content (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
+if ($config.modules | Where-Object { $_.dependencies.Presentation -or $_.recordingProfilePath }) {
+    throw 'Module registrations must inherit presentation settings rather than repeating them.'
+}
+if ($RecorderRoot) {
+    $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
+    Import-Module Rewind.Docs -ErrorAction Stop
 }
 $modules = 0
 $examples = 0
@@ -39,10 +45,6 @@ try {
         $catalog = Get-Content $catalogPath -Raw | ConvertFrom-Json
         if ($catalog.id -cne $directory.Name -or $catalog.themePath -or (Test-Path (Join-Path $directory.FullName presentation))) {
             throw "Showcase identity differs or shared presentation was copied: $($directory.Name)"
-        }
-        $authoredPlan = Get-Content (Join-Path $directory.FullName plan.json) -Raw | ConvertFrom-Json
-        if ($authoredPlan.modules[0].dependencies.Presentation -or $authoredPlan.modules[0].recordingProfilePath) {
-            throw 'Module plans must inherit presentation settings rather than repeating them.'
         }
         $plan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module $directory.Name
         if ($plan.modules[0].dependencies.Presentation -cne '../examples/presentation' -or $plan.modules[0].recordingProfilePath -cne '../examples/presentation/recording-profile.json') {
@@ -70,7 +72,7 @@ try {
                 if (-not $book.setupScriptPath -or 'presentation' -in $book.inputPaths) {
                     throw "An authored example is missing its explicit fixture: $($example.id)"
                 }
-                if ($RewindModule) {
+                if ($RecorderRoot) {
                     $compiled = Join-Path $temporaryRoot "$($directory.Name)/$($example.id)"
                     Export-RewindExample -Path $bookPath -Destination $compiled
                     if (Test-Path (Join-Path $compiled presentation/Initialize.ps1)) {

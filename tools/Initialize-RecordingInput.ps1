@@ -8,7 +8,7 @@ PowerShell/PowerShell snapshot. All outputs stay in a new destination directory.
 .PARAMETER Module
 One configured module, or all. TerminalSessions requires Windows.
 .PARAMETER Destination
-New directory for runtime, modules, plans, examples and integrity evidence.
+New directory for runtime, recorder, modules, plan, examples and integrity evidence.
 .EXAMPLE
 pwsh.exe -NoProfile -File ./tools/Initialize-RecordingInput.ps1 -Destination ./.local/inputs
 .EXAMPLE
@@ -142,24 +142,20 @@ $recorderPath = Join-Path $siteRoot $lock.recorder.path
 if ((Get-FileHash -LiteralPath $recorderPath).Hash -ine $lock.recorder.sha256) {
     throw 'Recorder integrity failed.'
 }
-[IO.Compression.ZipFile]::ExtractToDirectory($recorderPath, (Join-Path $destinationPath Rewind))
+# The recorder archive holds the Rewind and Rewind.Docs module folders.
+[IO.Compression.ZipFile]::ExtractToDirectory($recorderPath, (Join-Path $destinationPath recorder))
 Copy-Item -LiteralPath (Join-Path $siteRoot examples) -Destination (Join-Path $destinationPath examples) -Recurse
-$modulePlans = foreach ($registration in $config.modules) {
-    $modulePlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $registration.slug
-    $entry = $modulePlan.modules[0]
-    $relativePlan = "examples/$($entry.slug)/plan.json"
-    $planDirectory = Join-Path $destinationPath "examples/$($entry.slug)"
-    [void][IO.Directory]::CreateDirectory($planDirectory)
-    if ($entry.manifestPath) {
-        $entry.manifestPath = [IO.Path]::GetRelativePath((Join-Path $siteRoot "examples/$($entry.slug)"), $entry.manifestPath).Replace('\', '/')
+# One self-contained plan; catalog and example paths are relative to the bundle.
+$entries = foreach ($registration in $config.modules) {
+    $entry = (& (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $registration.slug).modules[0]
+    foreach ($name in 'manifestPath', 'examplesPath') {
+        if ($entry.$name) {
+            $entry.$name = [IO.Path]::GetRelativePath($siteRoot, $entry.$name).Replace('\', '/')
+        }
     }
-    else {
-        $entry.examplesPath = '.'
-    }
-    $modulePlan | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $destinationPath $relativePlan) -Encoding utf8NoBOM
-    $relativePlan
+    $entry
 }
-@{ version = 1; modulePlans = @($modulePlans) } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $destinationPath plan.json) -Encoding utf8NoBOM
+@{ version = 1; modules = @($entries) } | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $destinationPath plan.json) -Encoding utf8NoBOM
 Copy-Item -LiteralPath (Join-Path $siteRoot recording-inputs.lock.json) -Destination $destinationPath
 foreach ($variant in $(if ($Module -in @('all', 'ISpy')) { 'before', 'after' })) {
     $projectPath = Join-Path $destinationPath "examples/ISpy/assemblies/$variant/DemoLibrary.csproj"
@@ -172,20 +168,16 @@ if ($Module -in @('all', 'Fullscreen')) {
     $provenance = Get-Content -LiteralPath (Join-Path $siteRoot examples/Fullscreen/PowerShell.repository.json) -Raw | ConvertFrom-Json
     & (Join-Path $PSScriptRoot New-PowerShellRepositorySnapshot.ps1) -Commit $provenance.commit -Branch master -HistoryDepth $provenance.historyDepth -Destination (Join-Path $moduleRoot PublicGit)
 }
-$planIndex = Get-Content -LiteralPath (Join-Path $destinationPath plan.json) -Raw | ConvertFrom-Json
-foreach ($modulePlanPath in $planIndex.modulePlans) {
-    $modulePlan = Get-Content -LiteralPath (Join-Path $destinationPath $modulePlanPath) -Raw | ConvertFrom-Json
-    foreach ($entry in $modulePlan.modules) {
-        if ($Module -ne 'all' -and $entry.slug -ine $Module) {
-            continue
-        }
-        if (-not (Test-Path -LiteralPath (Join-Path $moduleRoot $entry.modulePath))) {
-            throw "Restored module artifact is missing: $($entry.slug)"
-        }
-        foreach ($dependencyPath in $entry.dependencies.PSObject.Properties.Value) {
-            if (-not (Test-Path -LiteralPath (Join-Path $moduleRoot $dependencyPath))) {
-                throw "Restored dependency is missing: $dependencyPath"
-            }
+foreach ($entry in $entries) {
+    if ($Module -ne 'all' -and $entry.slug -ine $Module) {
+        continue
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $moduleRoot $entry.modulePath))) {
+        throw "Restored module artifact is missing: $($entry.slug)"
+    }
+    foreach ($dependencyPath in $entry.dependencies.PSObject.Properties.Value) {
+        if (-not (Test-Path -LiteralPath (Join-Path $moduleRoot $dependencyPath))) {
+            throw "Restored dependency is missing: $dependencyPath"
         }
     }
 }
