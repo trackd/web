@@ -29,9 +29,18 @@ function Invoke-RestMethod {
         $ContentType,
         [Alias('Body')]$RequestBody
     )
-    if ($RequestMethod -ne 'Post' -or $RequestUri -ne 'https://api.github.com/repos/trackd/web/actions/workflows/record-module.yml/dispatches' -or
-        $RequestHeaders.Authorization -ne 'Bearer local-test-only' -or $ContentType -ne 'application/json') {
+    if ($RequestMethod -ne 'Post' -or $RequestHeaders.Authorization -ne 'Bearer local-test-only' -or $ContentType -ne 'application/json') {
         throw 'Unexpected dispatch request.'
+    }
+    if ($RequestUri -eq 'https://api.github.com/repos/trackd/web/dispatches') {
+        if (($RequestBody | ConvertFrom-Json).event_type -ne 'documentation-recorded') {
+            throw 'Unexpected publication event.'
+        }
+        $requests.Add('publication')
+        return
+    }
+    if ($RequestUri -ne 'https://api.github.com/repos/trackd/web/actions/workflows/record-module.yml/dispatches') {
+        throw 'Unexpected recording endpoint.'
     }
     $requests.Add(($RequestBody | ConvertFrom-Json).inputs.module)
 }
@@ -55,6 +64,17 @@ try {
         if (@(Compare-Object @($case.Expected | Sort-Object) @($requests | Sort-Object)).Count) {
             throw "Incorrect recording dispatch for $($changedPaths -join ', ')"
         }
+    }
+    $publisher = Join-Path $siteRoot tools/Publish-RecordedDocumentation.ps1
+    $requests.Clear()
+    & $publisher
+    if ($requests.Count -ne 1 -or $requests[0] -ne 'publication') {
+        throw 'Publication was not explicitly dispatched.'
+    }
+    $requests.Clear()
+    & $publisher -WhatIf
+    if ($requests.Count -ne 0) {
+        throw 'WhatIf dispatched a publication.'
     }
 }
 finally {

@@ -125,3 +125,8 @@ jobs:
           DOCS_MODULE: ${{ inputs.module }}
           RECORDING_BASE_COMMIT: ${{ github.sha }}
         run: ./tools/Save-RecordingArtifact.ps1 -ArtifactPath ./.local/recording-source -ExpectedCommit $env:RECORDING_BASE_COMMIT -ModuleName $env:DOCS_MODULE
+      - name: Publish persisted documentation
+        shell: pwsh -NoProfile -File {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/Publish-RecordedDocumentation.ps1

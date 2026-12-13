@@ -92,7 +92,12 @@ gh workflow run record-module.yml --repo trackd/web --ref main -f module=Fullscr
 **Refresh documentation recordings** is the dispatcher: selecting `all` starts
 nine independent module runs. Changes limited to `examples/<module>/` refresh
 that module; shared recording inputs, including `examples/presentation/`, refresh
-all modules. A release workflow
+all modules.
+Publication follows successful persistence through the explicit
+`documentation-recorded` repository event. This supports automated recording
+runs with the existing `GITHUB_TOKEN`; staging branches do not publish.
+
+A release workflow
 can send a `module-release` repository event with an exact published version,
 for example `{"module":"Fullscreen","version":"0.5.0"}`. The site downloads
 that Gallery package, validates its identity and locks its hash before recording.
