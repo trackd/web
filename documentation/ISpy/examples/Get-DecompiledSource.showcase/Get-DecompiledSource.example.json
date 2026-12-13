@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Get-DecompiledSource",
-  "title": "Inspect a decompilation result and its source",
-  "useCase": "Return decompiled code as data so it can be inspected or saved by a script.",
-  "whatToNotice": "The result retains assembly and type identity alongside the generated source. The next scene reads Source explicitly, rather than discarding the native result at the pipeline boundary.",
+  "title": "Read a decompilation result",
+  "useCase": "Get decompiled source together with the assembly and type it came from.",
+  "whatToNotice": "The first result contains the metadata and source. Reading its Source property prints the code.",
   "mode": "execution"
 }
