@@ -39,6 +39,11 @@ if (-not $failed -or $env:PSModulePath -cne $before -or (Test-Path (Join-Path $R
     }
 }
 finally {
+    $resolved = [IO.Path]::GetFullPath($temporary)
+    $parent = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetTempPath())
+    if ([IO.Path]::GetDirectoryName($resolved) -ne $parent -or -not ([IO.Path]::GetFileName($resolved)).StartsWith('rewind-controller-', [StringComparison]::Ordinal)) {
+        throw 'Unexpected controller test cleanup path.'
+    }
     Remove-Item -LiteralPath $temporary -Recurse -Force
 }
 'PASS module paths and outputs restored after recorder import failure.'
