@@ -47,16 +47,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Resolve-DnsRecord.showcase.cast.zst",
-        "sha256": "01239816aaf7309dc23bffe0488287b07af0674f42dd327d1a60effecd8241cd",
+        "sha256": "00ab764f4d55ff162d4a16d665deba697ce97563acda66801acf8cdcccd70fce",
         "playbookSha256": "3bff7bb92723873c5ea299e2fc0bef8e56772c4cb84c11df3381e5039ab10e11",
         "exitCode": 0,
-        "duration": 22.330381,
+        "duration": 22.3323786,
         "presentation": {
-          "sourceSha256": "3442301a413bdf46944bac75da421ff285e8c6e7417171a5bee6bf46929a143c",
-          "sourceDuration": 23.0439955,
-          "startSeconds": 0.5918745,
-          "endSeconds": 22.9222555,
-          "duration": 22.330381,
+          "sourceSha256": "b6b7a7da3a9fbe62de9635a96469d274a61029ab70ec09b3b77761094d5b95ff",
+          "sourceDuration": 23.2152433,
+          "startSeconds": 0.8061183000000001,
+          "endSeconds": 23.1384969,
+          "duration": 22.3323786,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -65,21 +65,21 @@
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
-          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+          "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 23431.4896,
+          "wallMilliseconds": 23721.8493,
           "outputBytes": 1058,
           "captureAllocatedBytes": 208,
-          "presentationPreparationMilliseconds": 19.773
+          "presentationPreparationMilliseconds": 25.672
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Resolve-DnsRecord.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "43682a320e8f22791e1e26ace9ec57f658cab1b83e54969b0c893b50d08441ce",
+          "sha256": "d296b20e813dab65921880edf459985aa9920a3962ac12f7871a047b9465f0ed",
           "policy": {
             "documentationId": "DnsResolver",
             "exampleId": "Resolve-DnsRecord.showcase",
@@ -101,8 +101,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
+            "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -114,20 +114,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/Initialize.ps1",
-              "bytes": 1363,
-              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+              "bytes": 1328,
+              "sha256": "30808aa875eece88b554618e1bf947101462b476be173132b2998f29ad03ebcb"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             },
             {
               "role": "artifact",
@@ -408,33 +408,33 @@
             {
               "role": "profile",
               "path": "recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Resolve-DnsRecord.showcase.cast.zst",
-            "sha256": "01239816aaf7309dc23bffe0488287b07af0674f42dd327d1a60effecd8241cd"
+            "sha256": "00ab764f4d55ff162d4a16d665deba697ce97563acda66801acf8cdcccd70fce"
           }
         ],
-        "runId": "0261cacf238b4505975128780762cc70",
+        "runId": "f158fbbadadc4e659b0bf403cf3885c6",
         "sourceCode": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records\n\n$records | Group-Object Type\n\n$records | Where-Object Type -EQ A",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "<#\r\n.SYNOPSIS\r\nApplies the shared demo formatting and interactive input colors.\r\n.DESCRIPTION\r\nDot-source inside each recorded PowerShell process. The recording catalog supplies\r\nthe Nord terminal palette separately; this script configures PowerShell itself.\r\n.EXAMPLE\r\n. ./presentation/Initialize.ps1\r\n.OUTPUTS\r\nNone.\r\n.NOTES\r\nUses the bundled PSReadLine when available. Does not load a user profile.\r\n#>\r\n$PSStyle.OutputRendering = 'Ansi'\r\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\r\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\r\nif (Test-Path -LiteralPath $demoReadLineManifest) {\r\n    Import-Module $demoReadLineManifest -ErrorAction Stop\r\n    Set-PSReadLineOption -Colors @{\r\n        ContinuationPrompt = '#5a5a5a'\r\n        Keyword = '#c586c0'\r\n        Emphasis = '#ff0000'\r\n        InlinePrediction = 'Gray'\r\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\r\n        Type = '#4ec9b0'\r\n        Variable = '#7cdcfe'\r\n        String = '#ce9178'\r\n        Comment = '#608b4e'\r\n        Number = '#93cea8'\r\n        Error = '#8b0000'\r\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\r\n    }\r\n}\r\n"
+            "source": "<#\n.SYNOPSIS\nApplies the shared demo formatting and interactive input colors.\n.DESCRIPTION\nDot-source inside each recorded PowerShell process. The recording catalog supplies\nthe Nord terminal palette separately; this script configures PowerShell itself.\n.EXAMPLE\n. ./presentation/Initialize.ps1\n.OUTPUTS\nNone.\n.NOTES\nUses the bundled PSReadLine when available. Does not load a user profile.\n#>\n$PSStyle.OutputRendering = 'Ansi'\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\nif (Test-Path -LiteralPath $demoReadLineManifest) {\n    Import-Module $demoReadLineManifest -ErrorAction Stop\n    Set-PSReadLineOption -Colors @{\n        ContinuationPrompt = '#5a5a5a'\n        Keyword = '#c586c0'\n        Emphasis = '#ff0000'\n        InlinePrediction = 'Gray'\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\n        Type = '#4ec9b0'\n        Variable = '#7cdcfe'\n        String = '#ce9178'\n        Comment = '#608b4e'\n        Number = '#93cea8'\n        Error = '#8b0000'\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\n    }\n}\n"
           }
         ],
         "captureCast": "Resolve-DnsRecord.showcase.cast",
-        "captureSha256": "4a4c9bc3083d0447b8da251d7d27f3daf77bf8f940ecd0c19d760669ceae4ce5"
+        "captureSha256": "a26cdcc23d8614a4a0881db4da4bdfe9f538f523894e62e7ce7b63d65dbaf315"
       },
       "sourceRoot": "examples/Resolve-DnsRecord.showcase",
       "sourceState": "captured",
@@ -460,16 +460,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Test-DnsRecord.showcase.cast.zst",
-        "sha256": "727356e115d5a0791841a75e650e5faa55da6ecaa9f5e7a9a3dc3bc08c34c3f5",
+        "sha256": "d1c5cfce1d242fd6e7a76e087a4e957ce69dccde2761d7217b94e2a0fae9d79f",
         "playbookSha256": "5ce467babf4bb658e57e2f9c377abf02842d3c91813ee0ea9c988f91525c8a2f",
         "exitCode": 0,
-        "duration": 6.667529399999999,
+        "duration": 6.6745817999999995,
         "presentation": {
-          "sourceSha256": "8b15fdb89d73ca1b1fbf21e057e7f12eadbca3e75fa9dead59efecd165dae0f9",
-          "sourceDuration": 7.3176001,
-          "startSeconds": 0.5745015,
-          "endSeconds": 7.2420309,
-          "duration": 6.667529399999999,
+          "sourceSha256": "b4be0dbad1d07070ca23232b02c0251e173ac2f7637ac8b82d01474ed18db294",
+          "sourceDuration": 7.6446241,
+          "startSeconds": 0.7886987,
+          "endSeconds": 7.4632805,
+          "duration": 6.6745817999999995,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -478,21 +478,21 @@
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
-          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+          "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7564.2795,
+          "wallMilliseconds": 7976.4355,
           "outputBytes": 82,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.6286
+          "presentationPreparationMilliseconds": 2.5657
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Test-DnsRecord.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "ffe20ab240d34588ba1d979cca5ca0f22d5dd071f5fdae9e30f41008ad9673e2",
+          "sha256": "368ff6f85b5d2f40eea6928fa831c40d1b4a010ce8f0a59859a5aa05af8cb55d",
           "policy": {
             "documentationId": "DnsResolver",
             "exampleId": "Test-DnsRecord.showcase",
@@ -514,8 +514,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
+            "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -527,20 +527,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/Initialize.ps1",
-              "bytes": 1363,
-              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+              "bytes": 1328,
+              "sha256": "30808aa875eece88b554618e1bf947101462b476be173132b2998f29ad03ebcb"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             },
             {
               "role": "artifact",
@@ -821,33 +821,33 @@
             {
               "role": "profile",
               "path": "recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Test-DnsRecord.showcase.cast.zst",
-            "sha256": "727356e115d5a0791841a75e650e5faa55da6ecaa9f5e7a9a3dc3bc08c34c3f5"
+            "sha256": "d1c5cfce1d242fd6e7a76e087a4e957ce69dccde2761d7217b94e2a0fae9d79f"
           }
         ],
-        "runId": "f822f783a8e544a7bfd45e3021d1cae6",
+        "runId": "daaa8e6639f148d4a23c2bfabbe988a8",
         "sourceCode": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "<#\r\n.SYNOPSIS\r\nApplies the shared demo formatting and interactive input colors.\r\n.DESCRIPTION\r\nDot-source inside each recorded PowerShell process. The recording catalog supplies\r\nthe Nord terminal palette separately; this script configures PowerShell itself.\r\n.EXAMPLE\r\n. ./presentation/Initialize.ps1\r\n.OUTPUTS\r\nNone.\r\n.NOTES\r\nUses the bundled PSReadLine when available. Does not load a user profile.\r\n#>\r\n$PSStyle.OutputRendering = 'Ansi'\r\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\r\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\r\nif (Test-Path -LiteralPath $demoReadLineManifest) {\r\n    Import-Module $demoReadLineManifest -ErrorAction Stop\r\n    Set-PSReadLineOption -Colors @{\r\n        ContinuationPrompt = '#5a5a5a'\r\n        Keyword = '#c586c0'\r\n        Emphasis = '#ff0000'\r\n        InlinePrediction = 'Gray'\r\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\r\n        Type = '#4ec9b0'\r\n        Variable = '#7cdcfe'\r\n        String = '#ce9178'\r\n        Comment = '#608b4e'\r\n        Number = '#93cea8'\r\n        Error = '#8b0000'\r\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\r\n    }\r\n}\r\n"
+            "source": "<#\n.SYNOPSIS\nApplies the shared demo formatting and interactive input colors.\n.DESCRIPTION\nDot-source inside each recorded PowerShell process. The recording catalog supplies\nthe Nord terminal palette separately; this script configures PowerShell itself.\n.EXAMPLE\n. ./presentation/Initialize.ps1\n.OUTPUTS\nNone.\n.NOTES\nUses the bundled PSReadLine when available. Does not load a user profile.\n#>\n$PSStyle.OutputRendering = 'Ansi'\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\nif (Test-Path -LiteralPath $demoReadLineManifest) {\n    Import-Module $demoReadLineManifest -ErrorAction Stop\n    Set-PSReadLineOption -Colors @{\n        ContinuationPrompt = '#5a5a5a'\n        Keyword = '#c586c0'\n        Emphasis = '#ff0000'\n        InlinePrediction = 'Gray'\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\n        Type = '#4ec9b0'\n        Variable = '#7cdcfe'\n        String = '#ce9178'\n        Comment = '#608b4e'\n        Number = '#93cea8'\n        Error = '#8b0000'\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\n    }\n}\n"
           }
         ],
         "captureCast": "Test-DnsRecord.showcase.cast",
-        "captureSha256": "28813b00b7fcb2797c8d683ad32ebb813dfb303117cb7cf0481cca4460b7496b"
+        "captureSha256": "efce2ea8442a0e2b75fb6368010cea6a9df2cbc4d6e2dc4f164526222bec87ae"
       },
       "sourceRoot": "examples/Test-DnsRecord.showcase",
       "sourceState": "captured",
@@ -879,7 +879,7 @@
       "role": "media",
       "path": "recordings/Resolve-DnsRecord.showcase.cast.zst",
       "bytes": 1616,
-      "sha256": "01239816aaf7309dc23bffe0488287b07af0674f42dd327d1a60effecd8241cd"
+      "sha256": "00ab764f4d55ff162d4a16d665deba697ce97563acda66801acf8cdcccd70fce"
     },
     {
       "role": "source",
@@ -896,8 +896,8 @@
     {
       "role": "media",
       "path": "recordings/Test-DnsRecord.showcase.cast.zst",
-      "bytes": 1149,
-      "sha256": "727356e115d5a0791841a75e650e5faa55da6ecaa9f5e7a9a3dc3bc08c34c3f5"
+      "bytes": 1148,
+      "sha256": "d1c5cfce1d242fd6e7a76e087a4e957ce69dccde2761d7217b94e2a0fae9d79f"
     },
     {
       "role": "source",
