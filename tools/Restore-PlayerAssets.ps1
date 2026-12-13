@@ -24,6 +24,26 @@ if ($lock.schemaVersion -ne 1 -or $lock.officialPlayerVersion -notmatch '^\d+\.\
 $key = (Get-FileHash -LiteralPath $lockPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $cache = Join-Path $ContentRoot ".local/player/$key"
 $expectedAddonFiles = @('rewind-addon.min.js', 'rewind-addon.min.css', 'THIRD-PARTY-NOTICES.txt')
+function Get-AddonEntry {
+    param($Package)
+    $fonts = @($Package.files | Where-Object path -Like 'fonts/*')
+    $separate = $Package.fontDelivery -ceq 'separate'
+    if ($Package.name -ne '@trackd/rewind-addon' -or $Package.version -ne $lock.addon.version -or
+        $Package.officialPlayerVersion -ne $lock.officialPlayerVersion -or
+        $Package.files.Count -ne $expectedAddonFiles.Count + $fonts.Count -or
+        @($Package.files.path | Sort-Object -Unique).Count -ne $Package.files.Count -or
+        @($expectedAddonFiles | Where-Object { $_ -cnotin $Package.files.path }).Count -ne 0 -or
+        ($separate -and $fonts.Count -eq 0) -or (-not $separate -and $fonts.Count -ne 0) -or
+        ($Package.fontDelivery -and $Package.fontDelivery -cnotin @('embedded', 'separate'))) {
+        throw 'Addon package identity mismatch.'
+    }
+    foreach ($file in $Package.files) {
+        if ($file.path -cnotin $expectedAddonFiles -and $file.path -cnotmatch '^fonts/[A-Za-z0-9_-]+\.ttf$') {
+            throw 'Unexpected addon asset path.'
+        }
+    }
+    @('package.json') + @($Package.files.path)
+}
 function Test-Package {
     param([string]$Path)
     foreach ($asset in $lock.official) {
@@ -40,15 +60,17 @@ function Test-Package {
         throw 'Addon manifest checksum mismatch.'
     }
     $package = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-    if ($package.name -ne '@trackd/rewind-addon' -or $package.version -ne $lock.addon.version -or
-        $package.officialPlayerVersion -ne $lock.officialPlayerVersion -or $package.files.Count -ne 3) {
-        throw 'Addon package identity mismatch.'
-    }
-    foreach ($name in $expectedAddonFiles) {
-        $record = @($package.files | Where-Object path -EQ $name)
-        if ($record.Count -ne 1 -or (Get-FileHash -LiteralPath (Join-Path $Path "addon/$name") -Algorithm SHA256).Hash -ine $record[0].sha256) {
-            throw "Addon package checksum mismatch: $name"
+    $expected = @(Get-AddonEntry -Package $package)
+    foreach ($file in $package.files) {
+        if ((Get-FileHash -LiteralPath (Join-Path $Path "addon/$($file.path)") -Algorithm SHA256).Hash -ine $file.sha256) {
+            throw "Addon package checksum mismatch: $($file.path)"
         }
+    }
+    $actual = @(Get-ChildItem -LiteralPath (Join-Path $Path addon) -File -Recurse | ForEach-Object {
+            [IO.Path]::GetRelativePath((Join-Path $Path addon), $_.FullName).Replace('\', '/')
+        })
+    if ($actual.Count -ne $expected.Count -or @($actual | Where-Object { $_ -cnotin $expected }).Count -ne 0) {
+        throw 'Unexpected cached addon files.'
     }
 }
 if (Test-Path -LiteralPath $cache) {
@@ -79,14 +101,25 @@ try {
     $archive = [IO.Compression.ZipFile]::OpenRead($archivePath)
     try {
         $names = @($archive.Entries.FullName)
-        if ($names.Count -ne 4 -or @($names | Sort-Object -Unique).Count -ne 4) {
+        if (@($names | Sort-Object -Unique).Count -ne $names.Count -or 'package.json' -cnotin $names) {
+            throw 'Unexpected addon archive layout.'
+        }
+        $manifestPath = Join-Path $addonPath package.json
+        [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry('package.json'), $manifestPath)
+        if ((Get-FileHash $manifestPath).Hash -ine $lock.addon.manifestSha256) {
+            throw 'Addon manifest checksum mismatch.'
+        }
+        $expected = @(Get-AddonEntry -Package (Get-Content $manifestPath -Raw | ConvertFrom-Json))
+        if ($names.Count -ne $expected.Count -or @($names | Where-Object { $_ -cnotin $expected }).Count -ne 0) {
             throw 'Unexpected addon archive layout.'
         }
         foreach ($entry in $archive.Entries) {
-            if ($entry.FullName -notin ($expectedAddonFiles + 'package.json')) {
-                throw 'Unexpected addon archive entry.'
+            if ($entry.FullName -ceq 'package.json') {
+                continue
             }
-            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $addonPath $entry.FullName))
+            $destination = Join-Path $addonPath $entry.FullName
+            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destination)
         }
     }
     finally {
