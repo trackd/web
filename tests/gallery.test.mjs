@@ -15,12 +15,15 @@ test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
   for(const entry of readdirSync(new URL('../input/',import.meta.url),{withFileTypes:true}).filter(entry=>entry.isDirectory()&&entry.name!=='shared-presentation'))assert.ok(site.modules.some(module=>(module.documentationId??module.slug)===entry.name),'Module inputs must have one registration');
 });
 
-test('FullscreenUsesItsPublishedLowercaseNameAndLowercaseRoutes',()=>{
+test('fullscreen uses its published lowercase identity and routes',()=>{
   const module=site.modules.find(module=>module.slug==='fullscreen');
   assert.equal(module.name,'fullscreen');
   assert.equal(module.package,'fullscreen');
   assert.equal(module.path,'/fullscreen');
   assert.equal(module.assetPath,'/documentation/fullscreen');
+  assert.equal(module.inputPath,'input/fullscreen');
+  assert.ok(module.documentationPath.startsWith('output/modules/fullscreen/'));
+  assert.equal(module.packageIndex.id,'fullscreen');
   assert.ok(site.snapshots.filter(snapshot=>snapshot.slug==='fullscreen').every(snapshot=>snapshot.path.startsWith('/fullscreen/versions/')));
-  for(const command of module.commands)assert.ok(!command.help.syntax?.includes('Fullscreen\\'));
+  for(const command of module.commands)for(const match of (command.help.syntax??'').matchAll(/\b(\w+)\\/g))assert.equal(match[1],module.name);
 });

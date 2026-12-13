@@ -153,8 +153,8 @@ foreach ($variant in $(if ($Module -in @('all', 'ISpy')) { 'before', 'after' }))
         throw "API fixture build failed: $variant"
     }
 }
-if ($Module -in @('all', 'Fullscreen')) {
-    $provenance = Get-Content -LiteralPath (Join-Path $siteRoot input/Fullscreen/examples/PowerShell.repository.json) -Raw | ConvertFrom-Json
+if ($Module -in @('all', 'fullscreen')) {
+    $provenance = Get-Content -LiteralPath (Join-Path $siteRoot input/fullscreen/examples/PowerShell.repository.json) -Raw | ConvertFrom-Json
     & (Join-Path $PSScriptRoot New-PowerShellRepositorySnapshot.ps1) -Commit $provenance.commit -Branch master -HistoryDepth $provenance.historyDepth -Destination (Join-Path $moduleRoot PublicGit)
 }
 foreach ($entry in $entries) {

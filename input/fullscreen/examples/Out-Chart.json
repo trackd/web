@@ -1,24 +1,38 @@
 {
   "version": 1,
-  "module": "Fullscreen",
+  "module": "fullscreen",
   "commands": [
-    "Show-Commander"
+    "Out-Chart"
   ],
-  "setupScriptPath": "Show-Commander.1.pre.ps1",
+  "setupScriptPath": "Out-Chart.1.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 110,
   "rows": 28,
-  "typingIntervalMilliseconds": 0,
+  "typingIntervalMilliseconds": 35,
   "exitTimeoutSeconds": 8,
   "steps": [
     {
-      "command": "Show-Commander -LeftPath ./source -RightPath ./release",
+      "command": [
+        "Out-Chart -Refresh {",
+        "    $elapsedSeconds = $global:fullscreenDocsClock.Elapsed.TotalSeconds",
+        "    $services = @('Gateway', 'Catalog', 'Search', 'Checkout', 'Payments', 'Notifications')",
+        "    for ($index = 0; $index -lt $services.Count; $index++) {",
+        "        [pscustomobject]@{",
+        "            Service = $services[$index]",
+        "            LatencyMs = [math]::Round(35 + 18 * $index + 12 * [math]::Sin($elapsedSeconds / 10 + $index), 1)",
+        "            RequestsPerSecond = 1200 - 150 * $index",
+        "            ErrorPercent = @(0.02, 0.04, 0.18, 0.08, 0.03, 0.01)[$index]",
+        "            Owner = @('Platform', 'Commerce', 'Discovery', 'Commerce', 'Billing', 'Platform')[$index]",
+        "        }",
+        "    }",
+        "} -RefreshInterval 1000 -XProperty Service -YProperty LatencyMs -GraphType Bars -Title 'Service latency' -ChartRenderer Sixel -ShowTooltips"
+      ],
       "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
         {
-          "text": "FULLSCREEN COMMANDER",
+          "text": "Service latency",
           "timeoutSeconds": 30,
           "action": "WaitForText"
         },
@@ -36,35 +50,39 @@
         },
         {
           "action": "Marker",
-          "text": "Browse the source pane"
-        },
-        {
-          "action": "SendKey",
-          "key": "Down"
+          "text": "Simulated latency: one sample per second, gradual changes"
         },
         {
           "action": "Delay",
-          "milliseconds": 2970
-        },
-        {
-          "action": "SendKey",
-          "key": "Down"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 2970
+          "milliseconds": 7425
         },
         {
           "action": "Marker",
-          "text": "Preview a file"
+          "text": "Inspect service ownership, error rates and throughput"
         },
         {
           "action": "SendKey",
-          "key": "F3"
+          "key": "Right"
         },
         {
           "action": "Delay",
-          "milliseconds": 4125
+          "milliseconds": 2640
+        },
+        {
+          "action": "SendKey",
+          "key": "Right"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2640
+        },
+        {
+          "action": "SendText",
+          "text": "d"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3960
         },
         {
           "action": "SendKey",
@@ -76,39 +94,52 @@
         },
         {
           "action": "Marker",
-          "text": "Switch between source and release panes"
+          "text": "View the underlying objects"
         },
         {
-          "action": "SendKey",
-          "key": "Tab"
+          "action": "SendText",
+          "text": "t"
+        },
+        {
+          "text": "Filtered chart data",
+          "timeoutSeconds": 30,
+          "action": "WaitForText"
         },
         {
           "action": "Delay",
-          "milliseconds": 3300
+          "milliseconds": 3630
         },
         {
           "action": "SendKey",
-          "key": "Tab"
+          "key": "Down"
         },
         {
           "action": "Delay",
           "milliseconds": 2640
         },
         {
-          "action": "Marker",
-          "text": "Filter and mark files"
-        },
-        {
-          "action": "SendText",
-          "text": "/"
-        },
-        {
-          "action": "SendText",
-          "text": "settings"
+          "action": "SendKey",
+          "key": "Escape"
         },
         {
           "action": "Delay",
-          "milliseconds": 3300
+          "milliseconds": 400
+        },
+        {
+          "action": "Marker",
+          "text": "Choose a different chart type"
+        },
+        {
+          "action": "SendText",
+          "text": "g"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2970
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
         },
         {
           "action": "SendKey",
@@ -116,31 +147,7 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 2970
-        },
-        {
-          "action": "SendKey",
-          "key": "Escape"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 400
-        },
-        {
-          "action": "SendKey",
-          "key": "Down"
-        },
-        {
-          "action": "SendText",
-          "text": " "
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 3300
-        },
-        {
-          "action": "SendKey",
-          "key": "Escape"
+          "milliseconds": 6600
         },
         {
           "action": "Delay",
@@ -166,6 +173,6 @@
     }
   ],
   "inputPaths": [
-    "Show-Commander.example.json"
+    "Out-Chart.example.json"
   ]
 }

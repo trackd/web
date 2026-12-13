@@ -34,7 +34,7 @@ Use PowerShell 7 with `-NoProfile`:
 
 ```powershell
 ./tools/Record-Module.ps1 -Module Sixel
-./tools/Record-Module.ps1 -Module Fullscreen -CommandName Out-Chart
+./tools/Record-Module.ps1 -Module fullscreen -CommandName Out-Chart
 ./tools/Record-Module.ps1 -Module TextMate -Version 0.4.1
 ```
 
@@ -65,8 +65,9 @@ Add a module by creating `input/<identity>/module.json`:
 
 Then run `./tools/Record-Module.ps1 -Module Example -Version 1.2.0`. This creates
 its package lock and first output. `documentationId` is optional when the input
-directory differs from the public slug; Fullscreen keeps its existing lowercase
-`/fullscreen` URL. `platforms: ["Windows"]` selects a Windows CI runner. Fixture
+directory differs from the public slug. Use the published module's exact case:
+`fullscreen` uses lowercase input/output identities and `/fullscreen` URLs.
+`platforms: ["Windows"]` selects a Windows CI runner. Fixture
 modules and repository snapshots belong to that module's declared dependencies.
 Dependency package locks remain local to the consuming module, so another module's
 release cannot silently change its recording environment.
@@ -86,7 +87,12 @@ Generated packages retain captured source and deduplicated fixture snapshots so
 they can be restored independently for partial refreshes. Those snapshots are
 historical output, not another place to edit examples. Raw captures, intermediate
 files, downloaded runtimes and execution evidence remain outside the published package.
-The Azure DevOps example is explicitly a saved-screen preview; the other Fullscreen
+The JSON files contain the package index, one help record per command and captured
+playbooks/example descriptions. Captured `.ps1` files are versioned fixture/setup
+sources used by the source display and recording-cache restoration; the browser
+does not execute them. Edit `input/`, not these historical snapshots. They are
+included in integrity checks and must not be deleted independently of the index.
+The Azure DevOps example is explicitly a saved-screen preview; the other fullscreen
 showcases execute their cmdlets.
 
 ## Build and test

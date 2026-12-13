@@ -1,23 +1,24 @@
 {
   "version": 1,
-  "module": "Fullscreen",
+  "module": "fullscreen",
   "commands": [
-    "Show-GitHubManager"
+    "Show-GitManager"
   ],
-  "setupScriptPath": "Show-GitHubManager.1.pre.ps1",
+  "setupScriptPath": "Show-GitManager.1.pre.ps1",
+  "teardownScriptPath": "Show-GitManager.1.post.ps1",
   "columns": 140,
   "rows": 36,
   "typingIntervalMilliseconds": 0,
   "exitTimeoutSeconds": 8,
   "steps": [
     {
-      "command": "Show-GitHubManager -Repository PowerShell/PowerShell -View PullRequests -ReadOnly",
+      "command": "Show-GitManager -Path $repositoryPath -View History -ReadOnly",
       "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
         {
-          "text": "GITHUB",
+          "text": "GIT",
           "action": "WaitForText",
           "timeoutSeconds": 45
         },
@@ -54,47 +55,32 @@
           "action": "Delay"
         },
         {
-          "text": "Issues: browse the public backlog",
+          "text": "Expand the selected commit diff",
           "action": "Marker"
         },
         {
-          "text": "1",
-          "action": "SendText"
-        },
-        {
-          "milliseconds": 8000,
-          "action": "Delay"
-        },
-        {
-          "key": "Down",
+          "key": "Enter",
           "action": "SendKey"
         },
         {
-          "milliseconds": 3500,
+          "milliseconds": 6000,
           "action": "Delay"
         },
         {
-          "text": "Runs: inspect workflow results",
-          "action": "Marker"
-        },
-        {
-          "text": "3",
-          "action": "SendText"
-        },
-        {
-          "milliseconds": 8000,
-          "action": "Delay"
-        },
-        {
-          "key": "Down",
+          "key": "Escape",
           "action": "SendKey"
         },
         {
-          "milliseconds": 4000,
+          "action": "WaitForText",
+          "text": "History page",
+          "timeoutSeconds": 15
+        },
+        {
+          "milliseconds": 1500,
           "action": "Delay"
         },
         {
-          "text": "Workflows: discover automation in the same repository",
+          "text": "Branches and upstream tracking",
           "action": "Marker"
         },
         {
@@ -102,11 +88,39 @@
           "action": "SendText"
         },
         {
-          "milliseconds": 7000,
+          "milliseconds": 6000,
           "action": "Delay"
         },
         {
-          "text": "2",
+          "key": "Down",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 3000,
+          "action": "Delay"
+        },
+        {
+          "text": "Remotes and repository worktrees",
+          "action": "Marker"
+        },
+        {
+          "text": "5",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4500,
+          "action": "Delay"
+        },
+        {
+          "text": "6",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 4500,
+          "action": "Delay"
+        },
+        {
+          "text": "3",
           "action": "SendText"
         },
         {
@@ -125,6 +139,7 @@
     }
   ],
   "inputPaths": [
-    "Show-GitHubManager.example.json"
+    "PowerShell.repository.json",
+    "Show-GitManager.example.json"
   ]
 }

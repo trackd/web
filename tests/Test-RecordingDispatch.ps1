@@ -56,7 +56,7 @@ try {
         @{ Paths = @('input/shared-presentation/Initialize.ps1'); Expected = $expected }
         @{ Paths = @('input/shared-presentation/theme.json'); Expected = $expected }
         @{ Paths = @('input/TextMate/examples/Out-Page.json'); Expected = @('TextMate') }
-        @{ Paths = @('input/Fullscreen/examples/Out-Chart.json', 'input/TextMate/examples/Out-Page.json'); Expected = @('Fullscreen', 'TextMate') }
+        @{ Paths = @('input/fullscreen/examples/Out-Chart.json', 'input/TextMate/examples/Out-Page.json'); Expected = @('fullscreen', 'TextMate') }
     )) {
         $changedPaths = $case.Paths
         $requests.Clear()

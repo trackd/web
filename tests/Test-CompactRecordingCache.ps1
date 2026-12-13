@@ -19,7 +19,7 @@ try {
     if (-not (Test-Path -LiteralPath $recorder)) { [IO.Compression.ZipFile]::ExtractToDirectory($recorderZip, $recorder) }
     $env:PSModulePath = $recorder + [IO.Path]::PathSeparator + $env:PSModulePath
     Import-Module Rewind.Docs -ErrorAction Stop
-    foreach ($module in @('TerminalSessions', 'Sixel')) {
+    foreach ($module in @('TerminalSessions', 'Sixel', 'fullscreen')) {
         $registration = (& (Join-Path $root tools/Get-SiteConfiguration.ps1) -Module $module).modules[0]
         $package = Join-Path $root $registration.documentationPath
         $cache = Join-Path $temporary $module

@@ -22,7 +22,7 @@ and base path in `site.json` are `https://x64.se` and `/`.
    and a versioned command link at https://x64.se/.
 
 ```powershell
-gh workflow run record-module.yml --repo trackd/web --ref main -f module=Fullscreen
+gh workflow run record-module.yml --repo trackd/web --ref main -f module=fullscreen
 gh workflow run site.yml --repo trackd/web --ref main -f publish=true
 ```
 

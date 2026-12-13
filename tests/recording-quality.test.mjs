@@ -17,14 +17,14 @@ test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
       assert.doesNotMatch(code,/-Minimal\b/i,name+' must retain full navigation');
     }
   }
-  const monitor=json(resolve(root,'input/Fullscreen/examples/Show-SystemMonitor.json'));
+  const monitor=json(resolve(root,'input/fullscreen/examples/Show-SystemMonitor.json'));
   const tabs=monitor.steps[0].interactions.filter(action=>action.action==='SendText').map(action=>action.text);
   for(const tab of ['1','2','3','4','5','6','7'])assert.ok(tabs.includes(tab),`The monitor tour must include tab ${tab}`);
   assert.match(monitor.steps[0].command,/-View Dashboard/);
   assert.match(monitor.steps[0].command,/-ChartRenderer Sixel/);
   assert.match(monitor.steps[0].command,/-SampleInterval 1000/);
   assert.ok(monitor.steps[0].interactions.filter(action=>action.action==='Delay').reduce((total,action)=>total+action.milliseconds,0)>=40000);
-  assert.ok(!json(resolve(root,'input/Fullscreen/examples/rewind.docs.json')).examples.some(example=>example.kind==='seeded-ui-replay'&&example.commands.includes('Show-SystemMonitor')));
+  assert.ok(!json(resolve(root,'input/fullscreen/examples/rewind.docs.json')).examples.some(example=>example.kind==='seeded-ui-replay'&&example.commands.includes('Show-SystemMonitor')));
 });
 
 test('PublishedHelpRetainsParameterTypesAndFeaturedCommandsExist',()=>{

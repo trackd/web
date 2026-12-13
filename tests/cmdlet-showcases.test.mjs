@@ -26,7 +26,7 @@ test('CuratedShowcasesKeepEveryCommandAndItsExplainedPlaybook',()=>{
 });
 
 test('GitAndGitHubExamplesUsePowerShellReadOnly',()=>{
-  const folder=resolve(root,'input/Fullscreen/examples');
+  const folder=resolve(root,'input/fullscreen/examples');
   const provenance=json(resolve(folder,'PowerShell.repository.json'));
   assert.equal(provenance.repository,'https://github.com/PowerShell/PowerShell');
   assert.match(provenance.commit,/^[a-f0-9]{40}$/);

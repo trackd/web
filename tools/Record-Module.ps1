@@ -14,7 +14,7 @@ Optional published Gallery release to lock before recording the whole module.
 .EXAMPLE
 ./tools/Record-Module.ps1 -Module Sixel
 .EXAMPLE
-./tools/Record-Module.ps1 -Module Fullscreen -CommandName Out-Chart
+./tools/Record-Module.ps1 -Module fullscreen -CommandName Out-Chart
 .EXAMPLE
 ./tools/Record-Module.ps1 -Module TextMate -Version 0.4.1
 .OUTPUTS

@@ -13,7 +13,7 @@ Previous push commit; empty for manual and release dispatches.
 .PARAMETER Version
 Optional exact Gallery release version for one module.
 .EXAMPLE
-./tools/Start-ModuleRecording.ps1 -Module Fullscreen -CommandName Show-SystemMonitor -WhatIf
+./tools/Start-ModuleRecording.ps1 -Module fullscreen -CommandName Show-SystemMonitor -WhatIf
 .EXAMPLE
 ./tools/Start-ModuleRecording.ps1 -Module all -WhatIf
 .OUTPUTS
