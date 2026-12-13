@@ -17,8 +17,6 @@
   "rows": 36,
   "module": "sftp",
   "inputPaths": [
-    "cmdlet.pre.ps1",
-    "DemoHarness",
     "Sync-SftpFolder.example.json"
   ],
   "columns": 120,
@@ -26,5 +24,5 @@
     "Sync-SftpFolder"
   ],
   "version": 1,
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'cmdlet.pre.ps1')"
+  "setupScriptPath": "cmdlet.pre.ps1"
 }

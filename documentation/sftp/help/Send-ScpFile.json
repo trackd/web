@@ -55,7 +55,7 @@
       "remarks": ""
     },
     {
-      "title": "Upload the files GetChildItem finds",
+      "title": "Upload the files Get-ChildItem finds",
       "code": "Get-ChildItem ./ToSftp -Filter *.csv | Send-ScpFile -Destination /upload",
       "remarks": ""
     },

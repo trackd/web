@@ -210,7 +210,7 @@
       "remarks": ""
     },
     {
-      "title": "Upload the files GetChildItem finds, then move the local copies to a Sent folder",
+      "title": "Upload the files Get-ChildItem finds, then move the local copies to a Sent folder",
       "code": "Get-ChildItem ./ToSftp -Filter *.csv |\n    Send-SftpFile -Destination /upload |\n    Where-Object Success |\n    ForEach-Object { Move-Item -LiteralPath $_.Source -Destination ./Sent }",
       "remarks": ""
     },

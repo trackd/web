@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Get-SftpDiskSpace",
-  "title": "Check capacity before an upload",
-  "useCase": "Inspect remote storage before copying a batch of files.",
-  "whatToNotice": "The bundled test server returns small synthetic capacity values, which round to zero in its GB display. This demonstrates the native disk-space result, not production disk telemetry.",
+  "title": "Check remote disk space",
+  "useCase": "Check available storage before uploading files.",
+  "whatToNotice": "The test server returns small sample values. They round to zero in the GB column; these are not measurements of a remote production disk.",
   "mode": "execution"
 }
