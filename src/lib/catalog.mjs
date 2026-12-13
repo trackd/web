@@ -122,5 +122,5 @@ export function stageAssets(directory=root,catalog=loadCatalog(directory),player
     }
   }
   writeFileSync(join(target,'.nojekyll'),'');
-  writeFileSync(join(target,'build.json'),JSON.stringify({framework:'astro',basePath:(process.env.DOCS_BASE_PATH??catalog.basePath??'').replace(/\/$/,''),modules:catalog.modules.map(module=>module.slug)}));
+  writeFileSync(join(target,'build.json'),JSON.stringify({framework:'astro',siteUrl:process.env.DOCS_SITE_URL??catalog.url,basePath:(process.env.DOCS_BASE_PATH??catalog.basePath??'').replace(/\/$/,''),modules:catalog.modules.map(module=>module.slug)}));
 }

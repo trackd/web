@@ -103,6 +103,7 @@ the showcased commands.
 ```powershell
 npm ci --no-audit --no-fund
 npm test
+./tests/Test-PageLinks.ps1
 npm run build
 ./tools/Test-Site.ps1 -Path ./output/site
 ./tools/Test-AllPages.ps1 -Path ./output/site

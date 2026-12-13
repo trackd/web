@@ -67,6 +67,7 @@ jobs:
           npm test
           if ($LASTEXITCODE -ne 0) { throw 'Content tests failed.' }
           ./tests/Test-PlayerAssets.ps1
+          ./tests/Test-PageLinks.ps1
           ./tests/Test-CompactRecordingCache.ps1
           ./tests/Test-ModuleIsolation.ps1
           ./tests/Test-RecordingInput.ps1

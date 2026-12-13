@@ -20,7 +20,14 @@ $buildRoot = (Resolve-Path -LiteralPath $Path).Path
 $documents = [Collections.Generic.Dictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
 $failures = [Collections.Generic.List[object]]::new()
 $results = [Collections.Generic.List[object]]::new()
-$origin = [uri]'https://x64.se/'
+$build = Get-Content -LiteralPath (Join-Path $buildRoot build.json) -Raw | ConvertFrom-Json
+$prefix = [uri]::UnescapeDataString(([string]$build.basePath).Trim('/'))
+$siteUrl = [uri]($build.siteUrl ?? 'https://x64.se')
+$originPath = $siteUrl.GetLeftPart([UriPartial]::Authority) + '/'
+if ($prefix) {
+    $originPath += $prefix + '/'
+}
+$origin = [uri]$originPath
 foreach ($page in Get-ChildItem -LiteralPath $buildRoot -Recurse -Filter *.html -File) {
     $relative = [IO.Path]::GetRelativePath($buildRoot, $page.FullName).Replace('\', '/')
     if ($relative.StartsWith('documentation/') -or $relative.StartsWith('assets/')) {
@@ -55,13 +62,25 @@ foreach ($entry in $documents.GetEnumerator()) {
             continue
         }
         $targetUri = [uri]::new($pageUri, $value)
-        if ($targetUri.Host -ne $origin.Host) {
+        if ($targetUri.Authority -ne $origin.Authority) {
             continue
         }
         $targetPath = [uri]::UnescapeDataString($targetUri.AbsolutePath).TrimStart('/')
+        if ($prefix) {
+            if ($targetPath -ceq $prefix) {
+                $targetPath = ''
+            }
+            elseif ($targetPath.StartsWith($prefix + '/', [StringComparison]::Ordinal)) {
+                $targetPath = $targetPath.Substring($prefix.Length + 1)
+            }
+            else {
+                $failures.Add(@{ page = $relative; issue = "Local target outside base path: $value" })
+                continue
+            }
+        }
         $target = [IO.Path]::GetFullPath($targetPath, $buildRoot)
         $part = [IO.Path]::GetRelativePath($buildRoot, $target)
-        if ($part -eq '..' -or $part.StartsWith('..\') -or [IO.Path]::IsPathRooted($part)) {
+        if ($part -eq '..' -or $part.StartsWith('..\') -or $part.StartsWith('../') -or [IO.Path]::IsPathRooted($part)) {
             $failures.Add(@{ page = $relative; issue = "Escaping local target: $value" })
             continue
         }
@@ -76,7 +95,12 @@ foreach ($entry in $documents.GetEnumerator()) {
         }
         if ($targetUri.Fragment -and $target.EndsWith('.html')) {
             $fragment = [uri]::UnescapeDataString($targetUri.Fragment.TrimStart('#'))
-            $targetHtml = if ($documents.ContainsKey($target)) { $documents[$target] } else { [IO.File]::ReadAllText($target) }
+            $targetHtml = if ($documents.ContainsKey($target)) {
+                $documents[$target]
+            }
+            else {
+                [IO.File]::ReadAllText($target)
+            }
             $attribute = 'id="' + [Net.WebUtility]::HtmlEncode($fragment) + '"'
             if (-not $targetHtml.Contains($attribute)) {
                 $failures.Add(@{ page = $relative; issue = "Missing fragment: $value" })
@@ -92,7 +116,7 @@ foreach ($entry in $documents.GetEnumerator()) {
     results = $results.ToArray()
 } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $buildRoot all-pages-validation.json)
 if ($failures.Count) {
-    $failures | Format-Table page, issue -Wrap
+    $failures | ForEach-Object { [pscustomobject]$_ } | Format-Table page, issue -Wrap
     throw "$($failures.Count) page review failures"
 }
 Write-Output "PASS $($results.Count) pages and $linksChecked local links/resources/fragments"
