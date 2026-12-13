@@ -17,7 +17,6 @@
   "module": "Sixel",
   "inputPaths": [
     "ConvertTo-Sixel.example.json",
-    "DemoHarness",
     "motion.gif",
     "New-DocumentationImage.ps1",
     "sample.png"
@@ -27,5 +26,5 @@
     "ConvertTo-Sixel"
   ],
   "version": 1,
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')"
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1"
 }
