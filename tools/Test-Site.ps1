@@ -71,6 +71,7 @@ foreach ($module in $config.modules) {
 foreach ($file in Get-ChildItem $siteRoot -Filter *.html -Recurse) {
     foreach ($match in [regex]::Matches([IO.File]::ReadAllText($file.FullName), '(?:href|src)="([^"#]+)"')) {
         $url = $match.Groups[1].Value
+        if ($url -cmatch '/Fullscreen(?=[/.?#]|$)') { throw "Noncanonical fullscreen URL: $url" }
         if (-not $url.StartsWith($prefix + '/')) { continue }
         $relative = $url.Substring($prefix.Length).TrimStart('/').Split('?')[0]
         if (-not (Test-Path (Join-Path $siteRoot $relative))) { throw "Broken resource: $url" }

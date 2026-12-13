@@ -7,7 +7,7 @@
     "Get-FullscreenTheme": "Get-FullscreenTheme.showcase.cast",
     "Get-TuiControl": "Get-TuiControl.showcase.cast",
     "Import-TuiDefinition": "Import-TuiDefinition.showcase.cast",
-    "Invoke-Tui": "Fullscreen.layout-workflow.cast",
+    "Invoke-Tui": "fullscreen.layout-workflow.cast",
     "New-TuiControl": "New-TuiControl.showcase.cast",
     "New-TuiDefinition": "New-TuiDefinition.showcase.cast",
     "Out-Chart": "Out-Chart.sixel.cast",
@@ -22,7 +22,7 @@
     "Show-TuiDesigner": "Show-TuiDesigner.mouse.cast"
   },
   "verification": {
-    "Fullscreen.layout-workflow.cast": {
+    "fullscreen.layout-workflow.cast": {
       "endingIncludes": [
         "Alex",
         "True"
@@ -56,7 +56,7 @@
     }
   },
   "labels": {
-    "Fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data"
+    "fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data"
   },
   "examples": [
     {
@@ -130,11 +130,11 @@
       "presentation": true
     },
     {
-      "id": "Fullscreen.layout-workflow",
+      "id": "fullscreen.layout-workflow",
       "commands": [
         "Invoke-Tui"
       ],
-      "cast": "Fullscreen.layout-workflow.cast",
+      "cast": "fullscreen.layout-workflow.cast",
       "playbook": "Invoke-Tui.json",
       "title": "Run an approval dialog with typed state",
       "description": "Connect a saved layout to application state and return a decision to the calling script.",

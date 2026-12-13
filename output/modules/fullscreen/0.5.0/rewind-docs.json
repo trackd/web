@@ -61,9 +61,9 @@
     {
       "name": "Invoke-Tui",
       "help": "help/Invoke-Tui.json",
-      "primary": "Fullscreen.layout-workflow",
+      "primary": "fullscreen.layout-workflow",
       "examples": [
-        "Fullscreen.layout-workflow"
+        "fullscreen.layout-workflow"
       ]
     },
     {
@@ -3142,14 +3142,14 @@
       ]
     },
     {
-      "id": "Fullscreen.layout-workflow",
+      "id": "fullscreen.layout-workflow",
       "commands": [
         "Invoke-Tui"
       ],
       "title": "Run an approval dialog with typed state",
       "description": "Connect a saved layout to application state and return a decision to the calling script.",
       "metadata": {
-        "exampleId": "Fullscreen.layout-workflow",
+        "exampleId": "fullscreen.layout-workflow",
         "commands": [
           "Invoke-Tui"
         ],
@@ -3158,7 +3158,7 @@
         "kind": "cmdlet",
         "player": "official",
         "bundle": null,
-        "cast": "Fullscreen.layout-workflow.cast.zst",
+        "cast": "fullscreen.layout-workflow.cast.zst",
         "sha256": "a9f2117496a0699f04346576137f8adb8fa9c68270532f49daafa1eb4a29a991",
         "playbookSha256": "a2834e436f4c4b47b708f6c234205ac920166bf949577e76ec2ac93c1a2b9371",
         "exitCode": 0,
@@ -3611,7 +3611,7 @@
         },
         "outputFiles": [
           {
-            "path": "Fullscreen.layout-workflow.cast.zst",
+            "path": "fullscreen.layout-workflow.cast.zst",
             "sha256": "a9f2117496a0699f04346576137f8adb8fa9c68270532f49daafa1eb4a29a991"
           }
         ],
@@ -3631,10 +3631,10 @@
             "source": "[CmdletBinding()]\nparam()\nif ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) {\n    throw 'Approval handler did not return the edited native object.'\n}\n"
           }
         ],
-        "captureCast": "Fullscreen.layout-workflow.cast",
+        "captureCast": "fullscreen.layout-workflow.cast",
         "captureSha256": "ce28b5abd03ad9335f40bc755c3bc1ba25b544298a1d0b89e9c291d259438a37"
       },
-      "sourceRoot": "examples/Fullscreen.layout-workflow",
+      "sourceRoot": "examples/fullscreen.layout-workflow",
       "sourceState": "captured",
       "playbook": "Invoke-Tui.json",
       "checks": {
@@ -8741,31 +8741,31 @@
     },
     {
       "role": "media",
-      "path": "recordings/Fullscreen.layout-workflow.cast.zst",
+      "path": "recordings/fullscreen.layout-workflow.cast.zst",
       "bytes": 2230,
       "sha256": "a9f2117496a0699f04346576137f8adb8fa9c68270532f49daafa1eb4a29a991"
     },
     {
       "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.example.json",
+      "path": "examples/fullscreen.layout-workflow/Invoke-Tui.example.json",
       "bytes": 473,
       "sha256": "58cb5b9d7e088cca31c49a4aef014be55d3faefd6fe2807aaccb7299b55e41b7"
     },
     {
       "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.json",
+      "path": "examples/fullscreen.layout-workflow/Invoke-Tui.json",
       "bytes": 2157,
       "sha256": "d1b130c49f3c73bf67063f8bc4d23525ea0e3ddcb08f7325412109c670e22329"
     },
     {
       "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.review.post.ps1",
+      "path": "examples/fullscreen.layout-workflow/Invoke-Tui.review.post.ps1",
       "bytes": 189,
       "sha256": "fe3ca1743dfeb0194009c3b107ce54a68d8bfcb090f98089a3277b903fc53697"
     },
     {
       "role": "source",
-      "path": "examples/Fullscreen.layout-workflow/Invoke-Tui.review.pre.ps1",
+      "path": "examples/fullscreen.layout-workflow/Invoke-Tui.review.pre.ps1",
       "bytes": 1100,
       "sha256": "5fb2cd5b2e31c79206ba0cd0496170a5e7e273f99853f377027b23ee961e7429"
     },

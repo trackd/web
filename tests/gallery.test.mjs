@@ -24,6 +24,11 @@ test('fullscreen uses its published lowercase identity and routes',()=>{
   assert.equal(module.inputPath,'input/fullscreen');
   assert.ok(module.documentationPath.startsWith('output/modules/fullscreen/'));
   assert.equal(module.packageIndex.id,'fullscreen');
+  const layout=module.commands.find(command=>command.help.name==='Invoke-Tui').primary;
+  assert.equal(layout.id,'fullscreen.layout-workflow');
+  assert.equal(layout.meta.cast,'fullscreen.layout-workflow.cast.zst');
+  assert.equal(layout.sourceRoot,'examples/fullscreen.layout-workflow');
+  for(const file of module.packageIndex.files)assert.ok(!file.path.split('/').some(part=>/^Fullscreen(?:\.|$)/.test(part)),'Noncanonical module URL: '+file.path);
   assert.ok(site.snapshots.filter(snapshot=>snapshot.slug==='fullscreen').every(snapshot=>snapshot.path.startsWith('/fullscreen/versions/')));
   for(const command of module.commands)for(const match of (command.help.syntax??'').matchAll(/\b(\w+)\\/g))assert.equal(match[1],module.name);
 });
