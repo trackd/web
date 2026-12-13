@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-LogViewer",
-  "title": "Follow and inspect a fictional application log",
-  "useCase": "Keep a growing application log readable through a terminal interface.",
-  "whatToNotice": "The log writer belongs to the fixture and is stopped during cleanup. Watch the log rows and available fields instead of assuming this is a production service feed.",
+  "title": "Follow an application log",
+  "useCase": "Read a sample application log while new entries are being written.",
+  "whatToNotice": "The example starts a log writer and stops it on exit. Select rows to inspect their fields.",
   "mode": "execution"
 }

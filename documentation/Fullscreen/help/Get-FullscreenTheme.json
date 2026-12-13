@@ -17,12 +17,12 @@
   ],
   "examples": [
     {
-      "title": "Example 1: List builtin themes",
+      "title": "Example 1: List built-in themes",
       "code": "Get-FullscreenTheme",
       "remarks": "Inspect the available built-in names and editable palettes."
     },
     {
-      "title": "Example 2: Customize a builtin palette",
+      "title": "Example 2: Customize a built-in palette",
       "code": "$colors = (Get-FullscreenTheme -Name Monokai).Colors\n$colors.ChartBlue = '#58d5e6'\n$colors.Keyword = '#ff79c6'\nShow-SystemMonitor -Theme $colors",
       "remarks": "Colors is a native hashtable; editing it does not mutate the built-in.\n\n\n\n\n\n\n\nFor a partial override, use `-Theme @{ Base = 'Monokai'; ChartBlue = '#58d5e6' }`."
     },

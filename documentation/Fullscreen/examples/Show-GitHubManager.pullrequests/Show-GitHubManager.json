@@ -4,6 +4,7 @@
   "commands": [
     "Show-GitHubManager"
   ],
+  "setupScriptPath": "Show-GitHubManager.1.pre.ps1",
   "columns": 140,
   "rows": 36,
   "typingIntervalMilliseconds": 0,
@@ -124,9 +125,6 @@
     }
   ],
   "inputPaths": [
-    "DemoHarness",
-    "Show-GitHubManager.1.pre.ps1",
     "Show-GitHubManager.example.json"
-  ],
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-GitHubManager.1.pre.ps1')"
+  ]
 }

@@ -4,6 +4,7 @@
   "commands": [
     "Show-TuiDesigner"
   ],
+  "setupScriptPath": "Show-TuiDesigner.1.pre.ps1",
   "teardownScriptPath": "Show-TuiDesigner.1.post.ps1",
   "columns": 130,
   "rows": 40,
@@ -206,9 +207,6 @@
     }
   ],
   "inputPaths": [
-    "DemoHarness",
-    "Show-TuiDesigner.1.pre.ps1",
     "Show-TuiDesigner.example.json"
-  ],
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-TuiDesigner.1.pre.ps1')"
+  ]
 }

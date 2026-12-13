@@ -4,6 +4,7 @@
   "commands": [
     "Show-GitManager"
   ],
+  "setupScriptPath": "Show-GitManager.1.pre.ps1",
   "teardownScriptPath": "Show-GitManager.1.post.ps1",
   "columns": 140,
   "rows": 36,
@@ -138,10 +139,7 @@
     }
   ],
   "inputPaths": [
-    "DemoHarness",
     "PowerShell.repository.json",
-    "Show-GitManager.1.pre.ps1",
     "Show-GitManager.example.json"
-  ],
-  "setup": ". (Join-Path $env:REWIND_EXAMPLE_ROOT 'DemoHarness/Initialize-DemoSession.ps1')\n. (Join-Path $env:REWIND_EXAMPLE_ROOT 'Show-GitManager.1.pre.ps1')"
+  ]
 }

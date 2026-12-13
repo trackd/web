@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "New-TuiDefinition",
-  "title": "Inspect a native layout and its root",
-  "useCase": "Keep a terminal application definition separate from its execution.",
-  "whatToNotice": "The definition retains its object model. Inspect the layout and then its Root to see the composed control instead of flattening the result into JSON.",
+  "title": "Create a layout definition",
+  "useCase": "Create a layout that can be inspected, saved or passed to Invoke-Tui.",
+  "whatToNotice": "Look at the definition first, then its Root property for the control tree.",
   "mode": "execution"
 }

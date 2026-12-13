@@ -57,7 +57,7 @@
   ],
   "examples": [
     {
-      "title": "Export a selfcontained application",
+      "title": "Export a self-contained application",
       "code": "New-TuiDefinition -Title 'My tool' | Export-TuiDefinition -Path ./MyTool.ps1\n./MyTool.ps1 -DefinitionOnly | Show-TuiDesigner",
       "remarks": "The script contains the layout, help and event/update stubs to customize."
     },

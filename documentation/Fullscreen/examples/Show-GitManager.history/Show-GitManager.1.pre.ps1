@@ -1,5 +1,6 @@
 [CmdletBinding()]
 param()
+. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 $ErrorActionPreference = 'Stop'
 $snapshotRoot = $env:REWIND_DOCS_DEPENDENCY_PUBLICGIT
 $provenance = Get-Content (Join-Path $snapshotRoot provenance.json) -Raw | ConvertFrom-Json
