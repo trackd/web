@@ -58,7 +58,7 @@ export function loadCatalog(directory) {
       if(!entry)throw Error('Unknown recording association: '+id);
       const meta=typeof entry.metadata==='string'?readIndexed(entry.metadata):entry.metadata;
       if(!['official','addon'].includes(meta.player))throw Error('Unknown recording player');
-      for(const path of [meta.cast,meta.bundle,meta.presentation?.sourceCast].filter(Boolean))if(!indexed.has('recordings/'+path))throw Error('Missing recording resource: '+path);
+      for(const path of [meta.cast,meta.bundle].filter(Boolean))if(!indexed.has('recordings/'+path))throw Error('Missing recording resource: '+path);
       const exampleRoot=within(packageRoot,entry.sourceRoot),bookPath=within(exampleRoot,entry.playbook),book=readIndexed(entry.sourceRoot+'/'+entry.playbook);
       const sourcePath=path=>{
         const logical=relative(exampleRoot,resolve(dirname(bookPath),path)).replaceAll('\\','/');

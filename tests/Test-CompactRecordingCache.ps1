@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-Checks compact package restoration for single-command recording refreshes.
+Checks that the pinned Rewind.Docs restores published packages as recording caches
+for single-command refreshes.
 .EXAMPLE
 pwsh -NoProfile -File ./tests/Test-CompactRecordingCache.ps1
 #>
@@ -11,19 +12,17 @@ $root = Split-Path $PSScriptRoot -Parent
 $temporary = Join-Path $root ('.local/compact-cache-test-' + [Guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $temporary -Force
 try {
-    $archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $root 'tools/recording/Rewind.zip'))
     # Windows holds loaded assemblies open until this PowerShell process exits.
-    # Keep the decoder in the ignored runtime cache, outside the disposable fixture.
-    $runtimeKey = (Get-FileHash (Join-Path $root 'tools/recording/Rewind.zip')).Hash
-    $decoderRoot = Join-Path $root ".local/compact-decoder/$runtimeKey"
-    $null = New-Item -ItemType Directory -Path $decoderRoot -Force
-    $decoder = Join-Path $decoderRoot 'ZstdSharp.dll'
-    try { if (-not (Test-Path -LiteralPath $decoder)) { [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry('ZstdSharp.dll'), $decoder) } }
-    finally { $archive.Dispose() }
+    # Keep the pinned recorder in the ignored runtime cache, outside the disposable fixture.
+    $recorderZip = Join-Path $root 'tools/recording/Rewind.zip'
+    $recorder = Join-Path $root ".local/recorder/$((Get-FileHash $recorderZip).Hash)"
+    if (-not (Test-Path -LiteralPath $recorder)) { [IO.Compression.ZipFile]::ExtractToDirectory($recorderZip, $recorder) }
+    $env:PSModulePath = $recorder + [IO.Path]::PathSeparator + $env:PSModulePath
+    Import-Module Rewind.Docs -ErrorAction Stop
     foreach ($module in @('TerminalSessions', 'Sixel')) {
         $package = Join-Path $root "documentation/$module"
         $cache = Join-Path $temporary $module
-        & (Join-Path $root 'tools/Initialize-RecordingCache.ps1') -PackagePath $package -Destination $cache -DecoderPath $decoder
+        Import-RewindDocumentation -Path $package -Destination $cache
         $index = Get-Content (Join-Path $package 'rewind-docs.json') -Raw | ConvertFrom-Json
         foreach ($recording in $index.recordings) {
             $published = $recording.metadata

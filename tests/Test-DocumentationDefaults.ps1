@@ -3,11 +3,11 @@
 Checks convention-based module registration and real documentation capture.
 .DESCRIPTION
 Exercises a module with help defaults, a numbered override and an external
-fixture script through the production site controller and built Rewind module.
-.PARAMETER RewindModule
-Manifest of the built recorder to test.
+fixture script through the production site controller and built Rewind.Docs module.
+.PARAMETER RecorderRoot
+Directory holding the built Rewind and Rewind.Docs modules to test.
 .EXAMPLE
-./tests/Test-DocumentationDefaults.ps1 -RewindModule ../Rewind/Rewind.psd1
+./tests/Test-DocumentationDefaults.ps1 -RecorderRoot ../Rewind/output
 .EXAMPLE
 Get-Help ./tests/Test-DocumentationDefaults.ps1 -Full
 .OUTPUTS
@@ -16,7 +16,7 @@ A success message and the retained evidence directory.
 Uses a local synthetic module; no downloads or publication.
 #>
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$RewindModule)
+param([Parameter(Mandatory)][string]$RecorderRoot)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $testRoot = Join-Path $siteRoot ('.local/defaults-' + [guid]::NewGuid().ToString('N'))
@@ -78,14 +78,9 @@ if ($plan.modules[0].slug -cne 'docs-demo' -or $plan.modules[0].modulePath -cne 
 if (-not $plan.modules[0].dependencies.Presentation -or -not $plan.modules[0].recordingProfilePath) {
     throw 'The module did not inherit shared recording defaults.'
 }
-# Exercise root-plan inheritance as well as Get-RecordingPlan's per-module result.
-$plan | Add-Member -NotePropertyName dependencies -NotePropertyValue $plan.modules[0].dependencies
-$plan | Add-Member -NotePropertyName recordingProfilePath -NotePropertyValue $plan.modules[0].recordingProfilePath
-$plan.modules[0].PSObject.Properties.Remove('dependencies')
-$plan.modules[0].PSObject.Properties.Remove('recordingProfilePath')
 $planPath = Join-Path $testRoot plan.json
 $plan | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $planPath
-$coverage = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot output) -RecordingPath (Join-Path $testRoot cache)
+$coverage = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RecorderRoot $RecorderRoot -Destination (Join-Path $testRoot output) -RecordingPath (Join-Path $testRoot cache)
 if ($coverage.Recordings -ne 3 -or $coverage.CommandsWithRecordings -ne 2) {
     throw 'The default and override were not both recorded.'
 }
@@ -117,7 +112,7 @@ if ($index.id -cne 'docs-demo' -or $index.module.module -cne 'DocsDemo') {
     throw 'Site routing identity must remain separate from module identity.'
 }
 $cachePath = Join-Path $testRoot cache
-$refreshed = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot refreshed) -RecordingPath $cachePath -CommandName Get-DemoItem
+$refreshed = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RecorderRoot $RecorderRoot -Destination (Join-Path $testRoot refreshed) -RecordingPath $cachePath -CommandName Get-DemoItem
 $after = Get-Content (Join-Path $refreshed.PackagePath rewind-docs.json) -Raw | ConvertFrom-Json
 foreach ($beforeRecording in $index.recordings) {
     $afterRecording = @($after.recordings | Where-Object id -CEQ $beforeRecording.id)
@@ -135,11 +130,10 @@ if (-not (Test-RewindDocumentation -Path $refreshed.PackagePath -RequireComplete
     throw 'Partial refresh did not retain a complete package.'
 }
 $plan.modules[0] | Add-Member -NotePropertyName manifestPath -NotePropertyValue $refreshed.CatalogPath
-$plan.modules[0].slug = 'DocsDemo'
 $plan | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $planPath
 $catalogHash = (Get-FileHash -LiteralPath $refreshed.CatalogPath).Hash
-$curated = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RewindModule $RewindModule -Destination (Join-Path $testRoot curated)
-if ($curated.Recordings -ne 3 -or (Get-FileHash -LiteralPath $refreshed.CatalogPath).Hash -cne $catalogHash -or (Test-Path (Join-Path $testRoot curated/DocsDemo/authored))) {
+$curated = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RecorderRoot $RecorderRoot -Destination (Join-Path $testRoot curated)
+if ($curated.Recordings -ne 3 -or (Get-FileHash -LiteralPath $refreshed.CatalogPath).Hash -cne $catalogHash -or (Test-Path (Join-Path $testRoot curated/docs-demo/authored))) {
     throw 'The curated path must consume the portable catalog without rewriting it.'
 }
 Write-Host "PASS registration, help discovery, numbered override, fixture and validated capture: $testRoot"

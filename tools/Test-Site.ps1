@@ -8,8 +8,7 @@ $prefix = (Get-Content (Join-Path $siteRoot build.json) -Raw | ConvertFrom-Json)
 $checks = [Collections.Generic.List[object]]::new()
 foreach ($module in $config.modules) {
     if ($module.slug -eq 'TerminalSessions') {
-        $plan = Get-Content -LiteralPath (Join-Path $sourceRoot examples/TerminalSessions/plan.json) -Raw | ConvertFrom-Json
-        if (($module.platforms -join ',') -cne 'Windows' -or ($plan.modules[0].platforms -join ',') -cne 'Windows' -or $module.status -cne 'Windows only') {
+        if (($module.platforms -join ',') -cne 'Windows' -or $module.status -cne 'Windows only') {
             throw 'TerminalSessions must declare its Windows-only requirement.'
         }
         if (-not ([IO.File]::ReadAllText((Join-Path $siteRoot TerminalSessions/index.html))).Contains('Windows only')) {
@@ -53,7 +52,7 @@ foreach ($module in $config.modules) {
         $associated = @($package.recordings | Where-Object { $_.id -in $command.examples })
         $needsAddon = $false
         foreach ($example in $associated) {
-            $meta = if ($example.metadata -is [string]) { Get-Content (Join-Path $packageRoot $example.metadata) -Raw | ConvertFrom-Json } else { $example.metadata }
+            $meta = $example.metadata
             $graphics = $meta.imageCount -gt 0
             if ($graphics -and $meta.player -ne 'addon') { throw 'Graphics assigned to a plain player.' }
             if ($meta.player -eq 'addon') { $needsAddon = $true }
@@ -63,27 +62,11 @@ foreach ($module in $config.modules) {
         $checks.Add(@{name="ReferenceAndPackage_$($module.slug)_$name";passed=$true})
     }
     foreach ($example in $package.recordings) {
-        $meta = if ($example.metadata -is [string]) { Get-Content (Join-Path $packageRoot $example.metadata) -Raw | ConvertFrom-Json } else { $example.metadata }
+        $meta = $example.metadata
         $cast = Join-Path $packageRoot ('recordings/' + $meta.cast)
         if ($meta.exitCode -ne 0 -or (Get-FileHash $cast).Hash.ToLowerInvariant() -ne $meta.sha256) { throw 'Recording integrity failed.' }
-        if ($package.version -eq 2) {
-            if ($meta.cast -notmatch '\.(cast|rewind)\.zst$') { throw 'Published recordings must be compressed.' }
-            continue
-        }
-        if ($meta.presentation) {
-            $raw = Join-Path $packageRoot ('recordings/' + $meta.presentation.sourceCast)
-            if ((Get-FileHash $raw).Hash.ToLowerInvariant() -ne $meta.presentation.sourceSha256) { throw 'Raw recording changed.' }
-            $elapsed = 0.0
-            $lines = Get-Content $cast
-            $version = ($lines[0] | ConvertFrom-Json).version
-            foreach ($line in $lines | Select-Object -Skip 1) {
-                $event = $line | ConvertFrom-Json
-                if ([double]$event[0] -lt 0) { throw 'Negative event time.' }
-                if ($version -eq 3) { $elapsed += [double]$event[0] } else { $elapsed = [double]$event[0] }
-            }
-            if ([Math]::Abs($elapsed - $meta.presentation.duration) -gt 0.000001) { throw 'Presentation duration mismatch.' }
-        }
-        if ([IO.File]::ReadAllText($cast) -match 'EXAMPLE_COMPLETE|HELP_3_COMPLETE|HELP_MOUSE_COMPLETE|DESIGNER_MOUSE_COMPLETE|DESIGNER_SAVED_ADDED_CONTROL|\.signals/') { throw 'Internal control labels in recording.' }
+        # Rewind exports version 2 packages: compressed media, inline metadata, no raw source casts.
+        if ($package.version -ne 2 -or $meta.cast -notmatch '\.(cast|rewind)\.zst$') { throw 'Published recordings must be compressed version 2 resources.' }
     }
 }
 foreach ($file in Get-ChildItem $siteRoot -Filter *.html -Recurse) {

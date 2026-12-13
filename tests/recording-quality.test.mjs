@@ -1,21 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {resolve,dirname} from 'node:path';
+import {resolve} from 'node:path';
 import {site,root} from '../src/lib/catalog.mjs';
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
 
 test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
-  for(const planPath of json(resolve(root,'recording-plan.json')).modulePlans){
-    const folder=dirname(resolve(root,planPath));
-    const entry=json(resolve(root,planPath)).modules[0];
-    const catalog=json(resolve(folder,entry.manifestPath));
-    assert.equal(catalog.examples.length,entry.cmdlets.length,'Publish one primary per command');
-    for(const cmdlet of entry.cmdlets){
-      const book=json(resolve(folder,cmdlet.playbookPath));
+  for(const module of site.modules){
+    const folder=resolve(root,'examples',module.documentationId??module.slug),catalog=json(resolve(folder,'rewind.docs.json'));
+    const names=Object.keys(catalog.primary);
+    assert.equal(catalog.examples.length,names.length,'Publish one primary per command');
+    for(const name of names){
+      const book=json(resolve(folder,name+'.json'));
       const code=book.steps.map(step=>[].concat(step.command??[]).join('\n')).join('\n');
-      assert.doesNotMatch(code,/\b(?:Select-Object|ConvertTo-Json|Format-Table|Format-List)\b/,cmdlet.name+' must retain native output');
-      assert.doesNotMatch(code,/-Minimal\b/i,cmdlet.name+' must retain full navigation');
+      assert.doesNotMatch(code,/\b(?:Select-Object|ConvertTo-Json|Format-Table|Format-List)\b/,name+' must retain native output');
+      assert.doesNotMatch(code,/-Minimal\b/i,name+' must retain full navigation');
     }
   }
   const monitor=json(resolve(root,'examples/Fullscreen/Show-SystemMonitor.json'));

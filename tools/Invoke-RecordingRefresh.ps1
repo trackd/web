@@ -5,7 +5,7 @@ Refreshes the Astro site's portable documentation from a reviewed input bundle.
 Runs the bundle's pinned PowerShell runtime and Rewind artifacts, then copies
 validated packages into this site. No publishing is performed.
 .PARAMETER BundleRoot
-Extracted bundle with powershell, Rewind, modules, examples and plan.json.
+Extracted bundle with powershell, recorder, modules, examples and plan.json.
 .PARAMETER Destination
 New directory for package outputs and coverage evidence.
 .PARAMETER CommandName
@@ -53,38 +53,25 @@ foreach ($resource in $inputIndex) {
 if (-not $IsWindows -and -not $IsLinux) {
     throw 'Recording refresh requires Windows or Linux.'
 }
-if ($Module -eq 'TerminalSessions' -and -not $IsWindows) {
-    throw 'TerminalSessions requires a Windows recording runner.'
-}
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $runtime = Join-Path $bundle $(if ($IsWindows) { 'powershell/pwsh.exe' } else { 'powershell/pwsh' })
 $runner = Join-Path $PSScriptRoot Invoke-SiteDocumentation.ps1
 $outputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
-$planFile = Join-Path $bundle plan.json
 if ($CommandName -and $Module -eq 'all') {
     throw 'Select one module when refreshing a command.'
 }
+$arguments = @('-NoProfile', '-File', $runner, '-PlanPath', (Join-Path $bundle plan.json), '-ArtifactRoot', (Join-Path $bundle modules), '-RecorderRoot', (Join-Path $bundle recorder), '-Destination', $outputDirectory)
 if ($Module -ne 'all') {
-    $siteConfig = Get-Content -LiteralPath (Join-Path $siteRoot site.json) -Raw | ConvertFrom-Json
-    $registration = @($siteConfig.modules | Where-Object { $_.slug -ieq $Module -or $_.documentationId -ieq $Module })
-    if ($registration.Count -ne 1) {
-        throw 'Choose a configured Gallery module.'
-    }
-    $Module = if ($registration[0].documentationId) { $registration[0].documentationId } else { $registration[0].slug }
-    $planFile = Join-Path $bundle "examples/$Module/plan.json"
+    $Module = (& (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module).modules[0].slug
+    $arguments += @('-Module', $Module)
 }
-$arguments = @('-NoProfile', '-File', $runner, '-PlanPath', $planFile, '-ArtifactRoot', (Join-Path $bundle modules), '-RewindModule', (Join-Path $bundle Rewind/Rewind.psd1), '-Destination', $outputDirectory)
 if ($CommandName) {
     if ($RecordingPath) {
         throw 'Command refresh restores its cache from the committed package; do not supply RecordingPath.'
     }
-    $modulePlan = Get-Content -LiteralPath $planFile -Raw | ConvertFrom-Json
-    if ($modulePlan.modules[0].cmdlets -and $CommandName -notin $modulePlan.modules[0].cmdlets.name) {
-        throw "Command is not in the module plan: $CommandName"
-    }
+    # Rewind.Docs restores the committed package as the cache; only the command is recorded again.
     $RecordingPath = Join-Path (Split-Path $outputDirectory -Parent) ('command-cache-' + [guid]::NewGuid().ToString('N'))
-    & (Join-Path $PSScriptRoot Initialize-RecordingCache.ps1) -PackagePath (Join-Path $siteRoot "documentation/$Module") -Destination (Join-Path $RecordingPath $Module) -DecoderPath (Join-Path $bundle Rewind/ZstdSharp.dll)
-    $arguments += @('-CommandName', $CommandName)
+    $arguments += @('-CommandName', $CommandName, '-SeedPackagePath', (Join-Path $siteRoot "documentation/$Module"))
 }
 if ($RecordingPath) {
     $arguments += @('-RecordingPath', $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RecordingPath))
@@ -103,23 +90,16 @@ foreach ($entry in $coverage) {
     $package = Join-Path $outputDirectory "$($entry.slug)/package"
     $index = Get-Content -LiteralPath (Join-Path $package rewind-docs.json) -Raw | ConvertFrom-Json
     if ($CommandName) {
-        $catalogPath = if ($modulePlan.modules[0].manifestPath) {
-            Join-Path (Split-Path $planFile -Parent) $modulePlan.modules[0].manifestPath
-        }
-        else {
-            $entry.CatalogPath
-        }
-        $catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json
+        $catalog = Get-Content -LiteralPath $entry.CatalogPath -Raw | ConvertFrom-Json
         $selectedIds = @($catalog.examples | Where-Object { $CommandName -in $_.commands } | ForEach-Object id)
         if ($selectedIds.Count -eq 0) {
             throw 'The requested command has no dedicated example.'
         }
         $original = Get-Content -LiteralPath (Join-Path $siteRoot "documentation/$Module/rewind-docs.json") -Raw | ConvertFrom-Json
         foreach ($recording in $original.recordings) {
-            $before = if ($recording.metadata -is [string]) { Get-Content -LiteralPath (Join-Path $siteRoot "documentation/$Module/$($recording.metadata)") -Raw | ConvertFrom-Json } else { $recording.metadata }
             $updated = @($index.recordings | Where-Object id -CEQ $recording.id)
             if ($updated.Count -ne 1) { throw 'A recording association was lost during command refresh.' }
-            $after = if ($updated[0].metadata -is [string]) { Get-Content -LiteralPath (Join-Path $package $updated[0].metadata) -Raw | ConvertFrom-Json } else { $updated[0].metadata }
+            $before, $after = $recording.metadata, $updated[0].metadata
             if ($recording.id -in $selectedIds) {
                 if ($before.runId -eq $after.runId) {
                     throw 'The selected recording was not refreshed.'
@@ -137,25 +117,12 @@ foreach ($entry in $coverage) {
         $source = Join-Path $package $resource.path
         $destinationFile = Join-Path $target $resource.path
         [void][IO.Directory]::CreateDirectory((Split-Path $destinationFile -Parent))
-        $inputStream = [IO.File]::OpenRead($source)
-        try {
-            $outputStream = [IO.File]::Open($destinationFile, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None)
-            try {
-                $inputStream.CopyTo($outputStream)
-                $outputStream.Flush($true)
-            }
-            finally {
-                $outputStream.Dispose()
-            }
-        }
-        finally {
-            $inputStream.Dispose()
-        }
+        Copy-Item -LiteralPath $source -Destination $destinationFile -Force
         if ((Get-FileHash -LiteralPath $destinationFile).Hash.ToLowerInvariant() -ne $resource.sha256) {
             throw "Copied package resource failed validation: $($entry.slug)/$($resource.path)"
         }
     }
-    [IO.File]::WriteAllBytes((Join-Path $target rewind-docs.json), [IO.File]::ReadAllBytes((Join-Path $package rewind-docs.json)))
+    Copy-Item -LiteralPath (Join-Path $package rewind-docs.json) -Destination $target -Force
     $targetRoot = [IO.Path]::GetFullPath($target)
     if ([IO.Path]::GetDirectoryName($targetRoot) -ne [IO.Path]::GetFullPath((Join-Path $siteRoot documentation))) { throw 'Unexpected generated documentation path.' }
     $kept = @($index.files.path) + 'rewind-docs.json'

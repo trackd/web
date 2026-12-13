@@ -18,4 +18,6 @@ The Git examples use the pinned public PowerShell repository snapshot restored b
 the website's input step. GitHub examples read PowerShell/PowerShell and require
 the GitHub CLI and network access. Azure DevOps is explicitly labeled as a saved
 UI preview, not a live invocation of the cmdlet.
+`Show-AzureDevOpsManager.public-pipelines.json` is an unpublished alternative that
+records the live cmdlet against public pipelines; it requires an Azure CLI sign-in.
 These prerequisites belong to the examples and are not dependencies of Rewind.

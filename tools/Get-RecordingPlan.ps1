@@ -2,8 +2,10 @@
 .SYNOPSIS
 Resolves a module registration to a recording plan.
 .DESCRIPTION
-Keeps curated plans when present. Otherwise derives the artifact and optional
-numbered example directory from site.json, without repeating a command inventory.
+Derives everything from site.json and the examples folder: a curated showcase is
+examples/<identity>/rewind.docs.json; without one, Rewind discovers the module's
+help examples, with optional numbered overrides in that folder. Shared defaults
+come from recording-plan.json.
 .PARAMETER Module
 Site slug or documentation identity of one registered module.
 .PARAMETER SiteRoot
@@ -13,9 +15,10 @@ Directory containing site.json and examples.
 .EXAMPLE
 ./tools/Get-RecordingPlan.ps1 -Module fullscreen -SiteRoot .
 .OUTPUTS
-A version 1 recording plan. No files are modified.
+A version 1 recording plan with one module. No files are modified.
 .NOTES
-Default examples are discovered from the restored module help during recording.
+Optional registration fields: modulePath (relative to the restored module root),
+dependencies (name to artifact path) and platforms.
 #>
 [CmdletBinding()]
 param(
@@ -30,44 +33,34 @@ if ($registrations.Count -ne 1) {
     throw "Choose one registered module: $Module"
 }
 $registration = $registrations[0]
-$identity = if ($registration.documentationId) { $registration.documentationId } else { $registration.slug }
+$identity = $registration.documentationId ?? $registration.slug
 if ($identity -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$' -or $registration.package -notmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$') {
     throw 'Invalid module registration identity or package.'
 }
-$authorRoot = Join-Path $SiteRoot "examples/$identity"
-$curatedPlan = Join-Path $authorRoot plan.json
-if (Test-Path -LiteralPath $curatedPlan) {
-    $plan = Get-Content -LiteralPath $curatedPlan -Raw | ConvertFrom-Json
-    if ($plan.version -ne 1 -or @($plan.modules).Count -ne 1 -or $plan.modules[0].slug -ine $identity) {
-        throw 'Curated plan disagrees with its module registration.'
-    }
-    $entry = $plan.modules[0]
-    if ($entry.manifestPath) {
-        $entry.manifestPath = [IO.Path]::GetFullPath($entry.manifestPath, $authorRoot)
-    }
+$entry = [ordered]@{
+    slug = $identity
+    modulePath = $registration.modulePath ?? "$identity/$($registration.package).psd1"
+}
+$catalog = Join-Path $SiteRoot "examples/$identity/rewind.docs.json"
+if (Test-Path -LiteralPath $catalog) {
+    $entry.manifestPath = [IO.Path]::GetFullPath($catalog)
 }
 else {
-    $entry = [pscustomobject]@{
-        slug = $identity
-        modulePath = "$identity/$($registration.package).psd1"
-        examplesPath = $authorRoot
-    }
+    $entry.examplesPath = [IO.Path]::GetFullPath((Join-Path $SiteRoot "examples/$identity"))
 }
-$defaultsPath = Join-Path $SiteRoot recording-plan.json
-if (Test-Path -LiteralPath $defaultsPath) {
-    $defaults = Get-Content -LiteralPath $defaultsPath -Raw | ConvertFrom-Json
-    if (-not $entry.PSObject.Properties['recordingProfilePath'] -and $defaults.recordingProfilePath) {
-        $entry | Add-Member -NotePropertyName recordingProfilePath -NotePropertyValue $defaults.recordingProfilePath
-    }
-    $dependencies = [ordered]@{}
-    foreach ($property in $defaults.dependencies.PSObject.Properties) {
-        $dependencies[$property.Name] = $property.Value
-    }
-    foreach ($property in $entry.dependencies.PSObject.Properties) {
-        $dependencies[$property.Name] = $property.Value
-    }
-    if ($dependencies.Count) {
-        $entry | Add-Member -NotePropertyName dependencies -NotePropertyValue ([pscustomobject]$dependencies) -Force
-    }
+$defaults = Join-Path $SiteRoot recording-plan.json
+$defaults = if (Test-Path -LiteralPath $defaults) { Get-Content -LiteralPath $defaults -Raw | ConvertFrom-Json }
+if ($defaults.recordingProfilePath) {
+    $entry.recordingProfilePath = $defaults.recordingProfilePath
 }
-[pscustomobject]@{ version = 1; modules = @($entry) }
+$dependencies = [ordered]@{}
+foreach ($property in @($defaults.dependencies.PSObject.Properties) + @($registration.dependencies.PSObject.Properties)) {
+    if ($property) { $dependencies[$property.Name] = $property.Value }
+}
+if ($dependencies.Count) {
+    $entry.dependencies = [pscustomobject]$dependencies
+}
+if ($registration.platforms) {
+    $entry.platforms = @($registration.platforms)
+}
+[pscustomobject]@{ version = 1; modules = @([pscustomobject]$entry) }
