@@ -47,16 +47,16 @@
         "player": "addon",
         "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
         "cast": "ConvertTo-Sixel.showcase.rewind.zst",
-        "sha256": "412a3bb4c8bb3ddf506266b582ac84619f0dae1f811551d963fd519fda1fb48e",
+        "sha256": "2871b72b86b4a4177036d053c9c51e24d970462ae4079f9f2de2a7b40ffb0903",
         "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
         "exitCode": 0,
-        "duration": 16.6777965,
+        "duration": 16.6935036,
         "presentation": {
-          "sourceSha256": "4245f75c38e1f1f2e56117bd76ae401acb690751ca133327c5be63091969a819",
-          "sourceDuration": 17.4473575,
-          "startSeconds": 0.6929778,
-          "endSeconds": 17.3707743,
-          "duration": 16.6777965,
+          "sourceSha256": "c35a83d5f70e0a7fa320fcd7aef2bd3597230a0f550aa7fd2b7cfcf3cb8ffc67",
+          "sourceDuration": 17.4595929,
+          "startSeconds": 0.6895005,
+          "endSeconds": 17.3830041,
+          "duration": 16.6935036,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -65,14 +65,14 @@
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
-          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+          "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 17835.5941,
+          "wallMilliseconds": 17889.1797,
           "outputBytes": 222780,
           "captureAllocatedBytes": 280,
-          "presentationPreparationMilliseconds": 223.1242
+          "presentationPreparationMilliseconds": 275.7415
         },
         "presentationFeatures": [
           "images"
@@ -81,7 +81,7 @@
         "playbook": "ConvertTo-Sixel.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a24839219eced954fd8fb5e69b5a43a66d6928dd2b6f1c7cb9ddbd96bc3fda14",
+          "sha256": "66d4d2ea900f5bb2192b2ad339e3583af243ae027c050f857f97971e7e1d0169",
           "policy": {
             "documentationId": "Sixel",
             "exampleId": "ConvertTo-Sixel.showcase",
@@ -103,8 +103,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
+            "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -116,20 +116,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/Initialize.ps1",
-              "bytes": 1363,
-              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+              "bytes": 1328,
+              "sha256": "30808aa875eece88b554618e1bf947101462b476be173132b2998f29ad03ebcb"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             },
             {
               "role": "artifact",
@@ -494,33 +494,33 @@
             {
               "role": "profile",
               "path": "recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "ConvertTo-Sixel.showcase.rewind.zst",
-            "sha256": "412a3bb4c8bb3ddf506266b582ac84619f0dae1f811551d963fd519fda1fb48e"
+            "sha256": "2871b72b86b4a4177036d053c9c51e24d970462ae4079f9f2de2a7b40ffb0903"
           }
         ],
-        "runId": "ec9e1a8fa195439b87c0d56de2b5baa0",
+        "runId": "c6c91b5335a4455db87553aafcfe74af",
         "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "<#\r\n.SYNOPSIS\r\nApplies the shared demo formatting and interactive input colors.\r\n.DESCRIPTION\r\nDot-source inside each recorded PowerShell process. The recording catalog supplies\r\nthe Nord terminal palette separately; this script configures PowerShell itself.\r\n.EXAMPLE\r\n. ./presentation/Initialize.ps1\r\n.OUTPUTS\r\nNone.\r\n.NOTES\r\nUses the bundled PSReadLine when available. Does not load a user profile.\r\n#>\r\n$PSStyle.OutputRendering = 'Ansi'\r\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\r\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\r\nif (Test-Path -LiteralPath $demoReadLineManifest) {\r\n    Import-Module $demoReadLineManifest -ErrorAction Stop\r\n    Set-PSReadLineOption -Colors @{\r\n        ContinuationPrompt = '#5a5a5a'\r\n        Keyword = '#c586c0'\r\n        Emphasis = '#ff0000'\r\n        InlinePrediction = 'Gray'\r\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\r\n        Type = '#4ec9b0'\r\n        Variable = '#7cdcfe'\r\n        String = '#ce9178'\r\n        Comment = '#608b4e'\r\n        Number = '#93cea8'\r\n        Error = '#8b0000'\r\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\r\n    }\r\n}\r\n"
+            "source": "<#\n.SYNOPSIS\nApplies the shared demo formatting and interactive input colors.\n.DESCRIPTION\nDot-source inside each recorded PowerShell process. The recording catalog supplies\nthe Nord terminal palette separately; this script configures PowerShell itself.\n.EXAMPLE\n. ./presentation/Initialize.ps1\n.OUTPUTS\nNone.\n.NOTES\nUses the bundled PSReadLine when available. Does not load a user profile.\n#>\n$PSStyle.OutputRendering = 'Ansi'\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\nif (Test-Path -LiteralPath $demoReadLineManifest) {\n    Import-Module $demoReadLineManifest -ErrorAction Stop\n    Set-PSReadLineOption -Colors @{\n        ContinuationPrompt = '#5a5a5a'\n        Keyword = '#c586c0'\n        Emphasis = '#ff0000'\n        InlinePrediction = 'Gray'\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\n        Type = '#4ec9b0'\n        Variable = '#7cdcfe'\n        String = '#ce9178'\n        Comment = '#608b4e'\n        Number = '#93cea8'\n        Error = '#8b0000'\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\n    }\n}\n"
           }
         ],
         "captureCast": "ConvertTo-Sixel.showcase.cast",
-        "captureSha256": "1ae98716d17fb222d70496fadf45f949e426db12e16b82a22c8f4ed5668f03b2"
+        "captureSha256": "1082ad636251eace2c63333455910b58e56cda3eb5a2f825f09ed5feab744912"
       },
       "sourceRoot": "examples/ConvertTo-Sixel.showcase",
       "sourceState": "captured",
@@ -560,16 +560,16 @@
         "player": "addon",
         "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
         "cast": "ConvertTo-SixelGif.showcase.rewind.zst",
-        "sha256": "da49d7d1ccd3a3c3b87043b5c18ad7ab8d64d8b64ba56c9bfb846d122fffb275",
+        "sha256": "763a18bdc361219b06874adde18d183f2628f458363b99c90f16b31ed53c7ad7",
         "playbookSha256": "985c915359ffd2b55f2a45f65f465c1bfd02a6f2a29b0df16cf80a15c86bb59d",
         "exitCode": 0,
-        "duration": 16.9790041,
+        "duration": 17.2044777,
         "presentation": {
-          "sourceSha256": "0f34c2e3186ac75f15f30b74006434dd4a1bb139a98b9f813ace641ff0a9d17b",
-          "sourceDuration": 17.7041464,
-          "startSeconds": 0.5884423,
-          "endSeconds": 17.5674464,
-          "duration": 16.9790041,
+          "sourceSha256": "8eae98483258257e8246e679c029fa697ef6e32ffd3d5fa958102901c2119b02",
+          "sourceDuration": 17.9602969,
+          "startSeconds": 0.6802104,
+          "endSeconds": 17.8846881,
+          "duration": 17.2044777,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -578,14 +578,14 @@
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
-          "sourceSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-          "themeSourceSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+          "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 18033.0781,
+          "wallMilliseconds": 18226.1183,
           "outputBytes": 2976507,
-          "captureAllocatedBytes": 280,
-          "presentationPreparationMilliseconds": 873.394
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 951.7563
         },
         "presentationFeatures": [
           "images"
@@ -594,7 +594,7 @@
         "playbook": "ConvertTo-SixelGif.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a28946e7a240845a397106462b67d924722e8c0e419e3046f6a5035497e58ce7",
+          "sha256": "cf4beb3733cc8c3bf5119ab428006a4b5a0ac5302b2c9838d7a096e4c4830603",
           "policy": {
             "documentationId": "Sixel",
             "exampleId": "ConvertTo-SixelGif.showcase",
@@ -616,8 +616,8 @@
               "TERM": "f4093053b48fcc9e8858a9939b31849416819981c5326b64a253cd5dbec2db90"
             },
             "respondToTerminalQueries": true,
-            "recordingProfileSha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd",
-            "recordingThemeSha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f",
+            "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
+            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
             "powerShell": "7.7.0",
             "runtime": ".NET 11.0.0-rc.3.26522.148",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -629,20 +629,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/Initialize.ps1",
-              "bytes": 1363,
-              "sha256": "8b1eb658dde15545808905897fccadc552ec80df272b3e90ec832e51cadcfb96"
+              "bytes": 1328,
+              "sha256": "30808aa875eece88b554618e1bf947101462b476be173132b2998f29ad03ebcb"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             },
             {
               "role": "artifact",
@@ -1007,33 +1007,33 @@
             {
               "role": "profile",
               "path": "recording-profile.json",
-              "bytes": 52,
-              "sha256": "885fbc18cc8f978d4914ae0a3241b6ceee4542af419b8f1aa4781757fd6cd9dd"
+              "bytes": 48,
+              "sha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604"
             },
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 4162,
-              "sha256": "6c2b5c4522a79e1591878b82969a611e648978128aa401149d5ef845bac5261f"
+              "bytes": 3900,
+              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "ConvertTo-SixelGif.showcase.rewind.zst",
-            "sha256": "da49d7d1ccd3a3c3b87043b5c18ad7ab8d64d8b64ba56c9bfb846d122fffb275"
+            "sha256": "763a18bdc361219b06874adde18d183f2628f458363b99c90f16b31ed53c7ad7"
           }
         ],
-        "runId": "151c8b921ef14cbd93a04f88a9a34ea7",
+        "runId": "f5420f938c9646c28c8be7c531967772",
         "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "<#\r\n.SYNOPSIS\r\nApplies the shared demo formatting and interactive input colors.\r\n.DESCRIPTION\r\nDot-source inside each recorded PowerShell process. The recording catalog supplies\r\nthe Nord terminal palette separately; this script configures PowerShell itself.\r\n.EXAMPLE\r\n. ./presentation/Initialize.ps1\r\n.OUTPUTS\r\nNone.\r\n.NOTES\r\nUses the bundled PSReadLine when available. Does not load a user profile.\r\n#>\r\n$PSStyle.OutputRendering = 'Ansi'\r\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\r\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\r\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\r\nif (Test-Path -LiteralPath $demoReadLineManifest) {\r\n    Import-Module $demoReadLineManifest -ErrorAction Stop\r\n    Set-PSReadLineOption -Colors @{\r\n        ContinuationPrompt = '#5a5a5a'\r\n        Keyword = '#c586c0'\r\n        Emphasis = '#ff0000'\r\n        InlinePrediction = 'Gray'\r\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\r\n        Type = '#4ec9b0'\r\n        Variable = '#7cdcfe'\r\n        String = '#ce9178'\r\n        Comment = '#608b4e'\r\n        Number = '#93cea8'\r\n        Error = '#8b0000'\r\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\r\n    }\r\n}\r\n"
+            "source": "<#\n.SYNOPSIS\nApplies the shared demo formatting and interactive input colors.\n.DESCRIPTION\nDot-source inside each recorded PowerShell process. The recording catalog supplies\nthe Nord terminal palette separately; this script configures PowerShell itself.\n.EXAMPLE\n. ./presentation/Initialize.ps1\n.OUTPUTS\nNone.\n.NOTES\nUses the bundled PSReadLine when available. Does not load a user profile.\n#>\n$PSStyle.OutputRendering = 'Ansi'\n$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Foreground.Cyan + $PSStyle.Bold + $PSStyle.Italic\n$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.Cyan + $PSStyle.Bold\n$demoReadLineManifest = Join-Path $PSHOME 'Modules/PSReadLine/PSReadLine.psd1'\nif (Test-Path -LiteralPath $demoReadLineManifest) {\n    Import-Module $demoReadLineManifest -ErrorAction Stop\n    Set-PSReadLineOption -Colors @{\n        ContinuationPrompt = '#5a5a5a'\n        Keyword = '#c586c0'\n        Emphasis = '#ff0000'\n        InlinePrediction = 'Gray'\n        Selection = '{0}[48;2;38;79;120m' -f [char]27\n        Type = '#4ec9b0'\n        Variable = '#7cdcfe'\n        String = '#ce9178'\n        Comment = '#608b4e'\n        Number = '#93cea8'\n        Error = '#8b0000'\n        ListPrediction = '{0}[0m{0}[38;2;78;201;176m' -f [char]27\n    }\n}\n"
           }
         ],
         "captureCast": "ConvertTo-SixelGif.showcase.cast",
-        "captureSha256": "c80ca2959f7eecfa85c7f8d1ac02b95cdc43e50c1c89f4abd787613fbd7df3c0"
+        "captureSha256": "c85be9309680404282ae06ddcfe4f94ffc8ca2b2a79d22cbfe35aa2c79fe241d"
       },
       "sourceRoot": "examples/ConvertTo-SixelGif.showcase",
       "sourceState": "captured",
@@ -1078,8 +1078,8 @@
     {
       "role": "media",
       "path": "recordings/ConvertTo-Sixel.showcase.rewind.zst",
-      "bytes": 89223,
-      "sha256": "412a3bb4c8bb3ddf506266b582ac84619f0dae1f811551d963fd519fda1fb48e"
+      "bytes": 89274,
+      "sha256": "2871b72b86b4a4177036d053c9c51e24d970462ae4079f9f2de2a7b40ffb0903"
     },
     {
       "role": "source",
@@ -1096,8 +1096,8 @@
     {
       "role": "media",
       "path": "recordings/ConvertTo-SixelGif.showcase.rewind.zst",
-      "bytes": 762161,
-      "sha256": "da49d7d1ccd3a3c3b87043b5c18ad7ab8d64d8b64ba56c9bfb846d122fffb275"
+      "bytes": 765404,
+      "sha256": "763a18bdc361219b06874adde18d183f2628f458363b99c90f16b31ed53c7ad7"
     },
     {
       "role": "source",
