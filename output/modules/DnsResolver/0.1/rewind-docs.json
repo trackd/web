@@ -47,16 +47,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Resolve-DnsRecord.showcase.cast.zst",
-        "sha256": "ef24c61586b4cf2739a49dd23028709d12d4d419ea350c86cfaaf5c9cf029f2f",
+        "sha256": "7438d696ef7293bc367214fd18be5622f2acd3d20a1120ecfc27079b999a2cbc",
         "playbookSha256": "3bff7bb92723873c5ea299e2fc0bef8e56772c4cb84c11df3381e5039ab10e11",
         "exitCode": 0,
-        "duration": 22.339033499999996,
+        "duration": 22.3397648,
         "presentation": {
-          "sourceSha256": "90d1effa496ea46d37d70f82208bfee537f4e35bfd8910cbff6c0ec5dfb51ab9",
-          "sourceDuration": 23.106489399999997,
-          "startSeconds": 0.690771,
-          "endSeconds": 23.029804499999997,
-          "duration": 22.339033499999996,
+          "sourceSha256": "f452f28c43955d82d6dbaff9d4bd8250d28febeeb1c8929f1aefa8aadb14bb12",
+          "sourceDuration": 22.8933251,
+          "startSeconds": 0.4774094,
+          "endSeconds": 22.8171742,
+          "duration": 22.3397648,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -66,20 +66,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 23567.1877,
+          "wallMilliseconds": 23228.8836,
           "outputBytes": 1058,
           "captureAllocatedBytes": 208,
-          "presentationPreparationMilliseconds": 24.4267
+          "presentationPreparationMilliseconds": 22.0692
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Resolve-DnsRecord.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "34154e831053ddc750e94454b81f46578c22616fefec6087065ec201ccb240c8",
+          "sha256": "fe3131c9d9a074fd6d8c86942f1732bae3bc82b0733d42027b497dbd04cb399c",
           "policy": {
             "documentationId": "DnsResolver",
             "exampleId": "Resolve-DnsRecord.showcase",
@@ -102,7 +102,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -126,8 +126,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -414,18 +414,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Resolve-DnsRecord.showcase.cast.zst",
-            "sha256": "ef24c61586b4cf2739a49dd23028709d12d4d419ea350c86cfaaf5c9cf029f2f"
+            "sha256": "7438d696ef7293bc367214fd18be5622f2acd3d20a1120ecfc27079b999a2cbc"
           }
         ],
-        "runId": "1a35de95252e42dd854d4032b3550179",
+        "runId": "8f739588a8c245a6a351fb42546816ef",
         "sourceCode": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records\n\n$records | Group-Object Type\n\n$records | Where-Object Type -EQ A",
         "sourceHooks": [
           {
@@ -434,7 +434,7 @@
           }
         ],
         "captureCast": "Resolve-DnsRecord.showcase.cast",
-        "captureSha256": "6594d9a0d4eb21408628f3d14fb1f24d363faa8819e599237f21184969532779"
+        "captureSha256": "7fd043aff0d7f33595373b2c5006644d89a44001b683140411523351e9937b8b"
       },
       "sourceRoot": "examples/Resolve-DnsRecord.showcase",
       "sourceState": "captured",
@@ -460,16 +460,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Test-DnsRecord.showcase.cast.zst",
-        "sha256": "b118933d2a0a5f631654a0501de737e20d90140b7221c25ef7d448bb73df85f3",
+        "sha256": "e2d1852284dfd017fb9b9af3d4c0a2d2eabc18e367f51791926845f41ceb3fec",
         "playbookSha256": "5ce467babf4bb658e57e2f9c377abf02842d3c91813ee0ea9c988f91525c8a2f",
         "exitCode": 0,
-        "duration": 6.6698733,
+        "duration": 6.6758987,
         "presentation": {
-          "sourceSha256": "01440ddb0a3a28e353bfbdc50e73fbef9b8363395bb38b886420c14e96718021",
-          "sourceDuration": 7.3215022,
-          "startSeconds": 0.5759161,
-          "endSeconds": 7.2457894,
-          "duration": 6.6698733,
+          "sourceSha256": "562add1fa458e6e75ff3d6ce6cda8c5f28b47cda30e77e75c4f54163a6e26401",
+          "sourceDuration": 7.2198998,
+          "startSeconds": 0.4684558,
+          "endSeconds": 7.1443545,
+          "duration": 6.6758987,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -479,20 +479,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7572.1284,
+          "wallMilliseconds": 7423.4945,
           "outputBytes": 82,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.2364
+          "presentationPreparationMilliseconds": 1.474
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Test-DnsRecord.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "1aa71685e5ea3cb433fe6bd03784328b6eaa38fb24619919822ffb414d618a64",
+          "sha256": "c9ea59365baa81bfa04a002364a9b3037700faabfa9b6730485d5a4d01f69ca1",
           "policy": {
             "documentationId": "DnsResolver",
             "exampleId": "Test-DnsRecord.showcase",
@@ -515,7 +515,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -539,8 +539,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -827,18 +827,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Test-DnsRecord.showcase.cast.zst",
-            "sha256": "b118933d2a0a5f631654a0501de737e20d90140b7221c25ef7d448bb73df85f3"
+            "sha256": "e2d1852284dfd017fb9b9af3d4c0a2d2eabc18e367f51791926845f41ceb3fec"
           }
         ],
-        "runId": "1abe488a79c54a86b5943e5b19a1a904",
+        "runId": "6f2979db367d4f3bb45ec6a23f706752",
         "sourceCode": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
         "sourceHooks": [
           {
@@ -847,7 +847,7 @@
           }
         ],
         "captureCast": "Test-DnsRecord.showcase.cast",
-        "captureSha256": "ee4a8dad078bc0df943db74912a12ec73f0564c80fa9f9dcdc8fe54db0e1838b"
+        "captureSha256": "a4e0428e591bb111314cebc963fe2503ce723e1e6c2921f7dd8c3e925b60e6c3"
       },
       "sourceRoot": "examples/Test-DnsRecord.showcase",
       "sourceState": "captured",
@@ -878,8 +878,8 @@
     {
       "role": "media",
       "path": "recordings/Resolve-DnsRecord.showcase.cast.zst",
-      "bytes": 1619,
-      "sha256": "ef24c61586b4cf2739a49dd23028709d12d4d419ea350c86cfaaf5c9cf029f2f"
+      "bytes": 1614,
+      "sha256": "7438d696ef7293bc367214fd18be5622f2acd3d20a1120ecfc27079b999a2cbc"
     },
     {
       "role": "source",
@@ -896,8 +896,8 @@
     {
       "role": "media",
       "path": "recordings/Test-DnsRecord.showcase.cast.zst",
-      "bytes": 1148,
-      "sha256": "b118933d2a0a5f631654a0501de737e20d90140b7221c25ef7d448bb73df85f3"
+      "bytes": 1140,
+      "sha256": "e2d1852284dfd017fb9b9af3d4c0a2d2eabc18e367f51791926845f41ceb3fec"
     },
     {
       "role": "source",
