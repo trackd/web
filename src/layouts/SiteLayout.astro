@@ -2,9 +2,10 @@
 import {site} from '../lib/catalog.mjs';
 import PlayerAssets from '../components/PlayerAssets.astro';
 import ShareMetadata from '../components/ShareMetadata.astro';
-const {title,module,current,sections=[],shareRecording,hasRecording=Boolean(shareRecording),description,headingLinks=false}=Astro.props;
+const {title,module,current,sections=[],shareRecording,hasRecording=Boolean(shareRecording),description,headingLinks=false,workspace=false}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=(path)=>base+path;
+const designerPath=href('/fullscreen/designer/');
 const versionHref=(version)=>{
   let suffix='';
   if(current&&version.commands.includes(current.toLowerCase()))suffix=`/cmdlets/${current.toLowerCase()}`;
@@ -33,8 +34,8 @@ const versionHref=(version)=>{
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header><a class="brand" href={href('/')}>{site.title}<b>.</b></a><nav aria-label="Main navigation"><a href={href('/')}>Modules</a><a href={href('/notes/')}>Notes</a></nav><span class="spacer"></span><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><a class="source" href="https://github.com/trackd">GitHub</a></header>
-  <div class:list={['frame',{'landing-frame':!module}]}>
+  <header><a class="brand" href={href('/')}>{site.title}<b>.</b></a><nav aria-label="Main navigation"><a href={href('/')}>Modules</a>{process.env.FULLSCREEN_DESIGNER_DIST&&<a href={designerPath} aria-current={Astro.url.pathname===designerPath?'page':undefined}>Designer</a>}<a href={href('/notes/')}>Notes</a></nav><span class="spacer"></span><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><a class="source" href="https://github.com/trackd">GitHub</a></header>
+  <div class:list={['frame',{'landing-frame':!module,'workspace-frame':workspace}]}>
     {module&&
     <aside class="sidebar">
       <a class="module-label" href={href(`${module.path}/`)}>{module.name}</a>
@@ -48,7 +49,7 @@ const versionHref=(version)=>{
         <p data-search-empty hidden>No matching commands.</p>
       </>:site.modules.map(item=><a href={href(`/${item.slug}/`)}>{item.name}</a>)}
     </aside>}
-    <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/><footer class="footer">{site.title} · PowerShell modules by trackd.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Link to this version</a><br/></>}Example scripts are included with the recordings.<br/>Modules and bundled dependencies retain their respective licenses.</footer></main>
+    <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/>{!workspace&&<footer class="footer">{site.title} · PowerShell modules by trackd.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Link to this version</a><br/></>}Example scripts are included with the recordings.<br/>Modules and bundled dependencies retain their respective licenses.</footer>}</main>
     {module&&sections.length>0&&<aside class="toc"><strong>On this page</strong>{sections.map(([id,label])=><a href={`#${id}`}>{label}</a>)}</aside>}
   </div>
 </body>

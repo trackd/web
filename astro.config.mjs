@@ -31,10 +31,10 @@ export default defineConfig({
           cpSync(published,target,{recursive:true});
           const index=join(target,'index.html');
           const canonical=new URL(base.replace(/\/$/,'')+'/fullscreen/designer/',origin).href;
-          const html=readFileSync(index,'utf8').replace(/\s*<meta name="robots" content="noindex">/,'');
-          writeFileSync(index,html.replace('</head>',`  <link rel="canonical" href="${canonical}">\n</head>`));
-          // Compressed copies of the original standalone page contain the old metadata.
-          for(const suffix of ['.br','.gz']) rmSync(index+suffix,{force:true});
+          const html=readFileSync(index,'utf8');
+          writeFileSync(join(target,'app.html'),html.replace('</head>',`  <link rel="canonical" href="${canonical}">\n</head>`));
+          // Astro owns the public index. Keep the WASM bundle beside the embedded app.
+          for(const suffix of ['','.br','.gz']) rmSync(index+suffix,{force:true});
         }
         await stageSharing(process.cwd(),site);
       }
