@@ -18,7 +18,7 @@ output/
   modules/Sixel/0.7.1/           Generated, portable documentation package
   site/                         Built website; ignored by Git
 src/                            Shared Astro templates and components
-content/posts/                  Blog posts
+content/posts/                  Notes
 .cache/                         Ignored local recording runs
 ```
 

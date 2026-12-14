@@ -1,26 +1,4 @@
 ---
-import {site} from '../../lib/catalog.mjs';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import {releasePages} from '../../lib/release-pages.mjs';
-import {newestUpdates,releaseSummary} from '../../lib/update-feed.mjs';
-import {releasePagePath} from '../../../assets/releases-api.js';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const posts=site.posts.filter(post=>!post.draft);
-const releases=await releasePages();
-const updates=newestUpdates([
-  ...posts.map(post=>({...post,date:post.date+'T00:00:00Z',url:`/blog/${post.slug}/`,kind:'Post'})),
-  ...releases.map(({module,release})=>({title:`${module.name} ${release.name}`,date:release.published,url:releasePagePath(module,release.tag),kind:release.prerelease?'Prerelease':'Release',summary:releaseSummary(release)}))
-]);
+return Astro.redirect(`${base}/notes/`);
 ---
-<SiteLayout title="Blog">
-  <div class="eyebrow">Updates</div>
-  <h1>What's new</h1>
-  <p class="lead">Module releases, changes and the occasional post.</p>
-  <section>
-    <p><a href={`${base}/blog/feed.xml`}>RSS feed</a></p>
-    <div class="cards">{updates.map(item=><article class="card"><time datetime={item.date}>{item.date.slice(0,10)} · {item.kind}</time><h2><a href={base+item.url}>{item.title}</a></h2><p>{item.summary}</p></article>)}</div>
-    <p class="scope">Release notes refresh about every 30 minutes.</p>
-  </section>
-  <details><summary>Release notes by module</summary><ul>{site.modules.map(module=><li><a href={`${module.repository}/releases`}>{module.name}</a> · <a href={`${module.repository}/releases.atom`}>Atom feed</a></li>)}</ul></details>
-  {!updates.length&&<p>No updates yet.</p>}
-</SiteLayout>

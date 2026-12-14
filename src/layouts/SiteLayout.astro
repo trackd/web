@@ -22,7 +22,7 @@ const versionHref=(version)=>{
   <meta name="description" content={description??`${title} — ${site.description}`}/><title>{title} · {site.title}</title>
   {!shareRecording&&<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site??site.url).href}/>}
   {!shareRecording&&<><meta property="og:type" content="website"/><meta property="og:title" content={`${title} · ${site.title}`}/><meta property="og:description" content={description??site.description}/><meta property="og:url" content={new URL(Astro.url.pathname, Astro.site??site.url).href}/><meta name="twitter:card" content="summary"/></>}
-  <link rel="alternate" type="application/rss+xml" title={`${site.title} blog`} href={href('/blog/feed.xml')}/>
+  <link rel="alternate" type="application/rss+xml" title={`${site.title} notes`} href={href('/notes/feed.xml')}/>
   {shareRecording&&<ShareMetadata module={module} recording={shareRecording}/>}
   <script is:inline>
     (()=>{let theme;try{theme=localStorage.getItem('trackd-theme');}catch{}document.documentElement.dataset.theme=theme==='light'||theme==='dark'?theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';})();
@@ -33,7 +33,7 @@ const versionHref=(version)=>{
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header><a class="brand" href={href('/')}>{site.title}<b>.</b></a><nav aria-label="Main navigation"><a href={href('/')}>Modules</a><a href={href('/blog/')}>Blog</a></nav><span class="spacer"></span><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><a class="source" href="https://github.com/trackd">GitHub</a></header>
+  <header><a class="brand" href={href('/')}>{site.title}<b>.</b></a><nav aria-label="Main navigation"><a href={href('/')}>Modules</a><a href={href('/notes/')}>Notes</a></nav><span class="spacer"></span><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><a class="source" href="https://github.com/trackd">GitHub</a></header>
   <div class:list={['frame',{'landing-frame':!module}]}>
     {module&&
     <aside class="sidebar">

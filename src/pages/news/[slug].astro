@@ -1,7 +1,6 @@
 ---
 import {site} from '../../lib/catalog.mjs';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-export function getStaticPaths(){return site.posts.filter(post=>!post.draft).map(post=>({params:{slug:post.slug},props:{post}}));}
-const {post}=Astro.props;
+export function getStaticPaths(){return site.posts.filter(post=>!post.draft).map(post=>({params:{slug:post.slug}}));}
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+return Astro.redirect(`${base}/notes/${Astro.params.slug}/`);
 ---
-<SiteLayout title={post.title}><div class="eyebrow">{post.date}</div><h1>{post.title}</h1><p class="lead">{post.summary}</p>{post.paragraphs.map(text=><p>{text}</p>)}</SiteLayout>
