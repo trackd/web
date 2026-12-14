@@ -2,9 +2,9 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-TuiDesigner",
-  "title": "Design, run and submit a native PowerShell form",
-  "useCase": "Open the NativeLayout.psd1 example, add a control, then run the saved form with live load samples.",
-  "whatToNotice": "Drag a button onto the preview, inspect its properties, save the layout, then submit an edited operator name while the chart updates.",
+  "title": "Build a terminal app, edit the PowerShell and run it",
+  "useCase": "Open the native layout, add a control, then edit the generated PowerShell launcher in Vim and run it with live chart updates.",
+  "whatToNotice": "The generated launcher includes a state reference and callback stubs. The edit wires the submit result and the chart update.",
   "mode": "execution",
   "links": [
     {

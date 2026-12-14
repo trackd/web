@@ -107,6 +107,43 @@
         },
         {
           "action": "Marker",
+          "text": "Open a workflow run and inspect the job flow"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Artifacts",
+          "timeoutSeconds": 25
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3000
+        },
+        {
+          "action": "SendText",
+          "text": "2"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 750
+        },
+        {
+          "action": "Marker",
           "text": "Find the workflow behind the runs"
         },
         {

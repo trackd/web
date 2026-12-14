@@ -2,9 +2,9 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-AzureDevOpsManager",
-  "title": "Triage a release board and inspect its pipeline runs",
-  "useCase": "Follow fictional release work from the board to work item details and pipeline results.",
-  "whatToNotice": "The real manager UI reads fixture responses. Click through work items and compare successful and failed builds.",
+  "title": "Tour every Azure DevOps tab from sprint charts to pipeline artifacts",
+  "useCase": "Inspect a fictional Kanban board, sprint graphs, stories, tasks, backlog order, pull requests, and a pipeline run with artifacts.",
+  "whatToNotice": "The real manager UI uses fictional release data, including sprint totals and a pipeline timeline.",
   "mode": "fixture-ui-execution",
   "followAlongCode": "Show-AzureDevOpsManager -Organization <organization> -Project <project> -ReadOnly",
   "prerequisites": "Following along with your organization requires Azure CLI sign-in and project access. The recording uses fictional data."

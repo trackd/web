@@ -85,8 +85,8 @@
       ],
       "cast": "Show-GitManager.history.cast",
       "playbook": "Show-GitManager.json",
-      "title": "Explore PowerShell history, diffs, branches and working tree",
-      "description": "Inspect real PowerShell commits, branches and working-tree context without changing the repository.",
+      "title": "Tour all eight Git views in a disposable PowerShell checkout",
+      "description": "Open a commit diff, inspect the working tree and index, then browse branches, worktrees, remotes, stashes, and tags.",
       "presentation": true,
       "dataSource": "public-github-repository"
     },
@@ -97,8 +97,8 @@
       ],
       "cast": "Show-GitHubManager.pullrequests.cast",
       "playbook": "Show-GitHubManager.json",
-      "title": "Review a pull request and follow its CI activity",
-      "description": "Inspect development activity for a public GitHub repository without opening separate browser tabs.",
+      "title": "Tour all four GitHub tabs and open a run monitor",
+      "description": "Review pull requests and issues, inspect the job flow and artifacts in a workflow run, and browse the workflow list.",
       "presentation": true,
       "dataSource": "public-github-readonly"
     },
@@ -153,8 +153,8 @@
       ],
       "cast": "Show-TuiDesigner.mouse.cast",
       "playbook": "Show-TuiDesigner.json",
-      "title": "Edit, save and submit a PowerShell form with a live chart",
-      "description": "Start with the NativeLayout example, drag in a control, inspect it, and run the saved form with live chart callbacks.",
+      "title": "Build a terminal app, edit the PowerShell and run it",
+      "description": "Open the native layout, add a control, then edit the generated PowerShell launcher in Vim and run it with live chart updates.",
       "presentation": true
     },
     {
@@ -177,8 +177,8 @@
       ],
       "cast": "Show-AzureDevOpsManager.cast",
       "playbook": "Show-AzureDevOpsManager.json",
-      "title": "Triage a release board and inspect its pipeline runs",
-      "description": "Follow fictional work items from a Kanban board into work item details and pipeline results in the Azure DevOps manager UI.",
+      "title": "Tour every Azure DevOps tab from sprint charts to pipeline artifacts",
+      "description": "Inspect a fictional Kanban board, sprint graphs, stories, tasks, backlog order, pull requests, and a pipeline run with artifacts.",
       "kind": "fixture-ui-execution",
       "dataSource": "synthetic",
       "presentation": true,
@@ -272,8 +272,8 @@
       ],
       "cast": "Show-ObjectTable.help-3.cast",
       "playbook": "Show-ObjectTable.json",
-      "title": "Pick the busiest workers and inspect their original objects",
-      "description": "Sort by numeric CPU, return marked PowerShell objects, then browse the same data in Table, Inspect, and JSON views.",
+      "title": "Pick busy workers and explore Table, Inspect and JSON",
+      "description": "Return marked PowerShell objects, expand nested health data, and inspect its serialized JSON from the same object table.",
       "presentation": true
     }
   ],

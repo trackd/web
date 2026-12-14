@@ -136,6 +136,70 @@
         },
         {
           "action": "Marker",
+          "text": "Inspect staged changes"
+        },
+        {
+          "action": "SendText",
+          "text": "2"
+        },
+        {
+          "action": "WaitForText",
+          "text": "stage-manifest.json",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3200
+        },
+        {
+          "action": "Marker",
+          "text": "Check configured remotes"
+        },
+        {
+          "action": "SendText",
+          "text": "5"
+        },
+        {
+          "action": "WaitForText",
+          "text": "origin",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2400
+        },
+        {
+          "action": "Marker",
+          "text": "Find the shelved experiment and release tag"
+        },
+        {
+          "action": "SendText",
+          "text": "7"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Showcase release experiment",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2500
+        },
+        {
+          "action": "SendText",
+          "text": "8"
+        },
+        {
+          "action": "WaitForText",
+          "text": "showcase-v1.4",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2900
+        },
+        {
+          "action": "Marker",
           "text": "Showcase end"
         },
         {

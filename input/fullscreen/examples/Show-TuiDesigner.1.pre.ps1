@@ -17,3 +17,16 @@ Import-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop
 $path = Join-Path $PSScriptRoot '.fixtures/designer.tui.json'
 $layout = Import-TuiDefinition -LiteralPath (Join-Path $PSScriptRoot 'fixtures/NativeLayout.psd1')
 $initialCount = @($layout.Root.Children).Count
+
+$appPath = [IO.Path]::ChangeExtension($path, '.ps1')
+$editorCommand = Get-Command -Name vim -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($editorCommand) {
+    $editorPath = $editorCommand.Source
+}
+elseif ($IsWindows) {
+    $gitPath = (Get-Command -Name git -CommandType Application | Select-Object -First 1).Source
+    $editorPath = Join-Path (Split-Path (Split-Path $gitPath)) 'usr/bin/vim.exe'
+}
+if (-not $editorPath -or -not (Test-Path -LiteralPath $editorPath -PathType Leaf)) {
+    throw 'Vim is required to record the Designer code-editing scene.'
+}

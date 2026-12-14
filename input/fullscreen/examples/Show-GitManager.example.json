@@ -2,9 +2,9 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-GitManager",
-  "title": "History, diffs and branches",
-  "useCase": "Browse commits and diffs in a copy of the PowerShell repository.",
-  "whatToNotice": "Open a commit diff, then click through branches, worktrees and the working tree in the fixed 50-commit snapshot.",
+  "title": "Tour all eight Git views in a disposable PowerShell checkout",
+  "useCase": "Open a commit diff, inspect the working tree and index, then browse branches, worktrees, remotes, stashes, and tags.",
+  "whatToNotice": "The pinned checkout gets disposable staged, untracked, stash, tag, and worktree fixtures before opening the read-only UI.",
   "mode": "execution",
   "links": [
     {

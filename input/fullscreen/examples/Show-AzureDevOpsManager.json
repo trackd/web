@@ -14,7 +14,7 @@
       "command": "& $azureDemoPath",
       "displayCommand": false,
       "holdMilliseconds": 0,
-      "timeoutSeconds": 150,
+      "timeoutSeconds": 210,
       "interactions": [
         {
           "action": "WaitForText",
@@ -24,6 +24,56 @@
         {
           "action": "Marker",
           "text": "Showcase start"
+        },
+        {
+          "text": "Read the team dashboard and board analytics graphs",
+          "action": "Marker"
+        },
+        {
+          "action": "WaitForText",
+          "timeoutSeconds": 24,
+          "text": "TEAM DASHBOARD"
+        },
+        {
+          "milliseconds": 2400,
+          "action": "Delay"
+        },
+        {
+          "text": "y",
+          "action": "SendText"
+        },
+        {
+          "action": "WaitForText",
+          "timeoutSeconds": 24,
+          "text": "Cumulative flow"
+        },
+        {
+          "milliseconds": 2900,
+          "action": "Delay"
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 2400,
+          "action": "Delay"
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 2100,
+          "action": "Delay"
+        },
+        {
+          "key": "Escape",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 500,
+          "action": "Delay"
         },
         {
           "action": "Marker",
@@ -81,24 +131,57 @@
         },
         {
           "action": "Marker",
-          "text": "Compare pipeline runs"
+          "text": "Review work items and the sprint scope"
         },
         {
-          "action": "MouseMove",
-          "x": 32,
-          "y": 1,
-          "durationMilliseconds": 450
+          "action": "SendText",
+          "text": "2"
         },
         {
-          "action": "MouseClick",
-          "x": 32,
-          "y": 1,
-          "button": "Left"
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "SendText",
+          "text": "u"
         },
         {
           "action": "WaitForText",
-          "text": "Release validation",
-          "timeoutSeconds": 40
+          "text": "SPRINT REVIEW",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2700
+        },
+        {
+          "action": "SendKey",
+          "key": "PageDown"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 500
+        },
+        {
+          "action": "Marker",
+          "text": "Compare stories, tasks and backlog order"
+        },
+        {
+          "action": "SendText",
+          "text": "3"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Ship the release dashboard",
+          "timeoutSeconds": 24
         },
         {
           "action": "SendKey",
@@ -106,7 +189,113 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 2500
+          "milliseconds": 1900
+        },
+        {
+          "action": "SendText",
+          "text": "4"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Validate the staging smoke test",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
+        },
+        {
+          "action": "SendText",
+          "text": "5"
+        },
+        {
+          "action": "WaitForText",
+          "text": "team planning order",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
+        },
+        {
+          "action": "Marker",
+          "text": "Inspect pull requests and their review status"
+        },
+        {
+          "action": "SendText",
+          "text": "6"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Wire up the release health gate",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2400
+        },
+        {
+          "action": "Marker",
+          "text": "Open the pipeline flow and its artifacts"
+        },
+        {
+          "action": "SendText",
+          "text": "7"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Release validation",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Validate release",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2400
+        },
+        {
+          "action": "SendText",
+          "text": "2"
+        },
+        {
+          "action": "WaitForText",
+          "text": "health-report",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2600
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 600
         },
         {
           "action": "Marker",

@@ -135,7 +135,7 @@
         },
         {
           "action": "Marker",
-          "text": "Save the designed layout"
+          "text": "Save the layout and generate its PowerShell launcher"
         },
         {
           "action": "Delay",
@@ -154,84 +154,162 @@
     },
     {
       "command": [
-        "$result = $saved | Invoke-Tui -State @{ phase = 0.0 } -TickInterval 250 -OnTick {",
-        "    param($tuiEvent, $state)",
-        "    $state.phase += 0.1",
-        "    $state.load = 50 + 35 * [math]::Sin($state.phase)",
-        "} -OnEvent {",
-        "    param($tuiEvent, $state)",
-        "    if ($tuiEvent.Kind -eq 'Click' -and $tuiEvent.Id -in 'accept', 'button1') {",
-        "        @{ Close = $true; Value = $state.name }",
-        "    }",
+        "& $editorPath -Nu NONE -n -i NONE -c 'set nowrap' -c '/STATE REFERENCE' -c 'normal! zt' -- $appPath",
+        "if ($LASTEXITCODE -ne 0) { throw 'The terminal editor failed.' }",
+        "$editedSource = Get-Content -Raw -LiteralPath $appPath",
+        "if ($editedSource -notmatch 'Accepted: ' -or $editedSource -notmatch 'TotalSeconds') {",
+        "    throw 'The recorded editor changes were not saved.'",
         "}",
-        "if ($result.Cancelled -or $result.Value -ne 'Release operator') {",
-        "    throw 'The saved layout did not return the edited operator name.'",
-        "}",
-        "Write-Output \"Accepted: $($result.Value)\""
+        "$null = [scriptblock]::Create($editedSource)"
       ],
       "displayCommand": false,
       "holdMilliseconds": 0,
-      "timeoutSeconds": 150,
+      "timeoutSeconds": 90,
       "interactions": [
         {
-          "timeoutSeconds": 25,
           "action": "WaitForText",
-          "text": "A TUI from PowerShell data"
+          "text": "STATE REFERENCE",
+          "timeoutSeconds": 24
         },
         {
           "action": "Marker",
-          "text": "Run the saved layout with live chart updates"
+          "text": "Open the generated PowerShell reference in Vim"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3000
+        },
+        {
+          "action": "SendText",
+          "text": "/Handle this button"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "SendText",
+          "text": "o"
+        },
+        {
+          "action": "SendText",
+          "text": "            return @{ Close = $true; Value = \"Accepted: $($state.name)\" }"
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2700
+        },
+        {
+          "action": "Marker",
+          "text": "Add a tick callback that drives the chart"
+        },
+        {
+          "action": "SendText",
+          "text": "/Optional periodic updates"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "SendText",
+          "text": "o"
+        },
+        {
+          "action": "SendText",
+          "text": "    $state.load = 50 + 35 * [math]::Sin([datetime]::UtcNow.TimeOfDay.TotalSeconds)"
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
         },
         {
           "action": "Delay",
           "milliseconds": 2600
         },
         {
-          "key": "Ctrl+A",
-          "action": "SendKey"
+          "action": "SendText",
+          "text": ":wq"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "command": [
+        "$accepted = & $appPath -Theme Monokai",
+        "if ($accepted -ne 'Accepted: Release operator') { throw 'The edited launcher did not return the submitted name.' }",
+        "$accepted"
+      ],
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 90,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "A TUI from PowerShell data",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Marker",
+          "text": "Run the exported launcher and watch the chart update"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2700
+        },
+        {
+          "action": "SendKey",
+          "key": "Ctrl+A"
         },
         {
           "action": "SendText",
           "text": "Release operator"
         },
         {
-          "timeoutSeconds": 15,
           "action": "WaitForText",
-          "text": "Release operator"
+          "text": "Release operator",
+          "timeoutSeconds": 24
         },
         {
           "action": "Delay",
-          "milliseconds": 2100
+          "milliseconds": 2200
         },
         {
-          "key": "Tab",
-          "action": "SendKey"
+          "action": "SendKey",
+          "key": "Tab"
         },
         {
           "action": "Marker",
-          "text": "Submit the edited form and return its value"
+          "text": "Submit the form and return the value from PowerShell"
         },
         {
           "action": "Delay",
           "milliseconds": 1400
         },
         {
-          "key": "Enter",
-          "action": "SendKey"
+          "action": "SendKey",
+          "key": "Enter"
         },
         {
-          "timeoutSeconds": 30,
           "action": "WaitSignal",
-          "name": "Scene2Done"
+          "name": "Scene3Done",
+          "timeoutSeconds": 30
         },
         {
-          "timeoutSeconds": 12,
           "action": "WaitForText",
-          "text": "Accepted: Release operator"
+          "text": "Accepted: Release operator",
+          "timeoutSeconds": 24
         },
         {
           "action": "Delay",
-          "milliseconds": 1600
+          "milliseconds": 1800
         },
         {
           "action": "Marker",

@@ -12,3 +12,13 @@ if (@($saved.Root.Children).Count -ne $initialCount + 1 -or 'button1' -notin $sa
 if ($saved.Root.Children.Where({ $_.Id -eq 'chart' }).Bind -ne 'load') {
     throw 'The saved layout lost the chart binding.'
 }
+
+if (-not (Test-Path -LiteralPath $appPath -PathType Leaf)) {
+    throw 'Designer did not generate the PowerShell launcher.'
+}
+$generated = Get-Content -Raw -LiteralPath $appPath
+foreach ($anchor in 'STATE REFERENCE', 'Handle this button', 'Optional periodic updates') {
+    if (-not $generated.Contains($anchor)) {
+        throw "The generated launcher is missing the editor anchor '$anchor'."
+    }
+}

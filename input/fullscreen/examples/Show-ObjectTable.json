@@ -132,6 +132,34 @@
           "action": "Delay"
         },
         {
+          "action": "Marker",
+          "text": "Expand a nested health record"
+        },
+        {
+          "action": "SendKey",
+          "key": "Right"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1500
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1500
+        },
+        {
+          "action": "SendKey",
+          "key": "Right"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
           "text": "Read the same objects as JSON",
           "action": "Marker"
         },
