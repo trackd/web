@@ -6,7 +6,8 @@ const href=path=>base+path;
 const entry=href('/assets/player/addon/rewind-addon.min.js');
 const style=href('/assets/player/addon/rewind-addon.min.css');
 const config={worker:href('/player-cache-worker.js'),scope:href('/'),entry,style,files:[entry,style]};
-const bootstrap=`(${loadFreshPlayer.toString()})(${JSON.stringify(config).replaceAll('<','\\u003c')}).catch(error=>{for(const root of document.querySelectorAll('[data-metadata]'))root.textContent=error.message;});`;
+const autoplay=`for(const root of document.querySelectorAll('[data-autoplay]')){const options=JSON.parse(root.dataset.playerOptions??'{}');options.autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches;root.dataset.playerOptions=JSON.stringify(options);}`;
+const bootstrap=`${autoplay}(${loadFreshPlayer.toString()})(${JSON.stringify(config).replaceAll('<','\\u003c')}).catch(error=>{for(const root of document.querySelectorAll('[data-metadata]'))root.textContent=error.message;});`;
 ---
 <link rel="stylesheet" href={href(`/assets/player/${officialVersion}/asciinema-player.css`)}/>
 <script is:inline defer src={href(`/assets/player/${officialVersion}/asciinema-player.min.js`)}></script>

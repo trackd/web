@@ -36,9 +36,15 @@ foreach ($module in $config.modules) {
         $page = Join-Path $siteRoot "$($module.slug)/cmdlets/$($name.ToLowerInvariant())/index.html"
         $html = Get-Content $page -Raw
         $commandPath = "/$($module.slug)/cmdlets/$($name.ToLowerInvariant())/"
-        foreach ($suffix in @('', 'poster.png', 'embed/', 'oembed.json')) {
+        foreach ($suffix in @('', 'poster.png', 'oembed.json')) {
             if (-not $html.Contains($commandPath + $suffix)) { throw "Command preview resource missing: $name/$suffix" }
         }
+        $embedPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'embed/index.html')
+        $oembed = Get-Content -LiteralPath (Join-Path $siteRoot ($commandPath.TrimStart('/') + 'oembed.json')) -Raw | ConvertFrom-Json
+        if (-not (Test-Path -LiteralPath $embedPath) -or -not $oembed.html.Contains($commandPath + 'embed/')) {
+            throw "Interactive embed missing: $name"
+        }
+        if ($html -match 'property="og:video:type" content="text/html"') { throw "HTML player advertised as video: $name" }
         if ($html -match '(?:property="og:url"|rel="canonical")[^>]*?/examples/') { throw "Duplicate sharing URL: $name" }
         if ($html.IndexOf('id="examples"') -gt $html.IndexOf('id="description"')) { throw "Recording must precede long help: $name" }
         foreach ($parameter in $help.parameters) {

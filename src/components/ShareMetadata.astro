@@ -6,7 +6,7 @@ const urls=sharingUrls(site,module,recording);
 const title=`${module.name}: ${recording.title??recording.id}`;
 const description=recording.description??`Watch this ${module.name} v${module.version} terminal recording.`;
 ---
-<meta property="og:type" content="video.other"/>
+<meta property="og:type" content="website"/>
 <meta property="og:site_name" content={site.title}/>
 <meta property="og:title" content={title}/>
 <meta property="og:description" content={description}/>
@@ -14,8 +14,6 @@ const description=recording.description??`Watch this ${module.name} v${module.ve
 <meta property="og:image" content={urls.poster}/>
 <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content={`${title} · terminal recording`}/>
-<meta property="og:video" content={urls.embed}/><meta property="og:video:secure_url" content={urls.embed}/>
-<meta property="og:video:type" content="text/html"/><meta property="og:video:width" content="960"/><meta property="og:video:height" content="600"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="alternate" type="application/json+oembed" href={urls.oembed} title={title}/>
 <link rel="canonical" href={urls.page}/>
