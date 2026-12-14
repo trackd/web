@@ -20,7 +20,7 @@
         "$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'",
         "$starter = Import-TuiDefinition -LiteralPath $native",
         "$layout = New-TuiDefinition -Title 'Release load' -Root $starter.Root -State @{ name = 'Release worker'; load = 68 }",
-        "$layout.Root.Children | Select-Object Id,Type,Bind"
+        "$layout.Root.Children"
       ],
       "holdMilliseconds": 4200,
       "timeoutSeconds": 40

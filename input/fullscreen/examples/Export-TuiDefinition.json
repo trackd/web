@@ -28,7 +28,7 @@
     },
     {
       "title": "Round-trip the saved controls",
-      "command": "(Import-TuiDefinition -LiteralPath $file).Root.Children | Select-Object Id,Type,Bind",
+      "command": "(Import-TuiDefinition -LiteralPath $file).Root.Children",
       "holdMilliseconds": 4200,
       "timeoutSeconds": 40
     }

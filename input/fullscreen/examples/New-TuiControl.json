@@ -20,7 +20,7 @@
       "command": [
         "$chart = New-TuiControl Chart -Id load -Bind usage -Text 'Deployment worker load' -Property @{ GraphKind = 'Area'; Maximum = 100; Height = 8 }",
         "$root = New-TuiControl VStack -Id root -Child @($status,$chart,$actions)",
-        "$root.Children | Select-Object Id,Type,Bind"
+        "$root.Children"
       ],
       "holdMilliseconds": 4200,
       "timeoutSeconds": 40

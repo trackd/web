@@ -9,7 +9,7 @@
       "command": [
         "$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'",
         "$layout = Import-TuiDefinition -LiteralPath $native",
-        "$layout.Root.Children | Select-Object Id,Type,Bind"
+        "$layout.Root.Children"
       ],
       "holdMilliseconds": 4200,
       "timeoutSeconds": 40
