@@ -36,7 +36,7 @@
         },
         {
           "action": "Marker",
-          "text": "Start with a deployment form"
+          "text": "Open a native PowerShell layout in the designer"
         },
         {
           "y": 23,
@@ -71,7 +71,7 @@
         {
           "action": "MouseMove",
           "x": 60,
-          "y": 5,
+          "y": 20,
           "button": "Left",
           "name": "Move to the preview container",
           "durationMilliseconds": 450
@@ -87,7 +87,7 @@
         {
           "action": "MouseUp",
           "x": 60,
-          "y": 5,
+          "y": 20,
           "button": "Left",
           "name": "Release the control onto the preview"
         },
@@ -102,6 +102,18 @@
         {
           "action": "Delay",
           "milliseconds": 2640
+        },
+        {
+          "action": "Marker",
+          "text": "Inspect the placed control in Properties"
+        },
+        {
+          "key": "F3",
+          "action": "SendKey"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
         },
         {
           "y": 1,
@@ -123,7 +135,7 @@
         },
         {
           "action": "Marker",
-          "text": "Save the designed layout"
+          "text": "Save the layout and generate its PowerShell launcher"
         },
         {
           "action": "Delay",
@@ -131,7 +143,7 @@
         },
         {
           "action": "SendKey",
-          "key": "Escape"
+          "key": "F10"
         },
         {
           "name": "Scene1Done",
@@ -141,72 +153,179 @@
       ]
     },
     {
-      "command": "$saved | Invoke-Tui",
+      "command": [
+        "& $editorPath -Nu NONE -n -i NONE -c 'set nowrap' -c '/STATE REFERENCE' -c 'normal! zt' -- $appPath",
+        "if ($LASTEXITCODE -ne 0) { throw 'The terminal editor failed.' }",
+        "$editedSource = Get-Content -Raw -LiteralPath $appPath",
+        "if ($editedSource -notmatch 'Accepted: ' -or $editedSource -notmatch 'TotalSeconds') {",
+        "    throw 'The recorded editor changes were not saved.'",
+        "}",
+        "$null = [scriptblock]::Create($editedSource)"
+      ],
       "displayCommand": false,
       "holdMilliseconds": 0,
-      "timeoutSeconds": 150,
+      "timeoutSeconds": 90,
       "interactions": [
         {
-          "action": "Delay",
-          "milliseconds": 2640
+          "action": "WaitForText",
+          "text": "STATE REFERENCE",
+          "timeoutSeconds": 24
         },
         {
           "action": "Marker",
-          "text": "Run the saved TUI"
+          "text": "Open the generated PowerShell reference in Vim"
         },
         {
           "action": "Delay",
-          "milliseconds": 2970
+          "milliseconds": 3000
         },
         {
-          "action": "Marker",
-          "text": "Navigate the saved form controls"
+          "action": "SendText",
+          "text": "/Handle this button"
         },
         {
-          "key": "Tab",
-          "action": "SendKey"
+          "action": "SendKey",
+          "key": "Enter"
         },
         {
-          "action": "Delay",
-          "milliseconds": 2310
+          "action": "SendText",
+          "text": "o"
         },
         {
-          "key": "Tab",
-          "action": "SendKey"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 2310
-        },
-        {
-          "key": "Tab",
-          "action": "SendKey"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 2310
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 2970
-        },
-        {
-          "action": "Marker",
-          "text": "Showcase end"
+          "action": "SendText",
+          "text": "            return @{ Close = $true; Value = \"Accepted: $($state.name)\" }"
         },
         {
           "action": "SendKey",
           "key": "Escape"
         },
         {
+          "action": "Delay",
+          "milliseconds": 2700
+        },
+        {
+          "action": "Marker",
+          "text": "Add a tick callback that drives the chart"
+        },
+        {
+          "action": "SendText",
+          "text": "/Optional periodic updates"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "SendText",
+          "text": "o"
+        },
+        {
+          "action": "SendText",
+          "text": "    $state.load = 50 + 35 * [math]::Sin([datetime]::UtcNow.TimeOfDay.TotalSeconds)"
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2600
+        },
+        {
+          "action": "SendText",
+          "text": ":wq"
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "command": [
+        "$accepted = & $appPath -Theme Monokai",
+        "if ($accepted -ne 'Accepted: Release operator') { throw 'The edited launcher did not return the submitted name.' }",
+        "$accepted"
+      ],
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 90,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "A TUI from PowerShell data",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Marker",
+          "text": "Run the exported launcher and watch the chart update"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2700
+        },
+        {
+          "action": "SendKey",
+          "key": "Ctrl+A"
+        },
+        {
+          "action": "SendText",
+          "text": "Release operator"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Release operator",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "Marker",
+          "text": "Submit the form and return the value from PowerShell"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1400
+        },
+        {
+          "action": "MouseMove",
+          "durationMilliseconds": 450,
+          "name": "Move to the Accept button",
+          "y": 16,
+          "x": 65
+        },
+        {
+          "action": "MouseClick",
+          "button": "Left",
+          "name": "Submit through Accept",
+          "y": 16,
+          "x": 65
+        },
+        {
           "action": "WaitSignal",
-          "name": "Scene2Done",
+          "name": "Scene3Done",
           "timeoutSeconds": 30
+        },
+        {
+          "action": "WaitForText",
+          "text": "Accepted: Release operator",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1800
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
         }
       ]
     }
   ],
   "inputPaths": [
-    "Show-TuiDesigner.example.json"
+    "Show-TuiDesigner.example.json",
+    "fixtures/NativeLayout.psd1"
   ]
 }
