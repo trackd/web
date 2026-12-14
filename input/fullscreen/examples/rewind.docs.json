@@ -56,7 +56,7 @@
     },
     "Show-TuiDesigner.mouse.cast": {
       "endingIncludes": [
-        "Accepted: Release operator"
+        "production"
       ]
     }
   },
@@ -153,8 +153,8 @@
       ],
       "cast": "Show-TuiDesigner.mouse.cast",
       "playbook": "Show-TuiDesigner.json",
-      "title": "Build a terminal app, edit the PowerShell and run it",
-      "description": "Open the native layout, add a control, then edit the generated PowerShell launcher in Vim and run it with live chart updates.",
+      "title": "Build a deployment workbench from a generated PowerShell scaffold",
+      "description": "Open the repo deployment workbench, edit its visual layout, and wire the generated PowerShell handlers for selection and the live chart.",
       "presentation": true
     },
     {

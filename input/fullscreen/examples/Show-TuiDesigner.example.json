@@ -2,18 +2,14 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-TuiDesigner",
-  "title": "Build a terminal app, edit the PowerShell and run it",
-  "useCase": "Open the native layout, add a control, then edit the generated PowerShell launcher in Vim and run it with live chart updates.",
-  "whatToNotice": "The generated launcher includes a state reference and callback stubs. The edit wires the submit result and the chart update.",
+  "title": "Build a deployment workbench from a generated PowerShell scaffold",
+  "useCase": "Open the repo deployment workbench, edit its visual layout, and wire the generated PowerShell handlers for selection and the live chart.",
+  "whatToNotice": "The Designer creates a linked layout and launcher. The highlighted editor shows the generated state and event reference before adding three callbacks.",
   "mode": "execution",
   "links": [
     {
-      "url": "https://github.com/trackd/fullscreen/blob/main/examples/NativeLayout.psd1",
-      "label": "Native PowerShell layout"
-    },
-    {
-      "url": "https://github.com/trackd/fullscreen/blob/main/examples/DesignerStarter.ps1",
-      "label": "Designer starter with chart and event callbacks"
+      "label": "Reusable controls deployment workbench",
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/ReusableControls.ps1"
     }
   ]
 }
