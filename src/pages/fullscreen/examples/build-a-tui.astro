@@ -8,7 +8,7 @@ const command=module?.commands.find(command=>command.help.name==='Show-TuiDesign
 const recording=command?.primary;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
-<SiteLayout title="Build a terminal app" module={module} hasAddon={command?.hasAddon}>
+<SiteLayout title="Build a terminal app" module={module} hasRecording={Boolean(recording)}>
   <div class="crumb"><a href={`${base}/fullscreen/`}>fullscreen</a> / <a href={`${base}/fullscreen/#watch`}>Recordings</a></div>
   <h1>Build a terminal app</h1>
   {recording&&<Recording recording={recording} module={module} primary showHeading={false}/>}
