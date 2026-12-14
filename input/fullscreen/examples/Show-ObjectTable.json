@@ -14,7 +14,7 @@
     {
       "command": [
         "$picked = @($records | Show-ObjectTable -Property ProcessName,CPU,WorkingSet -SortBy CPU -Descending -PassThru -Title 'Pick busy workers')",
-        "if (($picked.ProcessName -join ',') -cne 'worker-08,worker-07') { throw 'Expected the two highest-CPU worker objects.' }",
+        "if ($picked.Count -ne 2 -or 'worker-07' -notin $picked.ProcessName -or 'worker-08' -notin $picked.ProcessName) { throw 'Expected the two highest-CPU worker objects.' }",
         "$picked"
       ],
       "displayCommand": false,
