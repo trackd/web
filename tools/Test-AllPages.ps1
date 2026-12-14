@@ -48,6 +48,11 @@ foreach ($entry in $documents.GetEnumerator()) {
     if (-not $redirect -and -not $relative.EndsWith('/embed/index.html') -and $html -notmatch '<h1\b') {
         $failures.Add(@{ page = $relative; issue = 'Missing primary heading' })
     }
+    if ($html -match '\sdata-(?:official-player|rewind-addon)(?=[\s=>])' -and
+        ($html -notmatch '<script\b[^>]*\bsrc="[^"]*/asciinema-player\.min\.js"' -or
+         $html -notmatch '<link\b[^>]*\bhref="[^"]*/asciinema-player\.css"')) {
+        $failures.Add(@{ page = $relative; issue = 'Recording page is missing player assets' })
+    }
     $ids = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     foreach ($match in [regex]::Matches($html, '\bid="([^"]+)"')) {
         $id = [Net.WebUtility]::HtmlDecode($match.Groups[1].Value)

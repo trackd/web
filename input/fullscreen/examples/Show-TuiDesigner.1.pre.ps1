@@ -15,8 +15,8 @@ $env:TERM = 'xterm-256color'
 $env:COLORTERM = 'truecolor'
 Import-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop
 $path = Join-Path $PSScriptRoot '.fixtures/designer.tui.json'
-$layout = Import-TuiDefinition -LiteralPath (Join-Path $PSScriptRoot 'fixtures/NativeLayout.psd1')
-$initialCount = @($layout.Root.Children).Count
+$layout = & (Join-Path $PSScriptRoot 'fixtures/ReusableControls.ps1') -DefinitionOnly
+$initialCount = @($layout.Root.Children.Where({ $_.Id -eq 'detailPane' }).Children).Count
 
 $appPath = [IO.Path]::ChangeExtension($path, '.ps1')
 $editorCommand = Get-Command -Name vim -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
