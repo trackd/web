@@ -1,21 +1,28 @@
 {
-  "steps": [
-    {
-      "timeoutSeconds": 60,
-      "title": "Read release notes in the terminal",
-      "command": "$markdown | Format-Markdown",
-      "holdMilliseconds": 10000
-    }
-  ],
-  "rows": 38,
+  "version": 1,
   "module": "TextMate",
-  "inputPaths": [
-    "Format-Markdown.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Format-Markdown"
   ],
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setupScriptPath": "cmdlet.pre.ps1",
+  "inputPaths": [
+    "Format-Markdown.example.json"
+  ],
+  "columns": 92,
+  "rows": 24,
+  "typingIntervalMilliseconds": 14,
+  "steps": [
+    {
+      "command": "$briefing | Format-Markdown",
+      "timeoutSeconds": 60,
+      "title": "Read the release brief",
+      "holdMilliseconds": 3200
+    },
+    {
+      "command": "$runbook | Format-Markdown -Width 56",
+      "timeoutSeconds": 60,
+      "title": "Render a runbook at a fixed width",
+      "holdMilliseconds": 3200
+    }
+  ]
 }

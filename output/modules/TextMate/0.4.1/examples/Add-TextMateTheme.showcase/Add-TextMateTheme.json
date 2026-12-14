@@ -1,21 +1,34 @@
 {
-  "steps": [
-    {
-      "timeoutSeconds": 60,
-      "title": "Try a local color theme",
-      "command": "Add-TextMateTheme -Path $themePath -Name DocumentationMint -PassThru\n    $source | Format-PowerShell -Theme DocumentationMint",
-      "holdMilliseconds": 6500
-    }
-  ],
-  "rows": 28,
+  "version": 1,
   "module": "TextMate",
-  "inputPaths": [
-    "Add-TextMateTheme.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Add-TextMateTheme"
   ],
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setupScriptPath": "cmdlet.pre.ps1",
+  "inputPaths": [
+    "Add-TextMateTheme.example.json"
+  ],
+  "columns": 92,
+  "rows": 24,
+  "typingIntervalMilliseconds": 14,
+  "steps": [
+    {
+      "command": [
+        "Add-TextMateTheme $mintPath -Name AtlasMint",
+        "$source | Format-PowerShell -Theme AtlasMint"
+      ],
+      "timeoutSeconds": 60,
+      "title": "Register and render with Atlas Mint",
+      "holdMilliseconds": 3200
+    },
+    {
+      "command": [
+        "Add-TextMateTheme $emberPath -Name AtlasEmber",
+        "$source | Format-PowerShell -Theme AtlasEmber"
+      ],
+      "timeoutSeconds": 60,
+      "title": "Register and render with Atlas Ember",
+      "holdMilliseconds": 3200
+    }
+  ]
 }

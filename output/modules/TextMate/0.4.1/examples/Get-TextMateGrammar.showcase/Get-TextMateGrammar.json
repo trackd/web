@@ -1,21 +1,34 @@
 {
-  "steps": [
-    {
-      "timeoutSeconds": 60,
-      "title": "Discover the grammar catalog",
-      "command": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
-      "holdMilliseconds": 6500
-    }
-  ],
-  "rows": 28,
+  "version": 1,
   "module": "TextMate",
-  "inputPaths": [
-    "Get-TextMateGrammar.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Get-TextMateGrammar"
   ],
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setupScriptPath": "cmdlet.pre.ps1",
+  "inputPaths": [
+    "Get-TextMateGrammar.example.json"
+  ],
+  "columns": 92,
+  "rows": 24,
+  "typingIntervalMilliseconds": 14,
+  "steps": [
+    {
+      "command": [
+        "$grammars = Get-TextMateGrammar | Where-Object Id -In json,yaml",
+        "$grammars"
+      ],
+      "timeoutSeconds": 60,
+      "title": "Compare the JSON and YAML grammar metadata",
+      "holdMilliseconds": 3200
+    },
+    {
+      "command": [
+        "$yaml = $grammars | Where-Object Id -EQ yaml",
+        "Get-Item -LiteralPath $routeFile | Format-TextMate -Language $yaml.Id"
+      ],
+      "timeoutSeconds": 60,
+      "title": "Use the discovered YAML grammar ID",
+      "holdMilliseconds": 3200
+    }
+  ]
 }

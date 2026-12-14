@@ -1,53 +1,117 @@
 {
-  "steps": [
-    {
-      "title": "Navigate a long highlighted checklist",
-      "closeKey": "Escape",
-      "holdMilliseconds": 0,
-      "command": "$longMarkdown | Format-Markdown | Out-Page",
-      "timeoutSeconds": 60,
-      "interactions": [
-        {
-          "action": "Delay",
-          "milliseconds": 5000
-        },
-        {
-          "key": "PageDown",
-          "action": "SendKey"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 6000
-        },
-        {
-          "key": "PageDown",
-          "action": "SendKey"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 5000
-        },
-        {
-          "key": "Home",
-          "action": "SendKey"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 4000
-        }
-      ],
-      "waitForText": "Deployment checklist"
-    }
-  ],
-  "rows": 28,
+  "version": 1,
   "module": "TextMate",
-  "inputPaths": [
-    "Out-Page.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Out-Page"
   ],
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setupScriptPath": "cmdlet.pre.ps1",
+  "inputPaths": [
+    "Out-Page.example.json"
+  ],
+  "columns": 92,
+  "rows": 24,
+  "typingIntervalMilliseconds": 14,
+  "steps": [
+    {
+      "command": "$releaseGuide | Format-Markdown | Out-Page",
+      "holdMilliseconds": 0,
+      "closeKey": "Escape",
+      "waitForText": "Atlas / 2.8 release brief",
+      "interactions": [
+        {
+          "milliseconds": 2000,
+          "action": "Delay"
+        },
+        {
+          "text": "Page down through the release guide",
+          "action": "Marker"
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 1550,
+          "action": "Delay"
+        },
+        {
+          "text": "Search for rollback",
+          "action": "Marker"
+        },
+        {
+          "text": "/",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 350,
+          "action": "Delay"
+        },
+        {
+          "text": "rollback",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 500,
+          "action": "Delay"
+        },
+        {
+          "key": "Enter",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 1800,
+          "action": "Delay"
+        },
+        {
+          "text": "Jump to the next match",
+          "action": "Marker"
+        },
+        {
+          "text": "n",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 2300,
+          "action": "Delay"
+        }
+      ],
+      "timeoutSeconds": 60,
+      "title": "Search a highlighted release guide"
+    },
+    {
+      "command": [
+        "& {",
+        "    foreach ($eventLine in $relayEvents) {",
+        "        $relay, $severity, $message = $eventLine -split '\\|'",
+        "        \"{0}{1,-4}{2}  {3,-12}  {4}\" -f $eventColors[$severity],",
+        "            $severity, $PSStyle.Reset, $relay, $message",
+        "        Start-Sleep -Milliseconds 250",
+        "    }",
+        "} | Out-Page"
+      ],
+      "holdMilliseconds": 0,
+      "closeKey": "Escape",
+      "waitForText": "Candidate relay warmed",
+      "interactions": [
+        {
+          "milliseconds": 650,
+          "action": "Delay"
+        },
+        {
+          "text": "Follow incoming events",
+          "action": "Marker"
+        },
+        {
+          "text": "F",
+          "action": "SendText"
+        },
+        {
+          "milliseconds": 8200,
+          "action": "Delay"
+        }
+      ],
+      "timeoutSeconds": 60,
+      "title": "Follow a color-coded release stream"
+    }
+  ]
 }

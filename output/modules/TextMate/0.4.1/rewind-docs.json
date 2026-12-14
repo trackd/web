@@ -97,8 +97,8 @@
       "commands": [
         "Add-TextMateLanguage"
       ],
-      "title": "Highlight a tiny domain-specific language",
-      "description": "Register a local grammar for configuration text that is not covered by a built-in language.",
+      "title": "Teach TextMate a flight-plan language",
+      "description": "Register a local grammar, then highlight a flight plan by alias and by file extension.",
       "metadata": {
         "exampleId": "Add-TextMateLanguage.showcase",
         "commands": [
@@ -110,16 +110,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Add-TextMateLanguage.showcase.cast.zst",
-        "sha256": "bb77f5978a8761d066bec19fb3f4a16ff9f9ed9676fdeae4b623f64ea3409c51",
-        "playbookSha256": "323c09bab336d258c87a620d7c31050e1acb72036522a7193b1791d47ea17985",
+        "sha256": "7c4905f0d989b2b132a941a1af4d82bbd763fd84e16f4152f57668249bb625b5",
+        "playbookSha256": "051562bcd7ae57bb4634d279e6bec26e25135950819bbee135f467e58974727e",
         "exitCode": 0,
-        "duration": 6.7752428,
+        "duration": 6.8584945,
         "presentation": {
-          "sourceSha256": "87e69167e5e97abfa77bada9e867afe9e729f241319aff4822a97274e54204b2",
-          "sourceDuration": 7.5439215,
-          "startSeconds": 0.6921185,
-          "endSeconds": 7.4673613,
-          "duration": 6.7752428,
+          "sourceSha256": "182849d8973cef046fb745e40e37c93c00430c56bba584f9b01dca50f3341cb5",
+          "sourceDuration": 7.7343738,
+          "startSeconds": 0.7990828,
+          "endSeconds": 7.6575773,
+          "duration": 6.8584945,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -132,17 +132,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7903.4501,
-          "outputBytes": 883,
-          "captureAllocatedBytes": 832,
-          "presentationPreparationMilliseconds": 36.042
+          "wallMilliseconds": 8235.007,
+          "outputBytes": 2328,
+          "captureAllocatedBytes": 11048,
+          "presentationPreparationMilliseconds": 55.0112
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Add-TextMateLanguage.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "e59ba2d5eb73865d45273e2ec992032c27971c308ab3d24668ed6f5bc503309f",
+          "sha256": "6b3e4d60d7c01fc4b38d7ae4635c0285f470cb51b6d455aa0f2bf04f37f76301",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Add-TextMateLanguage.showcase",
@@ -603,20 +603,20 @@
             {
               "role": "example",
               "path": "Add-TextMateLanguage.example.json",
-              "bytes": 426,
-              "sha256": "eb8143205d3ebca12c7c62bbd00ff8327d9a34a70c40de7a1fbc4765981a6590"
+              "bytes": 397,
+              "sha256": "cd880a48f5162c60430f6c15e77ef48545fb9fafd3c12d858f3fa76f241250cf"
             },
             {
               "role": "example",
               "path": "Add-TextMateLanguage.json",
-              "bytes": 542,
-              "sha256": "5150382ca845d20ac1118e081be1aee5e14fdda8666f4e8153ef29ad39f1863c"
+              "bytes": 789,
+              "sha256": "137cdb55feef63478d10d12b7dd7c643cd1c0541e4764e369936995a41a80212"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -641,19 +641,19 @@
         "outputFiles": [
           {
             "path": "Add-TextMateLanguage.showcase.cast.zst",
-            "sha256": "bb77f5978a8761d066bec19fb3f4a16ff9f9ed9676fdeae4b623f64ea3409c51"
+            "sha256": "7c4905f0d989b2b132a941a1af4d82bbd763fd84e16f4152f57668249bb625b5"
           }
         ],
-        "runId": "7f62acdecadc4027b8650783aada96b4",
-        "sourceCode": "Add-TextMateLanguage -Path $grammarPath -Name widget -Extension .widget -PassThru\n    'deploy api region north' | Format-TextMate -Language widget",
+        "runId": "4fec10eee85549508c713755363fec26",
+        "sourceCode": "Add-TextMateLanguage $grammarPath -Name orbit -Extension .orbit -Alias flight\n$flightPlan | Format-TextMate -Language flight\n\nGet-Item -LiteralPath $orbitFile | Format-TextMate -LineNumbers",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Add-TextMateLanguage.showcase.cast",
-        "captureSha256": "6a9fc103f533ed08854d389c256905beb09a9b4cf70fe6879def6038c5a30554"
+        "captureSha256": "6bedee7c14893f1eae8998c77d80bde9435586b8693110a1481e456978087f77"
       },
       "sourceRoot": "examples/Add-TextMateLanguage.showcase",
       "sourceState": "captured",
@@ -672,8 +672,8 @@
       "commands": [
         "Add-TextMateTheme"
       ],
-      "title": "Try a local color theme",
-      "description": "Experiment with code colors without replacing an installed theme file.",
+      "title": "Preview two palettes on the same script",
+      "description": "Register two local themes and compare their syntax colors on identical source.",
       "metadata": {
         "exampleId": "Add-TextMateTheme.showcase",
         "commands": [
@@ -685,16 +685,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Add-TextMateTheme.showcase.cast.zst",
-        "sha256": "d55a6109796c289d6caddcda30a0750dcd202656ae0b09792d9cd68980f3875f",
-        "playbookSha256": "62f20e6afd642ba40ebbff2b91e3f389cf8fc7edfef12d97444a62d07ad6e172",
+        "sha256": "908e24eb669db91ebd66801f64be3adebe1551fd06d281d41a8dc203475008f7",
+        "playbookSha256": "3cfe811868f7b28a0e870f8c540ca020c3385e5a25c56bf806c83e9ffd5c6655",
         "exitCode": 0,
-        "duration": 6.7759952000000006,
+        "duration": 6.8542297,
         "presentation": {
-          "sourceSha256": "862f7bdbd6f5fd521d26a7f5cae9e088a582335057c4335f1d30780e31c245b7",
-          "sourceDuration": 7.4262365,
-          "startSeconds": 0.5745475,
-          "endSeconds": 7.3505427,
-          "duration": 6.7759952000000006,
+          "sourceSha256": "32132f414d2bbcab945763df2dadff5f303a55cb64e4f3666ed2268f3b77a99f",
+          "sourceDuration": 7.8234633,
+          "startSeconds": 0.89359,
+          "endSeconds": 7.7478197,
+          "duration": 6.8542297,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -707,17 +707,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7709.9556,
-          "outputBytes": 738,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 3.5098
+          "wallMilliseconds": 8215.9786,
+          "outputBytes": 4959,
+          "captureAllocatedBytes": 104,
+          "presentationPreparationMilliseconds": 3.9379
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Add-TextMateTheme.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "6bf81dc4d8742a31a939b5ce7ce03c0fda60245bf233b5f9b95ff142bbf199f6",
+          "sha256": "f22d8ca4c04ec66d02f0bab83a03137882360bda08ece4cc05803c4b810912f0",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Add-TextMateTheme.showcase",
@@ -1178,20 +1178,20 @@
             {
               "role": "example",
               "path": "Add-TextMateTheme.example.json",
-              "bytes": 364,
-              "sha256": "8ae69eb8845e15f9fe98ceba702fa118ce3533a42c81ebfc53f80b9ea2d98408"
+              "bytes": 359,
+              "sha256": "d7fa1bcf9e806d0e51b4c69df8d21c4213476121c9c6ec4bd64191eb2481eb1b"
             },
             {
               "role": "example",
               "path": "Add-TextMateTheme.json",
-              "bytes": 497,
-              "sha256": "5b3fc3c819465b715a51124c47c73c9d3b46158919da9c78a833fb57abaee5ac"
+              "bytes": 803,
+              "sha256": "2ec515fbb4ce1ad52b5976bbfd7ede8eb7a299dbd3b251179657bfe95c1082c7"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -1216,19 +1216,19 @@
         "outputFiles": [
           {
             "path": "Add-TextMateTheme.showcase.cast.zst",
-            "sha256": "d55a6109796c289d6caddcda30a0750dcd202656ae0b09792d9cd68980f3875f"
+            "sha256": "908e24eb669db91ebd66801f64be3adebe1551fd06d281d41a8dc203475008f7"
           }
         ],
-        "runId": "7c92885be01b48fa9209a45689042459",
-        "sourceCode": "Add-TextMateTheme -Path $themePath -Name DocumentationMint -PassThru\n    $source | Format-PowerShell -Theme DocumentationMint",
+        "runId": "102f78ba151e4dd4a72df463d20b8a0e",
+        "sourceCode": "Add-TextMateTheme $mintPath -Name AtlasMint\n$source | Format-PowerShell -Theme AtlasMint\n\nAdd-TextMateTheme $emberPath -Name AtlasEmber\n$source | Format-PowerShell -Theme AtlasEmber",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Add-TextMateTheme.showcase.cast",
-        "captureSha256": "f9d32d274c5d96da5207cdce46073b9d5073917893ef1effa11b09d9a3d595df"
+        "captureSha256": "c74929219e8121607964ae7dddc989f731348e1032d383edce7f9261a176ac15"
       },
       "sourceRoot": "examples/Add-TextMateTheme.showcase",
       "sourceState": "captured",
@@ -1247,8 +1247,8 @@
       "commands": [
         "Format-CSharp"
       ],
-      "title": "Read a C# snippet with line numbers",
-      "description": "Make a short source extract easier to discuss in a review.",
+      "title": "Review C# snippets and files",
+      "description": "Highlight a calculation directly from text, then review a source file with line numbers.",
       "metadata": {
         "exampleId": "Format-CSharp.showcase",
         "commands": [
@@ -1260,16 +1260,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-CSharp.showcase.cast.zst",
-        "sha256": "113bd4b41be1f6b199b03164c4e95f644f5182d889d24c2d4df398b8a192a0d4",
-        "playbookSha256": "87e55cde4e30888408bbee3296eabdf96796de36a746ae2fa1e2af86da40887e",
+        "sha256": "ec16126830eb2af3773123481fd3e3a71cf356f015884c6b8d1988833e82d260",
+        "playbookSha256": "3cd725ef8ebb2e554991213c4d92d5f390a0733825e248230c494ea79b30538f",
         "exitCode": 0,
-        "duration": 6.7739126,
+        "duration": 6.9614759,
         "presentation": {
-          "sourceSha256": "fecc092a87dd073b3ebd57c10e151ed5b933d362af5f0c4000d705c635e9c59a",
-          "sourceDuration": 7.5313082,
-          "startSeconds": 0.6818191,
-          "endSeconds": 7.4557317,
-          "duration": 6.7739126,
+          "sourceSha256": "58b911dcd6d725ad3d2e934156c96022bb01da8c8356c3effcd5d9f21f2d38d9",
+          "sourceDuration": 7.8245585,
+          "startSeconds": 0.7873917,
+          "endSeconds": 7.7488676,
+          "duration": 6.9614759,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -1282,17 +1282,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7764.2154,
-          "outputBytes": 1724,
-          "captureAllocatedBytes": 10288,
-          "presentationPreparationMilliseconds": 2.926
+          "wallMilliseconds": 8143.7262,
+          "outputBytes": 4443,
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 3.6616
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-CSharp.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "b83e25051bb57b002bde9e230b29dbfb5b4f35e9ad888586c56ac8bc963c8aef",
+          "sha256": "39ceb13c8e4a53608d7f97f2c71f1fcade88fd9d28efb493cb2c8571fa6ee7bd",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-CSharp.showcase",
@@ -1753,20 +1753,20 @@
             {
               "role": "example",
               "path": "Format-CSharp.example.json",
-              "bytes": 348,
-              "sha256": "1251800cdb983f818fefdf11bf3037fb85d8f5bc1675a1176b0ec12c8b8da998"
+              "bytes": 382,
+              "sha256": "6c51b5f2b2b9da36163c24930fd28556adc9ea559845228c915b0766f66a5b05"
             },
             {
               "role": "example",
               "path": "Format-CSharp.json",
-              "bytes": 515,
-              "sha256": "2187062a7297c8f69f4b37456aea23c82691b39895cec80058be55fbe703ac73"
+              "bytes": 640,
+              "sha256": "8eab5d506a4ec687642844237de1769e34bfc01013a82c8b41710a906fec8df0"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -1791,19 +1791,19 @@
         "outputFiles": [
           {
             "path": "Format-CSharp.showcase.cast.zst",
-            "sha256": "113bd4b41be1f6b199b03164c4e95f644f5182d889d24c2d4df398b8a192a0d4"
+            "sha256": "ec16126830eb2af3773123481fd3e3a71cf356f015884c6b8d1988833e82d260"
           }
         ],
-        "runId": "34ee5503fe2e4eb8b38bdbe47b9fe968",
-        "sourceCode": "@'\npublic class Deployment {\n    public bool IsReady(int checks) {\n        return checks >= 3;\n    }\n}\n'@ | Format-CSharp -LineNumbers",
+        "runId": "44d8a5ed9bec49e29fb861c4ff4b0004",
+        "sourceCode": "$geometry | Format-CSharp\n\nGet-Item -LiteralPath $csharpFile | Format-CSharp -LineNumbers",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Format-CSharp.showcase.cast",
-        "captureSha256": "064fb2e7de22541a923d279f66fc630a88aef7e1023a775d06250c03d1376156"
+        "captureSha256": "f722ea63495f70034e5df1eac0f139e9494465e1896108c6cc91cb5097b33be4"
       },
       "sourceRoot": "examples/Format-CSharp.showcase",
       "sourceState": "captured",
@@ -1822,8 +1822,8 @@
       "commands": [
         "Format-Markdown"
       ],
-      "title": "Read release notes in the terminal",
-      "description": "Inspect a Markdown table and checklist without opening a browser.",
+      "title": "Read a release brief and runbook",
+      "description": "Render a release table in the terminal, then open a compact runbook with a fenced PowerShell example.",
       "metadata": {
         "exampleId": "Format-Markdown.showcase",
         "commands": [
@@ -1835,16 +1835,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-Markdown.showcase.cast.zst",
-        "sha256": "1c28121f080dfba8091303a40d44e563df6f02dcda721dc5d6bf64f426c10a76",
-        "playbookSha256": "c0d0f13b8d1eec439beebda9da94030506b698370d6537b104ad707f902f1fae",
+        "sha256": "fee1cb2e3b9b56fb40aba360d76c59d16562c3adbb8f1b069ba43bb84ac593ca",
+        "playbookSha256": "79647caddb00f2965eaa7100aadc560aeda0ab43cc22fd32b998bbeed4ad0336",
         "exitCode": 0,
-        "duration": 10.2855601,
+        "duration": 6.7641671,
         "presentation": {
-          "sourceSha256": "893eabc37fb39fcf2edbe71dc8e64af1c921cbff8d671d13e1ae650e62c7ed4d",
-          "sourceDuration": 10.9356943,
-          "startSeconds": 0.5745579,
-          "endSeconds": 10.860118,
-          "duration": 10.2855601,
+          "sourceSha256": "ca31053e61dd58264213f9f561fe6b12e64d03845759b754ca795cf0ff1636f7",
+          "sourceDuration": 7.6273444,
+          "startSeconds": 0.7875983,
+          "endSeconds": 7.5517654,
+          "duration": 6.7641671,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -1857,17 +1857,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 11172.313,
-          "outputBytes": 3163,
-          "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 3.3486
+          "wallMilliseconds": 7943.885,
+          "outputBytes": 2525,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 2.4257
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-Markdown.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "fea89dd9fc26af30555425391a8d4acc4d28aa4812b2d76373d51c1a9225c36d",
+          "sha256": "11b9c1f52840b1e62043d70598ed2ca6e835c2f74e8799afcb6bb43536439163",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-Markdown.showcase",
@@ -2328,20 +2328,20 @@
             {
               "role": "example",
               "path": "Format-Markdown.example.json",
-              "bytes": 348,
-              "sha256": "5d24fb4397aaaab7cf6218edf1f54307f0c17fa7d1decdc0e15e4b02dc5f6884"
+              "bytes": 387,
+              "sha256": "1b690e4d02f55b4105f479e5d41ce94715fdb07e9eef498f531f8f52925873b9"
             },
             {
               "role": "example",
               "path": "Format-Markdown.json",
-              "bytes": 406,
-              "sha256": "e009f4b53164e62eab2fd92da46f883560effe5c63d92d5b6cd4aaa9d53b1ac6"
+              "bytes": 609,
+              "sha256": "90d8df8a84b138ee049e6fdb9030981c646aadbd5492c5a1cbd649fd128b6b69"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -2366,19 +2366,19 @@
         "outputFiles": [
           {
             "path": "Format-Markdown.showcase.cast.zst",
-            "sha256": "1c28121f080dfba8091303a40d44e563df6f02dcda721dc5d6bf64f426c10a76"
+            "sha256": "fee1cb2e3b9b56fb40aba360d76c59d16562c3adbb8f1b069ba43bb84ac593ca"
           }
         ],
-        "runId": "ccb9d0021b0f4ced9a895f0180481fd3",
-        "sourceCode": "$markdown | Format-Markdown",
+        "runId": "bfd74245681a48c192c6baaa9d568b78",
+        "sourceCode": "$briefing | Format-Markdown\n\n$runbook | Format-Markdown -Width 56",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Format-Markdown.showcase.cast",
-        "captureSha256": "01f65d820866e823a43676dfb292253488c52ad1e2c212e82521f3d354de09e4"
+        "captureSha256": "0c10bdca861444a40ad737d631ff393b661200cfa57c3688ab78478047c44787"
       },
       "sourceRoot": "examples/Format-Markdown.showcase",
       "sourceState": "captured",
@@ -2397,8 +2397,8 @@
       "commands": [
         "Format-PowerShell"
       ],
-      "title": "Highlight code without running it",
-      "description": "Preview a script before deciding whether to execute it.",
+      "title": "Read PowerShell source in color",
+      "description": "Inspect a pipeline before running it, then review a script file with a different theme and line numbers.",
       "metadata": {
         "exampleId": "Format-PowerShell.showcase",
         "commands": [
@@ -2410,16 +2410,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-PowerShell.showcase.cast.zst",
-        "sha256": "2e6b62ccdcc4783b7d19a4bc045783e7566056aa0c2b383c45861651b0919959",
-        "playbookSha256": "5b9e0f603d77cd542121e9f07070ac7a5682bce51c6dd39a8d8dedcf6bac5a0b",
+        "sha256": "1a3769ed3fcf7eb05de47a3cd3bc35757e3684ec8c3b34d0fc95427ef0505030",
+        "playbookSha256": "1c5f5486f39a61f5f6171e3fcd2bd731612f614ab7bf50810128b2d7c310d0cf",
         "exitCode": 0,
-        "duration": 6.781674499999999,
+        "duration": 6.9627121,
         "presentation": {
-          "sourceSha256": "2e8c6909b3d9facc46aad5d420fb1ebc5467d0016bf94317ac42dd0dde2ae9f6",
-          "sourceDuration": 7.432396,
-          "startSeconds": 0.5751106,
-          "endSeconds": 7.3567851,
-          "duration": 6.781674499999999,
+          "sourceSha256": "26c2150e49841db96ba536d4da41826ef9532e896690229fa6b696c533056554",
+          "sourceDuration": 7.8253572,
+          "startSeconds": 0.7869829,
+          "endSeconds": 7.749695,
+          "duration": 6.9627121,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -2432,17 +2432,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7670.2416,
-          "outputBytes": 1162,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.395
+          "wallMilliseconds": 8145.9014,
+          "outputBytes": 3692,
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 2.2748
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-PowerShell.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "cc24ce7e3fd80eb53d010ed82634f0616d09f3913b40e92f5398eeb6ad2ff21d",
+          "sha256": "ea68b43ca11fd92000594ba713925d330928f714cbe9eb7593f653e7cbaf01b7",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-PowerShell.showcase",
@@ -2903,20 +2903,20 @@
             {
               "role": "example",
               "path": "Format-PowerShell.example.json",
-              "bytes": 353,
-              "sha256": "2ed0b40921b3fc089d722e1b310538960474b4be0f8268dcea82ed6f129695ed"
+              "bytes": 376,
+              "sha256": "b5fb2b1ad0b19a9a8013aa91436527daa7fed150480f17e817c00311e1c31c2d"
             },
             {
               "role": "example",
               "path": "Format-PowerShell.json",
-              "bytes": 421,
-              "sha256": "ec12c2333e2c2d1c294d621164d737ae9ec3e5c16f07068b4fd27247b74872e2"
+              "bytes": 752,
+              "sha256": "508da7b30c5072667411bfe3daf7d527b0e3dc5206cd9736166783561b4742e8"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -2941,19 +2941,19 @@
         "outputFiles": [
           {
             "path": "Format-PowerShell.showcase.cast.zst",
-            "sha256": "2e6b62ccdcc4783b7d19a4bc045783e7566056aa0c2b383c45861651b0919959"
+            "sha256": "1a3769ed3fcf7eb05de47a3cd3bc35757e3684ec8c3b34d0fc95427ef0505030"
           }
         ],
-        "runId": "45ad05a764fc42879fb872bfb651d558",
-        "sourceCode": "$source | Format-PowerShell -LineNumbers",
+        "runId": "8045066617e04b28a12b111560d7fa4f",
+        "sourceCode": "'Get-RelayStatus -Name Harbor -LatencyMs 84 | Where-Object Status -eq \"Ready\"' |\n    Format-PowerShell\n\nGet-Item -LiteralPath $scriptFile | Format-PowerShell -Theme SolarizedDark -LineNumbers",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Format-PowerShell.showcase.cast",
-        "captureSha256": "4c9ab1bf78ebd80646ef045fee3bec1b59f157cf3dc29c9a00b4e95fe7c6fd0a"
+        "captureSha256": "6ab9803eab7a32cb74fddfe0f1022e0c1674f091d89a4d28aef3524bc8b370ba"
       },
       "sourceRoot": "examples/Format-PowerShell.showcase",
       "sourceState": "captured",
@@ -2972,8 +2972,8 @@
       "commands": [
         "Format-TextMate"
       ],
-      "title": "Choose a grammar explicitly",
-      "description": "Render a snippet whose language cannot be inferred from a filename.",
+      "title": "Highlight JSON and YAML with one cmdlet",
+      "description": "Select a grammar for a string and let TextMate infer a grammar for a file.",
       "metadata": {
         "exampleId": "Format-TextMate.showcase",
         "commands": [
@@ -2985,16 +2985,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Format-TextMate.showcase.cast.zst",
-        "sha256": "4cb122bdb1c61b792546fb1905859b6793e91bfd5187476bf5e4d11a9b60cb1f",
-        "playbookSha256": "148d52fe0d8386483dcba66218e10153eda70e6793042ccd0c1f694079b7ecea",
+        "sha256": "54146c81a9b9047fb648724c9512b8a1c10d7cf9fd387bc92478996161ca9a08",
+        "playbookSha256": "8866e1282b346c794e669a43f3f1e14182cffc2fab017a10121ddb7f565210f5",
         "exitCode": 0,
-        "duration": 6.7817498,
+        "duration": 6.8574396,
         "presentation": {
-          "sourceSha256": "ed7c54fd045d576cfbcccd2974e818c4c4922fd25095961eb3793b221948b38a",
-          "sourceDuration": 7.4321529,
-          "startSeconds": 0.574816,
-          "endSeconds": 7.3565658,
-          "duration": 6.7817498,
+          "sourceSha256": "74b41b4df78b2b6f2d50e5efc6fdb627544b2a8871f324814c39198ec37b935f",
+          "sourceDuration": 7.7199465,
+          "startSeconds": 0.7868771,
+          "endSeconds": 7.6443167,
+          "duration": 6.8574396,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -3007,17 +3007,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7668.0272,
-          "outputBytes": 879,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.2079
+          "wallMilliseconds": 8028.1062,
+          "outputBytes": 2727,
+          "captureAllocatedBytes": 8024,
+          "presentationPreparationMilliseconds": 1.8718
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Format-TextMate.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "d2988ac9130506da00b34994c90a9c69aa57a62446405ef04f0a2bf6c3a672a3",
+          "sha256": "6a837a3ffbc0ffafe4b43680a808b2b7bbaa949e520456c440b3f76af5387abd",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Format-TextMate.showcase",
@@ -3478,20 +3478,20 @@
             {
               "role": "example",
               "path": "Format-TextMate.example.json",
-              "bytes": 331,
-              "sha256": "f103819855cfc5f46bc5261d7aacafde7c3465c9b8b48cf4bd7cb9036a3933b1"
+              "bytes": 354,
+              "sha256": "2fb836c541fe5cad7aa885645c300b352d78c80d63897f787ff94c577cf92e3b"
             },
             {
               "role": "example",
               "path": "Format-TextMate.json",
-              "bytes": 459,
-              "sha256": "50783375c305401c8333425744731b63a6c4346cb78d26a3ea339b03cddc694c"
+              "bytes": 665,
+              "sha256": "0c4567f5c6300c52f24f2b4042ba3f53180a222b6ee562dd411a27e4096f51da"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -3516,19 +3516,19 @@
         "outputFiles": [
           {
             "path": "Format-TextMate.showcase.cast.zst",
-            "sha256": "4cb122bdb1c61b792546fb1905859b6793e91bfd5187476bf5e4d11a9b60cb1f"
+            "sha256": "54146c81a9b9047fb648724c9512b8a1c10d7cf9fd387bc92478996161ca9a08"
           }
         ],
-        "runId": "01f784abf74c434581c1d642acb92a37",
-        "sourceCode": "'{\"service\":\"api\",\"replicas\":3,\"healthy\":true}' | Format-TextMate -Language json",
+        "runId": "626560eab87e4d0b94e7024ceca93ce4",
+        "sourceCode": "$manifest | Format-TextMate -Language json\n\nGet-Item -LiteralPath $routeFile | Format-TextMate -LineNumbers",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Format-TextMate.showcase.cast",
-        "captureSha256": "671cdf74083a04d9c6467a30945feaf4da4539bf5d815cabd0cc5d293a1cab70"
+        "captureSha256": "e3d8ff7f6aebec262ab9e012ccff2638fcf1533f0a244190bc4ce7dd5be2ca40"
       },
       "sourceRoot": "examples/Format-TextMate.showcase",
       "sourceState": "captured",
@@ -3547,8 +3547,8 @@
       "commands": [
         "Get-TextMateGrammar"
       ],
-      "title": "Discover the grammar catalog",
-      "description": "Find supported language names before building a formatting pipeline.",
+      "title": "Find grammar IDs, then put one to work",
+      "description": "Filter the installed catalog by ID and use a discovered grammar to highlight a file.",
       "metadata": {
         "exampleId": "Get-TextMateGrammar.showcase",
         "commands": [
@@ -3560,16 +3560,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TextMateGrammar.showcase.cast.zst",
-        "sha256": "289dbb27ea6d25010e830cebad229e45dac86eed777c72dfc329fa36b2eceed1",
-        "playbookSha256": "b45cb6b95d237de09172de83a3514c5d60e489b9ab06c8b769c9156a06efb293",
+        "sha256": "e1d56bf88e38324a58453ca2e3ac8a9873894f262f3f209705b1b7a2f66beb0f",
+        "playbookSha256": "47e52e6c63289b3e9ccbb272830b029ad43e41a710eaa24c3b502719b808145e",
         "exitCode": 0,
-        "duration": 6.676664000000001,
+        "duration": 6.9636461,
         "presentation": {
-          "sourceSha256": "2383b4a53b85a5e4a166d424c4646bfa3802d4e158feeeecb6690479993eb8ad",
-          "sourceDuration": 7.326852,
-          "startSeconds": 0.5745789,
-          "endSeconds": 7.2512429,
-          "duration": 6.676664000000001,
+          "sourceSha256": "aea2551e3f476ef3aa5b7b96fdbf2d94bdc4348e3f32e3c44b7eddfc719f260a",
+          "sourceDuration": 7.8258582,
+          "startSeconds": 0.7865499,
+          "endSeconds": 7.750196,
+          "duration": 6.9636461,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -3582,17 +3582,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7554.1181,
-          "outputBytes": 784,
-          "captureAllocatedBytes": 32,
-          "presentationPreparationMilliseconds": 0.8612
+          "wallMilliseconds": 8126.7426,
+          "outputBytes": 1842,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 1.8453
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TextMateGrammar.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "f272245e9f99f3dfc2a85502b8aecd188eceeeb756c043bf2374769f2a4d3978",
+          "sha256": "12caca886a607edf0a929b8d42a641aa54aab57eaf9099d329c9e66bb61cce6c",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Get-TextMateGrammar.showcase",
@@ -4053,20 +4053,20 @@
             {
               "role": "example",
               "path": "Get-TextMateGrammar.example.json",
-              "bytes": 358,
-              "sha256": "b0f060cf6171eae8c18a443e0c3044161f8578602d46fda5f4576fe8f68d936b"
+              "bytes": 384,
+              "sha256": "7bafb272c81724aeeb59e0da4e07dbb7a4d3327266f7cadda2d1939094d2c8ca"
             },
             {
               "role": "example",
               "path": "Get-TextMateGrammar.json",
-              "bytes": 458,
-              "sha256": "9b2e6fd83e7d5d16ea99dbdce5e8ec0588a1d35899f7301fb2f7fbe5ee5b14ca"
+              "bytes": 820,
+              "sha256": "0e2b2a403786b689b5ece957f64347993a2a287833f412d8adfd2040dee06f19"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -4091,19 +4091,19 @@
         "outputFiles": [
           {
             "path": "Get-TextMateGrammar.showcase.cast.zst",
-            "sha256": "289dbb27ea6d25010e830cebad229e45dac86eed777c72dfc329fa36b2eceed1"
+            "sha256": "e1d56bf88e38324a58453ca2e3ac8a9873894f262f3f209705b1b7a2f66beb0f"
           }
         ],
-        "runId": "e31dc5c6104f4fd8ab4d1ca36dbb7571",
-        "sourceCode": "Get-TextMateGrammar | Where-Object Id -In powershell,csharp,markdown,json,yaml",
+        "runId": "6c52224d95ad4fb1acc4392708001b8c",
+        "sourceCode": "$grammars = Get-TextMateGrammar | Where-Object Id -In json,yaml\n$grammars\n\n$yaml = $grammars | Where-Object Id -EQ yaml\nGet-Item -LiteralPath $routeFile | Format-TextMate -Language $yaml.Id",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Get-TextMateGrammar.showcase.cast",
-        "captureSha256": "930e3b0849513fdb30bd6bd4a6cea3a8d9fc73c2862ac9aeb18d10058bf92b55"
+        "captureSha256": "6a0c77b9f6aa00128aa2bdfede12e38ab4a6bda0e81d775d5b9b5eeb52ad06da"
       },
       "sourceRoot": "examples/Get-TextMateGrammar.showcase",
       "sourceState": "captured",
@@ -4122,8 +4122,8 @@
       "commands": [
         "Out-Page"
       ],
-      "title": "Navigate a long highlighted checklist",
-      "description": "Keep a long document readable inside the terminal instead of losing it in scrollback.",
+      "title": "Search a release guide and follow live logs",
+      "description": "Navigate highlighted Markdown, then watch a simulated release pipeline stream colored events.",
       "metadata": {
         "exampleId": "Out-Page.showcase",
         "commands": [
@@ -4135,16 +4135,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Out-Page.showcase.cast.zst",
-        "sha256": "1a3b716704d4a9ec9823fbd7c39931afc6976cbca8fd95ef1bc67f59c94ef035",
-        "playbookSha256": "a61efc2d86ba2b8791c60dacc3db747da5efabe8bd8e3a9b282023b5175f5a8a",
+        "sha256": "923cd3a5a223df604378b7873373649be7ccf1ec120c73367d7310ab5ac7f594",
+        "playbookSha256": "b7053fac810f74096db584982888aa52f29bad38675479f006f1a0cb42f83541",
         "exitCode": 0,
-        "duration": 20.213732399999998,
+        "duration": 18.0274373,
         "presentation": {
-          "sourceSha256": "b8d8a46dbe3cc010533d2730a8c50b31a28421c8f6e7f78dfe8355e6b9eae496",
-          "sourceDuration": 21.0006096,
-          "startSeconds": 0.5751835,
-          "endSeconds": 20.7889159,
-          "duration": 20.213732399999998,
+          "sourceSha256": "b1ad855eb7c77a54042cc2fcc07e4bd32e26ac1faec47bee5dd516bf4f969721",
+          "sourceDuration": 19.0262022,
+          "startSeconds": 0.7875042,
+          "endSeconds": 18.8149415,
+          "duration": 18.0274373,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -4157,17 +4157,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 21232.0468,
-          "outputBytes": 8604,
+          "wallMilliseconds": 19330.6379,
+          "outputBytes": 32853,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 2.4118
+          "presentationPreparationMilliseconds": 3.7129
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Out-Page.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "b31faf42b53380bc4fcbd57c5adb3775bcf8892c083e561a3e5c2d6c5e2a013d",
+          "sha256": "25f47df4901aea537de614b8233d9e4f5197a6c67aaa403a4efab7ffa72bcdf2",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Out-Page.showcase",
@@ -4628,20 +4628,20 @@
             {
               "role": "example",
               "path": "Out-Page.example.json",
-              "bytes": 332,
-              "sha256": "cdb7f6fc3aa569f31dfbb02cf9266ba3277e5e3e8d06e170a6df2fdea0ccf210"
+              "bytes": 417,
+              "sha256": "15ac0e6813cb8ad6f7b3b8b3f80d29781b9f3b1a08f4a5393b5ebe7edbc1b466"
             },
             {
               "role": "example",
               "path": "Out-Page.json",
-              "bytes": 1071,
-              "sha256": "90fe80a4bdaf6f54616a78f35a00481e73d144e6c6568c75f7066deb01d987dd"
+              "bytes": 2677,
+              "sha256": "7ef66e05ce178e3be05b34809673c160aaf26ae3884339b3569cf176cc446dc4"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -4666,19 +4666,19 @@
         "outputFiles": [
           {
             "path": "Out-Page.showcase.cast.zst",
-            "sha256": "1a3b716704d4a9ec9823fbd7c39931afc6976cbca8fd95ef1bc67f59c94ef035"
+            "sha256": "923cd3a5a223df604378b7873373649be7ccf1ec120c73367d7310ab5ac7f594"
           }
         ],
-        "runId": "34feb7f9c1664c12807f11c944d5f15d",
-        "sourceCode": "$longMarkdown | Format-Markdown | Out-Page",
+        "runId": "14e95a8d8ed94d3c88ba4ade7a89e332",
+        "sourceCode": "$releaseGuide | Format-Markdown | Out-Page\n\n& {\n    foreach ($eventLine in $relayEvents) {\n        $relay, $severity, $message = $eventLine -split '\\|'\n        \"{0}{1,-4}{2}  {3,-12}  {4}\" -f $eventColors[$severity],\n            $severity, $PSStyle.Reset, $relay, $message\n        Start-Sleep -Milliseconds 250\n    }\n} | Out-Page",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Out-Page.showcase.cast",
-        "captureSha256": "2b0e4ae9edd216fc15de0dfc385c2fff3a333cd473d8344827100b77a0e1a01f"
+        "captureSha256": "6b2e2b723acc632d1030872a7bd912d3bd0d7c40ccc508e262e0ebb92ed2c63a"
       },
       "sourceRoot": "examples/Out-Page.showcase",
       "sourceState": "captured",
@@ -4697,8 +4697,8 @@
       "commands": [
         "Test-TextMate"
       ],
-      "title": "Check whether a file extension is supported",
-      "description": "Choose a formatter only when a matching grammar is available.",
+      "title": "Check formatter support before rendering",
+      "description": "Check language IDs and use an extension test to gate a highlighting pipeline.",
       "metadata": {
         "exampleId": "Test-TextMate.showcase",
         "commands": [
@@ -4710,16 +4710,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Test-TextMate.showcase.cast.zst",
-        "sha256": "5eb36bfa34a73af433c106e1baf4ab9759119566f823135769f03ae3effdf0b8",
-        "playbookSha256": "7f39d45601e2f755bc0dddba0f498395c5abe42d9bd30b726befe2a821967904",
+        "sha256": "7c3296995b059cd4908fdc9071e8c9059e3744a785dea2606e219b6098899783",
+        "playbookSha256": "03f93121b0e1006c778e00ec62312ec0592dc947f10f3eb47bec229945304356",
         "exitCode": 0,
-        "duration": 6.675773899999999,
+        "duration": 6.962316100000001,
         "presentation": {
-          "sourceSha256": "840c04f061b9b3a32e1c7b32124a0bf7ecc83b3b30c98c7e7a627a50a97c2fb5",
-          "sourceDuration": 7.3253371,
-          "startSeconds": 0.5737671,
-          "endSeconds": 7.249541,
-          "duration": 6.675773899999999,
+          "sourceSha256": "d45973e64e6420a8d2cb34ef92983d03bf6d8fe4e6476e74f5ae4cdff633d38a",
+          "sourceDuration": 7.8250344,
+          "startSeconds": 0.7870506,
+          "endSeconds": 7.7493667,
+          "duration": 6.962316100000001,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -4732,17 +4732,17 @@
           "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7548.3064,
-          "outputBytes": 114,
+          "wallMilliseconds": 8125.9812,
+          "outputBytes": 1725,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.7146
+          "presentationPreparationMilliseconds": 1.6604
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Test-TextMate.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a4cf766b87c6add2dbcc8be3ce4ea6b5cf5d796cfb08799c9e943e7976b250a0",
+          "sha256": "0db4deeb7156fab67690f4fabcaafc8ccfe3c53685b6622892390cd9c11b8da4",
           "policy": {
             "documentationId": "TextMate",
             "exampleId": "Test-TextMate.showcase",
@@ -5203,20 +5203,20 @@
             {
               "role": "example",
               "path": "Test-TextMate.example.json",
-              "bytes": 358,
-              "sha256": "4e7a5721809c29a67cae01761cf4ace85ab4fed3909b3d2e474dfa94e2076221"
+              "bytes": 398,
+              "sha256": "f879f987fb945e4ed589d0cf24d1a791b0641f87166f75743e5c1746b99f5734"
             },
             {
               "role": "example",
               "path": "Test-TextMate.json",
-              "bytes": 463,
-              "sha256": "d184fa14ea95587396db7e82b4054c7dd4d65bc8dda839ea5c76858fe59685ea"
+              "bytes": 1009,
+              "sha256": "a7d59d183fce08708ae906297bd634a58db1d12760472da2517facffcd98d019"
             },
             {
               "role": "example",
               "path": "cmdlet.pre.ps1",
-              "bytes": 1577,
-              "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+              "bytes": 6395,
+              "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
             },
             {
               "role": "help",
@@ -5241,19 +5241,19 @@
         "outputFiles": [
           {
             "path": "Test-TextMate.showcase.cast.zst",
-            "sha256": "5eb36bfa34a73af433c106e1baf4ab9759119566f823135769f03ae3effdf0b8"
+            "sha256": "7c3296995b059cd4908fdc9071e8c9059e3744a785dea2606e219b6098899783"
           }
         ],
-        "runId": "056d9fffdf4647b08176f70abd840015",
-        "sourceCode": "Test-TextMate -Extension .ps1\n    Test-TextMate -Extension .not-a-real-language",
+        "runId": "de7343f41d88475ab0663ac28e6ef18e",
+        "sourceCode": "foreach ($languageId in 'yaml', 'atlas-unknown') {\n    $supported = Test-TextMate -Language $languageId\n    $color = if ($supported) { 'Green' } else { 'Yellow' }\n    Write-Host \"$languageId  →  $supported\" -ForegroundColor $color\n}\n\n$route = Get-Item -LiteralPath $routeFile\nif (Test-TextMate -Extension $route.Extension) { $route | Format-TextMate }",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'highlighting-fixture'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n$grammarPath = Join-Path $fixtureRoot widget.tmLanguage.json\n$themePath = Join-Path $fixtureRoot mint-theme.json\n@{\n    name = 'Widget configuration'\n    scopeName = 'source.widget'\n    fileTypes = @('widget')\n    patterns = @(@{ name = 'keyword.control.widget'; match = '\\b(deploy|region)\\b' })\n} | ConvertTo-Json -Depth 6 | Set-Content $grammarPath\n@{\n    name = 'Documentation Mint'\n    settings = @(\n        @{ settings = @{ background = '#101820'; foreground = '#e3eaf3' } }\n        @{ scope = 'keyword'; settings = @{ foreground = '#70e1c4' } }\n        @{ scope = 'string'; settings = @{ foreground = '#e8c282' } }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content $themePath\n$source = @'\nfunction Get-Greeting {\n    param([string]$Name)\n    \"Hello, $Name\"\n}\n'@\n$markdown = @'\n# Atlas release\n\n> A deployment briefing you can read without leaving PowerShell.\n\n| Service | Status |\n| --- | --- |\n| api | Ready |\n| worker | Healthy |\n\n- Review the deployment\n- Keep the previous package\n\n## Verify the rollout\n\n```powershell\n$health = Invoke-RestMethod https://example.test/health\nif ($health.ready) {\n    'Ready for traffic'\n}\n```\n\n**One document:** headings, a table, a quote and highlighted source.\n'@\n$longMarkdown = '# Deployment checklist' + [Environment]::NewLine + ((1..60 | ForEach-Object { \"- Step $_ : verify the fictional service\" }) -join [Environment]::NewLine)\n"
+            "source": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$fixtureRoot = Join-Path $env:REWIND_DOCS_WORKSPACE 'atlas-showcase'\n[void][IO.Directory]::CreateDirectory($fixtureRoot)\n\n$grammarPath = Join-Path $fixtureRoot orbit.tmLanguage.json\n$orbitFile = Join-Path $fixtureRoot relay.orbit\n@{\n    name = 'Orbit flight plan'\n    scopeName = 'source.orbit'\n    fileTypes = @('orbit')\n    patterns = @(\n        @{ name = 'comment.line.number-sign.orbit'; match = '#.*$' }\n        @{ name = 'string.quoted.double.orbit'; match = '\"[^\"]*\"' }\n        @{ name = 'keyword.control.orbit'; match = '\\b(launch|relay|hold|land)\\b' }\n        @{ name = 'constant.numeric.orbit'; match = '\\b\\d+\\b' }\n    )\n} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $grammarPath\n\n$flightPlan = @'\n# Atlas night flight\nlaunch \"Kestrel\" at 21\nrelay \"North Ridge\" on 12\nhold 30 seconds\nland \"Harbor\"\n'@\nSet-Content -LiteralPath $orbitFile -Value $flightPlan\n\n$mintPath = Join-Path $fixtureRoot mint-theme.json\n$emberPath = Join-Path $fixtureRoot ember-theme.json\nforeach ($palette in @(\n    @{ Name = 'AtlasMint'; Path = $mintPath; Keyword = '#72E6BF'; String = '#FFE08A'; Number = '#BCA7FF' }\n    @{ Name = 'AtlasEmber'; Path = $emberPath; Keyword = '#FF897A'; String = '#A8D9FF'; Number = '#F9BD73' }\n)) {\n    @{\n        name = $palette.Name\n        settings = @(\n            @{ settings = @{ background = '#101820'; foreground = '#E3EAF3' } }\n            @{ scope = 'keyword, storage'; settings = @{ foreground = $palette.Keyword } }\n            @{ scope = 'string'; settings = @{ foreground = $palette.String } }\n            @{ scope = 'constant.numeric, variable'; settings = @{ foreground = $palette.Number } }\n        )\n    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $palette.Path\n}\n\n$source = @\"\nfunction Get-RelayStatus {\n    param([string]`$Name, [int]`$LatencyMs)\n\n    [pscustomobject]@{\n        Relay   = `$Name\n        Status  = if (`$LatencyMs -lt 150) { 'Ready' } else { 'Hold' }\n        Latency = `$LatencyMs\n    }\n}\n\"@\n$scriptFile = Join-Path $fixtureRoot Get-RelayStatus.ps1\nSet-Content -LiteralPath $scriptFile -Value $source\n\n$csharpFile = Join-Path $fixtureRoot Relay.cs\n@\"\npublic readonly record struct Relay(string Name, int LatencyMs)\n{\n    public string Status => LatencyMs switch\n    {\n        < 150 => \"Ready\",\n        < 300 => \"Hold\",\n        _     => \"Offline\"\n    };\n}\n\"@ | Set-Content -LiteralPath $csharpFile\n\n$geometry = @\"\npublic static double RangeKm(double altitudeKm)\n{\n    const double earthRadiusKm = 6371;\n    return Math.Sqrt(altitudeKm * (2 * earthRadiusKm + altitudeKm));\n}\n\"@\n\n$manifest = @\"\n{\n  \"mission\": \"Atlas\",\n  \"relays\": [\"Harbor\", \"North Ridge\"],\n  \"latencyBudgetMs\": 150,\n  \"automaticRollback\": true\n}\n\"@\n$routeFile = Join-Path $fixtureRoot route.yaml\n@\"\n# Keep the backup relay warm\nmission: Atlas\nrouting:\n  primary: Harbor\n  backup: North Ridge\n  retryLimit: 3\n  failover: true\n\"@ | Set-Content -LiteralPath $routeFile\n\n$briefing = @\"\n# Atlas / 2.8 release brief\n\n> Route traffic to Harbor first. Keep North Ridge warm.\n\n| Relay       | Traffic | Readiness |\n| ----------- | ------: | --------- |\n| Harbor      |     10% | Ready     |\n| North Ridge |      0% | Standby   |\n\n**Go/no-go:** Hold traffic if p95 latency exceeds **150 ms**.\n\"@\n$runbook = @\"\n## Check relay health\n\n```powershell\n`$relay = Get-RelayStatus -Name Harbor -LatencyMs 84\nif (`$relay.Status -eq 'Ready') {\n    'Open the next traffic gate'\n}\n```\n\n- [x] Confirm the backup relay is reachable\n- [ ] Review the latency gate\n\"@\n$releaseGuide = $briefing + @\"\n\n## 01 / Stage the release\n\nDeploy the candidate to Harbor and keep the existing version active.\nRoute 10% of incoming traffic to the new relay for five minutes.\n\n\"@ + $runbook + @\"\n\n## 02 / Expand to the backup\n\nCompare error rates for both relays before raising the traffic share.\n\n| Metric        | Target    | Action if exceeded |\n| ------------- | --------- | ------------------ |\n| p95 latency   | < 150 ms  | Hold rollout       |\n| Error rate    | < 0.5%    | Start rollback     |\n| Relay timeout | < 2 s     | Route to standby   |\n\n### Traffic gates\n\n| Share | Watch for                  | Decision maker |\n| ----: | -------------------------- | -------------- |\n|   10% | Latency and error baseline | Relay operator |\n|   25% | Saturation on both relays  | Release lead   |\n|   50% | Successful route failover  | Incident lead  |\n|  100% | Stable requests by region  | Release lead   |\n\n### Before expanding\n\n- Capture a baseline from both relays.\n- Keep the candidate and previous versions warm.\n- Check that the rollback route still accepts traffic.\n\n## 03 / Rollback checklist\n\n1. Drain traffic from Harbor.\n2. Restore the previous route table.\n3. Confirm North Ridge can serve the full load.\n\n> Repeat the health check before reopening traffic.\n\n## 04 / Verify rollback\n\nCheck both relay dashboards against the pre-release baseline.\nRecord the final traffic split and update the handover notes.\n\"@\n\n$relayEvents = @(\n    'Harbor|INFO|Candidate relay warmed'\n    'Harbor|PASS|Health checks passed'\n    'Harbor|INFO|Route table loaded'\n    'Harbor|PASS|TLS handshake verified'\n    'Harbor|PASS|Synthetic request returned 200'\n    'North Ridge|INFO|Standby capacity reserved'\n    'Harbor|INFO|Traffic gate opened at 10%'\n    'Harbor|INFO|p95 latency 91 ms'\n    'Harbor|INFO|p95 latency 104 ms'\n    'North Ridge|PASS|Standby heartbeat received'\n    'Harbor|INFO|p95 latency 129 ms'\n    'Harbor|INFO|p95 latency 143 ms'\n    'North Ridge|INFO|Backup route active'\n    'Harbor|WARN|p95 latency reached 182 ms'\n    'Harbor|WARN|Holding traffic at 10%'\n    'North Ridge|PASS|Standby capacity confirmed'\n    'Harbor|WARN|p95 latency reached 205 ms'\n    'Harbor|INFO|Starting rollback'\n    'North Ridge|INFO|Receiving diverted traffic'\n    'North Ridge|PASS|Live requests returning 200'\n    'Harbor|INFO|Draining candidate connections'\n    'Harbor|PASS|Candidate traffic drained'\n    'Harbor|INFO|Previous routing table restored'\n    'Harbor|PASS|Baseline health checks passed'\n    'Harbor|INFO|Reopening traffic gate'\n    'North Ridge|PASS|Standby route retained'\n    'Harbor|INFO|p95 latency 93 ms after rollback'\n    'Harbor|PASS|p95 latency back at 84 ms'\n)\n$eventColors = @{\n    INFO = $PSStyle.Foreground.BrightCyan\n    PASS = $PSStyle.Foreground.BrightGreen\n    WARN = $PSStyle.Foreground.BrightYellow\n}\n"
           }
         ],
         "captureCast": "Test-TextMate.showcase.cast",
-        "captureSha256": "abd2eea0dde3b62fee3f3ba388ef460cd60199dcfd8be6e4837c5911a6e0c31e"
+        "captureSha256": "7b5f14a67b30be7ed34622bda647259279c0a03485c101dd9f651d66f2a08301"
       },
       "sourceRoot": "examples/Test-TextMate.showcase",
       "sourceState": "captured",
@@ -5332,170 +5332,170 @@
     {
       "role": "media",
       "path": "recordings/Add-TextMateLanguage.showcase.cast.zst",
-      "bytes": 1527,
-      "sha256": "bb77f5978a8761d066bec19fb3f4a16ff9f9ed9676fdeae4b623f64ea3409c51"
+      "bytes": 1760,
+      "sha256": "7c4905f0d989b2b132a941a1af4d82bbd763fd84e16f4152f57668249bb625b5"
     },
     {
       "role": "source",
       "path": "examples/Add-TextMateLanguage.showcase/Add-TextMateLanguage.example.json",
-      "bytes": 426,
-      "sha256": "eb8143205d3ebca12c7c62bbd00ff8327d9a34a70c40de7a1fbc4765981a6590"
+      "bytes": 397,
+      "sha256": "cd880a48f5162c60430f6c15e77ef48545fb9fafd3c12d858f3fa76f241250cf"
     },
     {
       "role": "source",
       "path": "examples/Add-TextMateLanguage.showcase/Add-TextMateLanguage.json",
-      "bytes": 542,
-      "sha256": "5150382ca845d20ac1118e081be1aee5e14fdda8666f4e8153ef29ad39f1863c"
+      "bytes": 789,
+      "sha256": "137cdb55feef63478d10d12b7dd7c643cd1c0541e4764e369936995a41a80212"
     },
     {
       "role": "media",
       "path": "recordings/Add-TextMateTheme.showcase.cast.zst",
-      "bytes": 1485,
-      "sha256": "d55a6109796c289d6caddcda30a0750dcd202656ae0b09792d9cd68980f3875f"
+      "bytes": 1978,
+      "sha256": "908e24eb669db91ebd66801f64be3adebe1551fd06d281d41a8dc203475008f7"
     },
     {
       "role": "source",
       "path": "examples/Add-TextMateTheme.showcase/Add-TextMateTheme.example.json",
-      "bytes": 364,
-      "sha256": "8ae69eb8845e15f9fe98ceba702fa118ce3533a42c81ebfc53f80b9ea2d98408"
+      "bytes": 359,
+      "sha256": "d7fa1bcf9e806d0e51b4c69df8d21c4213476121c9c6ec4bd64191eb2481eb1b"
     },
     {
       "role": "source",
       "path": "examples/Add-TextMateTheme.showcase/Add-TextMateTheme.json",
-      "bytes": 497,
-      "sha256": "5b3fc3c819465b715a51124c47c73c9d3b46158919da9c78a833fb57abaee5ac"
+      "bytes": 803,
+      "sha256": "2ec515fbb4ce1ad52b5976bbfd7ede8eb7a299dbd3b251179657bfe95c1082c7"
     },
     {
       "role": "media",
       "path": "recordings/Format-CSharp.showcase.cast.zst",
-      "bytes": 1627,
-      "sha256": "113bd4b41be1f6b199b03164c4e95f644f5182d889d24c2d4df398b8a192a0d4"
+      "bytes": 2021,
+      "sha256": "ec16126830eb2af3773123481fd3e3a71cf356f015884c6b8d1988833e82d260"
     },
     {
       "role": "source",
       "path": "examples/Format-CSharp.showcase/Format-CSharp.example.json",
-      "bytes": 348,
-      "sha256": "1251800cdb983f818fefdf11bf3037fb85d8f5bc1675a1176b0ec12c8b8da998"
+      "bytes": 382,
+      "sha256": "6c51b5f2b2b9da36163c24930fd28556adc9ea559845228c915b0766f66a5b05"
     },
     {
       "role": "source",
       "path": "examples/Format-CSharp.showcase/Format-CSharp.json",
-      "bytes": 515,
-      "sha256": "2187062a7297c8f69f4b37456aea23c82691b39895cec80058be55fbe703ac73"
+      "bytes": 640,
+      "sha256": "8eab5d506a4ec687642844237de1769e34bfc01013a82c8b41710a906fec8df0"
     },
     {
       "role": "media",
       "path": "recordings/Format-Markdown.showcase.cast.zst",
-      "bytes": 1937,
-      "sha256": "1c28121f080dfba8091303a40d44e563df6f02dcda721dc5d6bf64f426c10a76"
+      "bytes": 1973,
+      "sha256": "fee1cb2e3b9b56fb40aba360d76c59d16562c3adbb8f1b069ba43bb84ac593ca"
     },
     {
       "role": "source",
       "path": "examples/Format-Markdown.showcase/Format-Markdown.example.json",
-      "bytes": 348,
-      "sha256": "5d24fb4397aaaab7cf6218edf1f54307f0c17fa7d1decdc0e15e4b02dc5f6884"
+      "bytes": 387,
+      "sha256": "1b690e4d02f55b4105f479e5d41ce94715fdb07e9eef498f531f8f52925873b9"
     },
     {
       "role": "source",
       "path": "examples/Format-Markdown.showcase/Format-Markdown.json",
-      "bytes": 406,
-      "sha256": "e009f4b53164e62eab2fd92da46f883560effe5c63d92d5b6cd4aaa9d53b1ac6"
+      "bytes": 609,
+      "sha256": "90d8df8a84b138ee049e6fdb9030981c646aadbd5492c5a1cbd649fd128b6b69"
     },
     {
       "role": "media",
       "path": "recordings/Format-PowerShell.showcase.cast.zst",
-      "bytes": 1525,
-      "sha256": "2e6b62ccdcc4783b7d19a4bc045783e7566056aa0c2b383c45861651b0919959"
+      "bytes": 2068,
+      "sha256": "1a3769ed3fcf7eb05de47a3cd3bc35757e3684ec8c3b34d0fc95427ef0505030"
     },
     {
       "role": "source",
       "path": "examples/Format-PowerShell.showcase/Format-PowerShell.example.json",
-      "bytes": 353,
-      "sha256": "2ed0b40921b3fc089d722e1b310538960474b4be0f8268dcea82ed6f129695ed"
+      "bytes": 376,
+      "sha256": "b5fb2b1ad0b19a9a8013aa91436527daa7fed150480f17e817c00311e1c31c2d"
     },
     {
       "role": "source",
       "path": "examples/Format-PowerShell.showcase/Format-PowerShell.json",
-      "bytes": 421,
-      "sha256": "ec12c2333e2c2d1c294d621164d737ae9ec3e5c16f07068b4fd27247b74872e2"
+      "bytes": 752,
+      "sha256": "508da7b30c5072667411bfe3daf7d527b0e3dc5206cd9736166783561b4742e8"
     },
     {
       "role": "media",
       "path": "recordings/Format-TextMate.showcase.cast.zst",
-      "bytes": 1450,
-      "sha256": "4cb122bdb1c61b792546fb1905859b6793e91bfd5187476bf5e4d11a9b60cb1f"
+      "bytes": 1850,
+      "sha256": "54146c81a9b9047fb648724c9512b8a1c10d7cf9fd387bc92478996161ca9a08"
     },
     {
       "role": "source",
       "path": "examples/Format-TextMate.showcase/Format-TextMate.example.json",
-      "bytes": 331,
-      "sha256": "f103819855cfc5f46bc5261d7aacafde7c3465c9b8b48cf4bd7cb9036a3933b1"
+      "bytes": 354,
+      "sha256": "2fb836c541fe5cad7aa885645c300b352d78c80d63897f787ff94c577cf92e3b"
     },
     {
       "role": "source",
       "path": "examples/Format-TextMate.showcase/Format-TextMate.json",
-      "bytes": 459,
-      "sha256": "50783375c305401c8333425744731b63a6c4346cb78d26a3ea339b03cddc694c"
+      "bytes": 665,
+      "sha256": "0c4567f5c6300c52f24f2b4042ba3f53180a222b6ee562dd411a27e4096f51da"
     },
     {
       "role": "media",
       "path": "recordings/Get-TextMateGrammar.showcase.cast.zst",
-      "bytes": 1512,
-      "sha256": "289dbb27ea6d25010e830cebad229e45dac86eed777c72dfc329fa36b2eceed1"
+      "bytes": 1905,
+      "sha256": "e1d56bf88e38324a58453ca2e3ac8a9873894f262f3f209705b1b7a2f66beb0f"
     },
     {
       "role": "source",
       "path": "examples/Get-TextMateGrammar.showcase/Get-TextMateGrammar.example.json",
-      "bytes": 358,
-      "sha256": "b0f060cf6171eae8c18a443e0c3044161f8578602d46fda5f4576fe8f68d936b"
+      "bytes": 384,
+      "sha256": "7bafb272c81724aeeb59e0da4e07dbb7a4d3327266f7cadda2d1939094d2c8ca"
     },
     {
       "role": "source",
       "path": "examples/Get-TextMateGrammar.showcase/Get-TextMateGrammar.json",
-      "bytes": 458,
-      "sha256": "9b2e6fd83e7d5d16ea99dbdce5e8ec0588a1d35899f7301fb2f7fbe5ee5b14ca"
+      "bytes": 820,
+      "sha256": "0e2b2a403786b689b5ece957f64347993a2a287833f412d8adfd2040dee06f19"
     },
     {
       "role": "media",
       "path": "recordings/Out-Page.showcase.cast.zst",
-      "bytes": 2051,
-      "sha256": "1a3b716704d4a9ec9823fbd7c39931afc6976cbca8fd95ef1bc67f59c94ef035"
+      "bytes": 5755,
+      "sha256": "923cd3a5a223df604378b7873373649be7ccf1ec120c73367d7310ab5ac7f594"
     },
     {
       "role": "source",
       "path": "examples/Out-Page.showcase/Out-Page.example.json",
-      "bytes": 332,
-      "sha256": "cdb7f6fc3aa569f31dfbb02cf9266ba3277e5e3e8d06e170a6df2fdea0ccf210"
+      "bytes": 417,
+      "sha256": "15ac0e6813cb8ad6f7b3b8b3f80d29781b9f3b1a08f4a5393b5ebe7edbc1b466"
     },
     {
       "role": "source",
       "path": "examples/Out-Page.showcase/Out-Page.json",
-      "bytes": 1071,
-      "sha256": "90fe80a4bdaf6f54616a78f35a00481e73d144e6c6568c75f7066deb01d987dd"
+      "bytes": 2677,
+      "sha256": "7ef66e05ce178e3be05b34809673c160aaf26ae3884339b3569cf176cc446dc4"
     },
     {
       "role": "media",
       "path": "recordings/Test-TextMate.showcase.cast.zst",
-      "bytes": 1160,
-      "sha256": "5eb36bfa34a73af433c106e1baf4ab9759119566f823135769f03ae3effdf0b8"
+      "bytes": 1915,
+      "sha256": "7c3296995b059cd4908fdc9071e8c9059e3744a785dea2606e219b6098899783"
     },
     {
       "role": "source",
       "path": "examples/Test-TextMate.showcase/Test-TextMate.example.json",
-      "bytes": 358,
-      "sha256": "4e7a5721809c29a67cae01761cf4ace85ab4fed3909b3d2e474dfa94e2076221"
+      "bytes": 398,
+      "sha256": "f879f987fb945e4ed589d0cf24d1a791b0641f87166f75743e5c1746b99f5734"
     },
     {
       "role": "source",
       "path": "examples/Test-TextMate.showcase/Test-TextMate.json",
-      "bytes": 463,
-      "sha256": "d184fa14ea95587396db7e82b4054c7dd4d65bc8dda839ea5c76858fe59685ea"
+      "bytes": 1009,
+      "sha256": "a7d59d183fce08708ae906297bd634a58db1d12760472da2517facffcd98d019"
     },
     {
       "role": "source",
       "path": "examples/_shared/1/cmdlet.pre.ps1",
-      "bytes": 1577,
-      "sha256": "e0a5bab1f1101bd02bfab1d77a64dff36b54f228e6f861eea1e3c4c77550d697"
+      "bytes": 6395,
+      "sha256": "d4fc57f45e305d0f9fa7b8ee6d0475878eff218f413cc12b9cb157faecb45f95"
     }
   ],
   "captureStatus": "Complete"
