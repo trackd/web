@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {primaryRecordings,recordingPath,sharingUrls} from '../src/lib/sharing.mjs';
+import {primaryRecordings,recordingPath,recordingSharePath,sharingUrls} from '../src/lib/sharing.mjs';
 import {embedPayload} from '../src/lib/stage-sharing.mjs';
 import {site} from '../src/lib/catalog.mjs';
 test('NormalCommandPageOwnsItsRecordingPreviewAndEmbed',()=>{
@@ -21,6 +21,8 @@ test('PreviewUsesTheFirstCuratedRecordingAndAdditionalLinksStayOnTheCommand',()=
   const module={path:'/Alpha',commands:[{help:{name:'Show-Alpha'},primary:strongest,additional:[additional]}]};
   assert.deepEqual(primaryRecordings(module),[strongest]);
   assert.equal(recordingPath(module,additional),'/Alpha/cmdlets/show-alpha');
+  assert.equal(recordingSharePath(module,strongest),'/Alpha/cmdlets/show-alpha/');
+  assert.equal(recordingSharePath(module,additional),'/Alpha/cmdlets/show-alpha/#recording-detail');
   assert.throws(()=>recordingPath(module,{id:'unknown'}),/no command page/);
 });
 test('EveryLatestAndPinnedCommandSharesItsFirstRecordingWithoutDuplicateExamplePages',()=>{
