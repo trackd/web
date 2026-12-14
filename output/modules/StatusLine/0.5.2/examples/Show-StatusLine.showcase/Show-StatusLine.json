@@ -1,28 +1,40 @@
 {
-  "steps": [
-    {
-      "title": "Configure fixed colors for the status-row preview",
-      "command": "Show-StatusLine -Configuration $statusPreview -Width 110",
-      "timeoutSeconds": 60,
-      "holdMilliseconds": 8000
-    },
-    {
-      "title": "Preview a narrower host area",
-      "postScriptPath": "cmdlet.post.ps1",
-      "command": "Show-StatusLine -Configuration $statusPreview -Width 75",
-      "timeoutSeconds": 60,
-      "holdMilliseconds": 8000
-    }
-  ],
-  "rows": 32,
+  "version": 1,
   "module": "StatusLine",
-  "inputPaths": [
-    "Show-StatusLine.example.json"
-  ],
-  "columns": 120,
   "commands": [
     "Show-StatusLine"
   ],
-  "version": 1,
-  "setupScriptPath": "use-case.pre.ps1"
+  "columns": 96,
+  "rows": 24,
+  "inputPaths": [
+    "Show-StatusLine.example.json"
+  ],
+  "setupScriptPath": "Preview-Styles.ps1",
+  "steps": [
+    {
+      "title": "Glacier · full-width gradient",
+      "command": "Show-StatusLine -Configuration $glacier -Width 94",
+      "holdMilliseconds": 3000
+    },
+    {
+      "title": "Dusk · full-width gradient",
+      "command": "Show-StatusLine -Configuration $dusk -Width 94",
+      "holdMilliseconds": 3000
+    },
+    {
+      "title": "Ember · separate left, center and right groups",
+      "command": "Show-StatusLine -Configuration $ember -Width 94",
+      "holdMilliseconds": 3000
+    },
+    {
+      "title": "Lagoon · compact left group",
+      "command": "Show-StatusLine -Configuration $lagoon -Width 94",
+      "holdMilliseconds": 3000
+    },
+    {
+      "title": "Monochrome · plain split row",
+      "command": "Show-StatusLine -Configuration $ink -Width 94",
+      "holdMilliseconds": 3000
+    }
+  ]
 }
