@@ -83,7 +83,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: trackd/fullscreen
-          ref: 22ca0a4747a33018d64d467cfd308aaf28ade136
+          ref: 8327daadd7632d6cb282516358362688971f2495
           path: .sources/fullscreen
           persist-credentials: false
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
@@ -115,6 +115,16 @@ jobs:
           ./tools/Test-Site.ps1 -Path ./output/site
           ./tools/Test-AllPages.ps1 -Path ./output/site
           ./tools/Test-Release.ps1 -Path ./output/site
+      - name: Test the embedded Fullscreen designer
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:DESIGNER_SITE_ROOT = (Resolve-Path ./output/site).Path
+          $designerTests = '.sources/fullscreen/tests/designer'
+          npm ci --prefix $designerTests --no-audit --no-fund
+          npx --prefix $designerTests playwright-core install --with-deps chromium
+          npm run test:web --prefix $designerTests
       - name: Upload review artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
