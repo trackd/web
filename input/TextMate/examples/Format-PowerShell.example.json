@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Format-PowerShell",
-  "title": "Highlight code without running it",
-  "useCase": "Preview a script before deciding whether to execute it.",
-  "whatToNotice": "Get-Greeting is displayed as source text; the formatter does not define or call the function.",
+  "title": "Read PowerShell source in color",
+  "useCase": "Inspect a pipeline before running it, then review a script file with a different theme and line numbers.",
+  "whatToNotice": "Look for parameters, variables, types and strings in distinct colors.",
   "mode": "execution"
 }

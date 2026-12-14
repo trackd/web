@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Test-TextMate",
-  "title": "Check whether a file extension is supported",
-  "useCase": "Choose a formatter only when a matching grammar is available.",
-  "whatToNotice": "The result compares a common script extension with an intentionally unknown extension.",
+  "title": "Check formatter support before rendering",
+  "useCase": "Check language IDs and use an extension test to gate a highlighting pipeline.",
+  "whatToNotice": "Green indicates an available grammar. Yellow indicates a missing grammar. The supported YAML file is highlighted.",
   "mode": "execution"
 }

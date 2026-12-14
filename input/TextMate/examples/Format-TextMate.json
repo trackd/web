@@ -1,21 +1,28 @@
 {
-  "steps": [
-    {
-      "timeoutSeconds": 60,
-      "title": "Choose a grammar explicitly",
-      "command": "'{\"service\":\"api\",\"replicas\":3,\"healthy\":true}' | Format-TextMate -Language json",
-      "holdMilliseconds": 6500
-    }
-  ],
-  "rows": 28,
+  "version": 1,
   "module": "TextMate",
-  "inputPaths": [
-    "Format-TextMate.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Format-TextMate"
   ],
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setupScriptPath": "cmdlet.pre.ps1",
+  "inputPaths": [
+    "Format-TextMate.example.json"
+  ],
+  "columns": 92,
+  "rows": 24,
+  "typingIntervalMilliseconds": 14,
+  "steps": [
+    {
+      "command": "$manifest | Format-TextMate -Language json",
+      "timeoutSeconds": 60,
+      "title": "Choose JSON for an in-memory manifest",
+      "holdMilliseconds": 3200
+    },
+    {
+      "command": "Get-Item -LiteralPath $routeFile | Format-TextMate -LineNumbers",
+      "timeoutSeconds": 60,
+      "title": "Infer YAML from the routing file",
+      "holdMilliseconds": 3200
+    }
+  ]
 }
