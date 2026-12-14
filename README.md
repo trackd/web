@@ -163,6 +163,11 @@ and click the preview to use its controls. Press Escape to return to layout
 selection. Filesystem, monitoring, and PowerShell callbacks run when you launch
 the copied script locally.
 
+Use **Import layout** to open a JSON or literal PSD1 layout, or a
+Fullscreen-generated PS1. Select both files when a script uses a linked
+layout. The browser reads the layout without executing or changing the
+script. Dynamic layouts can be exported to JSON from Fullscreen locally.
+
 From a Fullscreen checkout, publish the standalone WebAssembly app with
 .NET 10 or later.
 

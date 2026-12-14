@@ -84,7 +84,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: trackd/fullscreen
-          ref: cd042ee36b2ada736a4170f55bb20577f244cda6
+          ref: e81ed1b964d765db317b1e7a6780986e133498d1
           path: .preview/fullscreen
           persist-credentials: false
       - if: github.event_name == 'pull_request'
