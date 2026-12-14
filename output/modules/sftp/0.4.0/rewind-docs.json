@@ -254,16 +254,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Connect-SftpServer.showcase.cast.zst",
-        "sha256": "d0cd27c62397df79cc6470074958c7f168f872264235daee011ad7790a931e9c",
+        "sha256": "8c3d561a1fd232020c239a4612e4849256ae9bfdab039198f0fb334cba861e73",
         "playbookSha256": "d2220b4928d4aa4ff90c043dd8c34b7e70ef77d18ae53fbedac96368e9a00747",
         "exitCode": 0,
-        "duration": 53.2622225,
+        "duration": 53.297888500000006,
         "presentation": {
-          "sourceSha256": "7d30ee53102fb7757a28ef47bafcb925c1d766e3a207d5880b00534e71497db1",
-          "sourceDuration": 54.0658359,
-          "startSeconds": 0.7264535999999999,
-          "endSeconds": 53.9886761,
-          "duration": 53.2622225,
+          "sourceSha256": "5573c53d20e8a8ff2ea994ab73e6428eab4876a850020dbe0a43fac0a11050a0",
+          "sourceDuration": 54.2892682,
+          "startSeconds": 0.9144234,
+          "endSeconds": 54.2123119,
+          "duration": 53.297888500000006,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -273,20 +273,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 54409.0538,
+          "wallMilliseconds": 54774.844,
           "outputBytes": 4035,
           "captureAllocatedBytes": 10424,
-          "presentationPreparationMilliseconds": 18.7051
+          "presentationPreparationMilliseconds": 25.2555
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Connect-SftpServer.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "05b9c89c54d21228b53f8dd28a4d34e492357a6159169d1dd1705546f4b6fcfb",
+          "sha256": "71e10c67df0076a685c329cf97ce0eca138a152a17a920a813c3b5c1fb9454d3",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Connect-SftpServer.showcase",
@@ -309,7 +309,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -333,8 +333,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -681,18 +681,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Connect-SftpServer.showcase.cast.zst",
-            "sha256": "d0cd27c62397df79cc6470074958c7f168f872264235daee011ad7790a931e9c"
+            "sha256": "8c3d561a1fd232020c239a4612e4849256ae9bfdab039198f0fb334cba861e73"
           }
         ],
-        "runId": "66996dead0834e9fbe03e3789918349e",
+        "runId": "9db1bfeb89a64b76b9f8da0a624970e1",
         "sourceCode": "Disconnect-SftpServer -Session $fixtureSession\r\n$fixtureSession = Connect-SftpServer @connectionOptions -Name docs\r\n$fixtureSession\n\nGet-SftpFile -Path /reports\n\nGet-Content (Join-Path $localFolder sales.csv)\r\nSend-SftpFile -Path (Join-Path $localFolder sales.csv) -Destination /upload\n\nGet-SftpFile -Path /upload\n\nReceive-SftpFile -Path /upload/sales.csv -Destination $downloadFolder\n\n$sentHash = (Get-FileHash (Join-Path $localFolder sales.csv)).Hash\r\n$receivedHash = (Get-FileHash (Join-Path $downloadFolder sales.csv)).Hash\r\n[pscustomobject]@{ Report = 'sales.csv'; BytesMatch = $sentHash -eq $receivedHash }\n\nSync-SftpFolder -LocalPath $localFolder -RemotePath /upload -Direction Upload\n\nGet-SftpFile -Path /upload",
         "sourceHooks": [
           {
@@ -705,7 +705,7 @@
           }
         ],
         "captureCast": "Connect-SftpServer.showcase.cast",
-        "captureSha256": "ce01a0e85ea2e7baf326befb6161ae20b04f36742b524b6030fd1291b8c4e6a0"
+        "captureSha256": "75fd5d10e68e2dc45c843db01ce66b7cd6e737b37e00dac5f50bbbd092f5d35c"
       },
       "sourceRoot": "examples/Connect-SftpServer.showcase",
       "sourceState": "captured",
@@ -741,16 +741,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Disconnect-SftpServer.showcase.cast.zst",
-        "sha256": "7f739dcb61dd13366b59863e9c4cac58b1ae8d477ef55e5e06567d829dd5514c",
+        "sha256": "e9aeddb48056617288d109641cee3fe77c4134c9acaf99d7159f85b992f81e39",
         "playbookSha256": "3582d1d56fc858a12d4814fe2a3422d306e9a34c705427a73b836de1505b9933",
         "exitCode": 0,
-        "duration": 6.680498999999999,
+        "duration": 6.6669561,
         "presentation": {
-          "sourceSha256": "4433dd3d5a989161ea021fd065f942bd46abadee4031535f1459e39ebce3bb6f",
-          "sourceDuration": 7.4373798,
-          "startSeconds": 0.6812801,
-          "endSeconds": 7.3617791,
-          "duration": 6.680498999999999,
+          "sourceSha256": "70da87d55315c9aed0effd60339034cf095dd2724fdce34d1f1743aebaa89eec",
+          "sourceDuration": 7.6357574,
+          "startSeconds": 0.8930663000000001,
+          "endSeconds": 7.5600224,
+          "duration": 6.6669561,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -760,20 +760,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7633.9271,
+          "wallMilliseconds": 7951.4603,
           "outputBytes": 282,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 1.5852
+          "presentationPreparationMilliseconds": 1.7363
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Disconnect-SftpServer.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "1f782974a4e170f5ef00f758d65966c69709a943c26450174ce7298c0fb2e812",
+          "sha256": "9168b11aced182d7d79b52908d38a191277b4f085482db09d833c5c18345e550",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Disconnect-SftpServer.showcase",
@@ -796,7 +796,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -820,8 +820,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -1168,18 +1168,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Disconnect-SftpServer.showcase.cast.zst",
-            "sha256": "7f739dcb61dd13366b59863e9c4cac58b1ae8d477ef55e5e06567d829dd5514c"
+            "sha256": "e9aeddb48056617288d109641cee3fe77c4134c9acaf99d7159f85b992f81e39"
           }
         ],
-        "runId": "8717f3e7e17d4dd5b3c1aca939fe2582",
+        "runId": "4f53cfa0892a45a29a7a9084aac5648a",
         "sourceCode": "Disconnect-SftpServer -Session $fixtureSession\n    [pscustomobject]@{ RemainingFixtureSessions = @(Get-SftpSession | Where-Object Name -EQ docs).Count }",
         "sourceHooks": [
           {
@@ -1192,7 +1192,7 @@
           }
         ],
         "captureCast": "Disconnect-SftpServer.showcase.cast",
-        "captureSha256": "542ab71d4c11815929e91d5cba2749763b2231388cb2da9212b53c8d8a739ccb"
+        "captureSha256": "d592750db20909891b6d375642e2b475b56d9cacc96763e67be687bf56210487"
       },
       "sourceRoot": "examples/Disconnect-SftpServer.showcase",
       "sourceState": "captured",
@@ -1228,16 +1228,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-SftpContent.showcase.cast.zst",
-        "sha256": "07c52be001c8e4be9b232cc207cf8a77c97898363015ebbf4f166b8902e9caaa",
+        "sha256": "d1e75f761718e07bdac1f1762074232a0556acd551f61d3cf5d7474ca56fa916",
         "playbookSha256": "2bf107b26b06220b60bde0b9e91ebc78643c8bd80c2a1a1443d0b3c6ec2eab90",
         "exitCode": 0,
-        "duration": 6.6794346,
+        "duration": 6.6686297,
         "presentation": {
-          "sourceSha256": "e6c539543e1d9036cbc4393c2ac64a540b319f3c27b54d647e753cf8649cbb9b",
-          "sourceDuration": 7.3298863,
-          "startSeconds": 0.5748472,
-          "endSeconds": 7.2542818,
-          "duration": 6.6794346,
+          "sourceSha256": "b57535afbce6c41f8fdd2b4ef685c00dc0bdf745a5cbc1f44fc37d038b1fe9a6",
+          "sourceDuration": 7.6362195,
+          "startSeconds": 0.8919003,
+          "endSeconds": 7.56053,
+          "duration": 6.6686297,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -1247,20 +1247,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7519.9416,
+          "wallMilliseconds": 7936.9506,
           "outputBytes": 103,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.8632
+          "presentationPreparationMilliseconds": 2.1434
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-SftpContent.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "8133afa0059e762c7d9d64f88d92bb7a2ed943750b20d5640e0ef620d5d771b3",
+          "sha256": "94c422aafe1ec6ee21147d74b53797a1a112bb2c519337d4407ba01fd8129925",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Get-SftpContent.showcase",
@@ -1283,7 +1283,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -1307,8 +1307,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -1655,18 +1655,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-SftpContent.showcase.cast.zst",
-            "sha256": "07c52be001c8e4be9b232cc207cf8a77c97898363015ebbf4f166b8902e9caaa"
+            "sha256": "d1e75f761718e07bdac1f1762074232a0556acd551f61d3cf5d7474ca56fa916"
           }
         ],
-        "runId": "24b033db3c174641918633028cbc7aa2",
+        "runId": "b4b7162fe3e3409690dd78ea48bf9cc4",
         "sourceCode": "Get-SftpContent -Path /reports/status.txt",
         "sourceHooks": [
           {
@@ -1679,7 +1679,7 @@
           }
         ],
         "captureCast": "Get-SftpContent.showcase.cast",
-        "captureSha256": "9a8940543bf13a561d0d28aa5b96a4f70bed1ac98bb967e8bb5b29082da22367"
+        "captureSha256": "df1fa7f2fec72cc563ceed453dcf3a9e2cc3f596333c8f07dd3d37152c8b812b"
       },
       "sourceRoot": "examples/Get-SftpContent.showcase",
       "sourceState": "captured",
@@ -1715,16 +1715,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-SftpDiskSpace.showcase.cast.zst",
-        "sha256": "e4a394196faa63f824cbd8f488b78630ac6c24e851253f4908d387397d29f79d",
+        "sha256": "29a43f11be7eb59319d345cab9c2859f63104d17e4268d75c0ae5f22cff90b91",
         "playbookSha256": "4618ff9434ef17f6323bf85b2e34104493dbd23d2ee6b462e78d30d6eabef997",
         "exitCode": 0,
-        "duration": 13.365383699999999,
+        "duration": 13.37331,
         "presentation": {
-          "sourceSha256": "cb1b3e29417771267f4ab758e24a430fd410c626069b9e5f8e2a328223e37b0d",
-          "sourceDuration": 14.0171065,
-          "startSeconds": 0.5755847,
-          "endSeconds": 13.9409684,
-          "duration": 13.365383699999999,
+          "sourceSha256": "b1fd8e3dc65b73749b247bc6c8649605b5a341db733fdc534f547afe806037d2",
+          "sourceDuration": 14.3419525,
+          "startSeconds": 0.8926094,
+          "endSeconds": 14.2659194,
+          "duration": 13.37331,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -1734,20 +1734,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 14210.1209,
+          "wallMilliseconds": 14650.045,
           "outputBytes": 436,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.8692
+          "presentationPreparationMilliseconds": 1.1574
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-SftpDiskSpace.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "81e6c9f065adc95ac5ffca09aa9a3b66c9378ff33df0502b5967254ee00be795",
+          "sha256": "e0ecf746f3457b2bb7fa0e34d1004db270e8aa6d7219211b70f68927707dde26",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Get-SftpDiskSpace.showcase",
@@ -1770,7 +1770,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -1794,8 +1794,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -2142,18 +2142,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-SftpDiskSpace.showcase.cast.zst",
-            "sha256": "e4a394196faa63f824cbd8f488b78630ac6c24e851253f4908d387397d29f79d"
+            "sha256": "29a43f11be7eb59319d345cab9c2859f63104d17e4268d75c0ae5f22cff90b91"
           }
         ],
-        "runId": "2138f48cd7c9485bba39c8f8a138389e",
+        "runId": "2ab8a075646a40f8b568dabfbbc831a5",
         "sourceCode": "$space = Get-SftpDiskSpace -Path /upload\n$space\n\n$space.TotalBytes\n$space.AvailableBytes",
         "sourceHooks": [
           {
@@ -2166,7 +2166,7 @@
           }
         ],
         "captureCast": "Get-SftpDiskSpace.showcase.cast",
-        "captureSha256": "d8f9db26db971d95e5db1fce9ce2395d88f278849adc5cfc77cece29eab5a470"
+        "captureSha256": "9c83c6d919d1d7b6cb0a79d567101e301402c7dcad4608ca7b1e59118e3715c2"
       },
       "sourceRoot": "examples/Get-SftpDiskSpace.showcase",
       "sourceState": "captured",
@@ -2202,16 +2202,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-SftpFile.showcase.cast.zst",
-        "sha256": "7398eacd692f0f019756e05fc7e9e5e896379daf3575ff11283e58674dcce761",
+        "sha256": "6635a15f8317dae12e0510b82ca0907626a9ee83fb55ff6d53c31f381acad362",
         "playbookSha256": "aa62c01c1a4849055ffbe9f314c427f9b2637a64d1fe2f78a0e088616f5e8ab4",
         "exitCode": 0,
-        "duration": 6.6731087,
+        "duration": 6.6798121,
         "presentation": {
-          "sourceSha256": "1ec442534d84ea57408fa402a7df0e47defd80a44104a3e51993241177e41e0f",
-          "sourceDuration": 7.323374,
-          "startSeconds": 0.574646,
-          "endSeconds": 7.2477547,
-          "duration": 6.6731087,
+          "sourceSha256": "074ebdb46a6e5363bf57d0547cabffe2c5fca87f8bd009df584bf590de40a73c",
+          "sourceDuration": 7.6478411,
+          "startSeconds": 0.8924683,
+          "endSeconds": 7.5722804,
+          "duration": 6.6798121,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -2221,20 +2221,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7554.8349,
+          "wallMilliseconds": 7968.3128,
           "outputBytes": 358,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.949
+          "presentationPreparationMilliseconds": 1.004
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-SftpFile.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "8a6c975e618ca11525bcc0950a620c021e4943d1a3943522494cab5e71ac99a3",
+          "sha256": "96531a8b552b859ad50a149bc09dd66a7a615bb2edcf0f91c5f7684d87bf01e7",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Get-SftpFile.showcase",
@@ -2257,7 +2257,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -2281,8 +2281,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -2629,18 +2629,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-SftpFile.showcase.cast.zst",
-            "sha256": "7398eacd692f0f019756e05fc7e9e5e896379daf3575ff11283e58674dcce761"
+            "sha256": "6635a15f8317dae12e0510b82ca0907626a9ee83fb55ff6d53c31f381acad362"
           }
         ],
-        "runId": "4388dbb924c844bdbb3a9e5693c1806f",
+        "runId": "4219e824ea684f83bcfe88b98c73aa3e",
         "sourceCode": "Get-SftpFile -Path /reports/*.csv",
         "sourceHooks": [
           {
@@ -2653,7 +2653,7 @@
           }
         ],
         "captureCast": "Get-SftpFile.showcase.cast",
-        "captureSha256": "90b17c4f1471cfa7900cf2633b7390770e973f0a4990352ad81be37cfcaa24cb"
+        "captureSha256": "0b88548274ac91c0cfba567b5dcbdda52694d59155668d1b3d58c99c21a8917e"
       },
       "sourceRoot": "examples/Get-SftpFile.showcase",
       "sourceState": "captured",
@@ -2689,16 +2689,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-SftpPermission.showcase.cast.zst",
-        "sha256": "780dcc5bdb81d1387359838ed0841598176ca2419b86bc61490ba8af8bcce313",
+        "sha256": "0bd62cf91754af2256f531e4fb4a09a3f7b279e1cf7b33705ac76e2a3074fc27",
         "playbookSha256": "980a67217b61f23916fa43009b321f6474886b4c9136778f38a91a92c7bd7f18",
         "exitCode": 0,
-        "duration": 6.674551800000001,
+        "duration": 6.679454300000001,
         "presentation": {
-          "sourceSha256": "3b830c45365ddcfec3b3ecaf47a44e6cdf5f6cb0f09ff873ecd57634d56b88dc",
-          "sourceDuration": 7.3251012,
-          "startSeconds": 0.5749181,
-          "endSeconds": 7.2494699,
-          "duration": 6.674551800000001,
+          "sourceSha256": "1e57c8f04f1d6b46f3b005115cabf273d06a4cbdde7c0b51d1ceebcdd44eab06",
+          "sourceDuration": 7.6473086,
+          "startSeconds": 0.8922804,
+          "endSeconds": 7.5717347,
+          "duration": 6.679454300000001,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -2708,20 +2708,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7519.6748,
+          "wallMilliseconds": 7946.144,
           "outputBytes": 326,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6888
+          "presentationPreparationMilliseconds": 0.9888
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-SftpPermission.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "6a26a3c498040d5a69b5f058198bdc53d1846a53d104df0002aff4f88e3b943e",
+          "sha256": "15244fabd6e2f586080b2ca6c66174abdbf62d8ba965027c91355bc7f521d29f",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Get-SftpPermission.showcase",
@@ -2744,7 +2744,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -2768,8 +2768,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -3116,18 +3116,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-SftpPermission.showcase.cast.zst",
-            "sha256": "780dcc5bdb81d1387359838ed0841598176ca2419b86bc61490ba8af8bcce313"
+            "sha256": "0bd62cf91754af2256f531e4fb4a09a3f7b279e1cf7b33705ac76e2a3074fc27"
           }
         ],
-        "runId": "9e3e6da485964e4eacf2f975756cd35b",
+        "runId": "e3424663fd39412f96c7d2ef23713d5e",
         "sourceCode": "Get-SftpPermission -Path /upload/run.sh",
         "sourceHooks": [
           {
@@ -3140,7 +3140,7 @@
           }
         ],
         "captureCast": "Get-SftpPermission.showcase.cast",
-        "captureSha256": "67cd21301dee77658312d82c04bf6d8d9225a09929ceec1f60da47b4a2962384"
+        "captureSha256": "232da09d10e4e6c12fad87f67484488898933fc8126d796992593a0b8fff2331"
       },
       "sourceRoot": "examples/Get-SftpPermission.showcase",
       "sourceState": "captured",
@@ -3176,16 +3176,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-SftpSession.showcase.cast.zst",
-        "sha256": "828aafbfa6b4a49d6dd4eba57c3401bf21d0f5ad231892af64c4c9f21b1e0356",
+        "sha256": "c4f291c39cb68d19a84f988ecd93ba16dcbb74fe359da467b9333c0fc9b76f65",
         "playbookSha256": "b49ce50a2013c630cf366d909743a14624628c25bb4e83b1cd42d6b23e5e51a4",
         "exitCode": 0,
-        "duration": 6.6709823,
+        "duration": 6.6794642,
         "presentation": {
-          "sourceSha256": "fc43a0c6e864f62c10d54206bf158d933c33ef7e0608a5c505452e365c1efcb8",
-          "sourceDuration": 7.3210659,
-          "startSeconds": 0.5743814,
-          "endSeconds": 7.2453637,
-          "duration": 6.6709823,
+          "sourceSha256": "be88e9dfe45ab50c60ab435ab1ca4f67b137424aa480dffb68a84f80f2e835ac",
+          "sourceDuration": 7.6468869,
+          "startSeconds": 0.8917986,
+          "endSeconds": 7.5712628,
+          "duration": 6.6794642,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -3195,20 +3195,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7523.2956,
+          "wallMilliseconds": 7963.4373,
           "outputBytes": 507,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6392
+          "presentationPreparationMilliseconds": 0.9876
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-SftpSession.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "62efec36d64df92d93f6c8e419d9ed8e770719c0bc21a36c0c925a04dbf098d2",
+          "sha256": "6adaacd388de63074c70ff2c23d64a7405e86688f931cd96586fe0d795f17036",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Get-SftpSession.showcase",
@@ -3231,7 +3231,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -3255,8 +3255,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -3603,18 +3603,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-SftpSession.showcase.cast.zst",
-            "sha256": "828aafbfa6b4a49d6dd4eba57c3401bf21d0f5ad231892af64c4c9f21b1e0356"
+            "sha256": "c4f291c39cb68d19a84f988ecd93ba16dcbb74fe359da467b9333c0fc9b76f65"
           }
         ],
-        "runId": "946ec389ef1041b396d10ecdb5e2aad3",
+        "runId": "62f33f330b8045b29ebd331970ae8f01",
         "sourceCode": "Get-SftpSession -Name docs",
         "sourceHooks": [
           {
@@ -3627,7 +3627,7 @@
           }
         ],
         "captureCast": "Get-SftpSession.showcase.cast",
-        "captureSha256": "7d4fbf556e749fad3188429e4406f816a87c99b75d1d1816ea7b8e4c50399b69"
+        "captureSha256": "1f5b086347c032cfd22a3bc0d78a1363ac4f8b2fbe1f48e42b892fcea13ff2b2"
       },
       "sourceRoot": "examples/Get-SftpSession.showcase",
       "sourceState": "captured",
@@ -3663,16 +3663,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-SshHostKey.showcase.cast.zst",
-        "sha256": "4385078bd4ca8692f88433240538fafd24ed5ce86a680bea3376525b676dda9c",
+        "sha256": "4b076bdb5fd7a78bc2cff10bd33c562a924d012e9b122690b4f5e4a5106f3a95",
         "playbookSha256": "0d2bf7f03b7cec2a6a5df1022bc4a98be4a03a1b70d45258c0395cd20bb4d41d",
         "exitCode": 0,
-        "duration": 6.6800703000000015,
+        "duration": 6.6775679,
         "presentation": {
-          "sourceSha256": "bc175e80d7772b9aeb725df8f037893c01d2ba8f50985815d66436e74de40cd3",
-          "sourceDuration": 7.3301050000000005,
-          "startSeconds": 0.5744494,
-          "endSeconds": 7.254519700000001,
-          "duration": 6.6800703000000015,
+          "sourceSha256": "9d66ad657e6dfac1f3de6d303fea8b5b4332f1ea300877910e9d1165c5232dd7",
+          "sourceDuration": 7.6453493,
+          "startSeconds": 0.8922602,
+          "endSeconds": 7.5698281,
+          "duration": 6.6775679,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -3682,20 +3682,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7520.1894,
+          "wallMilliseconds": 7944.5948,
           "outputBytes": 568,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6779
+          "presentationPreparationMilliseconds": 0.9742
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-SshHostKey.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "660612afac3f96e4adc26ccb14964ff2dc9170219e0fc0d0781ab8519b781a41",
+          "sha256": "0601a96f97b0da757edd8b6ef4a1e9ae70d0d87efc75fdb239da1df1f5709292",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Get-SshHostKey.showcase",
@@ -3718,7 +3718,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -3742,8 +3742,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -4090,18 +4090,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-SshHostKey.showcase.cast.zst",
-            "sha256": "4385078bd4ca8692f88433240538fafd24ed5ce86a680bea3376525b676dda9c"
+            "sha256": "4b076bdb5fd7a78bc2cff10bd33c562a924d012e9b122690b4f5e4a5106f3a95"
           }
         ],
-        "runId": "c9f66e02324e47e990781ddb07ae9a11",
+        "runId": "e2612ad7f0574e56a7e5a65ec2817aff",
         "sourceCode": "$key = Get-SshHostKey -HostName $fixtureServer.HostName -Port $fixtureServer.Port\n    $key",
         "sourceHooks": [
           {
@@ -4114,7 +4114,7 @@
           }
         ],
         "captureCast": "Get-SshHostKey.showcase.cast",
-        "captureSha256": "9d3e44e4300c543a7f52051867621997dad4ece654466f40eb6ab5cc8b99c1f7"
+        "captureSha256": "dada0fb60c70136ec06ca329443e801159e50c0bc5aaf207709231cf48e92c21"
       },
       "sourceRoot": "examples/Get-SshHostKey.showcase",
       "sourceState": "captured",
@@ -4150,16 +4150,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-SshTunnel.showcase.cast.zst",
-        "sha256": "e059896cae67dc11be00f3d31af8397202334f1127de24f8086bddd28e2c90ac",
+        "sha256": "a6e4b789c5de49abb11fece83b1c512373ac8c894b2399d528ddb3b0285cf741",
         "playbookSha256": "6bdfd5ca4e9265e70eecb3e25fb9ef0de5e0ffbb4de3e2f59ec7bebf98f6845b",
         "exitCode": 0,
-        "duration": 6.6798414,
+        "duration": 6.6764561,
         "presentation": {
-          "sourceSha256": "fa99326261872fb6c8527240fd72bd4cdd27e57d57532dd87ec119e7ac89cc4b",
-          "sourceDuration": 7.3303803,
-          "startSeconds": 0.5749539,
-          "endSeconds": 7.2547953,
-          "duration": 6.6798414,
+          "sourceSha256": "5f04441e412de22227e25362f71e8a389868596a26869d7b32423ec26b7be92a",
+          "sourceDuration": 7.6457372,
+          "startSeconds": 0.8937009,
+          "endSeconds": 7.570157,
+          "duration": 6.6764561,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -4169,20 +4169,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7531.5412,
+          "wallMilliseconds": 7940.9131,
           "outputBytes": 552,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.8436
+          "presentationPreparationMilliseconds": 0.9462
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-SshTunnel.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "554dba10f987d45bc271f2ef27d70a2737fe094f1ce05c0c182a186604d0c11e",
+          "sha256": "e62c1f5ceae4571454ddca1432d3c9fbb6a0cde753242162151b5e97202f49ba",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Get-SshTunnel.showcase",
@@ -4205,7 +4205,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -4229,8 +4229,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -4577,18 +4577,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-SshTunnel.showcase.cast.zst",
-            "sha256": "e059896cae67dc11be00f3d31af8397202334f1127de24f8086bddd28e2c90ac"
+            "sha256": "a6e4b789c5de49abb11fece83b1c512373ac8c894b2399d528ddb3b0285cf741"
           }
         ],
-        "runId": "8a704ee668e64e7e97854c59893fec2a",
+        "runId": "dbe964041ec844d2baa102f0369ba25e",
         "sourceCode": "$fixtureTunnel = New-SshTunnel -RemoteHost 127.0.0.1 -RemotePort 8080\n    Get-SshTunnel",
         "sourceHooks": [
           {
@@ -4601,7 +4601,7 @@
           }
         ],
         "captureCast": "Get-SshTunnel.showcase.cast",
-        "captureSha256": "4657eb06ed12ed7ab921c7888c72ba6536ca71f654676662d09f55f23f79eebf"
+        "captureSha256": "b989f8156ee524de7d2dc9222fe09425531a795a3b8d252402a9969a8ed94813"
       },
       "sourceRoot": "examples/Get-SshTunnel.showcase",
       "sourceState": "captured",
@@ -4637,16 +4637,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Invoke-SshCommand.showcase.cast.zst",
-        "sha256": "1b7740d41026ca91451882bdbf9f1fd6dbcc2b4813bde04e1d94529ce1e493ab",
+        "sha256": "42863553ef5cdef769d2da6b725c0c32eb2dd51972af704c68a1e4056b66b94a",
         "playbookSha256": "0662f3973d3942b18eac98c10b3278e59016eda6be5c3712dbfec3cbf215b497",
         "exitCode": 0,
-        "duration": 6.6775218,
+        "duration": 6.680895,
         "presentation": {
-          "sourceSha256": "9ae37d26798e3d025aa34ba16976ff8b7c5b96d704e08d37eff01037c9d653e6",
-          "sourceDuration": 7.3133927,
-          "startSeconds": 0.5753281,
-          "endSeconds": 7.2528499,
-          "duration": 6.6775218,
+          "sourceSha256": "4ca73f7a64c85ee0438cff68decc1519b491196224b3f71088124ff7031c591d",
+          "sourceDuration": 7.6478115,
+          "startSeconds": 0.8913127,
+          "endSeconds": 7.5722077,
+          "duration": 6.680895,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -4656,20 +4656,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7506.8767,
+          "wallMilliseconds": 7950.9617,
           "outputBytes": 462,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6251
+          "presentationPreparationMilliseconds": 0.9643
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Invoke-SshCommand.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "da23575302c2453eb18c2f593491315e8a42d1d17228219c15a2cad010c3eebd",
+          "sha256": "598dd822f4b6755bd0271f829cb5314f5781c158f6fa4f5cd98ba969dc9a64f1",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Invoke-SshCommand.showcase",
@@ -4692,7 +4692,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -4716,8 +4716,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -5064,18 +5064,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Invoke-SshCommand.showcase.cast.zst",
-            "sha256": "1b7740d41026ca91451882bdbf9f1fd6dbcc2b4813bde04e1d94529ce1e493ab"
+            "sha256": "42863553ef5cdef769d2da6b725c0c32eb2dd51972af704c68a1e4056b66b94a"
           }
         ],
-        "runId": "2e41c4c231b842b49841ef777379fa30",
+        "runId": "3afd451fe0c94e6b85c14c2c17392e42",
         "sourceCode": "Invoke-SshCommand -Command 'echo deployment-ready'",
         "sourceHooks": [
           {
@@ -5088,7 +5088,7 @@
           }
         ],
         "captureCast": "Invoke-SshCommand.showcase.cast",
-        "captureSha256": "ea2762a36b0c073fa67743d8d388111813010d8f8887fd5fd4629ac737f246ad"
+        "captureSha256": "8728f4f1d41242ed5f89497831f254fa885334a1748c92fd944d6c0d0e55dff0"
       },
       "sourceRoot": "examples/Invoke-SshCommand.showcase",
       "sourceState": "captured",
@@ -5124,16 +5124,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Move-SftpFile.showcase.cast.zst",
-        "sha256": "c70f81450df5a0212840f40335dce06bdd5a1b8a641c3331307e6679d65ae5c8",
+        "sha256": "cc06c0464c10541dc9e1598239b42bd990a117e7361a62443a6b523cf3002a91",
         "playbookSha256": "4a53d23d3d3a364aacc6a2e009b96255992a8eeba2794793c938a6dbda366866",
         "exitCode": 0,
-        "duration": 6.6794785,
+        "duration": 6.6673375,
         "presentation": {
-          "sourceSha256": "874803908a3bb62d2b22450f8740e7842ec3cf89ea688b61e54983ef585d83ac",
-          "sourceDuration": 7.3293972,
-          "startSeconds": 0.5743368,
-          "endSeconds": 7.2538153,
-          "duration": 6.6794785,
+          "sourceSha256": "3403ae2b0545cbb2a5a5614a8cc9c70571f636bb0efa1faf9cc6a873652768d7",
+          "sourceDuration": 7.6352218,
+          "startSeconds": 0.8922080999999998,
+          "endSeconds": 7.5595456,
+          "duration": 6.6673375,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -5143,20 +5143,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7549.6252,
+          "wallMilliseconds": 7975.1369,
           "outputBytes": 481,
-          "captureAllocatedBytes": 8024,
-          "presentationPreparationMilliseconds": 0.6015
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 1.0173
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Move-SftpFile.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "aa4a307e906d5407d0fd0b5af9223e5b3f2692c272cf975692f409511dc4e3de",
+          "sha256": "4c61d3d3b57cd838b150bebd372d9b44072a43de7892ebfd58d1cd1085e962a0",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Move-SftpFile.showcase",
@@ -5179,7 +5179,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -5203,8 +5203,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -5551,18 +5551,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Move-SftpFile.showcase.cast.zst",
-            "sha256": "c70f81450df5a0212840f40335dce06bdd5a1b8a641c3331307e6679d65ae5c8"
+            "sha256": "cc06c0464c10541dc9e1598239b42bd990a117e7361a62443a6b523cf3002a91"
           }
         ],
-        "runId": "687da3828ec84bfa87de90ec8fb26ad8",
+        "runId": "88e76945e2024e9995c039a21ed2048b",
         "sourceCode": "Move-SftpFile -Path /upload/stale.tmp -Destination /upload/ready.txt\n    Get-SftpFile -Path /upload",
         "sourceHooks": [
           {
@@ -5575,7 +5575,7 @@
           }
         ],
         "captureCast": "Move-SftpFile.showcase.cast",
-        "captureSha256": "15a6269f71250058e3b7b46cf035c864a5b45cdc7910bb9a4cb3c1b594b69c7f"
+        "captureSha256": "6d807cd32215b70bef0001e310d896328c6fc492d2c849c730914a46b4e72281"
       },
       "sourceRoot": "examples/Move-SftpFile.showcase",
       "sourceState": "captured",
@@ -5611,16 +5611,16 @@
         "player": "official",
         "bundle": null,
         "cast": "New-SftpDirectory.showcase.cast.zst",
-        "sha256": "4caeec75ae8766ab97dc9253ca3ccd5133b25d5284c0cb3449c8886b7b0d4c15",
+        "sha256": "7d04be7a95294b83f4634d19a2fafa3070223be8c3b210a865628fe4a383c873",
         "playbookSha256": "4754ed6acaa098a91938a55dfee89aec6f0a154e22a8a7152d8fe5468e36e869",
         "exitCode": 0,
-        "duration": 6.6786067,
+        "duration": 6.6785249,
         "presentation": {
-          "sourceSha256": "d915c85e3003a224f30c22690470809b8a597f83a53ff2b7b8f58510728d6f17",
-          "sourceDuration": 7.3287191,
-          "startSeconds": 0.5743131,
-          "endSeconds": 7.2529198,
-          "duration": 6.6786067,
+          "sourceSha256": "c3b488e02a664dc2cfa4a19344d98711b7e45306d8022e9a1670a5e164144de8",
+          "sourceDuration": 7.6466584,
+          "startSeconds": 0.8921056,
+          "endSeconds": 7.5706305,
+          "duration": 6.6785249,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -5630,20 +5630,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7517.675,
+          "wallMilliseconds": 7947.6717,
           "outputBytes": 442,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.5694
+          "presentationPreparationMilliseconds": 1.2457
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "New-SftpDirectory.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "8a42256da665e1585d42e5954bf3ef5dd7f30fd69d016920fd94453cf89da6d8",
+          "sha256": "85fbe987a45fd8e7df26d996739e6830beb91d6aa4e49cd019d200ab07aa374e",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "New-SftpDirectory.showcase",
@@ -5666,7 +5666,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -5690,8 +5690,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -6038,18 +6038,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "New-SftpDirectory.showcase.cast.zst",
-            "sha256": "4caeec75ae8766ab97dc9253ca3ccd5133b25d5284c0cb3449c8886b7b0d4c15"
+            "sha256": "7d04be7a95294b83f4634d19a2fafa3070223be8c3b210a865628fe4a383c873"
           }
         ],
-        "runId": "e8f77e4f58984b3fb11a9f02dec8d664",
+        "runId": "5660b656ea5d4ac5828067b945cf4488",
         "sourceCode": "New-SftpDirectory -Path /archive/2026/12 -Force\n    Test-SftpPath -Path /archive/2026/12 -PathType Container",
         "sourceHooks": [
           {
@@ -6062,7 +6062,7 @@
           }
         ],
         "captureCast": "New-SftpDirectory.showcase.cast",
-        "captureSha256": "a38fee10b5ca2d0b81a6c54e33f0ee73ebd34ce68e72a2b2b0338163b9b9b8d6"
+        "captureSha256": "c3b09e2962157b416772b1998fbe17e4855a5519b080eca1e2e68e4998f7232d"
       },
       "sourceRoot": "examples/New-SftpDirectory.showcase",
       "sourceState": "captured",
@@ -6098,16 +6098,16 @@
         "player": "official",
         "bundle": null,
         "cast": "New-SshTunnel.showcase.cast.zst",
-        "sha256": "f33d88280db8e905e4dea27b1efe2c5761d42d6bc1f329688176514d106d7747",
+        "sha256": "3a9e914244df218aef7a9ef306669d61c853171f8a61ef9207fb768048b214e1",
         "playbookSha256": "be93212dd903489384ed2eed32f4644f55dab5d71e8a351d2471173fd5b79d71",
         "exitCode": 0,
-        "duration": 6.675006,
+        "duration": 6.6774553999999995,
         "presentation": {
-          "sourceSha256": "bee6c50884298a5f076e9b3213ff952b904ca80289de7b3065f3f4c66191eb34",
-          "sourceDuration": 7.3250284,
-          "startSeconds": 0.574439,
-          "endSeconds": 7.249445,
-          "duration": 6.675006,
+          "sourceSha256": "4c020c8d3ad976a401add874662f4f7a3b955a569b201e27448bad64d4f85f87",
+          "sourceDuration": 7.6471974,
+          "startSeconds": 0.8941359,
+          "endSeconds": 7.5715913,
+          "duration": 6.6774553999999995,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -6117,20 +6117,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7513.4628,
+          "wallMilliseconds": 7945.4999,
           "outputBytes": 553,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6269
+          "presentationPreparationMilliseconds": 1.1431
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "New-SshTunnel.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "c7891c8e6283e5da5ec974bb40b5901821408e1786d7687f45586ac7e5ca404a",
+          "sha256": "ee274f27b0c044ef234c00407a396c29ce872c7e6cd95650a9a34550ea9a1f8e",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "New-SshTunnel.showcase",
@@ -6153,7 +6153,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -6177,8 +6177,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -6525,18 +6525,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "New-SshTunnel.showcase.cast.zst",
-            "sha256": "f33d88280db8e905e4dea27b1efe2c5761d42d6bc1f329688176514d106d7747"
+            "sha256": "3a9e914244df218aef7a9ef306669d61c853171f8a61ef9207fb768048b214e1"
           }
         ],
-        "runId": "435dc2210ff54675bb0feeac94ab671d",
+        "runId": "29bfe032932d4789b2ade7ecc6310513",
         "sourceCode": "$fixtureTunnel = New-SshTunnel -RemoteHost 127.0.0.1 -RemotePort 8080\n    $fixtureTunnel",
         "sourceHooks": [
           {
@@ -6549,7 +6549,7 @@
           }
         ],
         "captureCast": "New-SshTunnel.showcase.cast",
-        "captureSha256": "157f8caa59d35289a1dc1fb0f3f954157b2b62eb37de5eb89a1a642404daf098"
+        "captureSha256": "d6c0995c6a12d050672f3e029d48f74e22f74103b03ec71e2cf83fbf1e32a490"
       },
       "sourceRoot": "examples/New-SshTunnel.showcase",
       "sourceState": "captured",
@@ -6585,16 +6585,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Receive-ScpFile.showcase.cast.zst",
-        "sha256": "ed38fc06282ac236b8de3fa52b2619a47fa5a1f2ca3739a848a830dbb758a749",
+        "sha256": "9043c0da1dc478bbf936d70d4214d6279634f98d0468a7b7ea6a5dd284d075d2",
         "playbookSha256": "ce1df5aeaef555e9572bd41e19827f5fd39ac292b6c2b3d0aea500731ce46db9",
         "exitCode": 0,
-        "duration": 6.6773767,
+        "duration": 6.6758353999999995,
         "presentation": {
-          "sourceSha256": "eb8f490c17792ba19b463c7e828d6419f2ede8979a93b5938b088785a8cd0c60",
-          "sourceDuration": 7.3269765,
-          "startSeconds": 0.5740805,
-          "endSeconds": 7.2514572,
-          "duration": 6.6773767,
+          "sourceSha256": "9178c875b91220d7e6f6fff0894f4cf8db851aa439ba1577613dec6280c7d092",
+          "sourceDuration": 7.6439684,
+          "startSeconds": 0.8925397,
+          "endSeconds": 7.5683751,
+          "duration": 6.6758353999999995,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -6604,20 +6604,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7522.3638,
+          "wallMilliseconds": 7937.2664,
           "outputBytes": 578,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.5659
+          "presentationPreparationMilliseconds": 1.0798
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Receive-ScpFile.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "477907f8bcc9a17292187a9bb946fdadbc5547929c91a92897c1c884f16fd967",
+          "sha256": "6ed6b8aed299e826f10a5d698353819e3c5203721fbf232bb4f10002e70e497f",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Receive-ScpFile.showcase",
@@ -6640,7 +6640,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -6664,8 +6664,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -7012,18 +7012,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Receive-ScpFile.showcase.cast.zst",
-            "sha256": "ed38fc06282ac236b8de3fa52b2619a47fa5a1f2ca3739a848a830dbb758a749"
+            "sha256": "9043c0da1dc478bbf936d70d4214d6279634f98d0468a7b7ea6a5dd284d075d2"
           }
         ],
-        "runId": "74549db87cec43ce9d7637c4aece971f",
+        "runId": "be672007fdf94f0e9651585885721d09",
         "sourceCode": "Receive-ScpFile -Path /reports/sales.csv -Destination $downloadFolder\n    Get-Content (Join-Path $downloadFolder sales.csv)",
         "sourceHooks": [
           {
@@ -7036,7 +7036,7 @@
           }
         ],
         "captureCast": "Receive-ScpFile.showcase.cast",
-        "captureSha256": "305f9656d2bcc947d196fef58fee4147ed04f9a5ba9f6d7b9ec55a48cbf12022"
+        "captureSha256": "c63492c1f819f6bd538359d29d3b6f34cdc98b695c6fbb39ae66c1b1ba690965"
       },
       "sourceRoot": "examples/Receive-ScpFile.showcase",
       "sourceState": "captured",
@@ -7072,16 +7072,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Receive-SftpFile.showcase.cast.zst",
-        "sha256": "430dcbe90187f94321a2858f85dff0e9b4e372608557a0d3db2d34a6a003df6d",
+        "sha256": "2b90243affdb08abea99c58de2f4262f984eb855fa21f2f77170464ca63fad6e",
         "playbookSha256": "48fa53b7a00977aecb6dbeb0a98727043c9a5a7dd51a56579552955545a15a0a",
         "exitCode": 0,
-        "duration": 13.367274,
+        "duration": 13.3686132,
         "presentation": {
-          "sourceSha256": "94a1c80388632438c403a06b79e279b3f150965df64a24964eaa8631a7ed6c83",
-          "sourceDuration": 14.0172088,
-          "startSeconds": 0.5743512,
-          "endSeconds": 13.9416252,
-          "duration": 13.367274,
+          "sourceSha256": "4c05fce9df3ab8a83d6a2a34cbe71ef9428254688c9b68729734b61e914093a9",
+          "sourceDuration": 14.33768,
+          "startSeconds": 0.8934002000000001,
+          "endSeconds": 14.2620134,
+          "duration": 13.3686132,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -7091,20 +7091,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 14213.7406,
+          "wallMilliseconds": 14648.8584,
           "outputBytes": 1320,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6462
+          "presentationPreparationMilliseconds": 1.2318
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Receive-SftpFile.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "2e6435a4ab73d4e2f2334e0f6847f773c378f80c08e04654820b97b890ad0401",
+          "sha256": "02d4b4c5b5c0592315ea3f664421f94c14e8414d10d4deb4f1875257ab1b7e27",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Receive-SftpFile.showcase",
@@ -7127,7 +7127,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -7151,8 +7151,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -7499,18 +7499,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Receive-SftpFile.showcase.cast.zst",
-            "sha256": "430dcbe90187f94321a2858f85dff0e9b4e372608557a0d3db2d34a6a003df6d"
+            "sha256": "2b90243affdb08abea99c58de2f4262f984eb855fa21f2f77170464ca63fad6e"
           }
         ],
-        "runId": "64289590c6164d41859f2f2a3d2596a8",
+        "runId": "850169f432e74a81a758bf8dc25d39ed",
         "sourceCode": "Receive-SftpFile -Path /reports -Destination $downloadFolder -Recurse\n\nGet-ChildItem $downloadFolder -Recurse -File",
         "sourceHooks": [
           {
@@ -7523,7 +7523,7 @@
           }
         ],
         "captureCast": "Receive-SftpFile.showcase.cast",
-        "captureSha256": "0217199aaecbc1583787631e1b2b2fc36552d5eb5e54d193f0861e8edd038a82"
+        "captureSha256": "d4cdff972beb04f1fcbe6525eafcdd8a3ff96bb30dbd6127fc1aba3d1a004139"
       },
       "sourceRoot": "examples/Receive-SftpFile.showcase",
       "sourceState": "captured",
@@ -7559,16 +7559,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Remove-SftpFile.showcase.cast.zst",
-        "sha256": "ab97126ae651144e90826150f9718f0db104bb1bce5f35e81eb1d3b019c8a571",
+        "sha256": "47dfc84cf9d96ab8561d4df44a25acaa214e5f9c8f8f9bb3ec2aba0301595d79",
         "playbookSha256": "4bdee0655b726c1d412382a9ac6b81d199f047c10064faee0484c766eeb6aeca",
         "exitCode": 0,
-        "duration": 6.6668044,
+        "duration": 6.6807299,
         "presentation": {
-          "sourceSha256": "cdd0d1513be0d31da2a968dfa6e5df75b471e884a3ad867f6d4e1d69ea8aeec1",
-          "sourceDuration": 7.4224206,
-          "startSeconds": 0.6799887,
-          "endSeconds": 7.3467931,
-          "duration": 6.6668044,
+          "sourceSha256": "7e5323f271152dce4d47741f9581f09ef45fb08e61a2d7f5de28de058a9d125f",
+          "sourceDuration": 7.6486878,
+          "startSeconds": 0.8921769,
+          "endSeconds": 7.5729068,
+          "duration": 6.6807299,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -7578,20 +7578,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7613.2568,
+          "wallMilliseconds": 7950.8597,
           "outputBytes": 251,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.8341
+          "presentationPreparationMilliseconds": 1.0185
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Remove-SftpFile.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "984e9a65347f6333d5dcc70ef982ad20d88a4bf73a743289a35398ff39529aa5",
+          "sha256": "d00092a3a43420693133293e1c33d8d57d98eb6e8186c5a5ed759ec855add454",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Remove-SftpFile.showcase",
@@ -7614,7 +7614,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -7638,8 +7638,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -7986,18 +7986,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Remove-SftpFile.showcase.cast.zst",
-            "sha256": "ab97126ae651144e90826150f9718f0db104bb1bce5f35e81eb1d3b019c8a571"
+            "sha256": "47dfc84cf9d96ab8561d4df44a25acaa214e5f9c8f8f9bb3ec2aba0301595d79"
           }
         ],
-        "runId": "7810570f6bd2490caa1b226ae8003717",
+        "runId": "59e1c0281c624e9fac3de183e0ed315d",
         "sourceCode": "Remove-SftpFile -Path /upload/*.tmp -WhatIf\n    Remove-SftpFile -Path /upload/*.tmp -Confirm:$false\n    Test-SftpPath -Path /upload/stale.tmp",
         "sourceHooks": [
           {
@@ -8010,7 +8010,7 @@
           }
         ],
         "captureCast": "Remove-SftpFile.showcase.cast",
-        "captureSha256": "c6b10dd4be543aef7182eedec6e3412bc12f3be79e09d74e9ac9d4f499e457fa"
+        "captureSha256": "08952d845e9e057e1ffb7afa12f99aea9e21bd48e58b34296f82794471c1b8ec"
       },
       "sourceRoot": "examples/Remove-SftpFile.showcase",
       "sourceState": "captured",
@@ -8046,16 +8046,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Remove-SshTunnel.showcase.cast.zst",
-        "sha256": "a97059c7cb2d9cf3bf62cc9b11092d3cfb5de565505f86cf50b1b6109ffdcaf1",
+        "sha256": "ba13fd8fd6fa956775b7a1acd8b10131f2abe69200783d96c81a85958eb22ef4",
         "playbookSha256": "69d051c91b9e1cc5b901edf6893a86773cdba8a585cd71f63cd9039936aa93a4",
         "exitCode": 0,
-        "duration": 6.6693679,
+        "duration": 6.680648799999999,
         "presentation": {
-          "sourceSha256": "e0162758fb92bff88e4de42c562d949d7baf7e383db1b2469f63341c264f2dd8",
-          "sourceDuration": 7.3191209,
-          "startSeconds": 0.5741992,
-          "endSeconds": 7.2435671,
-          "duration": 6.6693679,
+          "sourceSha256": "b59e2828533a38b84911032b14c24f70c51cdba59b787001f12b255dc85d7041",
+          "sourceDuration": 7.64845,
+          "startSeconds": 0.892,
+          "endSeconds": 7.5726488,
+          "duration": 6.680648799999999,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -8065,20 +8065,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7511.8884,
+          "wallMilliseconds": 7950.4743,
           "outputBytes": 315,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.7728
+          "presentationPreparationMilliseconds": 0.8963
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Remove-SshTunnel.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "31143e50e6b4a2f0a40c585a11967e3142c686bbc3bd5cbe4de7e111ce2ddfa3",
+          "sha256": "10aa0a8f642711a44697cfa3dacc5fd0191fe22815cff828f2874931f35930e7",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Remove-SshTunnel.showcase",
@@ -8101,7 +8101,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -8125,8 +8125,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -8473,18 +8473,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Remove-SshTunnel.showcase.cast.zst",
-            "sha256": "a97059c7cb2d9cf3bf62cc9b11092d3cfb5de565505f86cf50b1b6109ffdcaf1"
+            "sha256": "ba13fd8fd6fa956775b7a1acd8b10131f2abe69200783d96c81a85958eb22ef4"
           }
         ],
-        "runId": "0a801d78ad184d3ea53cd48fbf773efe",
+        "runId": "e8b3765623114a0bb2e0d3ac324bd09c",
         "sourceCode": "$fixtureTunnel = New-SshTunnel -RemoteHost 127.0.0.1 -RemotePort 8080\n    Remove-SshTunnel -Tunnel $fixtureTunnel\n    $fixtureTunnel = $null\n    [pscustomobject]@{ RemainingTunnels = @(Get-SshTunnel).Count }",
         "sourceHooks": [
           {
@@ -8497,7 +8497,7 @@
           }
         ],
         "captureCast": "Remove-SshTunnel.showcase.cast",
-        "captureSha256": "9d7dc974b17211c9ec77a08e5b4878db998fc92d33d6d5990cd570086f084525"
+        "captureSha256": "9d684a5d974fc2e1e345831e87783061d853b7c34797d1f4ebffba50bfd1a173"
       },
       "sourceRoot": "examples/Remove-SshTunnel.showcase",
       "sourceState": "captured",
@@ -8533,16 +8533,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Send-ScpFile.showcase.cast.zst",
-        "sha256": "5eda1365f2f115e0bbbc715cc6e56bc37fe59715e7880dc574c11fa5f5b67103",
+        "sha256": "646a9e647d022749d3c5b9279e561d22af37e52953dbff62010500761fd4c0e3",
         "playbookSha256": "721ac0386dc15497e6a6e8b00caf05eabfe5c392cda889bbaee55bf602f4a43e",
         "exitCode": 0,
-        "duration": 6.6716796,
+        "duration": 6.6785292,
         "presentation": {
-          "sourceSha256": "b294ac7268dff4132f712be045b84e0747692cafda27effd15dad3321a998189",
-          "sourceDuration": 7.3222512,
-          "startSeconds": 0.5748689,
-          "endSeconds": 7.2465485,
-          "duration": 6.6716796,
+          "sourceSha256": "59fb09302cf5017af62d99af7f0495385690326afbd3811fdb73c8b449244564",
+          "sourceDuration": 7.6461741,
+          "startSeconds": 0.8920959,
+          "endSeconds": 7.5706251,
+          "duration": 6.6785292,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -8552,20 +8552,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7515.4568,
+          "wallMilliseconds": 7951.1192,
           "outputBytes": 583,
-          "captureAllocatedBytes": 8024,
-          "presentationPreparationMilliseconds": 0.5654
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 0.9347
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Send-ScpFile.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "527cc4e2746859bd72c2493fb0efc3314df489fba7932dca9e298c8cbaed9840",
+          "sha256": "ebbf4bfb9dc4dd68b74c77696e31b976658a110a3ee48e5c9af8aa287f6a1af5",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Send-ScpFile.showcase",
@@ -8588,7 +8588,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -8612,8 +8612,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -8960,18 +8960,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Send-ScpFile.showcase.cast.zst",
-            "sha256": "5eda1365f2f115e0bbbc715cc6e56bc37fe59715e7880dc574c11fa5f5b67103"
+            "sha256": "646a9e647d022749d3c5b9279e561d22af37e52953dbff62010500761fd4c0e3"
           }
         ],
-        "runId": "574f77b2fa394b118793dbbda51d9ffa",
+        "runId": "c0084722a71946faa84afb1f5423c724",
         "sourceCode": "Send-ScpFile -Path (Join-Path $localFolder sales.csv) -Destination /upload\n    Get-SftpContent -Path /upload/sales.csv",
         "sourceHooks": [
           {
@@ -8984,7 +8984,7 @@
           }
         ],
         "captureCast": "Send-ScpFile.showcase.cast",
-        "captureSha256": "9963c3b6dad258f09246961fb9d6f270ea70682a6d077f1e5e289563442fd206"
+        "captureSha256": "4d266575633db19e7d08fb72d14be682fce958bd5d74f0cdc9ab2d0c5034fea4"
       },
       "sourceRoot": "examples/Send-ScpFile.showcase",
       "sourceState": "captured",
@@ -9020,16 +9020,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Send-SftpFile.showcase.cast.zst",
-        "sha256": "57d75c96c6368d0570e46e7a927ce1ff62d6f992b3eda6ebeb4f03f4a63904f2",
+        "sha256": "045e5bc945f0492ab0517b30f2cb57a2c40c45421daf885955f32ffd2c0e386e",
         "playbookSha256": "ede810035aedc2d6d5368eabfd9955ae3bb5e3366f08f4410b0c53a3019082a4",
         "exitCode": 0,
-        "duration": 13.3760878,
+        "duration": 13.369931099999999,
         "presentation": {
-          "sourceSha256": "8fa1ddf79e192048557408e0510efa96adb91064d584bae4f54d290a0e96dc8e",
-          "sourceDuration": 14.0260084,
-          "startSeconds": 0.5743159,
-          "endSeconds": 13.9504037,
-          "duration": 13.3760878,
+          "sourceSha256": "ec9a81a52fe5bf6949c17984fbdf196e36338053e60d98e8d66c548053de7919",
+          "sourceDuration": 14.3382535,
+          "startSeconds": 0.8927872000000001,
+          "endSeconds": 14.2627183,
+          "duration": 13.369931099999999,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -9039,20 +9039,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 14215.1582,
+          "wallMilliseconds": 14633.6633,
           "outputBytes": 1001,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.5827
+          "captureAllocatedBytes": 8024,
+          "presentationPreparationMilliseconds": 0.9356
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Send-SftpFile.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "897624cd9dee16356fce5537bf93825918a7864f6956c08051150c4e48505c6a",
+          "sha256": "e0433d0a5aebf9572240863887c5d6b985cf156ad5a126b676bfac23295cec9a",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Send-SftpFile.showcase",
@@ -9075,7 +9075,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -9099,8 +9099,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -9447,18 +9447,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Send-SftpFile.showcase.cast.zst",
-            "sha256": "57d75c96c6368d0570e46e7a927ce1ff62d6f992b3eda6ebeb4f03f4a63904f2"
+            "sha256": "045e5bc945f0492ab0517b30f2cb57a2c40c45421daf885955f32ffd2c0e386e"
           }
         ],
-        "runId": "67d4debf119449b7a0155d8d5d96a9a5",
+        "runId": "3368df581ae04e21bc72797060b7d358",
         "sourceCode": "Send-SftpFile -Path (Join-Path $localFolder '*.csv') -Destination /upload\n\nGet-SftpFile -Path /upload",
         "sourceHooks": [
           {
@@ -9471,7 +9471,7 @@
           }
         ],
         "captureCast": "Send-SftpFile.showcase.cast",
-        "captureSha256": "b42e1a09d90eeef35fde7fa921bcd87bfbc38459e02bc9c115fe01d2d9aace6e"
+        "captureSha256": "d22b19692f492cd7a073b7c06f10c733cccd5c74b7a07c0801c0c40eb259c53f"
       },
       "sourceRoot": "examples/Send-SftpFile.showcase",
       "sourceState": "captured",
@@ -9507,16 +9507,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Set-SftpContent.showcase.cast.zst",
-        "sha256": "701096aba522a9b94f8b17c0a31da541c0383c249af7557f911d52071d4f685a",
+        "sha256": "e28ab7432abca58d44376e71eaedfffebf91e76f8a5ade6624ac8f05a062de1c",
         "playbookSha256": "c2fdcbd5295982c2a58ee9c7a55dc780f98edbd65a2a376f819c041fce9bb0b3",
         "exitCode": 0,
-        "duration": 6.6796294,
+        "duration": 6.6805404,
         "presentation": {
-          "sourceSha256": "73215bad45dfe32e4aa7c096f890148234edf6772a301720263bb4b6504e349c",
-          "sourceDuration": 7.3295197,
-          "startSeconds": 0.5739668,
-          "endSeconds": 7.2535962,
-          "duration": 6.6796294,
+          "sourceSha256": "8b8e37f0c41a3212650ee8c9d490a3873b6bee8ea28eea39095176abc723002d",
+          "sourceDuration": 7.6479647,
+          "startSeconds": 0.8917593,
+          "endSeconds": 7.5722997,
+          "duration": 6.6805404,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -9526,20 +9526,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7515.6271,
+          "wallMilliseconds": 7951.3576,
           "outputBytes": 173,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.774
+          "presentationPreparationMilliseconds": 0.9543
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Set-SftpContent.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "e59f3f9dc779e9ef9a56674301ce511c613496c0eb6449524a2b0bc9577c059f",
+          "sha256": "c93cfd44e4b631548151544d16c344cead119e369c0d5f262fdaae5c7dcf939b",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Set-SftpContent.showcase",
@@ -9562,7 +9562,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -9586,8 +9586,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -9934,18 +9934,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Set-SftpContent.showcase.cast.zst",
-            "sha256": "701096aba522a9b94f8b17c0a31da541c0383c249af7557f911d52071d4f685a"
+            "sha256": "e28ab7432abca58d44376e71eaedfffebf91e76f8a5ade6624ac8f05a062de1c"
           }
         ],
-        "runId": "693fef79372e4a0d94034bc720e66ecb",
+        "runId": "9d2c332a7c264c1f9f93510fbc541008",
         "sourceCode": "Set-SftpContent -Path /upload/ready.txt -Value 'All fictional checks passed.'\n    Get-SftpContent -Path /upload/ready.txt",
         "sourceHooks": [
           {
@@ -9958,7 +9958,7 @@
           }
         ],
         "captureCast": "Set-SftpContent.showcase.cast",
-        "captureSha256": "ae73ea003eb260786f43d99165859876d730f0fddd0afb52bfe62e1ed840fd6b"
+        "captureSha256": "b2dd2b6fe2d063a6a752386e16e7f6453e1f31adfcc3e23b02638c4315924e22"
       },
       "sourceRoot": "examples/Set-SftpContent.showcase",
       "sourceState": "captured",
@@ -9994,16 +9994,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Set-SftpPermission.showcase.cast.zst",
-        "sha256": "ba851a3719b9cc755d8dccf552ae8757a4ee7fb316b7b8114a06e55256617efb",
+        "sha256": "840fc43afdec83da9b5e755e5bf0e9c145f50070742012992f336d2873b577a8",
         "playbookSha256": "eaaddcd67f59cadec1718ea3746c53c4a23f906adf16702c4ab5c416aaeb9893",
         "exitCode": 0,
-        "duration": 6.6761493000000005,
+        "duration": 6.6667551000000005,
         "presentation": {
-          "sourceSha256": "0c6ac31c0196b43eb789ff60052b6f06bec71f3e38bdb777980b4518e17c24f8",
-          "sourceDuration": 7.3111336,
-          "startSeconds": 0.5744826,
-          "endSeconds": 7.2506319,
-          "duration": 6.6761493000000005,
+          "sourceSha256": "b0535e2379741873ca2d49541af149a67c0843cca4bbeedd14d7bdc90573db62",
+          "sourceDuration": 7.6354043,
+          "startSeconds": 0.8930709,
+          "endSeconds": 7.559826,
+          "duration": 6.6667551000000005,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -10013,20 +10013,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7506.3959,
+          "wallMilliseconds": 7982.067,
           "outputBytes": 382,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6282
+          "presentationPreparationMilliseconds": 0.9707
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Set-SftpPermission.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "5b89026be712db6a14d383a86f57486160481deacc5eb474cf2220ed6278a069",
+          "sha256": "ad3b4ab6370674db7958dc52e22cc36f17339227f787fd596fb3059014386867",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Set-SftpPermission.showcase",
@@ -10049,7 +10049,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -10073,8 +10073,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -10421,18 +10421,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Set-SftpPermission.showcase.cast.zst",
-            "sha256": "ba851a3719b9cc755d8dccf552ae8757a4ee7fb316b7b8114a06e55256617efb"
+            "sha256": "840fc43afdec83da9b5e755e5bf0e9c145f50070742012992f336d2873b577a8"
           }
         ],
-        "runId": "48f5846f99fd4eefbf5e5d768991d065",
+        "runId": "dd7b30e86e8d4223b962d583ef360c29",
         "sourceCode": "Set-SftpPermission -Path /upload/run.sh -Mode 0750\n    Get-SftpPermission -Path /upload/run.sh",
         "sourceHooks": [
           {
@@ -10445,7 +10445,7 @@
           }
         ],
         "captureCast": "Set-SftpPermission.showcase.cast",
-        "captureSha256": "6ddfd0a0ce63905ed855c79b2bf8928ff1665991b6e0395e8c19779d56f40c75"
+        "captureSha256": "714a02d0095153b05514a59c4de5e0ae78f208c3b0822573d6d7bf449337255e"
       },
       "sourceRoot": "examples/Set-SftpPermission.showcase",
       "sourceState": "captured",
@@ -10481,16 +10481,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Start-SftpTestServer.showcase.cast.zst",
-        "sha256": "b213f5d4277335d183c8ebb294026b52d23342943d64a601cdc6e9a91186cb91",
+        "sha256": "bd37c7e198abff9ee84f58ed5dd30e641002a05b922a6096c3e9fc93a77eaf9a",
         "playbookSha256": "876a59ea4038d36727c92059953d4571b1e97553e9b72beb50c317d966399e2a",
         "exitCode": 0,
-        "duration": 6.6774601,
+        "duration": 6.6789206000000005,
         "presentation": {
-          "sourceSha256": "f31aa8915f50f3290df3df6f99e56ed8540df22c163f7def13d99b536f3bc432",
-          "sourceDuration": 7.3121721,
-          "startSeconds": 0.5740679,
-          "endSeconds": 7.251528,
-          "duration": 6.6774601,
+          "sourceSha256": "35b24e22d0b72b80165e5c256ed70e5889589954671c5b8485b3fa1a33f3921a",
+          "sourceDuration": 7.6461035,
+          "startSeconds": 0.8916185,
+          "endSeconds": 7.5705391,
+          "duration": 6.6789206000000005,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -10500,20 +10500,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7495.8017,
+          "wallMilliseconds": 7945.7026,
           "outputBytes": 773,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.546
+          "presentationPreparationMilliseconds": 0.9316
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Start-SftpTestServer.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "e5fd4fd953363fa5ac2d91e05ee3603e040f6cf427f6b98fdcb44b799662e55f",
+          "sha256": "ff545a747c9cdfb96d243b25c7445635513b0451a6bb47529cdcd3c32e4e75b2",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Start-SftpTestServer.showcase",
@@ -10536,7 +10536,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -10560,8 +10560,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -10908,18 +10908,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Start-SftpTestServer.showcase.cast.zst",
-            "sha256": "b213f5d4277335d183c8ebb294026b52d23342943d64a601cdc6e9a91186cb91"
+            "sha256": "bd37c7e198abff9ee84f58ed5dd30e641002a05b922a6096c3e9fc93a77eaf9a"
           }
         ],
-        "runId": "1c2799f3cc4944b2a7385166b619fdbe",
+        "runId": "52a867338b7f4517b55fea08617c4dda",
         "sourceCode": "$extraServer = Start-SftpTestServer -Root (Join-Path $fixtureRoot extra-server)\n    try {\n        $extraServer\n    }\n    finally {\n        $extraServer | Stop-SftpTestServer\n    }",
         "sourceHooks": [
           {
@@ -10932,7 +10932,7 @@
           }
         ],
         "captureCast": "Start-SftpTestServer.showcase.cast",
-        "captureSha256": "1171abdd6b4e2ec108833d82f259c088dad3f6a6c83bb57f1e4dbdff2209f9fa"
+        "captureSha256": "d46a5de62b5c61f9cf6d7d76ee19037c30411c3707ee7d5e69be00340bb3003b"
       },
       "sourceRoot": "examples/Start-SftpTestServer.showcase",
       "sourceState": "captured",
@@ -10968,16 +10968,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Stop-SftpTestServer.showcase.cast.zst",
-        "sha256": "35126a81fc14ea948781c375fe0cb027fb65f20506983d30311c242430f0ca05",
+        "sha256": "f1ab3326a93ca86185f4bf144355f7183371e97e78b3a55fc4e0375d75d1e39e",
         "playbookSha256": "ccc80874c1c2bab10d22326f0ab20cbe799ec94afa080145a6abf9e686caef18",
         "exitCode": 0,
-        "duration": 6.667098500000001,
+        "duration": 6.6796857,
         "presentation": {
-          "sourceSha256": "8961f88d3af8e40dbb93743f67120bbc9d156fdd4fed6f7f0b311ca7aaaa4281",
-          "sourceDuration": 7.3171154,
-          "startSeconds": 0.574418,
-          "endSeconds": 7.2415165,
-          "duration": 6.667098500000001,
+          "sourceSha256": "1a18cff459f7abf6ded91b9934de01f4981aadf4a94122d4dc5dda6a39d468ea",
+          "sourceDuration": 7.6473239,
+          "startSeconds": 0.8920825000000001,
+          "endSeconds": 7.5717682,
+          "duration": 6.6796857,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -10987,20 +10987,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7504.5075,
+          "wallMilliseconds": 7947.1954,
           "outputBytes": 218,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6967
+          "presentationPreparationMilliseconds": 0.878
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Stop-SftpTestServer.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "e8160778a97081dc217ed4520213b891cf1d82872f5800e0bddfaf35fe775b7d",
+          "sha256": "fd9c217d1065c60fe2eb429a9edf783467af66732ba859e8614aa34c7262b537",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Stop-SftpTestServer.showcase",
@@ -11023,7 +11023,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -11047,8 +11047,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -11395,18 +11395,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Stop-SftpTestServer.showcase.cast.zst",
-            "sha256": "35126a81fc14ea948781c375fe0cb027fb65f20506983d30311c242430f0ca05"
+            "sha256": "f1ab3326a93ca86185f4bf144355f7183371e97e78b3a55fc4e0375d75d1e39e"
           }
         ],
-        "runId": "3b8748401e164ad481062996f94f96f0",
+        "runId": "d4b95f2512064f9cb1a425311f19d1bc",
         "sourceCode": "$extraServer = Start-SftpTestServer -Root (Join-Path $fixtureRoot extra-server)\n    $extraServer | Stop-SftpTestServer\n    'The disposable server has stopped.'",
         "sourceHooks": [
           {
@@ -11419,7 +11419,7 @@
           }
         ],
         "captureCast": "Stop-SftpTestServer.showcase.cast",
-        "captureSha256": "8cc203bb10338d48d2e21ee64583d06cd150c310204213a7c1e7a55e4df86716"
+        "captureSha256": "b827aecf478cb8e354e9656f6b16c6eb5dcdffaccac1f9e5b8eba3375c816ce5"
       },
       "sourceRoot": "examples/Stop-SftpTestServer.showcase",
       "sourceState": "captured",
@@ -11455,16 +11455,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Sync-SftpFolder.showcase.cast.zst",
-        "sha256": "12e5b7bbbc2c41ff90b6781556e396dfc3cb8005a35a0d8427b0ec31ec3384fe",
+        "sha256": "87c5dd7d7faa38a480cb00372bbb397d7596a68e4f782e5bbd69cd106e854f76",
         "playbookSha256": "11d2f083012b2da35a22c1a856015c25457d8fb26cc364328f2aeb8a0dc3c1c3",
         "exitCode": 0,
-        "duration": 13.352637600000001,
+        "duration": 13.3544576,
         "presentation": {
-          "sourceSha256": "78bf60092fe7bba03348e72a4923e06f6a1f63094dbd1e0ab17ae8d421a2d3cc",
-          "sourceDuration": 14.0023171,
-          "startSeconds": 0.5741699,
-          "endSeconds": 13.9268075,
-          "duration": 13.352637600000001,
+          "sourceSha256": "ee52e2308d279666dd0b15a590d0f3390a3ec9023b16e8d55ed429177ff607a1",
+          "sourceDuration": 14.3223678,
+          "startSeconds": 0.8922569,
+          "endSeconds": 14.2467145,
+          "duration": 13.3544576,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -11474,20 +11474,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 14197.1348,
+          "wallMilliseconds": 14623.1472,
           "outputBytes": 1005,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.5944
+          "presentationPreparationMilliseconds": 0.9348
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Sync-SftpFolder.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "f4d0c8365f7a2974e2ae369c35da7c0f73ec71e4d7fc9df6fc5a5d34ed3f816b",
+          "sha256": "e5b762e2c32747217bac806cd59542e9d6332d22a0dcc06bd2d06b284862fec1",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Sync-SftpFolder.showcase",
@@ -11510,7 +11510,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -11534,8 +11534,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -11882,18 +11882,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Sync-SftpFolder.showcase.cast.zst",
-            "sha256": "12e5b7bbbc2c41ff90b6781556e396dfc3cb8005a35a0d8427b0ec31ec3384fe"
+            "sha256": "87c5dd7d7faa38a480cb00372bbb397d7596a68e4f782e5bbd69cd106e854f76"
           }
         ],
-        "runId": "d8096f66f94746b299fb0adb0708cc99",
+        "runId": "e8abf22e626a44548f4d1c92eaa26d3d",
         "sourceCode": "Sync-SftpFolder -LocalPath $localFolder -RemotePath /upload -Direction Upload\n\nGet-SftpFile -Path /upload",
         "sourceHooks": [
           {
@@ -11906,7 +11906,7 @@
           }
         ],
         "captureCast": "Sync-SftpFolder.showcase.cast",
-        "captureSha256": "0085e270eb48eccc931fcec0b97a43fb5abe1ebd3f15734a2f9a4b15f7d17b5a"
+        "captureSha256": "eea2c81da5f1d95616c6619582ea091fa26b1eb91af69160ded2d09253baa821"
       },
       "sourceRoot": "examples/Sync-SftpFolder.showcase",
       "sourceState": "captured",
@@ -11942,16 +11942,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Test-SftpPath.showcase.cast.zst",
-        "sha256": "c48c33fc9c319357c1a8a6c58b7b7b983934d85dfcf332555718ee4e5ddebefe",
+        "sha256": "5f70f7a527a815749038ae52df6eff4e3b927e867d2a65c3af1c96955bef35e7",
         "playbookSha256": "7b54b475cc5a4f01b241a71ef7ab082730bc99d7c02e479e3a3e0c43342da4c7",
         "exitCode": 0,
-        "duration": 6.6675103,
+        "duration": 6.6687807999999995,
         "presentation": {
-          "sourceSha256": "09206dc7c4b90bd1f1c3f8f187871751830726d527465b7d92ec74984fcccf03",
-          "sourceDuration": 7.3169698,
-          "startSeconds": 0.5738819,
-          "endSeconds": 7.2413922,
-          "duration": 6.6675103,
+          "sourceSha256": "88a4b26eb3f68367fdd927f5c953c3bc74a608ca42b574c57861411a6040c380",
+          "sourceDuration": 7.6368277,
+          "startSeconds": 0.8924028,
+          "endSeconds": 7.5611836,
+          "duration": 6.6687807999999995,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -11961,20 +11961,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7505.5878,
+          "wallMilliseconds": 7952.4183,
           "outputBytes": 346,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.5539
+          "presentationPreparationMilliseconds": 0.9111
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Test-SftpPath.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "cff1616119d49bdc63a335ea08182aa886e66e90663fdc08b7b5f48e3b6df07e",
+          "sha256": "c8dbd69d29a3fa6428129fca05a19d0314a7048fba3b2e6bfae31408ae22203b",
           "policy": {
             "documentationId": "sftp",
             "exampleId": "Test-SftpPath.showcase",
@@ -11997,7 +11997,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -12021,8 +12021,8 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
@@ -12369,18 +12369,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Test-SftpPath.showcase.cast.zst",
-            "sha256": "c48c33fc9c319357c1a8a6c58b7b7b983934d85dfcf332555718ee4e5ddebefe"
+            "sha256": "5f70f7a527a815749038ae52df6eff4e3b927e867d2a65c3af1c96955bef35e7"
           }
         ],
-        "runId": "d6090fd34ea14bd2bd34fe65fc071296",
+        "runId": "2f8d35cde5574099a55ea30bde5c45f1",
         "sourceCode": "[pscustomobject]@{\n        ReportAvailable = Test-SftpPath -Path /reports/sales.csv -PathType Leaf\n        MissingReport = Test-SftpPath -Path /reports/not-created.csv\n    }",
         "sourceHooks": [
           {
@@ -12393,7 +12393,7 @@
           }
         ],
         "captureCast": "Test-SftpPath.showcase.cast",
-        "captureSha256": "5a17c6c41226364028c2ba27864b50e32fdd409effa64dcedff2f1f8d0d4c8f7"
+        "captureSha256": "c8279229107d737b9e22a1c3741edc5c8bfd8ac9a8eff99c0b20b1151109ee45"
       },
       "sourceRoot": "examples/Test-SftpPath.showcase",
       "sourceState": "captured",
@@ -12572,8 +12572,8 @@
     {
       "role": "media",
       "path": "recordings/Connect-SftpServer.showcase.cast.zst",
-      "bytes": 2472,
-      "sha256": "d0cd27c62397df79cc6470074958c7f168f872264235daee011ad7790a931e9c"
+      "bytes": 2521,
+      "sha256": "8c3d561a1fd232020c239a4612e4849256ae9bfdab039198f0fb334cba861e73"
     },
     {
       "role": "source",
@@ -12590,8 +12590,8 @@
     {
       "role": "media",
       "path": "recordings/Disconnect-SftpServer.showcase.cast.zst",
-      "bytes": 1273,
-      "sha256": "7f739dcb61dd13366b59863e9c4cac58b1ae8d477ef55e5e06567d829dd5514c"
+      "bytes": 1270,
+      "sha256": "e9aeddb48056617288d109641cee3fe77c4134c9acaf99d7159f85b992f81e39"
     },
     {
       "role": "source",
@@ -12608,8 +12608,8 @@
     {
       "role": "media",
       "path": "recordings/Get-SftpContent.showcase.cast.zst",
-      "bytes": 1149,
-      "sha256": "07c52be001c8e4be9b232cc207cf8a77c97898363015ebbf4f166b8902e9caaa"
+      "bytes": 1140,
+      "sha256": "d1e75f761718e07bdac1f1762074232a0556acd551f61d3cf5d7474ca56fa916"
     },
     {
       "role": "source",
@@ -12626,8 +12626,8 @@
     {
       "role": "media",
       "path": "recordings/Get-SftpDiskSpace.showcase.cast.zst",
-      "bytes": 1397,
-      "sha256": "e4a394196faa63f824cbd8f488b78630ac6c24e851253f4908d387397d29f79d"
+      "bytes": 1381,
+      "sha256": "29a43f11be7eb59319d345cab9c2859f63104d17e4268d75c0ae5f22cff90b91"
     },
     {
       "role": "source",
@@ -12645,7 +12645,7 @@
       "role": "media",
       "path": "recordings/Get-SftpFile.showcase.cast.zst",
       "bytes": 1296,
-      "sha256": "7398eacd692f0f019756e05fc7e9e5e896379daf3575ff11283e58674dcce761"
+      "sha256": "6635a15f8317dae12e0510b82ca0907626a9ee83fb55ff6d53c31f381acad362"
     },
     {
       "role": "source",
@@ -12662,8 +12662,8 @@
     {
       "role": "media",
       "path": "recordings/Get-SftpPermission.showcase.cast.zst",
-      "bytes": 1260,
-      "sha256": "780dcc5bdb81d1387359838ed0841598176ca2419b86bc61490ba8af8bcce313"
+      "bytes": 1266,
+      "sha256": "0bd62cf91754af2256f531e4fb4a09a3f7b279e1cf7b33705ac76e2a3074fc27"
     },
     {
       "role": "source",
@@ -12680,8 +12680,8 @@
     {
       "role": "media",
       "path": "recordings/Get-SftpSession.showcase.cast.zst",
-      "bytes": 1280,
-      "sha256": "828aafbfa6b4a49d6dd4eba57c3401bf21d0f5ad231892af64c4c9f21b1e0356"
+      "bytes": 1286,
+      "sha256": "c4f291c39cb68d19a84f988ecd93ba16dcbb74fe359da467b9333c0fc9b76f65"
     },
     {
       "role": "source",
@@ -12698,8 +12698,8 @@
     {
       "role": "media",
       "path": "recordings/Get-SshHostKey.showcase.cast.zst",
-      "bytes": 1405,
-      "sha256": "4385078bd4ca8692f88433240538fafd24ed5ce86a680bea3376525b676dda9c"
+      "bytes": 1397,
+      "sha256": "4b076bdb5fd7a78bc2cff10bd33c562a924d012e9b122690b4f5e4a5106f3a95"
     },
     {
       "role": "source",
@@ -12716,8 +12716,8 @@
     {
       "role": "media",
       "path": "recordings/Get-SshTunnel.showcase.cast.zst",
-      "bytes": 1320,
-      "sha256": "e059896cae67dc11be00f3d31af8397202334f1127de24f8086bddd28e2c90ac"
+      "bytes": 1332,
+      "sha256": "a6e4b789c5de49abb11fece83b1c512373ac8c894b2399d528ddb3b0285cf741"
     },
     {
       "role": "source",
@@ -12734,8 +12734,8 @@
     {
       "role": "media",
       "path": "recordings/Invoke-SshCommand.showcase.cast.zst",
-      "bytes": 1317,
-      "sha256": "1b7740d41026ca91451882bdbf9f1fd6dbcc2b4813bde04e1d94529ce1e493ab"
+      "bytes": 1321,
+      "sha256": "42863553ef5cdef769d2da6b725c0c32eb2dd51972af704c68a1e4056b66b94a"
     },
     {
       "role": "source",
@@ -12752,8 +12752,8 @@
     {
       "role": "media",
       "path": "recordings/Move-SftpFile.showcase.cast.zst",
-      "bytes": 1365,
-      "sha256": "c70f81450df5a0212840f40335dce06bdd5a1b8a641c3331307e6679d65ae5c8"
+      "bytes": 1357,
+      "sha256": "cc06c0464c10541dc9e1598239b42bd990a117e7361a62443a6b523cf3002a91"
     },
     {
       "role": "source",
@@ -12771,7 +12771,7 @@
       "role": "media",
       "path": "recordings/New-SftpDirectory.showcase.cast.zst",
       "bytes": 1351,
-      "sha256": "4caeec75ae8766ab97dc9253ca3ccd5133b25d5284c0cb3449c8886b7b0d4c15"
+      "sha256": "7d04be7a95294b83f4634d19a2fafa3070223be8c3b210a865628fe4a383c873"
     },
     {
       "role": "source",
@@ -12789,7 +12789,7 @@
       "role": "media",
       "path": "recordings/New-SshTunnel.showcase.cast.zst",
       "bytes": 1327,
-      "sha256": "f33d88280db8e905e4dea27b1efe2c5761d42d6bc1f329688176514d106d7747"
+      "sha256": "3a9e914244df218aef7a9ef306669d61c853171f8a61ef9207fb768048b214e1"
     },
     {
       "role": "source",
@@ -12806,8 +12806,8 @@
     {
       "role": "media",
       "path": "recordings/Receive-ScpFile.showcase.cast.zst",
-      "bytes": 1380,
-      "sha256": "ed38fc06282ac236b8de3fa52b2619a47fa5a1f2ca3739a848a830dbb758a749"
+      "bytes": 1391,
+      "sha256": "9043c0da1dc478bbf936d70d4214d6279634f98d0468a7b7ea6a5dd284d075d2"
     },
     {
       "role": "source",
@@ -12824,8 +12824,8 @@
     {
       "role": "media",
       "path": "recordings/Receive-SftpFile.showcase.cast.zst",
-      "bytes": 1691,
-      "sha256": "430dcbe90187f94321a2858f85dff0e9b4e372608557a0d3db2d34a6a003df6d"
+      "bytes": 1707,
+      "sha256": "2b90243affdb08abea99c58de2f4262f984eb855fa21f2f77170464ca63fad6e"
     },
     {
       "role": "source",
@@ -12842,8 +12842,8 @@
     {
       "role": "media",
       "path": "recordings/Remove-SftpFile.showcase.cast.zst",
-      "bytes": 1241,
-      "sha256": "ab97126ae651144e90826150f9718f0db104bb1bce5f35e81eb1d3b019c8a571"
+      "bytes": 1236,
+      "sha256": "47dfc84cf9d96ab8561d4df44a25acaa214e5f9c8f8f9bb3ec2aba0301595d79"
     },
     {
       "role": "source",
@@ -12860,8 +12860,8 @@
     {
       "role": "media",
       "path": "recordings/Remove-SshTunnel.showcase.cast.zst",
-      "bytes": 1289,
-      "sha256": "a97059c7cb2d9cf3bf62cc9b11092d3cfb5de565505f86cf50b1b6109ffdcaf1"
+      "bytes": 1281,
+      "sha256": "ba13fd8fd6fa956775b7a1acd8b10131f2abe69200783d96c81a85958eb22ef4"
     },
     {
       "role": "source",
@@ -12878,8 +12878,8 @@
     {
       "role": "media",
       "path": "recordings/Send-ScpFile.showcase.cast.zst",
-      "bytes": 1415,
-      "sha256": "5eda1365f2f115e0bbbc715cc6e56bc37fe59715e7880dc574c11fa5f5b67103"
+      "bytes": 1413,
+      "sha256": "646a9e647d022749d3c5b9279e561d22af37e52953dbff62010500761fd4c0e3"
     },
     {
       "role": "source",
@@ -12896,8 +12896,8 @@
     {
       "role": "media",
       "path": "recordings/Send-SftpFile.showcase.cast.zst",
-      "bytes": 1557,
-      "sha256": "57d75c96c6368d0570e46e7a927ce1ff62d6f992b3eda6ebeb4f03f4a63904f2"
+      "bytes": 1582,
+      "sha256": "045e5bc945f0492ab0517b30f2cb57a2c40c45421daf885955f32ffd2c0e386e"
     },
     {
       "role": "source",
@@ -12914,8 +12914,8 @@
     {
       "role": "media",
       "path": "recordings/Set-SftpContent.showcase.cast.zst",
-      "bytes": 1177,
-      "sha256": "701096aba522a9b94f8b17c0a31da541c0383c249af7557f911d52071d4f685a"
+      "bytes": 1168,
+      "sha256": "e28ab7432abca58d44376e71eaedfffebf91e76f8a5ade6624ac8f05a062de1c"
     },
     {
       "role": "source",
@@ -12932,8 +12932,8 @@
     {
       "role": "media",
       "path": "recordings/Set-SftpPermission.showcase.cast.zst",
-      "bytes": 1277,
-      "sha256": "ba851a3719b9cc755d8dccf552ae8757a4ee7fb316b7b8114a06e55256617efb"
+      "bytes": 1287,
+      "sha256": "840fc43afdec83da9b5e755e5bf0e9c145f50070742012992f336d2873b577a8"
     },
     {
       "role": "source",
@@ -12950,8 +12950,8 @@
     {
       "role": "media",
       "path": "recordings/Start-SftpTestServer.showcase.cast.zst",
-      "bytes": 1532,
-      "sha256": "b213f5d4277335d183c8ebb294026b52d23342943d64a601cdc6e9a91186cb91"
+      "bytes": 1545,
+      "sha256": "bd37c7e198abff9ee84f58ed5dd30e641002a05b922a6096c3e9fc93a77eaf9a"
     },
     {
       "role": "source",
@@ -12968,8 +12968,8 @@
     {
       "role": "media",
       "path": "recordings/Stop-SftpTestServer.showcase.cast.zst",
-      "bytes": 1208,
-      "sha256": "35126a81fc14ea948781c375fe0cb027fb65f20506983d30311c242430f0ca05"
+      "bytes": 1201,
+      "sha256": "f1ab3326a93ca86185f4bf144355f7183371e97e78b3a55fc4e0375d75d1e39e"
     },
     {
       "role": "source",
@@ -12986,8 +12986,8 @@
     {
       "role": "media",
       "path": "recordings/Sync-SftpFolder.showcase.cast.zst",
-      "bytes": 1607,
-      "sha256": "12e5b7bbbc2c41ff90b6781556e396dfc3cb8005a35a0d8427b0ec31ec3384fe"
+      "bytes": 1598,
+      "sha256": "87c5dd7d7faa38a480cb00372bbb397d7596a68e4f782e5bbd69cd106e854f76"
     },
     {
       "role": "source",
@@ -13004,8 +13004,8 @@
     {
       "role": "media",
       "path": "recordings/Test-SftpPath.showcase.cast.zst",
-      "bytes": 1275,
-      "sha256": "c48c33fc9c319357c1a8a6c58b7b7b983934d85dfcf332555718ee4e5ddebefe"
+      "bytes": 1298,
+      "sha256": "5f70f7a527a815749038ae52df6eff4e3b927e867d2a65c3af1c96955bef35e7"
     },
     {
       "role": "source",
