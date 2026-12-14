@@ -36,7 +36,7 @@
         },
         {
           "action": "Marker",
-          "text": "Start with a deployment form"
+          "text": "Open a native PowerShell layout in the designer"
         },
         {
           "y": 23,
@@ -71,7 +71,7 @@
         {
           "action": "MouseMove",
           "x": 60,
-          "y": 5,
+          "y": 20,
           "button": "Left",
           "name": "Move to the preview container",
           "durationMilliseconds": 450
@@ -87,7 +87,7 @@
         {
           "action": "MouseUp",
           "x": 60,
-          "y": 5,
+          "y": 20,
           "button": "Left",
           "name": "Release the control onto the preview"
         },
@@ -102,6 +102,18 @@
         {
           "action": "Delay",
           "milliseconds": 2640
+        },
+        {
+          "action": "Marker",
+          "text": "Inspect the placed control in Properties"
+        },
+        {
+          "key": "F3",
+          "action": "SendKey"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
         },
         {
           "y": 1,
@@ -131,7 +143,7 @@
         },
         {
           "action": "SendKey",
-          "key": "Escape"
+          "key": "F10"
         },
         {
           "name": "Scene1Done",
@@ -141,72 +153,95 @@
       ]
     },
     {
-      "command": "$saved | Invoke-Tui",
+      "command": [
+        "$result = $saved | Invoke-Tui -State @{ phase = 0.0 } -TickInterval 250 -OnTick {",
+        "    param($tuiEvent, $state)",
+        "    $state.phase += 0.1",
+        "    $state.load = 50 + 35 * [math]::Sin($state.phase)",
+        "} -OnEvent {",
+        "    param($tuiEvent, $state)",
+        "    if ($tuiEvent.Kind -eq 'Click' -and $tuiEvent.Id -in 'accept', 'button1') {",
+        "        @{ Close = $true; Value = $state.name }",
+        "    }",
+        "}",
+        "if ($result.Cancelled -or $result.Value -ne 'Release operator') {",
+        "    throw 'The saved layout did not return the edited operator name.'",
+        "}",
+        "Write-Output \"Accepted: $($result.Value)\""
+      ],
       "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
         {
-          "action": "Delay",
-          "milliseconds": 2640
+          "timeoutSeconds": 25,
+          "action": "WaitForText",
+          "text": "A TUI from PowerShell data"
         },
         {
           "action": "Marker",
-          "text": "Run the saved TUI"
+          "text": "Run the saved layout with live chart updates"
         },
         {
           "action": "Delay",
-          "milliseconds": 2970
+          "milliseconds": 2600
+        },
+        {
+          "key": "Ctrl+A",
+          "action": "SendKey"
+        },
+        {
+          "action": "SendText",
+          "text": "Release operator"
+        },
+        {
+          "timeoutSeconds": 15,
+          "action": "WaitForText",
+          "text": "Release operator"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2100
+        },
+        {
+          "key": "Tab",
+          "action": "SendKey"
         },
         {
           "action": "Marker",
-          "text": "Navigate the saved form controls"
+          "text": "Submit the edited form and return its value"
         },
         {
-          "key": "Tab",
+          "action": "Delay",
+          "milliseconds": 1400
+        },
+        {
+          "key": "Enter",
           "action": "SendKey"
         },
         {
-          "action": "Delay",
-          "milliseconds": 2310
+          "timeoutSeconds": 30,
+          "action": "WaitSignal",
+          "name": "Scene2Done"
         },
         {
-          "key": "Tab",
-          "action": "SendKey"
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 2310
-        },
-        {
-          "key": "Tab",
-          "action": "SendKey"
+          "timeoutSeconds": 12,
+          "action": "WaitForText",
+          "text": "Accepted: Release operator"
         },
         {
           "action": "Delay",
-          "milliseconds": 2310
-        },
-        {
-          "action": "Delay",
-          "milliseconds": 2970
+          "milliseconds": 1600
         },
         {
           "action": "Marker",
           "text": "Showcase end"
-        },
-        {
-          "action": "SendKey",
-          "key": "Escape"
-        },
-        {
-          "action": "WaitSignal",
-          "name": "Scene2Done",
-          "timeoutSeconds": 30
         }
       ]
     }
   ],
   "inputPaths": [
-    "Show-TuiDesigner.example.json"
+    "Show-TuiDesigner.example.json",
+    "fixtures/NativeLayout.psd1"
   ]
 }

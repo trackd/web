@@ -2,16 +2,10 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-AzureDevOpsManager",
-  "title": "Preview a work-management view without an organization",
-  "useCase": "See the Azure DevOps interface with sample work items.",
-  "whatToNotice": "This preview replays saved UI frames. It does not run Show-AzureDevOpsManager or connect to Azure DevOps.",
-  "mode": "seeded-ui-replay",
-  "followAlongCode": "Show-AzureDevOpsManager -Organization dnceng-public -Project public -View Pipelines -ReadOnly -ExcludeTab Boards,WorkItems,Stories,Tasks,PullRequests,Backlog",
-  "prerequisites": "For a live public-data recording, the current Gallery release requires an Azure CLI sign-in with an Azure DevOps token. The included preflight fails without opening a browser when that token is unavailable.",
-  "links": [
-    {
-      "label": "Public .NET pipeline project",
-      "url": "https://dev.azure.com/dnceng-public/public/_build"
-    }
-  ]
+  "title": "Triage a release board and inspect its pipeline runs",
+  "useCase": "Follow fictional release work from the board to work item details and pipeline results.",
+  "whatToNotice": "The real manager UI reads fixture responses. Click through work items and compare successful and failed builds.",
+  "mode": "fixture-ui-execution",
+  "followAlongCode": "Show-AzureDevOpsManager -Organization <organization> -Project <project> -ReadOnly",
+  "prerequisites": "Following along with your organization requires Azure CLI sign-in and project access. The recording uses fictional data."
 }

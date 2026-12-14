@@ -33,3 +33,21 @@ $env:COLORTERM = 'truecolor'
 Import-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop
 Set-Location (Join-Path $PSScriptRoot '.fixtures/long')
 $global:fullscreenDocsClock = [Diagnostics.Stopwatch]::StartNew()
+
+# Signed matrix from fullscreen's examples/WaterfallHeatmap.ps1.
+$chartRows = @(
+    [pscustomobject]@{ Category = 'Sales';   Change = 20;    Target = -20 }
+    [pscustomobject]@{ Category = 'Costs';   Change = -5;    Target = 0 }
+    [pscustomobject]@{ Category = 'Flat';    Change = 0;     Target = 15 }
+    [pscustomobject]@{ Category = 'Missing'; Change = $null; Target = 25 }
+    [pscustomobject]@{ Category = 'Refunds'; Change = -25;   Target = 0 }
+    [pscustomobject]@{ Category = 'Other';   Change = 15;    Target = 10 }
+)
+
+# Load and target spokes from fullscreen's examples/RadialCharts.ps1.
+$loadRows = @(
+    [pscustomobject]@{ Category = 'CPU';     Load = 25;  Target = 50 }
+    [pscustomobject]@{ Category = 'Memory';  Load = 50;  Target = 60 }
+    [pscustomobject]@{ Category = 'Disk';    Load = 75;  Target = 70 }
+    [pscustomobject]@{ Category = 'Network'; Load = 100; Target = 80 }
+)

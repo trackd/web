@@ -53,10 +53,16 @@
       ],
       "changingImages": true,
       "allowNoMidpointImages": true
+    },
+    "Show-TuiDesigner.mouse.cast": {
+      "endingIncludes": [
+        "Accepted: Release operator"
+      ]
     }
   },
   "labels": {
-    "fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data"
+    "fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data",
+    "Show-AzureDevOpsManager.cast": "Azure DevOps manager UI · fictional release data"
   },
   "examples": [
     {
@@ -79,7 +85,7 @@
       ],
       "cast": "Show-GitManager.history.cast",
       "playbook": "Show-GitManager.json",
-      "title": "Explore PowerShell history, diffs, branches and worktrees",
+      "title": "Explore PowerShell history, diffs, branches and working tree",
       "description": "Inspect real PowerShell commits, branches and working-tree context without changing the repository.",
       "presentation": true,
       "dataSource": "public-github-repository"
@@ -91,7 +97,7 @@
       ],
       "cast": "Show-GitHubManager.pullrequests.cast",
       "playbook": "Show-GitHubManager.json",
-      "title": "Tour PowerShell pull requests, issues, runs and workflows",
+      "title": "Review a pull request and follow its CI activity",
       "description": "Inspect development activity for a public GitHub repository without opening separate browser tabs.",
       "presentation": true,
       "dataSource": "public-github-readonly"
@@ -147,8 +153,8 @@
       ],
       "cast": "Show-TuiDesigner.mouse.cast",
       "playbook": "Show-TuiDesigner.json",
-      "title": "Design, save and run a terminal form",
-      "description": "Move from a visual control layout to a saved definition that a script can run.",
+      "title": "Edit, save and submit a PowerShell form with a live chart",
+      "description": "Start with the NativeLayout example, drag in a control, inspect it, and run the saved form with live chart callbacks.",
       "presentation": true
     },
     {
@@ -171,13 +177,14 @@
       ],
       "cast": "Show-AzureDevOpsManager.cast",
       "playbook": "Show-AzureDevOpsManager.json",
-      "title": "Preview a work-management view without an organization",
-      "description": "Inspect the interface vocabulary using fictional Azure DevOps work items.",
-      "kind": "seeded-ui-replay",
+      "title": "Triage a release board and inspect its pipeline runs",
+      "description": "Follow fictional work items from a Kanban board into work item details and pipeline results in the Azure DevOps manager UI.",
+      "kind": "fixture-ui-execution",
       "dataSource": "synthetic",
       "presentation": true,
       "inputPaths": [
-        "fixtures/azure-preview/screen.ansi",
+        "fixtures/azure-preview/AzurePreviewHandler.cs",
+        "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
         "Show-AzureDevOpsManager.example.json"
       ]
     },
@@ -253,8 +260,8 @@
       ],
       "cast": "Out-Chart.sixel.cast",
       "playbook": "Out-Chart.json",
-      "title": "Investigate service latency and inspect the underlying objects",
-      "description": "Compare several fictional worker measurements in a chart without leaving PowerShell.",
+      "title": "Explore live latency, a signed heatmap and a resource radar",
+      "description": "Inspect refreshing service measurements, then compare actual and target values in two charts from the fullscreen examples.",
       "presentation": true,
       "requiresSixel": true
     },

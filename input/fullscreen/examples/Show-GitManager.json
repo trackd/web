@@ -18,122 +18,129 @@
       "timeoutSeconds": 150,
       "interactions": [
         {
-          "text": "GIT",
-          "action": "WaitForText",
-          "timeoutSeconds": 45
-        },
-        {
-          "milliseconds": 1500,
-          "action": "Delay"
-        },
-        {
-          "text": "Showcase start",
-          "action": "Marker"
-        },
-        {
-          "text": "Browse real PowerShell/PowerShell data",
-          "action": "Marker"
-        },
-        {
-          "milliseconds": 6000,
-          "action": "Delay"
-        },
-        {
-          "key": "Down",
-          "action": "SendKey"
-        },
-        {
-          "milliseconds": 3500,
-          "action": "Delay"
-        },
-        {
-          "key": "Down",
-          "action": "SendKey"
-        },
-        {
-          "milliseconds": 3500,
-          "action": "Delay"
-        },
-        {
-          "text": "Expand the selected commit diff",
-          "action": "Marker"
-        },
-        {
-          "key": "Enter",
-          "action": "SendKey"
-        },
-        {
-          "milliseconds": 6000,
-          "action": "Delay"
-        },
-        {
-          "key": "Escape",
-          "action": "SendKey"
-        },
-        {
           "action": "WaitForText",
           "text": "History page",
-          "timeoutSeconds": 15
+          "timeoutSeconds": 40
         },
         {
-          "milliseconds": 1500,
-          "action": "Delay"
+          "action": "Marker",
+          "text": "Showcase start"
         },
         {
-          "text": "Branches and upstream tracking",
-          "action": "Marker"
+          "action": "Marker",
+          "text": "Open a commit diff"
         },
         {
-          "text": "4",
-          "action": "SendText"
+          "action": "Delay",
+          "milliseconds": 2000
         },
         {
-          "milliseconds": 6000,
-          "action": "Delay"
+          "action": "MouseMove",
+          "x": 27,
+          "y": 6,
+          "durationMilliseconds": 450
         },
         {
-          "key": "Down",
-          "action": "SendKey"
+          "action": "MouseClick",
+          "x": 27,
+          "y": 6,
+          "button": "Left"
         },
         {
-          "milliseconds": 3000,
-          "action": "Delay"
+          "action": "SendKey",
+          "key": "Enter"
         },
         {
-          "text": "Remotes and repository worktrees",
-          "action": "Marker"
+          "action": "Delay",
+          "milliseconds": 3800
         },
         {
-          "text": "5",
-          "action": "SendText"
+          "action": "SendKey",
+          "key": "Down"
         },
         {
-          "milliseconds": 4500,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 1000
         },
         {
-          "text": "6",
-          "action": "SendText"
+          "action": "SendKey",
+          "key": "Escape"
         },
         {
-          "milliseconds": 4500,
-          "action": "Delay"
+          "action": "Marker",
+          "text": "Compare local and tracking branches"
         },
         {
-          "text": "3",
-          "action": "SendText"
+          "action": "MouseMove",
+          "x": 40,
+          "y": 1,
+          "durationMilliseconds": 450
         },
         {
-          "milliseconds": 4000,
-          "action": "Delay"
+          "action": "MouseClick",
+          "x": 40,
+          "y": 1,
+          "button": "Left"
         },
         {
-          "text": "Showcase end",
-          "action": "Marker"
+          "action": "Delay",
+          "milliseconds": 1500
         },
         {
-          "text": "q",
-          "action": "SendText"
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "Marker",
+          "text": "See the checked-out worktree and its HEAD"
+        },
+        {
+          "action": "MouseMove",
+          "x": 65,
+          "y": 1,
+          "durationMilliseconds": 450
+        },
+        {
+          "action": "MouseClick",
+          "x": 65,
+          "y": 1,
+          "button": "Left"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2500
+        },
+        {
+          "action": "Marker",
+          "text": "Check the working tree"
+        },
+        {
+          "action": "MouseMove",
+          "x": 6,
+          "y": 1,
+          "durationMilliseconds": 450
+        },
+        {
+          "action": "MouseClick",
+          "x": 6,
+          "y": 1,
+          "button": "Left"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1800
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendText",
+          "text": "q"
         }
       ]
     }

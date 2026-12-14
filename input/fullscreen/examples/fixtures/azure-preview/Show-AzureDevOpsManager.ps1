@@ -1,9 +1,13 @@
-. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')
 $ErrorActionPreference = 'Stop'
-$escape = [char]27
-[Console]::Write("$escape[2J$escape[H")
-[Console]::Write([IO.File]::ReadAllText((Join-Path $PSScriptRoot screen.ansi)))
-[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/SEEDED_READY'), '')
-Start-Sleep -Seconds 2
-[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/EXAMPLE_COMPLETE'), '')
-Start-Sleep -Seconds 1
+Add-Type -Path (Join-Path $PSScriptRoot 'AzurePreviewHandler.cs')
+$client = [fullscreen.Development.AzureDevOpsClient]::new('atlas-preview', 'fixture', $true, [AzurePreviewHandler]::new())
+$backend = [fullscreen.Development.AzureDevOpsBackend]::new($client, 'Atlas', 'Release')
+$app = [fullscreen.Development.DeveloperApp]::new(
+    $backend, 0, 30, $true, $false, [string[]]@('Stories', 'Tasks', 'Backlog', 'PullRequests')
+)
+try {
+    [fullscreen.Hosting.FullscreenHost]::Run($app, [Threading.CancellationToken]::None)
+}
+finally {
+    $app.Dispose()
+}

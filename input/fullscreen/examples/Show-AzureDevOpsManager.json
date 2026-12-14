@@ -1,29 +1,127 @@
 {
   "version": 1,
-  "scriptPath": "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
+  "module": "fullscreen",
+  "commands": [
+    "Show-AzureDevOpsManager"
+  ],
+  "setupScriptPath": "Show-AzureDevOpsManager.1.pre.ps1",
+  "columns": 130,
+  "rows": 36,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
   "steps": [
     {
-      "action": "WaitForFile",
-      "filePath": "fixtures/azure-preview/.signals/SEEDED_READY",
-      "timeoutSeconds": 30
-    },
-    {
-      "text": "Showcase start",
-      "action": "Marker"
-    },
-    {
-      "action": "WaitForFile",
-      "filePath": "fixtures/azure-preview/.signals/EXAMPLE_COMPLETE",
-      "timeoutSeconds": 30
-    },
-    {
-      "text": "Showcase end",
-      "action": "Marker"
+      "command": "& $azureDemoPath",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 150,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "Release stories",
+          "timeoutSeconds": 40
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Triage the release board"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1600
+        },
+        {
+          "text": "Cache deployment",
+          "action": "WaitForText",
+          "timeoutSeconds": 12
+        },
+        {
+          "action": "Marker",
+          "text": "Open a card and read its acceptance criteria"
+        },
+        {
+          "y": 10,
+          "x": 58,
+          "durationMilliseconds": 450,
+          "action": "MouseMove"
+        },
+        {
+          "y": 10,
+          "button": "Left",
+          "x": 58,
+          "action": "MouseClick"
+        },
+        {
+          "text": "validation run",
+          "timeoutSeconds": 12,
+          "action": "WaitForText"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3200
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 450
+        },
+        {
+          "action": "Marker",
+          "text": "Compare pipeline runs"
+        },
+        {
+          "action": "MouseMove",
+          "x": 32,
+          "y": 1,
+          "durationMilliseconds": 450
+        },
+        {
+          "action": "MouseClick",
+          "x": 32,
+          "y": 1,
+          "button": "Left"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Release validation",
+          "timeoutSeconds": 40
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2500
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendText",
+          "text": "q"
+        }
+      ]
     }
   ],
-  "setupScriptPath": "fixtures/azure-preview/Signals.Setup.ps1",
-  "rows": 40,
-  "exitTimeoutSeconds": 8,
-  "columns": 130,
-  "workingDirectory": "fixtures/azure-preview"
+  "inputPaths": [
+    "fixtures/azure-preview/AzurePreviewHandler.cs",
+    "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
+    "Show-AzureDevOpsManager.example.json"
+  ]
 }

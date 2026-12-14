@@ -2,8 +2,18 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-TuiDesigner",
-  "title": "Design and run a form",
-  "useCase": "Add a button to a form, save the layout and run it.",
-  "whatToNotice": "The recording uses the mouse to place the control. The saved definition contains the resulting control tree.",
-  "mode": "execution"
+  "title": "Design, run and submit a native PowerShell form",
+  "useCase": "Open the NativeLayout.psd1 example, add a control, then run the saved form with live load samples.",
+  "whatToNotice": "Drag a button onto the preview, inspect its properties, save the layout, then submit an edited operator name while the chart updates.",
+  "mode": "execution",
+  "links": [
+    {
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/NativeLayout.psd1",
+      "label": "Native PowerShell layout"
+    },
+    {
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/DesignerStarter.ps1",
+      "label": "Designer starter with chart and event callbacks"
+    }
+  ]
 }
