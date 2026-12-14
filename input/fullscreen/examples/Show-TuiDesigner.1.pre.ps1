@@ -10,15 +10,23 @@ foreach ($name in @('designer.tui.json', 'designer.tui.ps1')) {
         Remove-Item -LiteralPath $path
     }
 }
-$signals = Join-Path $PSScriptRoot '.signals'
-[void][IO.Directory]::CreateDirectory($signals)
-Get-ChildItem -LiteralPath $signals -File | Remove-Item -Force
-$ErrorActionPreference = 'Stop'
-[void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '.signals'))
 Remove-Item Env:NO_COLOR -ErrorAction SilentlyContinue
 $env:TERM = 'xterm-256color'
 $env:COLORTERM = 'truecolor'
 Import-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop
 $path = Join-Path $PSScriptRoot '.fixtures/designer.tui.json'
-$layout = New-TuiDefinition -Title 'Atlas deployment' -State @{ name = 'Demo operator' }
+$layout = Import-TuiDefinition -LiteralPath (Join-Path $PSScriptRoot 'fixtures/NativeLayout.psd1')
 $initialCount = @($layout.Root.Children).Count
+
+$appPath = [IO.Path]::ChangeExtension($path, '.ps1')
+$editorCommand = Get-Command -Name vim -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($editorCommand) {
+    $editorPath = $editorCommand.Source
+}
+elseif ($IsWindows) {
+    $gitPath = (Get-Command -Name git -CommandType Application | Select-Object -First 1).Source
+    $editorPath = Join-Path (Split-Path (Split-Path $gitPath)) 'usr/bin/vim.exe'
+}
+if (-not $editorPath -or -not (Test-Path -LiteralPath $editorPath -PathType Leaf)) {
+    throw 'Vim is required to record the Designer code-editing scene.'
+}

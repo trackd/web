@@ -2,8 +2,18 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Out-Chart",
-  "title": "Compare service latency",
+  "title": "Live latency, signed heatmap and resource radar",
   "useCase": "Compare latency across six sample services, then inspect their other fields in the chart.",
-  "whatToNotice": "Samples update once per second. The detail view also shows throughput, error rates and ownership from the same objects.",
-  "mode": "execution"
+  "whatToNotice": "Watch live latency samples change, inspect a service, compare signed changes in a heatmap, then compare actual and target load on a radar chart.",
+  "mode": "execution",
+  "links": [
+    {
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/WaterfallHeatmap.ps1",
+      "label": "Waterfall and heatmap example"
+    },
+    {
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/RadialCharts.ps1",
+      "label": "Radial charts example"
+    }
+  ]
 }

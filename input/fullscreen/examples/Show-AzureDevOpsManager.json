@@ -1,29 +1,316 @@
 {
   "version": 1,
-  "scriptPath": "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
+  "module": "fullscreen",
+  "commands": [
+    "Show-AzureDevOpsManager"
+  ],
+  "setupScriptPath": "Show-AzureDevOpsManager.1.pre.ps1",
+  "columns": 130,
+  "rows": 36,
+  "typingIntervalMilliseconds": 0,
+  "exitTimeoutSeconds": 8,
   "steps": [
     {
-      "action": "WaitForFile",
-      "filePath": "fixtures/azure-preview/.signals/SEEDED_READY",
-      "timeoutSeconds": 30
-    },
-    {
-      "text": "Showcase start",
-      "action": "Marker"
-    },
-    {
-      "action": "WaitForFile",
-      "filePath": "fixtures/azure-preview/.signals/EXAMPLE_COMPLETE",
-      "timeoutSeconds": 30
-    },
-    {
-      "text": "Showcase end",
-      "action": "Marker"
+      "command": "& $azureDemoPath",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 210,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "Release stories",
+          "timeoutSeconds": 40
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "text": "Read the team dashboard and board analytics graphs",
+          "action": "Marker"
+        },
+        {
+          "action": "WaitForText",
+          "timeoutSeconds": 24,
+          "text": "TEAM DASHBOARD"
+        },
+        {
+          "milliseconds": 2400,
+          "action": "Delay"
+        },
+        {
+          "text": "y",
+          "action": "SendText"
+        },
+        {
+          "action": "WaitForText",
+          "timeoutSeconds": 24,
+          "text": "Cumulative flow"
+        },
+        {
+          "milliseconds": 2900,
+          "action": "Delay"
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 2400,
+          "action": "Delay"
+        },
+        {
+          "key": "PageDown",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 2100,
+          "action": "Delay"
+        },
+        {
+          "key": "Escape",
+          "action": "SendKey"
+        },
+        {
+          "milliseconds": 500,
+          "action": "Delay"
+        },
+        {
+          "action": "Marker",
+          "text": "Triage the release board"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1600
+        },
+        {
+          "text": "Cache deployment",
+          "action": "WaitForText",
+          "timeoutSeconds": 12
+        },
+        {
+          "action": "Marker",
+          "text": "Open a card and read its acceptance criteria"
+        },
+        {
+          "y": 10,
+          "x": 58,
+          "durationMilliseconds": 450,
+          "action": "MouseMove"
+        },
+        {
+          "y": 10,
+          "button": "Left",
+          "x": 58,
+          "action": "MouseClick"
+        },
+        {
+          "text": "validation run",
+          "timeoutSeconds": 12,
+          "action": "WaitForText"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3200
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 450
+        },
+        {
+          "action": "Marker",
+          "text": "Review work items and the sprint scope"
+        },
+        {
+          "action": "SendText",
+          "text": "2"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "SendText",
+          "text": "u"
+        },
+        {
+          "action": "WaitForText",
+          "text": "SPRINT REVIEW",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2700
+        },
+        {
+          "action": "SendKey",
+          "key": "PageDown"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 500
+        },
+        {
+          "action": "Marker",
+          "text": "Compare stories, tasks and backlog order"
+        },
+        {
+          "action": "SendText",
+          "text": "3"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Ship the release dashboard",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
+          "action": "SendText",
+          "text": "4"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Validate the staging smoke test",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
+        },
+        {
+          "action": "SendText",
+          "text": "5"
+        },
+        {
+          "action": "WaitForText",
+          "text": "team planning order",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
+        },
+        {
+          "action": "Marker",
+          "text": "Inspect pull requests and their review status"
+        },
+        {
+          "action": "SendText",
+          "text": "6"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Wire up the release health gate",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2400
+        },
+        {
+          "action": "Marker",
+          "text": "Open the pipeline flow and its artifacts"
+        },
+        {
+          "action": "SendText",
+          "text": "7"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Release validation",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Validate release",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2400
+        },
+        {
+          "action": "SendText",
+          "text": "2"
+        },
+        {
+          "action": "WaitForText",
+          "text": "health-report",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2600
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 600
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendText",
+          "text": "q"
+        }
+      ]
     }
   ],
-  "setupScriptPath": "fixtures/azure-preview/Signals.Setup.ps1",
-  "rows": 40,
-  "exitTimeoutSeconds": 8,
-  "columns": 130,
-  "workingDirectory": "fixtures/azure-preview"
+  "inputPaths": [
+    "fixtures/azure-preview/AzurePreviewHandler.cs",
+    "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
+    "Show-AzureDevOpsManager.example.json"
+  ]
 }

@@ -2,8 +2,18 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-TuiDesigner",
-  "title": "Design and run a form",
-  "useCase": "Add a button to a form, save the layout and run it.",
-  "whatToNotice": "The recording uses the mouse to place the control. The saved definition contains the resulting control tree.",
-  "mode": "execution"
+  "title": "Build a terminal app, edit the PowerShell and run it",
+  "useCase": "Open the native layout, add a control, then edit the generated PowerShell launcher in Vim and run it with live chart updates.",
+  "whatToNotice": "The generated launcher includes a state reference and callback stubs. The edit wires the submit result and the chart update.",
+  "mode": "execution",
+  "links": [
+    {
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/NativeLayout.psd1",
+      "label": "Native PowerShell layout"
+    },
+    {
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/DesignerStarter.ps1",
+      "label": "Designer starter with chart and event callbacks"
+    }
+  ]
 }

@@ -53,10 +53,16 @@
       ],
       "changingImages": true,
       "allowNoMidpointImages": true
+    },
+    "Show-TuiDesigner.mouse.cast": {
+      "endingIncludes": [
+        "Accepted: Release operator"
+      ]
     }
   },
   "labels": {
-    "fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data"
+    "fullscreen.layout-workflow.cast": "Shared layout workflow · real cmdlet executions · synthetic data",
+    "Show-AzureDevOpsManager.cast": "Azure DevOps manager UI · fictional release data"
   },
   "examples": [
     {
@@ -79,8 +85,8 @@
       ],
       "cast": "Show-GitManager.history.cast",
       "playbook": "Show-GitManager.json",
-      "title": "Explore PowerShell history, diffs, branches and worktrees",
-      "description": "Inspect real PowerShell commits, branches and working-tree context without changing the repository.",
+      "title": "Tour all eight Git views in a disposable PowerShell checkout",
+      "description": "Open a commit diff, inspect the working tree and index, then browse branches, worktrees, remotes, stashes, and tags.",
       "presentation": true,
       "dataSource": "public-github-repository"
     },
@@ -91,8 +97,8 @@
       ],
       "cast": "Show-GitHubManager.pullrequests.cast",
       "playbook": "Show-GitHubManager.json",
-      "title": "Tour PowerShell pull requests, issues, runs and workflows",
-      "description": "Inspect development activity for a public GitHub repository without opening separate browser tabs.",
+      "title": "Tour all four GitHub tabs and open a run monitor",
+      "description": "Review pull requests and issues, inspect the job flow and artifacts in a workflow run, and browse the workflow list.",
       "presentation": true,
       "dataSource": "public-github-readonly"
     },
@@ -103,8 +109,8 @@
       ],
       "cast": "Show-Commander.walkthrough.cast",
       "playbook": "Show-Commander.json",
-      "title": "Compare two project folders side by side",
-      "description": "Use a dual-pane interface to navigate a pair of disposable project folders.",
+      "title": "Compare release artifacts and source files",
+      "description": "Inspect a release pane beside the source project, then preview files, move focus between panes, and mark files.",
       "presentation": true
     },
     {
@@ -114,8 +120,8 @@
       ],
       "cast": "Show-LogViewer.walkthrough.cast",
       "playbook": "Show-LogViewer.json",
-      "title": "Follow and inspect a fictional application log",
-      "description": "Keep a growing application log readable through a terminal interface.",
+      "title": "Follow a live release log and investigate an incident",
+      "description": "Tail a fixture as new release events arrive, then filter the merged logs by severity, search for timeouts, and bookmark an entry.",
       "presentation": true
     },
     {
@@ -125,8 +131,8 @@
       ],
       "cast": "Show-FileManager.walkthrough.cast",
       "playbook": "Show-FileManager.json",
-      "title": "Browse a project with rich file previews",
-      "description": "Inspect local source and data files while keeping directory context visible.",
+      "title": "Preview release files and browse hidden source files",
+      "description": "Inspect a release folder with previews, then search and mark files in the source folder and switch tabs.",
       "presentation": true
     },
     {
@@ -136,8 +142,8 @@
       ],
       "cast": "fullscreen.layout-workflow.cast",
       "playbook": "Invoke-Tui.json",
-      "title": "Run an approval dialog with typed state",
-      "description": "Connect a saved layout to application state and return a decision to the calling script.",
+      "title": "Navigate settings tabs and submit a typed approval",
+      "description": "Open the fullscreen settings example and move between its tabs, then edit and submit an approval backed by native PowerShell state.",
       "presentation": true
     },
     {
@@ -147,8 +153,8 @@
       ],
       "cast": "Show-TuiDesigner.mouse.cast",
       "playbook": "Show-TuiDesigner.json",
-      "title": "Design, save and run a terminal form",
-      "description": "Move from a visual control layout to a saved definition that a script can run.",
+      "title": "Build a terminal app, edit the PowerShell and run it",
+      "description": "Open the native layout, add a control, then edit the generated PowerShell launcher in Vim and run it with live chart updates.",
       "presentation": true
     },
     {
@@ -158,8 +164,8 @@
       ],
       "cast": "New-TuiDefinition.showcase.cast",
       "playbook": "New-TuiDefinition.json",
-      "title": "Inspect a native layout and its root",
-      "description": "Keep a terminal application definition separate from its execution.",
+      "title": "Build a status panel and a live load layout",
+      "description": "Compose a bound status panel, then create a chart layout that uses the same window and control definitions as a full TUI.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -171,13 +177,14 @@
       ],
       "cast": "Show-AzureDevOpsManager.cast",
       "playbook": "Show-AzureDevOpsManager.json",
-      "title": "Preview a work-management view without an organization",
-      "description": "Inspect the interface vocabulary using fictional Azure DevOps work items.",
-      "kind": "seeded-ui-replay",
+      "title": "Tour every Azure DevOps tab from sprint charts to pipeline artifacts",
+      "description": "Inspect a fictional Kanban board, sprint graphs, stories, tasks, backlog order, pull requests, and a pipeline run with artifacts.",
+      "kind": "fixture-ui-execution",
       "dataSource": "synthetic",
       "presentation": true,
       "inputPaths": [
-        "fixtures/azure-preview/screen.ansi",
+        "fixtures/azure-preview/AzurePreviewHandler.cs",
+        "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
         "Show-AzureDevOpsManager.example.json"
       ]
     },
@@ -188,8 +195,8 @@
       ],
       "cast": "Export-TuiDefinition.showcase.cast",
       "playbook": "Export-TuiDefinition.json",
-      "title": "Save a layout without generating a launcher",
-      "description": "Check a TUI definition into a project as a portable JSON document.",
+      "title": "Save portable JSON and generate a linked PowerShell app",
+      "description": "Export the same native layout as data for source control and as a linked app with a companion layout.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -201,8 +208,8 @@
       ],
       "cast": "Get-FullscreenTheme.showcase.cast",
       "playbook": "Get-FullscreenTheme.json",
-      "title": "Inspect a palette before customizing it",
-      "description": "Start a custom theme from a built-in palette instead of guessing color names.",
+      "title": "Compare built-in palettes and preview a chart accent",
+      "description": "Read the color roles, compare Nord and Monokai on identical data, and preview an accent override.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -214,8 +221,8 @@
       ],
       "cast": "Get-TuiControl.showcase.cast",
       "playbook": "Get-TuiControl.json",
-      "title": "Discover a table control before composing it",
-      "description": "Inspect a reusable control and its supported properties before authoring a layout.",
+      "title": "Find controls and compare table and chart bindings",
+      "description": "Inspect the table's row and selection bindings, then use chart metadata to compare a different control's properties.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -227,8 +234,8 @@
       ],
       "cast": "Import-TuiDefinition.showcase.cast",
       "playbook": "Import-TuiDefinition.json",
-      "title": "Import and inspect a native layout definition",
-      "description": "Validate a saved application definition before opening its interface.",
+      "title": "Load native PSD1 and round-trip edited JSON",
+      "description": "Read the repo's native layout, change the app title, and import the JSON version to check the original bindings.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -240,8 +247,8 @@
       ],
       "cast": "New-TuiControl.showcase.cast",
       "playbook": "New-TuiControl.json",
-      "title": "Compose and inspect native control definitions",
-      "description": "Compose controls as data before connecting them to application behavior.",
+      "title": "Build a reusable action row and a bound chart",
+      "description": "Compose named controls into a status panel with a live range chart and a clear exit action.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -253,8 +260,8 @@
       ],
       "cast": "Out-Chart.sixel.cast",
       "playbook": "Out-Chart.json",
-      "title": "Investigate service latency and inspect the underlying objects",
-      "description": "Compare several fictional worker measurements in a chart without leaving PowerShell.",
+      "title": "Explore live latency, a signed heatmap and a resource radar",
+      "description": "Inspect refreshing service measurements, then compare actual and target values in two charts from the fullscreen examples.",
       "presentation": true,
       "requiresSixel": true
     },
@@ -265,8 +272,8 @@
       ],
       "cast": "Show-ObjectTable.help-3.cast",
       "playbook": "Show-ObjectTable.json",
-      "title": "Investigate worker health in Table, Inspect and JSON views",
-      "description": "Explore a fictional worker inventory, inspect nested health metadata, then read the same native objects as JSON.",
+      "title": "Pick busy workers and explore Table, Inspect and JSON",
+      "description": "Return marked PowerShell objects, expand nested health data, and inspect its serialized JSON from the same object table.",
       "presentation": true
     }
   ],

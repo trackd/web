@@ -5,21 +5,56 @@
   "module": "fullscreen",
   "steps": [
     {
-      "title": "Create a native layout definition",
-      "holdMilliseconds": 8000,
-      "timeoutSeconds": 90,
-      "command": "$rootControl = New-TuiControl TextBlock -Id heading -Text 'Atlas deployment review'\n$layout = New-TuiDefinition -Title 'Deployment review' -Root $rootControl\n$layout"
+      "title": "Build a deployment status panel",
+      "command": [
+        "$status = New-TuiControl TextBlock -Id status -Bind message",
+        "$panel = New-TuiDefinition -Title 'Deployment status' -Root $status -State @{ message = 'Staging ready' }",
+        "$panel"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
     },
     {
-      "title": "Inspect the root control",
-      "holdMilliseconds": 7000,
-      "timeoutSeconds": 90,
-      "command": "$layout.Root.Type\n$layout.Root.Text"
+      "title": "Compose a chart and bound input from the native example",
+      "command": [
+        "$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'",
+        "$starter = Import-TuiDefinition -LiteralPath $native",
+        "$layout = New-TuiDefinition -Title 'Release load' -Root $starter.Root -State @{ name = 'Release worker'; load = 68 }",
+        "$layout.Root.Children"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
+    },
+    {
+      "command": "$layout | Invoke-Tui",
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "A TUI from PowerShell data",
+          "timeoutSeconds": 20
+        },
+        {
+          "action": "Marker",
+          "text": "Preview the complete definition"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3600
+        },
+        {
+          "action": "SendKey",
+          "key": "F10"
+        }
+      ],
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 75
     }
   ],
   "rows": 40,
   "inputPaths": [
-    "New-TuiDefinition.example.json"
+    "New-TuiDefinition.example.json",
+    "fixtures/NativeLayout.psd1"
   ],
   "columns": 120,
   "version": 1,

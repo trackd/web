@@ -30,3 +30,19 @@ if ($LASTEXITCODE -ne 0) {
 $env:GIT_OPTIONAL_LOCKS = '0'
 
 
+
+# Prepare reviewable Git states in the owned recording copy.
+$PSNativeCommandUseErrorActionPreference = $true
+$env:GIT_OPTIONAL_LOCKS = '1'
+$gitIdentity = @('-c', 'user.name=Atlas Release', '-c', 'user.email=release@example.test')
+Set-Content -LiteralPath (Join-Path $repositoryPath 'release-experiment.md') 'Experiment: roll release candidates to one test ring.'
+& git @gitIdentity -C $repositoryPath stash push --include-untracked -m 'Showcase release experiment'
+& git @gitIdentity -C $repositoryPath tag -a showcase-v1.4 -m 'Preview the next release'
+$linkedWorktree = Join-Path $env:REWIND_DOCS_WORKSPACE 'review-worktree'
+& git -C $repositoryPath worktree add --detach $linkedWorktree HEAD
+Set-Content -LiteralPath (Join-Path $repositoryPath 'stage-manifest.json') '{"release":"1.4","ring":"preview"}'
+& git -C $repositoryPath add -- stage-manifest.json
+Set-Content -LiteralPath (Join-Path $repositoryPath 'local-notes.md') 'Review the preview deployment logs.'
+$statusFile = Join-Path $env:REWIND_DOCS_WORKSPACE 'expected-git-status.txt'
+& git -C $repositoryPath status --porcelain=v1 | Set-Content -LiteralPath $statusFile
+$env:GIT_OPTIONAL_LOCKS = '0'
