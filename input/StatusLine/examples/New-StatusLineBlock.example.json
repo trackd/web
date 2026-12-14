@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "New-StatusLineBlock",
-  "title": "Add a release label to a prompt",
-  "useCase": "Reuse a script-backed block to display application context.",
-  "whatToNotice": "The version string is a fictional constant. The same block object is passed into the prompt configuration.",
+  "title": "Build two live blocks with different refresh rates",
+  "useCase": "Add a pulsing indicator and a file counter to the same status row.",
+  "whatToNotice": "The pulse changes every half second. The file counter scans the demo project every two seconds and picks up new files while the prompt sits idle.",
   "mode": "execution"
 }

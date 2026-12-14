@@ -1,22 +1,46 @@
 {
-  "steps": [
-    {
-      "timeoutSeconds": 60,
-      "postScriptPath": "cmdlet.post.ps1",
-      "title": "Stop a file-backed status row",
-      "command": "$statusPath = Join-Path $env:REWIND_DOCS_WORKSPACE status.txt\n    Enable-StatusLine -Left $projectBlock -Right $clockBlock -StartColor $promptStart -EndColor $promptEnd -Target File -OutputPath $statusPath -IntervalMilliseconds 250\n    Disable-StatusLine\n    [pscustomobject]@{ BytesAfterStop = (Get-Item $statusPath).Length }",
-      "holdMilliseconds": 6500
-    }
-  ],
-  "rows": 28,
+  "version": 1,
   "module": "StatusLine",
-  "inputPaths": [
-    "Disable-StatusLine.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Disable-StatusLine"
   ],
-  "version": 1,
-  "setupScriptPath": "use-case.pre.ps1"
+  "session": "Interactive",
+  "columns": 96,
+  "rows": 18,
+  "setupScriptPath": "Enable-Prompt.pre.ps1",
+  "inputPaths": [
+    "Disable-StatusLine.example.json"
+  ],
+  "steps": [
+    {
+      "title": "Start with an empty status area",
+      "command": "Get-ChildItem -Name",
+      "holdMilliseconds": 1500
+    },
+    {
+      "title": "Enable a full-width gradient status row",
+      "command": "Enable-StatusLine -Left Directory -Center PowerShell -Right Clock -Style Rounded -BlendBackground -StartColor '#163557' -EndColor '#147C77' -Target HostWritable -Force",
+      "holdMilliseconds": 3200
+    },
+    {
+      "title": "Run a command with the status row visible",
+      "command": "Push-Location ./src",
+      "holdMilliseconds": 2300
+    },
+    {
+      "title": "Remove the status row",
+      "command": "Disable-StatusLine",
+      "holdMilliseconds": 3000
+    },
+    {
+      "title": "Continue in the same shell",
+      "command": "Pop-Location",
+      "holdMilliseconds": 1800
+    },
+    {
+      "title": "List the project again",
+      "command": "Get-ChildItem -Name",
+      "holdMilliseconds": 2200
+    }
+  ]
 }
