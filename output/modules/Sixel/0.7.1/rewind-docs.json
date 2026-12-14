@@ -47,16 +47,16 @@
         "player": "addon",
         "bundle": "ConvertTo-Sixel.showcase.rewind.zst",
         "cast": "ConvertTo-Sixel.showcase.rewind.zst",
-        "sha256": "799d043e767b71e372c135cdbcf7ac9efb779372189f8d76210cd1b50b455330",
+        "sha256": "0ca29b6f68cd75098a22b261f8687c2cbc5709dc41927699df5593116383d818",
         "playbookSha256": "6d8ae6ab2ebd24db88c9a20f3bdeea68af08f6cb0fcce0da538eb9e99cda6814",
         "exitCode": 0,
-        "duration": 16.687964700000002,
+        "duration": 16.585714000000003,
         "presentation": {
-          "sourceSha256": "e5029d9b24fb52813e5931f39a44c4710ab6db39f14972f1dc8984cb99d10cfa",
-          "sourceDuration": 17.4644877,
-          "startSeconds": 0.7000872,
-          "endSeconds": 17.3880519,
-          "duration": 16.687964700000002,
+          "sourceSha256": "4c67398f3075265b754cf661a10e0229b5dee23ffe798ce2575c0cf5cb948f29",
+          "sourceDuration": 17.251084400000003,
+          "startSeconds": 0.5887441,
+          "endSeconds": 17.174458100000003,
+          "duration": 16.585714000000003,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -69,10 +69,10 @@
           "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 17914.7152,
+          "wallMilliseconds": 17619.4696,
           "outputBytes": 222780,
           "captureAllocatedBytes": 280,
-          "presentationPreparationMilliseconds": 269.9198
+          "presentationPreparationMilliseconds": 176.8004
         },
         "presentationFeatures": [
           "images"
@@ -508,10 +508,10 @@
         "outputFiles": [
           {
             "path": "ConvertTo-Sixel.showcase.rewind.zst",
-            "sha256": "799d043e767b71e372c135cdbcf7ac9efb779372189f8d76210cd1b50b455330"
+            "sha256": "0ca29b6f68cd75098a22b261f8687c2cbc5709dc41927699df5593116383d818"
           }
         ],
-        "runId": "568b6c26c0cd4f92964f4c06082aad50",
+        "runId": "fd08a81f0750471997db397f7c6d05c4",
         "sourceCode": "ConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Protocol Sixel\n\nClear-Host\nConvertTo-Sixel -Path (Join-Path $env:REWIND_EXAMPLE_ROOT sample.png) -Width 60 -Height 8 -Protocol Sixel",
         "sourceHooks": [
           {
@@ -520,7 +520,7 @@
           }
         ],
         "captureCast": "ConvertTo-Sixel.showcase.cast",
-        "captureSha256": "7d04bf75883be6c783f577adf5e17cf6574d488d67f9dbc299ad8bc408894fcb"
+        "captureSha256": "bcd7f1850cd0e1f4032a45595ef012486c32fa6291118fcd71c741be959949b1"
       },
       "sourceRoot": "examples/ConvertTo-Sixel.showcase",
       "sourceState": "captured",
@@ -560,16 +560,16 @@
         "player": "addon",
         "bundle": "ConvertTo-SixelGif.showcase.rewind.zst",
         "cast": "ConvertTo-SixelGif.showcase.rewind.zst",
-        "sha256": "1a83e8710cc8b3c42bc7dc83ad918f2b42b88641633c2433fd24a579507f5f20",
+        "sha256": "b37aba2f37b51a079775830ca6dee68472d72fcc01925b808fb91e572f8b8130",
         "playbookSha256": "985c915359ffd2b55f2a45f65f465c1bfd02a6f2a29b0df16cf80a15c86bb59d",
         "exitCode": 0,
-        "duration": 17.083263499999997,
+        "duration": 16.8889119,
         "presentation": {
-          "sourceSha256": "91068447979ce5da2e70273e30bf314801966c3695bd44d24fbb5d10e43b3e2c",
-          "sourceDuration": 17.735627,
-          "startSeconds": 0.5767929,
-          "endSeconds": 17.6600564,
-          "duration": 17.083263499999997,
+          "sourceSha256": "03aa633ae52b3554533e1e0bd261f341197829c1731656386272328abd5ba94c",
+          "sourceDuration": 17.646873,
+          "startSeconds": 0.6824095,
+          "endSeconds": 17.5713214,
+          "duration": 16.8889119,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -582,10 +582,10 @@
           "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 17977.4417,
+          "wallMilliseconds": 17867.7672,
           "outputBytes": 2976507,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 954.4754
+          "presentationPreparationMilliseconds": 645.3082
         },
         "presentationFeatures": [
           "images"
@@ -1021,10 +1021,10 @@
         "outputFiles": [
           {
             "path": "ConvertTo-SixelGif.showcase.rewind.zst",
-            "sha256": "1a83e8710cc8b3c42bc7dc83ad918f2b42b88641633c2433fd24a579507f5f20"
+            "sha256": "b37aba2f37b51a079775830ca6dee68472d72fcc01925b808fb91e572f8b8130"
           }
         ],
-        "runId": "b36b6b5c2353400e9a48f93f56205b40",
+        "runId": "89e82e3bd7e2403aae83cf6345e30f9a",
         "sourceCode": "ConvertTo-SixelGif -Path (Join-Path $env:REWIND_EXAMPLE_ROOT motion.gif) -Width 60 -LoopCount 2",
         "sourceHooks": [
           {
@@ -1033,7 +1033,7 @@
           }
         ],
         "captureCast": "ConvertTo-SixelGif.showcase.cast",
-        "captureSha256": "3afc930fb9477bcd273aaf20d75d7d8fe8cf544192abceb63eab424876c565d1"
+        "captureSha256": "b21ef0311afe08768ca5af88dad4012c33ee24ca289aede86715da0ed98f6bc9"
       },
       "sourceRoot": "examples/ConvertTo-SixelGif.showcase",
       "sourceState": "captured",
@@ -1078,8 +1078,8 @@
     {
       "role": "media",
       "path": "recordings/ConvertTo-Sixel.showcase.rewind.zst",
-      "bytes": 89189,
-      "sha256": "799d043e767b71e372c135cdbcf7ac9efb779372189f8d76210cd1b50b455330"
+      "bytes": 89140,
+      "sha256": "0ca29b6f68cd75098a22b261f8687c2cbc5709dc41927699df5593116383d818"
     },
     {
       "role": "source",
@@ -1096,8 +1096,8 @@
     {
       "role": "media",
       "path": "recordings/ConvertTo-SixelGif.showcase.rewind.zst",
-      "bytes": 760289,
-      "sha256": "1a83e8710cc8b3c42bc7dc83ad918f2b42b88641633c2433fd24a579507f5f20"
+      "bytes": 757088,
+      "sha256": "b37aba2f37b51a079775830ca6dee68472d72fcc01925b808fb91e572f8b8130"
     },
     {
       "role": "source",
