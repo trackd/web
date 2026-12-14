@@ -88,9 +88,9 @@ public sealed class AzurePreviewHandler : HttpMessageHandler
         else if (path.Contains("/backlogs/"))
             response = new { workItems = new[] { 183, 184, 181, 182 }.Select(id => new { target = new { id } }) };
         else if (path.EndsWith("/pullrequests"))
-            response = new { value = new[] { PullRequest(52, "Wire up the release health gate"), PullRequest(51, "Publish the smoke-test report") } };
+            response = new { value = new[] { PullRequest(52, "Wire release health gate"), PullRequest(51, "Publish the smoke-test report") } };
         else if (path.Contains("/pullrequests/") && int.TryParse(path.Split('/').Last(), out int pull))
-            response = PullRequest(pull, pull == 52 ? "Wire up the release health gate" : "Publish the smoke-test report");
+            response = PullRequest(pull, pull == 52 ? "Wire release health gate" : "Publish the smoke-test report");
         else if (path.EndsWith("/wiql"))
         {
             using var requestBody = JsonDocument.Parse(await request.Content.ReadAsStringAsync(token));
