@@ -1,21 +1,28 @@
 {
-  "steps": [
-    {
-      "timeoutSeconds": 60,
-      "title": "Read a C# snippet with line numbers",
-      "command": "@'\npublic class Deployment {\n    public bool IsReady(int checks) {\n        return checks >= 3;\n    }\n}\n'@ | Format-CSharp -LineNumbers",
-      "holdMilliseconds": 6500
-    }
-  ],
-  "rows": 28,
+  "version": 1,
   "module": "TextMate",
-  "inputPaths": [
-    "Format-CSharp.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Format-CSharp"
   ],
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setupScriptPath": "cmdlet.pre.ps1",
+  "inputPaths": [
+    "Format-CSharp.example.json"
+  ],
+  "columns": 92,
+  "rows": 24,
+  "typingIntervalMilliseconds": 14,
+  "steps": [
+    {
+      "command": "$geometry | Format-CSharp",
+      "timeoutSeconds": 60,
+      "title": "Preview a range calculation",
+      "holdMilliseconds": 3200
+    },
+    {
+      "command": "Get-Item -LiteralPath $csharpFile | Format-CSharp -LineNumbers",
+      "timeoutSeconds": 60,
+      "title": "Review a relay record with line numbers",
+      "holdMilliseconds": 3200
+    }
+  ]
 }

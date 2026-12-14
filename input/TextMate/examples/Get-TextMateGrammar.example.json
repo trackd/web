@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Get-TextMateGrammar",
-  "title": "Find available grammars",
-  "useCase": "Find the language IDs available for syntax highlighting.",
-  "whatToNotice": "The example prints grammar objects, then filters by ID to show five languages used in the sample project.",
+  "title": "Find grammar IDs, then put one to work",
+  "useCase": "Filter the installed catalog by ID and use a discovered grammar to highlight a file.",
+  "whatToNotice": "The catalog reports grammar IDs and scopes. The YAML grammar then colors the route file.",
   "mode": "execution"
 }

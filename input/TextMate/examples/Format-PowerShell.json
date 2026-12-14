@@ -1,21 +1,28 @@
 {
-  "steps": [
-    {
-      "timeoutSeconds": 60,
-      "title": "Highlight code without running it",
-      "command": "$source | Format-PowerShell -LineNumbers",
-      "holdMilliseconds": 6500
-    }
-  ],
-  "rows": 28,
+  "version": 1,
   "module": "TextMate",
-  "inputPaths": [
-    "Format-PowerShell.example.json"
-  ],
-  "columns": 100,
   "commands": [
     "Format-PowerShell"
   ],
-  "version": 1,
-  "setupScriptPath": "cmdlet.pre.ps1"
+  "setupScriptPath": "cmdlet.pre.ps1",
+  "inputPaths": [
+    "Format-PowerShell.example.json"
+  ],
+  "columns": 92,
+  "rows": 24,
+  "typingIntervalMilliseconds": 14,
+  "steps": [
+    {
+      "command": "'Get-RelayStatus -Name Harbor -LatencyMs 84 | Where-Object Status -eq \"Ready\"' |\n    Format-PowerShell",
+      "timeoutSeconds": 60,
+      "title": "Highlight a one-line filter",
+      "holdMilliseconds": 3200
+    },
+    {
+      "command": "Get-Item -LiteralPath $scriptFile | Format-PowerShell -Theme SolarizedDark -LineNumbers",
+      "timeoutSeconds": 60,
+      "title": "Review a script file with line numbers",
+      "holdMilliseconds": 3200
+    }
+  ]
 }
