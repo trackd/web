@@ -1,28 +1,46 @@
 {
-  "steps": [
-    {
-      "title": "Inspect an explicitly colored native block definition",
-      "command": "$release = New-StatusLineBlock -Name Release -ScriptBlock { 'Atlas v1.2.3' } -Foreground '#70e1c4' -Background '#142836' -Bold\n$release",
-      "timeoutSeconds": 60,
-      "holdMilliseconds": 8000
-    },
-    {
-      "title": "Use the native block configuration in a prompt",
-      "postScriptPath": "cmdlet.post.ps1",
-      "command": "$promptPreview.Left = @($release, $directoryBlock)\nEnable-Prompt -Configuration $promptPreview\nShow-Prompt -Configuration $promptPreview -Width 110",
-      "timeoutSeconds": 60,
-      "holdMilliseconds": 8000
-    }
-  ],
-  "rows": 32,
+  "version": 1,
   "module": "StatusLine",
-  "inputPaths": [
-    "New-StatusLineBlock.example.json"
-  ],
-  "columns": 120,
   "commands": [
     "New-StatusLineBlock"
   ],
-  "version": 1,
-  "setupScriptPath": "use-case.pre.ps1"
+  "session": "Interactive",
+  "columns": 96,
+  "rows": 18,
+  "setupScriptPath": "Enable-Prompt.pre.ps1",
+  "inputPaths": [
+    "New-StatusLineBlock.example.json"
+  ],
+  "steps": [
+    {
+      "title": "Build the pulse block",
+      "command": "$pulse = New-StatusLineBlock -Name Pulse -IntervalMilliseconds 500 -ScriptBlock { '▁▂▃▄▅▆▇█'[[int]([Math]::Floor([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() / 500) % 8)] }",
+      "holdMilliseconds": 1000
+    },
+    {
+      "title": "Count files on a slower interval",
+      "command": "$files = New-StatusLineBlock -Name Files -IntervalMilliseconds 2000 -ScriptBlock { $path = Join-Path $env:REWIND_DOCS_WORKSPACE atlas-release; \"Files: $(@(Get-ChildItem $path -File).Count)\" }",
+      "holdMilliseconds": 1000
+    },
+    {
+      "title": "Run both blocks on the same row",
+      "command": "Enable-StatusLine -Left $pulse,Directory -Right $files -Style Rounded -StartColor '#243C63' -EndColor '#217D71' -Target HostWritable -Force",
+      "holdMilliseconds": 3200
+    },
+    {
+      "title": "Add a release manifest",
+      "command": "New-Item -Name release.json -ItemType File -Value '{}'",
+      "holdMilliseconds": 3400
+    },
+    {
+      "title": "Add release notes",
+      "command": "New-Item -Name notes.md -ItemType File -Value '# Release notes'",
+      "holdMilliseconds": 3400
+    },
+    {
+      "title": "Stop refreshing the status row",
+      "command": "Disable-StatusLine",
+      "holdMilliseconds": 1800
+    }
+  ]
 }

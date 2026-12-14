@@ -17,8 +17,8 @@
       ],
       "cast": "Disable-Prompt.showcase.cast",
       "playbook": "Disable-Prompt.json",
-      "title": "Restore the previous prompt",
-      "description": "Turn off a temporary prompt configuration after trying it.",
+      "title": "Restore your original prompt",
+      "description": "Try a rounded gradient prompt, then return to the custom prompt you were using before.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -30,11 +30,12 @@
       ],
       "cast": "Disable-StatusLine.showcase.cast",
       "playbook": "Disable-StatusLine.json",
-      "title": "Stop a file-backed status row",
-      "description": "Release a temporary background updater when its owning task finishes.",
+      "title": "Remove a live status row",
+      "description": "Put a full-width status row on screen for a task, then remove it as the shell session continues.",
       "presentation": true,
       "kind": "cmdlet",
-      "dataSource": "synthetic"
+      "dataSource": "synthetic",
+      "requiresAddon": true
     },
     {
       "id": "Enable-Prompt.showcase",
@@ -86,11 +87,12 @@
       ],
       "cast": "New-StatusLineBlock.showcase.cast",
       "playbook": "New-StatusLineBlock.json",
-      "title": "Add a release label to a prompt",
-      "description": "Reuse a script-backed block to display application context.",
+      "title": "Build two live blocks with different refresh rates",
+      "description": "Add a pulsing indicator and a file counter to the same status row.",
       "presentation": true,
       "kind": "cmdlet",
-      "dataSource": "synthetic"
+      "dataSource": "synthetic",
+      "requiresAddon": true
     },
     {
       "id": "Show-Prompt.showcase",
