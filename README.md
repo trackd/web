@@ -158,6 +158,11 @@ npx --yes http-server@14.1.1 . -p 4321
 Open `http://localhost:4321/fullscreen/designer/`. In CI the designer is
 included in pull request builds only.
 
+The preview draws Fullscreen's terminal cells in the browser. Enable **Interact**
+and click the preview to use its controls. Press Escape to return to layout
+selection. Filesystem, monitoring, and PowerShell callbacks run when you launch
+the copied script locally.
+
 From a Fullscreen checkout, publish the standalone WebAssembly app with
 .NET 10 or later.
 
