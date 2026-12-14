@@ -12,6 +12,69 @@
   "exitTimeoutSeconds": 8,
   "steps": [
     {
+      "command": [
+        "$picked = @($records | Show-ObjectTable -Property ProcessName,CPU,WorkingSet -SortBy CPU -Descending -PassThru -Title 'Pick busy workers')",
+        "if ($picked.Count -ne 2) { throw 'Expected two marked worker objects.' }",
+        "$picked.ProcessName"
+      ],
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 90,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "Pick busy workers",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Mark the two highest-CPU workers in the sorted table"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1700
+        },
+        {
+          "action": "SendText",
+          "text": " "
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "SendText",
+          "text": " "
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
+        },
+        {
+          "action": "SendKey",
+          "key": "Enter"
+        },
+        {
+          "action": "WaitSignal",
+          "name": "Scene1Done",
+          "timeoutSeconds": 30
+        },
+        {
+          "action": "WaitForText",
+          "text": "worker-08",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1600
+        }
+      ]
+    },
+    {
       "command": "$records | Show-ObjectTable -Property ProcessName,Id,CPU,WorkingSet -Title 'Investigate worker health'",
       "displayCommand": false,
       "holdMilliseconds": 0,
@@ -21,10 +84,6 @@
           "text": "worker-",
           "action": "WaitForText",
           "timeoutSeconds": 30
-        },
-        {
-          "text": "Showcase start",
-          "action": "Marker"
         },
         {
           "text": "Start with a native object table",

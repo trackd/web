@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-LogViewer",
-  "title": "Follow an application log",
+  "title": "Follow a live release log and investigate an incident",
   "useCase": "Read a sample application log while new entries are being written.",
-  "whatToNotice": "The example starts a log writer and stops it on exit. Select rows to inspect their fields.",
+  "whatToNotice": "Tail a fixture as new release events arrive, then filter the merged logs by severity, search for timeouts, and bookmark an entry.",
   "mode": "execution"
 }

@@ -5,28 +5,50 @@
   "module": "fullscreen",
   "steps": [
     {
-      "holdMilliseconds": 8000,
-      "command": "$button = New-TuiControl Button -Id approve -Text 'Approve deployment'\n$button.Id\n$button.Type\n$button.Text",
-      "title": "Create a button and inspect its identity",
-      "timeoutSeconds": 90
+      "title": "Create an action row and a bound status label",
+      "command": [
+        "$close = New-TuiControl Button -Id close -Text 'Done' -Property @{ Close = $true }",
+        "$actions = New-TuiControl HStack -Id actions -Child @($close)",
+        "$status = New-TuiControl TextBlock -Id status -Bind message",
+        "$actions.Children"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
     },
     {
-      "holdMilliseconds": 3000,
-      "command": "$panel = New-TuiControl VStack -Id actions -Child @($button)",
-      "title": "Compose the original button into a container",
-      "timeoutSeconds": 90
+      "title": "Build a chart from the same control model",
+      "command": [
+        "$chart = New-TuiControl Chart -Id load -Bind usage -Text 'Deployment worker load' -Property @{ GraphKind = 'Area'; Maximum = 100; Height = 8 }",
+        "$root = New-TuiControl VStack -Id root -Child @($status,$chart,$actions)",
+        "$root.Children | Select-Object Id,Type,Bind"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
     },
     {
-      "holdMilliseconds": 5000,
-      "command": "$panel.Children.Id",
-      "title": "Tour the composed child",
-      "timeoutSeconds": 90
-    },
-    {
-      "holdMilliseconds": 8000,
-      "command": "$panel.Children[0].Text = 'Approve staging'\n$panel.Children.Text",
-      "title": "Edit the child label without serializing the definition",
-      "timeoutSeconds": 90
+      "command": "New-TuiDefinition -Root $root -State @{ message = 'Staging healthy'; usage = 62 } | Invoke-Tui",
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "Staging healthy",
+          "timeoutSeconds": 20
+        },
+        {
+          "action": "Marker",
+          "text": "Preview the composed panel"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 4100
+        },
+        {
+          "action": "SendKey",
+          "key": "F10"
+        }
+      ],
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 75
     }
   ],
   "rows": 40,

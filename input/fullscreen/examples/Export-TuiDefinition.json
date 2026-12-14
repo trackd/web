@@ -5,21 +5,38 @@
   "module": "fullscreen",
   "steps": [
     {
-      "title": "Export a native layout",
-      "holdMilliseconds": 7000,
-      "timeoutSeconds": 90,
-      "command": "$layoutPath = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json\n$layout = New-TuiDefinition -Title 'Deployment review'\n$layout | Export-TuiDefinition -Path $layoutPath -Script:$false\nGet-Item $layoutPath"
+      "title": "Save portable JSON without a launcher",
+      "command": [
+        "$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'",
+        "$layout = Import-TuiDefinition -LiteralPath $native",
+        "$file = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json",
+        "$layout | Export-TuiDefinition -Path $file -Script:$false",
+        "Get-Item -LiteralPath $file"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
     },
     {
-      "title": "Read it back as a typed definition",
-      "holdMilliseconds": 7000,
-      "timeoutSeconds": 90,
-      "command": "Import-TuiDefinition -LiteralPath $layoutPath"
+      "title": "Generate an app with its layout in a separate file",
+      "command": [
+        "$launcher = Join-Path $env:REWIND_DOCS_WORKSPACE review-app.ps1",
+        "$layout | Export-TuiDefinition -Path $launcher -LinkedLayout",
+        "Get-ChildItem -LiteralPath $env:REWIND_DOCS_WORKSPACE -Filter 'review-app*'"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
+    },
+    {
+      "title": "Round-trip the saved controls",
+      "command": "(Import-TuiDefinition -LiteralPath $file).Root.Children | Select-Object Id,Type,Bind",
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
     }
   ],
   "rows": 40,
   "inputPaths": [
-    "Export-TuiDefinition.example.json"
+    "Export-TuiDefinition.example.json",
+    "fixtures/NativeLayout.psd1"
   ],
   "columns": 120,
   "version": 1,

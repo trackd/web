@@ -109,8 +109,8 @@
       ],
       "cast": "Show-Commander.walkthrough.cast",
       "playbook": "Show-Commander.json",
-      "title": "Compare two project folders side by side",
-      "description": "Use a dual-pane interface to navigate a pair of disposable project folders.",
+      "title": "Compare release artifacts and source files",
+      "description": "Inspect a release pane beside the source project, then preview files, move focus between panes, and mark files.",
       "presentation": true
     },
     {
@@ -120,8 +120,8 @@
       ],
       "cast": "Show-LogViewer.walkthrough.cast",
       "playbook": "Show-LogViewer.json",
-      "title": "Follow and inspect a fictional application log",
-      "description": "Keep a growing application log readable through a terminal interface.",
+      "title": "Follow a live release log and investigate an incident",
+      "description": "Tail a fixture as new release events arrive, then filter the merged logs by severity, search for timeouts, and bookmark an entry.",
       "presentation": true
     },
     {
@@ -131,8 +131,8 @@
       ],
       "cast": "Show-FileManager.walkthrough.cast",
       "playbook": "Show-FileManager.json",
-      "title": "Browse a project with rich file previews",
-      "description": "Inspect local source and data files while keeping directory context visible.",
+      "title": "Preview release files and browse hidden source files",
+      "description": "Inspect a release folder with previews, then search and mark files in the source folder and switch tabs.",
       "presentation": true
     },
     {
@@ -142,8 +142,8 @@
       ],
       "cast": "fullscreen.layout-workflow.cast",
       "playbook": "Invoke-Tui.json",
-      "title": "Run an approval dialog with typed state",
-      "description": "Connect a saved layout to application state and return a decision to the calling script.",
+      "title": "Navigate settings tabs and submit a typed approval",
+      "description": "Open the fullscreen settings example and move between its tabs, then edit and submit an approval backed by native PowerShell state.",
       "presentation": true
     },
     {
@@ -164,8 +164,8 @@
       ],
       "cast": "New-TuiDefinition.showcase.cast",
       "playbook": "New-TuiDefinition.json",
-      "title": "Inspect a native layout and its root",
-      "description": "Keep a terminal application definition separate from its execution.",
+      "title": "Build a status panel and a live load layout",
+      "description": "Compose a bound status panel, then create a chart layout that uses the same window and control definitions as a full TUI.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -195,8 +195,8 @@
       ],
       "cast": "Export-TuiDefinition.showcase.cast",
       "playbook": "Export-TuiDefinition.json",
-      "title": "Save a layout without generating a launcher",
-      "description": "Check a TUI definition into a project as a portable JSON document.",
+      "title": "Save portable JSON and generate a linked PowerShell app",
+      "description": "Export the same native layout as data for source control and as a linked app with a companion layout.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -208,8 +208,8 @@
       ],
       "cast": "Get-FullscreenTheme.showcase.cast",
       "playbook": "Get-FullscreenTheme.json",
-      "title": "Inspect a palette before customizing it",
-      "description": "Start a custom theme from a built-in palette instead of guessing color names.",
+      "title": "Compare built-in palettes and preview a chart accent",
+      "description": "Read the color roles, compare Nord and Monokai on identical data, and preview an accent override.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -221,8 +221,8 @@
       ],
       "cast": "Get-TuiControl.showcase.cast",
       "playbook": "Get-TuiControl.json",
-      "title": "Discover a table control before composing it",
-      "description": "Inspect a reusable control and its supported properties before authoring a layout.",
+      "title": "Find controls and compare table and chart bindings",
+      "description": "Inspect the table's row and selection bindings, then use chart metadata to compare a different control's properties.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -234,8 +234,8 @@
       ],
       "cast": "Import-TuiDefinition.showcase.cast",
       "playbook": "Import-TuiDefinition.json",
-      "title": "Import and inspect a native layout definition",
-      "description": "Validate a saved application definition before opening its interface.",
+      "title": "Load native PSD1 and round-trip edited JSON",
+      "description": "Read the repo's native layout, change the app title, and import the JSON version to check the original bindings.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -247,8 +247,8 @@
       ],
       "cast": "New-TuiControl.showcase.cast",
       "playbook": "New-TuiControl.json",
-      "title": "Compose and inspect native control definitions",
-      "description": "Compose controls as data before connecting them to application behavior.",
+      "title": "Build a reusable action row and a bound chart",
+      "description": "Compose named controls into a status panel with a live range chart and a clear exit action.",
       "presentation": true,
       "kind": "cmdlet",
       "dataSource": "synthetic"
@@ -272,8 +272,8 @@
       ],
       "cast": "Show-ObjectTable.help-3.cast",
       "playbook": "Show-ObjectTable.json",
-      "title": "Investigate worker health in Table, Inspect and JSON views",
-      "description": "Explore a fictional worker inventory, inspect nested health metadata, then read the same native objects as JSON.",
+      "title": "Pick the busiest workers and inspect their original objects",
+      "description": "Sort by numeric CPU, return marked PowerShell objects, then browse the same data in Table, Inspect, and JSON views.",
       "presentation": true
     }
   ],

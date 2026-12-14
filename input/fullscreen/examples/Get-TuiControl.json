@@ -5,16 +5,28 @@
   "module": "fullscreen",
   "steps": [
     {
-      "title": "Discover the table control",
-      "holdMilliseconds": 8000,
-      "timeoutSeconds": 90,
-      "command": "$control = Get-TuiControl -Name FTable\n$control"
+      "title": "Discover a reusable table",
+      "command": "Get-TuiControl -Name FTable",
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
     },
     {
-      "title": "Tour its configurable properties",
-      "holdMilliseconds": 10000,
-      "timeoutSeconds": 90,
-      "command": "$control.PropertyDetails | Where-Object Name -In Bind,Columns,SelectionBind"
+      "title": "Find row and selection bindings",
+      "command": "(Get-TuiControl -Name FTable).PropertyDetails | Where-Object Name -In Bind,Columns,SelectionBind",
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
+    },
+    {
+      "title": "Compare chart properties",
+      "command": "(Get-TuiControl -Name Chart).PropertyDetails | Where-Object Name -In Bind,GraphKind,XProperty,YProperty",
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
+    },
+    {
+      "title": "Inspect event and state properties for a button",
+      "command": "(Get-TuiControl -Name Button).PropertyDetails | Where-Object Name -In Text,Close,Id",
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 40
     }
   ],
   "rows": 40,

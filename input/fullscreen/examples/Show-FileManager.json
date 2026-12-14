@@ -12,6 +12,63 @@
   "exitTimeoutSeconds": 8,
   "steps": [
     {
+      "command": "Show-FileManager -Path ./release -ShowHidden",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 90,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "CHANGELOG.md",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Preview the release notes and version manifest"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
+          "action": "MouseMove",
+          "x": 15,
+          "y": 5,
+          "durationMilliseconds": 380
+        },
+        {
+          "action": "MouseClick",
+          "x": 15,
+          "y": 5,
+          "button": "Left"
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2600
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 350
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
       "command": "Show-FileManager -Path ./source",
       "displayCommand": false,
       "holdMilliseconds": 0,
@@ -25,10 +82,6 @@
         {
           "action": "Delay",
           "milliseconds": 250
-        },
-        {
-          "action": "Marker",
-          "text": "Showcase start"
         },
         {
           "action": "Delay",
