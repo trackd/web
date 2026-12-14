@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Enable-StatusLine",
-  "title": "Prompt and status line in a Git repo",
-  "useCase": "Show Git state, errors and system information alongside an interactive prompt.",
-  "whatToNotice": "The blue-to-orange setup uses a two-row prompt and a host-writable status line. The sample repo has staged, modified and untracked files. Directory, stack count, duration and error blocks change as commands run. Weather is requested for Malmö and may be unavailable on the runner.",
+  "title": "Switch layouts on a live status row",
+  "useCase": "Follow Git changes on a full-width gradient, then switch to separate groups and a compact layout.",
+  "whatToNotice": "Watch the status row below the prompt. The example uses an isolated Git repository with staged, modified, and untracked files.",
   "mode": "execution"
 }

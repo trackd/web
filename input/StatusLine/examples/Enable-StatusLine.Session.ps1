@@ -69,11 +69,11 @@ $PromptConfig = @{
 Enable-Prompt @PromptConfig
 $StatusConfig = @{
     Left = 'Errors', 'StackCount', 'NestedPrompt', 'Runspaces', 'Git'
-    Center = 'Weather', 'Uptime'
+    Center = 'PowerShell', 'Uptime'
     Right = 'Cpu', 'SystemMemory'
     StartColor = '#0400fdff'
     EndColor = '#ff7b00ff'
-    WeatherLocation = 'Malmö'
+    Style = 'Rounded'
     BlendBackground = $true
 }
 # Force only the terminal capability check for the recorder's headless terminal.
