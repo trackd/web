@@ -43,5 +43,6 @@ $linkedWorktree = Join-Path $env:REWIND_DOCS_WORKSPACE 'review-worktree'
 Set-Content -LiteralPath (Join-Path $repositoryPath 'stage-manifest.json') '{"release":"1.4","ring":"preview"}'
 & git -C $repositoryPath add -- stage-manifest.json
 Set-Content -LiteralPath (Join-Path $repositoryPath 'local-notes.txt') 'Review the preview deployment logs.'
-$expectedRepositoryStatus = & git -C $repositoryPath status --porcelain=v1
+$statusFile = Join-Path $env:REWIND_DOCS_WORKSPACE 'expected-git-status.txt'
+& git -C $repositoryPath status --porcelain=v1 | Set-Content -LiteralPath $statusFile
 $env:GIT_OPTIONAL_LOCKS = '0'
