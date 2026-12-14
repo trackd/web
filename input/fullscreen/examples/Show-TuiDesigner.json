@@ -282,10 +282,6 @@
           "milliseconds": 2200
         },
         {
-          "action": "SendKey",
-          "key": "Tab"
-        },
-        {
           "action": "Marker",
           "text": "Submit the form and return the value from PowerShell"
         },
@@ -294,8 +290,18 @@
           "milliseconds": 1400
         },
         {
-          "action": "SendKey",
-          "key": "Enter"
+          "action": "MouseMove",
+          "durationMilliseconds": 450,
+          "name": "Move to the Accept button",
+          "y": 16,
+          "x": 65
+        },
+        {
+          "action": "MouseClick",
+          "button": "Left",
+          "name": "Submit through Accept",
+          "y": 16,
+          "x": 65
         },
         {
           "action": "WaitSignal",
