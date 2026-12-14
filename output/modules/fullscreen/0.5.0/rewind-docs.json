@@ -669,8 +669,8 @@
       "commands": [
         "Show-GitManager"
       ],
-      "title": "Explore PowerShell history, diffs, branches and worktrees",
-      "description": "Inspect real PowerShell commits, branches and working-tree context without changing the repository.",
+      "title": "Tour all eight Git views in a disposable PowerShell checkout",
+      "description": "Open a commit diff, inspect the working tree and index, then browse branches, worktrees, remotes, stashes, and tags.",
       "metadata": {
         "exampleId": "Show-GitManager.history",
         "commands": [
@@ -1164,8 +1164,8 @@
       "commands": [
         "Show-GitHubManager"
       ],
-      "title": "Tour PowerShell pull requests, issues, runs and workflows",
-      "description": "Inspect development activity for a public GitHub repository without opening separate browser tabs.",
+      "title": "Tour all four GitHub tabs and open a run monitor",
+      "description": "Review pull requests and issues, inspect the job flow and artifacts in a workflow run, and browse the workflow list.",
       "metadata": {
         "exampleId": "Show-GitHubManager.pullrequests",
         "commands": [
@@ -1643,8 +1643,8 @@
       "commands": [
         "Show-Commander"
       ],
-      "title": "Compare two project folders side by side",
-      "description": "Use a dual-pane interface to navigate a pair of disposable project folders.",
+      "title": "Compare release artifacts and source files",
+      "description": "Inspect a release pane beside the source project, then preview files, move focus between panes, and mark files.",
       "metadata": {
         "exampleId": "Show-Commander.walkthrough",
         "commands": [
@@ -2142,8 +2142,8 @@
       "commands": [
         "Show-LogViewer"
       ],
-      "title": "Follow and inspect a fictional application log",
-      "description": "Keep a growing application log readable through a terminal interface.",
+      "title": "Follow a live release log and investigate an incident",
+      "description": "Tail a fixture as new release events arrive, then filter the merged logs by severity, search for timeouts, and bookmark an entry.",
       "metadata": {
         "exampleId": "Show-LogViewer.walkthrough",
         "commands": [
@@ -2647,8 +2647,8 @@
       "commands": [
         "Show-FileManager"
       ],
-      "title": "Browse a project with rich file previews",
-      "description": "Inspect local source and data files while keeping directory context visible.",
+      "title": "Preview release files and browse hidden source files",
+      "description": "Inspect a release folder with previews, then search and mark files in the source folder and switch tabs.",
       "metadata": {
         "exampleId": "Show-FileManager.walkthrough",
         "commands": [
@@ -3146,8 +3146,8 @@
       "commands": [
         "Invoke-Tui"
       ],
-      "title": "Run an approval dialog with typed state",
-      "description": "Connect a saved layout to application state and return a decision to the calling script.",
+      "title": "Navigate settings tabs and submit a typed approval",
+      "description": "Open the fullscreen settings example and move between its tabs, then edit and submit an approval backed by native PowerShell state.",
       "metadata": {
         "exampleId": "fullscreen.layout-workflow",
         "commands": [
@@ -3656,8 +3656,8 @@
       "commands": [
         "Show-TuiDesigner"
       ],
-      "title": "Design, save and run a terminal form",
-      "description": "Move from a visual control layout to a saved definition that a script can run.",
+      "title": "Build a terminal app, edit the PowerShell and run it",
+      "description": "Open the native layout, add a control, then edit the generated PowerShell launcher in Vim and run it with live chart updates.",
       "metadata": {
         "exampleId": "Show-TuiDesigner.mouse",
         "commands": [
@@ -3666,42 +3666,44 @@
         "command": "Show-TuiDesigner",
         "moduleVersion": "0.5.0",
         "kind": "cmdlet",
-        "player": "official",
-        "bundle": null,
-        "cast": "Show-TuiDesigner.mouse.cast.zst",
-        "sha256": "e517ebfac5aef5e0c3618c3e12c5aa291fb472500e3277d4622d8ddda958a3ed",
-        "playbookSha256": "c95519921ca0ecb2d769c58dbd484edd9ed77ccb78299224d0202216c9917aa6",
+        "player": "addon",
+        "bundle": "Show-TuiDesigner.mouse.rewind.zst",
+        "cast": "Show-TuiDesigner.mouse.rewind.zst",
+        "sha256": "cc2eaf09611e42fcc9a1046ff04454aa07ba605c14847afd6e83e5020d13d15a",
+        "playbookSha256": "1faefa8e6fdd20e85e92f10c18fe0ea03a88de1c8b61ad94d681481724394fd1",
         "exitCode": 0,
-        "duration": 28.3561983,
+        "duration": 33.0385928,
         "presentation": {
-          "sourceSha256": "7696dbb717d6a012bbb45520bc3532700a405572581632efee5b1c6804d45650",
-          "sourceDuration": 29.6238267,
-          "startSeconds": 1.0564278,
-          "endSeconds": 29.4126261,
-          "duration": 28.3561983,
+          "sourceSha256": "3d8d7a0965d96f2366b8b85e08bd08aeab1e1f4c364b29eb6435efa89e129bfe",
+          "sourceDuration": 34.5480359,
+          "startSeconds": 1.4330996,
+          "endSeconds": 34.4716924,
+          "duration": 33.0385928,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
         "synthetic": false,
-        "imageCount": 0,
+        "imageCount": 128,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 29961.955,
-          "outputBytes": 52119,
-          "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 2.3426
+          "wallMilliseconds": 35112.5354,
+          "outputBytes": 137121,
+          "captureAllocatedBytes": 43816,
+          "presentationPreparationMilliseconds": 526.7302
         },
-        "presentationFeatures": [],
+        "presentationFeatures": [
+          "images"
+        ],
         "scriptPath": null,
         "playbook": "Show-TuiDesigner.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "148024c3dcc1d27c6df6f962fe17026121017bfb677bd496b54c5c269b561877",
+          "sha256": "74275ece4662d16a7f63c5790ee137e683094075527583b3b3a869022ef52e74",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-TuiDesigner.mouse",
@@ -3724,7 +3726,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -3748,20 +3750,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39919174,
+              "sha256": "b25d6d40cbdc6974209a2d1f8d4d0ba700a9ed36f21d975175308909ab781cae"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "26cbd80b51544882ebd02095379f9ffa96dd064cea62f306cd45e2cb758d5002"
             },
             {
               "role": "artifact",
@@ -4078,26 +4080,32 @@
             {
               "role": "example",
               "path": "Show-TuiDesigner.1.pre.ps1",
-              "bytes": 1024,
-              "sha256": "582624db21cfb7c11a7fc20aacf84abf78eaafea3da003244cd5664ce3f45262"
+              "bytes": 1365,
+              "sha256": "12f08017ae879e26911a67b76d25f9bd0524048084117b932e707ae8c5f7cd12"
             },
             {
               "role": "example",
               "path": "Show-TuiDesigner.1.verify.ps1",
-              "bytes": 350,
-              "sha256": "cd2132635c0f64c18d3d3b2fadf74d5cbbc95aa9fc85f2040f9352390a5e82d4"
+              "bytes": 882,
+              "sha256": "1b7b3c4ec7b2c2edf596bfa191c16ccaa1de389fb37dd43b3437f73264212b7a"
             },
             {
               "role": "example",
               "path": "Show-TuiDesigner.example.json",
-              "bytes": 351,
-              "sha256": "f8fd550279edc7435ebc0c7e7e55836e19775182d609f1782cca240c7ec9466c"
+              "bytes": 804,
+              "sha256": "d49f8a687deee062667397fff7067240fbee05b4ef04c1b23ccf01ac29b3852f"
             },
             {
               "role": "example",
               "path": "Show-TuiDesigner.json",
-              "bytes": 4782,
-              "sha256": "badd51fd0265421931f1c6b368ffb870ce47e3d4084f220e4a23af57ef9775e0"
+              "bytes": 8160,
+              "sha256": "17e7d6b9dc73e27196239abd60ca9739fd21d75d30aca0e033f05cf7008e2d37"
+            },
+            {
+              "role": "example",
+              "path": "fixtures/NativeLayout.psd1",
+              "bytes": 1125,
+              "sha256": "c2a137dac5b49247f7c1ef27e3e80336047a8ebaadab07401fe32b24d657c18f"
             },
             {
               "role": "help",
@@ -4114,23 +4122,23 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
-            "path": "Show-TuiDesigner.mouse.cast.zst",
-            "sha256": "e517ebfac5aef5e0c3618c3e12c5aa291fb472500e3277d4622d8ddda958a3ed"
+            "path": "Show-TuiDesigner.mouse.rewind.zst",
+            "sha256": "cc2eaf09611e42fcc9a1046ff04454aa07ba605c14847afd6e83e5020d13d15a"
           }
         ],
-        "runId": "23e608c08be04f5bb1157aa4e8a94ae6",
-        "sourceCode": "$edited = $layout | Show-TuiDesigner -Path $path -PassThru\n\n$saved | Invoke-Tui",
+        "runId": "857152e50ad24109a03ae2b2465e2681",
+        "sourceCode": "$edited = $layout | Show-TuiDesigner -Path $path -PassThru\n\n& $editorPath -Nu NONE -n -i NONE -c 'set nowrap' -c '/STATE REFERENCE' -c 'normal! zt' -- $appPath\nif ($LASTEXITCODE -ne 0) { throw 'The terminal editor failed.' }\n$editedSource = Get-Content -Raw -LiteralPath $appPath\nif ($editedSource -notmatch 'Accepted: ' -or $editedSource -notmatch 'TotalSeconds') {\n    throw 'The recorded editor changes were not saved.'\n}\n$null = [scriptblock]::Create($editedSource)\n\n$accepted = & $appPath -Theme Monokai\nif ($accepted -ne 'Accepted: Release operator') { throw 'The edited launcher did not return the submitted name.' }\n$accepted",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "[CmdletBinding()]\nparam()\n\n. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$folder = Join-Path $PSScriptRoot '.fixtures'\nNew-Item $folder -ItemType Directory -Force | Out-Null\nforeach ($name in @('designer.tui.json', 'designer.tui.ps1')) {\n    $path = Join-Path $folder $name\n    if (Test-Path -LiteralPath $path) {\n        Remove-Item -LiteralPath $path\n    }\n}\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem -LiteralPath $signals -File | Remove-Item -Force\n$ErrorActionPreference = 'Stop'\n[void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '.signals'))\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\n$path = Join-Path $PSScriptRoot '.fixtures/designer.tui.json'\n$layout = New-TuiDefinition -Title 'Atlas deployment' -State @{ name = 'Demo operator' }\n$initialCount = @($layout.Root.Children).Count\n"
+            "source": "[CmdletBinding()]\nparam()\n\n. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$folder = Join-Path $PSScriptRoot '.fixtures'\nNew-Item $folder -ItemType Directory -Force | Out-Null\nforeach ($name in @('designer.tui.json', 'designer.tui.ps1')) {\n    $path = Join-Path $folder $name\n    if (Test-Path -LiteralPath $path) {\n        Remove-Item -LiteralPath $path\n    }\n}\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\n$path = Join-Path $PSScriptRoot '.fixtures/designer.tui.json'\n$layout = Import-TuiDefinition -LiteralPath (Join-Path $PSScriptRoot 'fixtures/NativeLayout.psd1')\n$initialCount = @($layout.Root.Children).Count\n\n$appPath = [IO.Path]::ChangeExtension($path, '.ps1')\n$editorCommand = Get-Command -Name vim -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1\nif ($editorCommand) {\n    $editorPath = $editorCommand.Source\n}\nelseif ($IsWindows) {\n    $gitPath = (Get-Command -Name git -CommandType Application | Select-Object -First 1).Source\n    $editorPath = Join-Path (Split-Path (Split-Path $gitPath)) 'usr/bin/vim.exe'\n}\nif (-not $editorPath -or -not (Test-Path -LiteralPath $editorPath -PathType Leaf)) {\n    throw 'Vim is required to record the Designer code-editing scene.'\n}\n"
           },
           {
             "name": "teardownScriptPath",
@@ -4138,16 +4146,20 @@
           },
           {
             "name": "Scene1:postScriptPath",
-            "source": "[CmdletBinding()]\nparam()\n\nif (-not (Test-Path -LiteralPath $path)) {\n    throw 'Designer did not save its layout.'\n}\n$saved = Import-TuiDefinition -Path $path\nif (@($saved.Root.Children).Count -ne $initialCount + 1 -or 'button1' -notin $saved.Root.Children.Id) {\n    throw 'Expected the drag to persist one additional button in the starter form.'\n}\n"
+            "source": "[CmdletBinding()]\nparam()\n\nif (-not (Test-Path -LiteralPath $path)) {\n    throw 'Designer did not save its layout.'\n}\n$saved = Import-TuiDefinition -Path $path\nif (@($saved.Root.Children).Count -ne $initialCount + 1 -or 'button1' -notin $saved.Root.Children.Id) {\n    throw 'Expected the drag to persist one additional button in the starter form.'\n}\n\nif ($saved.Root.Children.Where({ $_.Id -eq 'chart' }).Bind -ne 'load') {\n    throw 'The saved layout lost the chart binding.'\n}\n\nif (-not (Test-Path -LiteralPath $appPath -PathType Leaf)) {\n    throw 'Designer did not generate the PowerShell launcher.'\n}\n$generated = Get-Content -Raw -LiteralPath $appPath\nforeach ($anchor in 'STATE REFERENCE', 'Handle this button', 'Optional periodic updates') {\n    if (-not $generated.Contains($anchor)) {\n        throw \"The generated launcher is missing the editor anchor '$anchor'.\"\n    }\n}\n"
           }
         ],
         "captureCast": "Show-TuiDesigner.mouse.cast",
-        "captureSha256": "064994981d902640e9b89940168421bcbc71b76e87c80cf45d8946e068444d00"
+        "captureSha256": "1b12006fbf26c42a8ee700989a46c8bf3e36899df54db5c5e2d0bdb486695154"
       },
       "sourceRoot": "examples/Show-TuiDesigner.mouse",
       "sourceState": "captured",
       "playbook": "Show-TuiDesigner.json",
-      "checks": null,
+      "checks": {
+        "endingIncludes": [
+          "Accepted: Release operator"
+        ]
+      },
       "label": null
     },
     {
@@ -4155,8 +4167,8 @@
       "commands": [
         "New-TuiDefinition"
       ],
-      "title": "Inspect a native layout and its root",
-      "description": "Keep a terminal application definition separate from its execution.",
+      "title": "Build a status panel and a live load layout",
+      "description": "Compose a bound status panel, then create a chart layout that uses the same window and control definitions as a full TUI.",
       "metadata": {
         "exampleId": "New-TuiDefinition.showcase",
         "commands": [
@@ -4628,8 +4640,8 @@
       "commands": [
         "Show-AzureDevOpsManager"
       ],
-      "title": "Preview a work-management view without an organization",
-      "description": "Inspect the interface vocabulary using fictional Azure DevOps work items.",
+      "title": "Tour every Azure DevOps tab from sprint charts to pipeline artifacts",
+      "description": "Inspect a fictional Kanban board, sprint graphs, stories, tasks, backlog order, pull requests, and a pipeline run with artifacts.",
       "metadata": {
         "exampleId": "Show-AzureDevOpsManager",
         "commands": [
@@ -5112,15 +5124,15 @@
       "sourceState": "captured",
       "playbook": "Show-AzureDevOpsManager.json",
       "checks": null,
-      "label": null
+      "label": "Azure DevOps manager UI · fictional release data"
     },
     {
       "id": "Export-TuiDefinition.showcase",
       "commands": [
         "Export-TuiDefinition"
       ],
-      "title": "Save a layout without generating a launcher",
-      "description": "Check a TUI definition into a project as a portable JSON document.",
+      "title": "Save portable JSON and generate a linked PowerShell app",
+      "description": "Export the same native layout as data for source control and as a linked app with a companion layout.",
       "metadata": {
         "exampleId": "Export-TuiDefinition.showcase",
         "commands": [
@@ -5592,8 +5604,8 @@
       "commands": [
         "Get-FullscreenTheme"
       ],
-      "title": "Inspect a palette before customizing it",
-      "description": "Start a custom theme from a built-in palette instead of guessing color names.",
+      "title": "Compare built-in palettes and preview a chart accent",
+      "description": "Read the color roles, compare Nord and Monokai on identical data, and preview an accent override.",
       "metadata": {
         "exampleId": "Get-FullscreenTheme.showcase",
         "commands": [
@@ -6065,8 +6077,8 @@
       "commands": [
         "Get-TuiControl"
       ],
-      "title": "Discover a table control before composing it",
-      "description": "Inspect a reusable control and its supported properties before authoring a layout.",
+      "title": "Find controls and compare table and chart bindings",
+      "description": "Inspect the table's row and selection bindings, then use chart metadata to compare a different control's properties.",
       "metadata": {
         "exampleId": "Get-TuiControl.showcase",
         "commands": [
@@ -6538,8 +6550,8 @@
       "commands": [
         "Import-TuiDefinition"
       ],
-      "title": "Import and inspect a native layout definition",
-      "description": "Validate a saved application definition before opening its interface.",
+      "title": "Load native PSD1 and round-trip edited JSON",
+      "description": "Read the repo's native layout, change the app title, and import the JSON version to check the original bindings.",
       "metadata": {
         "exampleId": "Import-TuiDefinition.showcase",
         "commands": [
@@ -7011,8 +7023,8 @@
       "commands": [
         "New-TuiControl"
       ],
-      "title": "Compose and inspect native control definitions",
-      "description": "Compose controls as data before connecting them to application behavior.",
+      "title": "Build a reusable action row and a bound chart",
+      "description": "Compose named controls into a status panel with a live range chart and a clear exit action.",
       "metadata": {
         "exampleId": "New-TuiControl.showcase",
         "commands": [
@@ -7484,8 +7496,8 @@
       "commands": [
         "Out-Chart"
       ],
-      "title": "Investigate service latency and inspect the underlying objects",
-      "description": "Compare several fictional worker measurements in a chart without leaving PowerShell.",
+      "title": "Explore live latency, a signed heatmap and a resource radar",
+      "description": "Inspect refreshing service measurements, then compare actual and target values in two charts from the fullscreen examples.",
       "metadata": {
         "exampleId": "Out-Chart.sixel",
         "commands": [
@@ -7989,8 +8001,8 @@
       "commands": [
         "Show-ObjectTable"
       ],
-      "title": "Investigate worker health in Table, Inspect and JSON views",
-      "description": "Explore a fictional worker inventory, inspect nested health metadata, then read the same native objects as JSON.",
+      "title": "Pick busy workers and explore Table, Inspect and JSON",
+      "description": "Return marked PowerShell objects, expand nested health data, and inspect its serialized JSON from the same object table.",
       "metadata": {
         "exampleId": "Show-ObjectTable.help-3",
         "commands": [
@@ -8771,9 +8783,9 @@
     },
     {
       "role": "media",
-      "path": "recordings/Show-TuiDesigner.mouse.cast.zst",
-      "bytes": 5029,
-      "sha256": "e517ebfac5aef5e0c3618c3e12c5aa291fb472500e3277d4622d8ddda958a3ed"
+      "path": "recordings/Show-TuiDesigner.mouse.rewind.zst",
+      "bytes": 83419,
+      "sha256": "cc2eaf09611e42fcc9a1046ff04454aa07ba605c14847afd6e83e5020d13d15a"
     },
     {
       "role": "source",
@@ -8784,26 +8796,32 @@
     {
       "role": "source",
       "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.1.pre.ps1",
-      "bytes": 1024,
-      "sha256": "582624db21cfb7c11a7fc20aacf84abf78eaafea3da003244cd5664ce3f45262"
+      "bytes": 1365,
+      "sha256": "12f08017ae879e26911a67b76d25f9bd0524048084117b932e707ae8c5f7cd12"
     },
     {
       "role": "source",
       "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.1.verify.ps1",
-      "bytes": 350,
-      "sha256": "cd2132635c0f64c18d3d3b2fadf74d5cbbc95aa9fc85f2040f9352390a5e82d4"
+      "bytes": 882,
+      "sha256": "1b7b3c4ec7b2c2edf596bfa191c16ccaa1de389fb37dd43b3437f73264212b7a"
     },
     {
       "role": "source",
       "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.example.json",
-      "bytes": 351,
-      "sha256": "f8fd550279edc7435ebc0c7e7e55836e19775182d609f1782cca240c7ec9466c"
+      "bytes": 804,
+      "sha256": "d49f8a687deee062667397fff7067240fbee05b4ef04c1b23ccf01ac29b3852f"
     },
     {
       "role": "source",
       "path": "examples/Show-TuiDesigner.mouse/Show-TuiDesigner.json",
-      "bytes": 4782,
-      "sha256": "badd51fd0265421931f1c6b368ffb870ce47e3d4084f220e4a23af57ef9775e0"
+      "bytes": 8160,
+      "sha256": "17e7d6b9dc73e27196239abd60ca9739fd21d75d30aca0e033f05cf7008e2d37"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-TuiDesigner.mouse/fixtures/NativeLayout.psd1",
+      "bytes": 1125,
+      "sha256": "c2a137dac5b49247f7c1ef27e3e80336047a8ebaadab07401fe32b24d657c18f"
     },
     {
       "role": "media",
