@@ -59,6 +59,12 @@ foreach ($page in Get-ChildItem -LiteralPath $buildRoot -Recurse -Filter *.html 
     if ($html -match 'https://trackd.github.io/testdummy|(?:href|src)="/testdummy(?:/|")') {
         throw "Old deployment URL in $($page.FullName)"
     }
+    if ($relativePage -eq 'fullscreen/designer/index.html') {
+        if (-not $env:FULLSCREEN_DESIGNER_DIST -or -not $html.Contains('name="robots" content="noindex"')) {
+            throw 'The Fullscreen Designer is expected only in opt-in previews and must be marked noindex.'
+        }
+        continue
+    }
     if ($relativePage.EndsWith('/embed/index.html') -and $html.Contains('name="robots" content="noindex"')) {
         continue
     }

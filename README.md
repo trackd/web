@@ -145,3 +145,43 @@ not private Rewind source.
 Release notes and the blog are rendered at build time. Release notifications and a
 30-minute comparison refresh notes without re-recording examples. Visitors need no
 GitHub token; failed refreshes leave the last deployed website available.
+
+### Preview the Fullscreen browser designer
+
+Pull request builds include the designer in the `documentation-preview` artifact.
+Extract the artifact and serve its root directory over localhost.
+
+```powershell
+npx --yes http-server@14.1.1 . -p 4321
+```
+
+Open `http://localhost:4321/fullscreen/designer/`. In CI the designer is
+included in pull request builds only.
+
+The preview draws Fullscreen's terminal cells in the browser. Enable **Interact**
+and click the preview to use its controls. Press Escape to return to layout
+selection. Filesystem, monitoring, and PowerShell callbacks run when you launch
+the copied script locally.
+
+Use **Import layout** to open a JSON or literal PSD1 layout, or a
+Fullscreen-generated PS1. Select both files when a script uses a linked
+layout. The browser reads the layout without executing or changing the
+script. Dynamic layouts can be exported to JSON from Fullscreen locally.
+
+From a Fullscreen checkout, publish the standalone WebAssembly app with
+.NET 10 or later.
+
+```powershell
+dotnet publish src/fullscreen.Designer.Web -c Release
+```
+
+In this checkout, set the path to its published assets before starting Astro.
+
+```powershell
+$env:FULLSCREEN_DESIGNER_DIST = (Resolve-Path ../fullscreen/src/fullscreen.Designer.Web/bin/Release/net10.0/publish/wwwroot).Path
+npm run dev
+```
+
+Open /fullscreen/designer/ on the local site. The same environment variable
+includes the designer in a static build. Select Layout JSON to copy the layout
+for Show-TuiDesigner, or use Copy PowerShell to take the generated script.
