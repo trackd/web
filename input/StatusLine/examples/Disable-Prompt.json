@@ -14,7 +14,7 @@
   "steps": [
     {
       "title": "Start with an existing custom prompt",
-      "command": "function prompt { \"${PSStyle.Foreground.Cyan}atlas>${PSStyle.Reset} \" }",
+      "command": "function prompt { 'atlas> ' }",
       "holdMilliseconds": 2200
     },
     {

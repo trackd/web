@@ -29,12 +29,12 @@
     },
     {
       "title": "Add a release manifest",
-      "command": "New-Item -Name release.json -ItemType File -Value '{}'",
+      "command": "$null = New-Item -Name release.json -ItemType File -Value '{}'",
       "holdMilliseconds": 3400
     },
     {
       "title": "Add release notes",
-      "command": "New-Item -Name notes.md -ItemType File -Value '# Release notes'",
+      "command": "$null = New-Item -Name notes.md -ItemType File -Value '# Release notes'",
       "holdMilliseconds": 3400
     },
     {
