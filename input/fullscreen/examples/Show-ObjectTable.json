@@ -15,7 +15,7 @@
       "command": [
         "$picked = @($records | Show-ObjectTable -Property ProcessName,CPU,WorkingSet -SortBy CPU -Descending -PassThru -Title 'Pick busy workers')",
         "if ($picked.Count -ne 2) { throw 'Expected two marked worker objects.' }",
-        "$picked.ProcessName"
+        "$picked"
       ],
       "displayCommand": false,
       "holdMilliseconds": 0,
