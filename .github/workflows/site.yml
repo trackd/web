@@ -79,24 +79,21 @@ jobs:
           ./tests/Test-ReleaseNotification.ps1
           ./tests/Test-ShowcaseInputs.ps1
           ./tests/Test-RecordingPersistence.ps1
-      - name: Check out Fullscreen designer source for the pull request preview
-        if: github.event_name == 'pull_request'
+      - name: Check out Fullscreen designer source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: trackd/fullscreen
-          ref: e81ed1b964d765db317b1e7a6780986e133498d1
-          path: .preview/fullscreen
+          ref: 22ca0a4747a33018d64d467cfd308aaf28ade136
+          path: .sources/fullscreen
           persist-credentials: false
-      - if: github.event_name == 'pull_request'
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
         with:
           dotnet-version: '10.0.x'
-      - name: Build Fullscreen designer preview
-        if: github.event_name == 'pull_request'
+      - name: Build Fullscreen designer
         shell: pwsh -NoProfile -File {0}
         run: |
           $designerOutput = Join-Path $env:RUNNER_TEMP 'fullscreen-designer'
-          dotnet publish .preview/fullscreen/src/fullscreen.Designer.Web -c Release -o $designerOutput
+          dotnet publish .sources/fullscreen/src/fullscreen.Designer.Web -c Release -o $designerOutput
           if ($LASTEXITCODE -ne 0) { throw 'Fullscreen Designer build failed.' }
           $designerAssets = Join-Path $designerOutput 'wwwroot'
           "FULLSCREEN_DESIGNER_DIST=$designerAssets" >> $env:GITHUB_ENV
@@ -110,8 +107,8 @@ jobs:
       - name: Validate pages and recordings
         shell: pwsh -NoProfile -File {0}
         run: |
-          if ($env:FULLSCREEN_DESIGNER_DIST -and -not (Test-Path -LiteralPath './output/site/fullscreen/designer/_framework/blazor.webassembly.js' -PathType Leaf)) {
-            throw 'The preview site is missing the Fullscreen Designer runtime.'
+          if (-not (Test-Path -LiteralPath './output/site/fullscreen/designer/_framework/blazor.webassembly.js' -PathType Leaf)) {
+            throw 'The built site is missing the Fullscreen Designer runtime.'
           }
           ./tools/Test-Site.ps1 -Path ./output/site
           ./tools/Test-AllPages.ps1 -Path ./output/site

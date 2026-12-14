@@ -155,8 +155,8 @@ Extract the artifact and serve its root directory over localhost.
 npx --yes http-server@14.1.1 . -p 4321
 ```
 
-Open `http://localhost:4321/fullscreen/designer/`. In CI the designer is
-included in pull request builds only.
+Open `http://localhost:4321/fullscreen/designer/`. The designer is also
+included in published builds at `https://x64.se/fullscreen/designer/`.
 
 The preview draws Fullscreen's terminal cells in the browser. Enable **Interact**
 and click the preview to use its controls. Press Escape to return to layout

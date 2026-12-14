@@ -5,6 +5,7 @@ import {releasePagePath} from '../../assets/releases-api.js';
 export async function GET({site: origin}) {
   const base=(process.env.DOCS_BASE_PATH??site.basePath??'').replace(/\/$/,'');
   const paths=['/','/notes/',...site.posts.filter(post=>!post.draft).map(post=>`/notes/${post.slug}/`)];
+  if(process.env.FULLSCREEN_DESIGNER_DIST) paths.push('/fullscreen/designer/');
   for(const module of [...site.modules,...site.snapshots]) {
     paths.push(`${module.path}/`,`${module.path}/releases/`);
     for(const command of module.commands) paths.push(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`);
