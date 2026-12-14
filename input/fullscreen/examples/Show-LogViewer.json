@@ -22,7 +22,7 @@
         "    Start-Sleep -Seconds 2",
         "    Add-Content -LiteralPath $path '2026-01-15T11:00:04Z WARN Health gate is retrying'",
         "    Start-Sleep -Seconds 2",
-        "    Add-Content -LiteralPath $path '2026-01-15T11:00:06Z INFO Promotion complete'",
+        "    Add-Content -LiteralPath $path '2026-01-15T11:00:06Z INFO Promoted'",
         "}",
         "try {",
         "    Show-LogViewer -LiteralPath $liveLog -Follow -PollInterval 150",
@@ -51,7 +51,7 @@
         },
         {
           "action": "WaitForText",
-          "text": "Promotion complete",
+          "text": "Promoted",
           "timeoutSeconds": 24
         },
         {
