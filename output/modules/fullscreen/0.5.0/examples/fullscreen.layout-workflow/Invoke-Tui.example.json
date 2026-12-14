@@ -2,8 +2,14 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Invoke-Tui",
-  "title": "Run an approval dialog with typed state",
+  "title": "Navigate settings tabs and submit a typed approval",
   "useCase": "Connect a saved layout to application state and return a decision to the calling script.",
-  "whatToNotice": "The saved layout binds the input and preview to shared state. Edit Ada to Alex, approve, and inspect the returned native object. Layout preparation is available in the setup source.",
-  "mode": "execution"
+  "whatToNotice": "Open the fullscreen settings example and move between its tabs, then edit and submit an approval backed by native PowerShell state.",
+  "mode": "execution",
+  "links": [
+    {
+      "url": "https://github.com/trackd/fullscreen/blob/main/examples/SettingsTabs.ps1",
+      "label": "Settings tabs example"
+    }
+  ]
 }

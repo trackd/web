@@ -12,6 +12,67 @@
   "exitTimeoutSeconds": 8,
   "steps": [
     {
+      "command": [
+        "$liveLog = Join-Path $PWD.Path 'logs/release-live.log'",
+        "Set-Content -LiteralPath $liveLog '2026-01-15T11:00:00Z INFO Release started'",
+        "$writer = Start-ThreadJob -ArgumentList $liveLog -ScriptBlock {",
+        "    param($path)",
+        "    Start-Sleep -Seconds 2",
+        "    Add-Content -LiteralPath $path '2026-01-15T11:00:02Z INFO Staging warmup complete'",
+        "    Start-Sleep -Seconds 2",
+        "    Add-Content -LiteralPath $path '2026-01-15T11:00:04Z WARN Health gate is retrying'",
+        "    Start-Sleep -Seconds 2",
+        "    Add-Content -LiteralPath $path '2026-01-15T11:00:06Z INFO Promoted'",
+        "}",
+        "try {",
+        "    Show-LogViewer -LiteralPath $liveLog -Follow -PollInterval 150",
+        "}",
+        "finally {",
+        "    Remove-Job -Job $writer -Force",
+        "    Remove-Item -LiteralPath $liveLog",
+        "}"
+      ],
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 90,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "LIVE TAIL",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Follow new events as they reach the live tail"
+        },
+        {
+          "action": "WaitForText",
+          "text": "Promoted",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2000
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 350
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
       "command": "Show-LogViewer -Path ./logs/*.log",
       "displayCommand": false,
       "holdMilliseconds": 0,
@@ -25,10 +86,6 @@
         {
           "action": "Delay",
           "milliseconds": 250
-        },
-        {
-          "action": "Marker",
-          "text": "Showcase start"
         },
         {
           "action": "Delay",

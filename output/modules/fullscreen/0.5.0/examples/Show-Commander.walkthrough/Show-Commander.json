@@ -12,6 +12,75 @@
   "exitTimeoutSeconds": 8,
   "steps": [
     {
+      "command": "Show-Commander -LeftPath ./release -RightPath ./source -ShowHidden",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 90,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "FULLSCREEN COMMANDER",
+          "timeoutSeconds": 24
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase start"
+        },
+        {
+          "action": "Marker",
+          "text": "Compare a release manifest with its source files"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1800
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1000
+        },
+        {
+          "action": "MouseMove",
+          "x": 74,
+          "y": 5,
+          "durationMilliseconds": 380
+        },
+        {
+          "action": "MouseClick",
+          "x": 74,
+          "y": 5,
+          "button": "Left"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1600
+        },
+        {
+          "action": "SendKey",
+          "key": "Tab"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2100
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 350
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
       "command": "Show-Commander -LeftPath ./source -RightPath ./release",
       "displayCommand": false,
       "holdMilliseconds": 0,
@@ -25,10 +94,6 @@
         {
           "action": "Delay",
           "milliseconds": 250
-        },
-        {
-          "action": "Marker",
-          "text": "Showcase start"
         },
         {
           "action": "Delay",

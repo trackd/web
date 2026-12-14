@@ -2,8 +2,8 @@
   "format": "rewind-example-information",
   "version": 1,
   "command": "Show-ObjectTable",
-  "title": "Inspect worker health",
-  "useCase": "Sort a sample worker inventory and inspect its nested health information.",
-  "whatToNotice": "Table, Inspect and JSON show the same objects. Select a worker to see its properties and nested metadata.",
+  "title": "Pick busy workers and explore Table, Inspect and JSON",
+  "useCase": "Return marked PowerShell objects, expand nested health data, and inspect its serialized JSON from the same object table.",
+  "whatToNotice": "The picker returns original PowerShell objects, and the Inspect tree and JSON expose the same nested metadata.",
   "mode": "execution"
 }

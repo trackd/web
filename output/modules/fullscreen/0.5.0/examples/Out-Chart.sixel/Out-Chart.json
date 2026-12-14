@@ -154,6 +154,104 @@
           "milliseconds": 3300
         },
         {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 350
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "command": "$chartRows | Out-Chart -XProperty Category -YProperty Change,Target -GraphType Heatmap -Title 'Release margin by category' -ChartRenderer Sixel -ShowLegend -ShowTooltips",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "Release margin by category",
+          "timeoutSeconds": 40
+        },
+        {
+          "action": "Marker",
+          "text": "Compare actual and target changes in a signed heatmap"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1800
+        },
+        {
+          "action": "SendKey",
+          "key": "Right"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1800
+        },
+        {
+          "action": "SendKey",
+          "key": "Right"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2000
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 350
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "command": "$loadRows | Out-Chart -XProperty Category -YProperty Load,Target -GraphType Radar -Title 'Worker load versus target' -ChartRenderer Sixel -ShowLegend -ShowTooltips",
+      "displayCommand": false,
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 60,
+      "interactions": [
+        {
+          "action": "WaitForText",
+          "text": "Worker load versus target",
+          "timeoutSeconds": 25
+        },
+        {
+          "action": "Marker",
+          "text": "Compare actual resource load with its target"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2100
+        },
+        {
+          "action": "SendKey",
+          "key": "Right"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1900
+        },
+        {
+          "action": "SendKey",
+          "key": "Right"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 2300
+        },
+        {
           "action": "Marker",
           "text": "Showcase end"
         },

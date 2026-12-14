@@ -182,32 +182,32 @@
         "player": "addon",
         "bundle": "Show-SystemMonitor.showcase.rewind.zst",
         "cast": "Show-SystemMonitor.showcase.rewind.zst",
-        "sha256": "5e45b760c396123515b5bd94979e84795a72e535810a34b83101ac68367b37e7",
+        "sha256": "b8016fbcc26b78026d600a53e02f9c94c0017662e57244984588d01a10503f12",
         "playbookSha256": "5b4993d981ac34dfe0123c0b5c669a40e6ae7627c73d87e258883a1345be05bc",
         "exitCode": 0,
-        "duration": 89.1307581,
+        "duration": 89.1215369,
         "presentation": {
-          "sourceSha256": "17b8e4f1e92ff7d24d9740a4f92ece99a026f4737ac7f2bea2fbcae9f045d804",
-          "sourceDuration": 208.5322334,
-          "startSeconds": 117.6825305,
-          "endSeconds": 206.8132886,
-          "duration": 89.1307581,
+          "sourceSha256": "df9927267a93d884948f4a16fdfe0966e84eb3ad8143aa0bbd84391b97482020",
+          "sourceDuration": 208.8610039,
+          "startSeconds": 118.0192361,
+          "endSeconds": 207.140773,
+          "duration": 89.1215369,
           "preparationCuts": []
         },
         "dataSource": "local-system",
         "synthetic": false,
-        "imageCount": 1156,
+        "imageCount": 1142,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 208858.8883,
-          "outputBytes": 1246010,
+          "wallMilliseconds": 209286.5853,
+          "outputBytes": 1251732,
           "captureAllocatedBytes": 11152,
-          "presentationPreparationMilliseconds": 1280.0026
+          "presentationPreparationMilliseconds": 2235.0503
         },
         "presentationFeatures": [
           "images"
@@ -216,7 +216,7 @@
         "playbook": "Show-SystemMonitor.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "5633b73a6eea0ce2837187b75155d659ce61dd63f99b5796e464dde1d0f4eff5",
+          "sha256": "3010167a113538ab585cae99ac34f7f69a4a3def151f4df8da14030c522bc9cf",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-SystemMonitor.showcase",
@@ -239,7 +239,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -263,20 +263,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -623,18 +623,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Show-SystemMonitor.showcase.rewind.zst",
-            "sha256": "5e45b760c396123515b5bd94979e84795a72e535810a34b83101ac68367b37e7"
+            "sha256": "b8016fbcc26b78026d600a53e02f9c94c0017662e57244984588d01a10503f12"
           }
         ],
-        "runId": "2d284bb1a68e4d739165078b9afbb89b",
+        "runId": "41cd976bea0b4cd5b94aa92389b1061e",
         "sourceCode": "Show-SystemMonitor -View Dashboard -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
         "sourceHooks": [
           {
@@ -647,7 +647,7 @@
           }
         ],
         "captureCast": "Show-SystemMonitor.showcase.cast",
-        "captureSha256": "22f44731a553cfcfb8430d2b7e84667db6dd157599f404f30a6e00f917dd180a"
+        "captureSha256": "9c49d9080f7fddd00463fe20cabc6193db2e1a21a89d04f2957f2c9ec05451a6"
       },
       "sourceRoot": "examples/Show-SystemMonitor.showcase",
       "sourceState": "captured",
@@ -682,16 +682,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Show-GitManager.history.cast.zst",
-        "sha256": "fbf886e52f3a8fac8d3df039c3eb44bd8fa8316eb82baac5a61413ea03a036bf",
-        "playbookSha256": "d5209f24365a964e9a4e7ad4e09b2d49a919620bc4adc5355b96783f5a764a40",
+        "sha256": "2de2fbb2483aed2f6c9f02fcc582ef1a02945cfcc3bf976cc12793f0ce4e1323",
+        "playbookSha256": "c4dafc31bf5b93ce590cf7ad187b88c12d83969906a43d55363019c77286aac0",
         "exitCode": 0,
-        "duration": 42.8325148,
+        "duration": 28.1171021,
         "presentation": {
-          "sourceSha256": "81259af6cc63ce957e3e4c86a427588e9c088dc1494ba1194e5f85b1de6ac0d0",
-          "sourceDuration": 45.5922835,
-          "startSeconds": 2.5485361,
-          "endSeconds": 45.3810509,
-          "duration": 42.8325148,
+          "sourceSha256": "fa0cce08fce8ffaa404b9993af75a7760aae20bd28b65617568d7fba166a4d6e",
+          "sourceDuration": 30.6073245,
+          "startSeconds": 2.27897,
+          "endSeconds": 30.3960721,
+          "duration": 28.1171021,
           "preparationCuts": []
         },
         "dataSource": "public-github-repository",
@@ -701,20 +701,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 46248.7457,
-          "outputBytes": 59378,
+          "wallMilliseconds": 31086.1861,
+          "outputBytes": 60183,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 3.2282
+          "presentationPreparationMilliseconds": 6.7521
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Show-GitManager.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "619e2fc57f97459992b4f4d698d756f30fa3cc1250ebb072ed0473b3c6f95458",
+          "sha256": "e5f57a1520ada1477d1c871934c96a83a714e871f19294c305e4b9ff43904aaf",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-GitManager.history",
@@ -737,7 +737,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -761,20 +761,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -1091,26 +1091,26 @@
             {
               "role": "example",
               "path": "Show-GitManager.1.post.ps1",
-              "bytes": 375,
-              "sha256": "dc0b9c8d2bb00b3f198612b4c4f155e9325ee909417bce62c1b550e676682ecc"
+              "bytes": 612,
+              "sha256": "4bf2f4f61453be529df19c849982c7c95962ac836ada486e9a2d39c2353da8bc"
             },
             {
               "role": "example",
               "path": "Show-GitManager.1.pre.ps1",
-              "bytes": 1217,
-              "sha256": "93be81579a23b493b1900798a62ee56a7b55f5cc9629b6aa86f467bcec40666d"
+              "bytes": 2379,
+              "sha256": "359553333eb39fb01fbc069156be9091d252002e0e48fab43a8fb94968e73e72"
             },
             {
               "role": "example",
               "path": "Show-GitManager.example.json",
-              "bytes": 500,
-              "sha256": "61aa99c56200264e4ab3cca6f515973e877d7e29ae4823e992114afb24934a02"
+              "bytes": 593,
+              "sha256": "0d2fa646e388b6af1a58a830fe6b3b3a28e3522da624e0923ad1ceb0a4ee7c23"
             },
             {
               "role": "example",
               "path": "Show-GitManager.json",
-              "bytes": 3081,
-              "sha256": "65c110928fbfc7cadd3a389fea287e6cec09200bfd08b8f338770fc05586e56e"
+              "bytes": 4674,
+              "sha256": "834de30dc91e3104361acdd436eaeb767626379bb76d8222dbf35961e096a6c9"
             },
             {
               "role": "help",
@@ -1127,31 +1127,31 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Show-GitManager.history.cast.zst",
-            "sha256": "fbf886e52f3a8fac8d3df039c3eb44bd8fa8316eb82baac5a61413ea03a036bf"
+            "sha256": "2de2fbb2483aed2f6c9f02fcc582ef1a02945cfcc3bf976cc12793f0ce4e1323"
           }
         ],
-        "runId": "9fd1452264ec49fcb04aee684dbada27",
+        "runId": "020560922dff4ba59dccbb3f65ff3cdd",
         "sourceCode": "Show-GitManager -Path $repositoryPath -View History -ReadOnly",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "[CmdletBinding()]\nparam()\n. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$ErrorActionPreference = 'Stop'\n$snapshotRoot = $env:REWIND_DOCS_DEPENDENCY_PUBLICGIT\n$provenance = Get-Content (Join-Path $snapshotRoot provenance.json) -Raw | ConvertFrom-Json\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\nif (Test-Path -LiteralPath $repositoryPath) {\n    throw 'The public-repository workspace must be new.'\n}\n[IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $snapshotRoot PowerShell.zip), $repositoryPath)\n$commit = & git -C $repositoryPath rev-parse --verify HEAD\nif ($LASTEXITCODE -ne 0 -or $commit.Trim() -cne $provenance.commit) {\n    throw 'The PowerShell repository snapshot does not match its pinned revision.'\n}\n& git -C $repositoryPath config core.longpaths true\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not configure long paths in the owned snapshot.'\n}\n$autoCrlf = if ($provenance.PSObject.Properties['coreAutoCrlf']) {\n    $provenance.coreAutoCrlf\n}\nelse {\n    'true'\n}\n& git -C $repositoryPath config core.autocrlf $autoCrlf\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not restore the snapshot line-ending configuration.'\n}\n$env:GIT_OPTIONAL_LOCKS = '0'\n\n\n"
+            "source": "[CmdletBinding()]\nparam()\n. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$ErrorActionPreference = 'Stop'\n$snapshotRoot = $env:REWIND_DOCS_DEPENDENCY_PUBLICGIT\n$provenance = Get-Content (Join-Path $snapshotRoot provenance.json) -Raw | ConvertFrom-Json\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\nif (Test-Path -LiteralPath $repositoryPath) {\n    throw 'The public-repository workspace must be new.'\n}\n[IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $snapshotRoot PowerShell.zip), $repositoryPath)\n$commit = & git -C $repositoryPath rev-parse --verify HEAD\nif ($LASTEXITCODE -ne 0 -or $commit.Trim() -cne $provenance.commit) {\n    throw 'The PowerShell repository snapshot does not match its pinned revision.'\n}\n& git -C $repositoryPath config core.longpaths true\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not configure long paths in the owned snapshot.'\n}\n$autoCrlf = if ($provenance.PSObject.Properties['coreAutoCrlf']) {\n    $provenance.coreAutoCrlf\n}\nelse {\n    'true'\n}\n& git -C $repositoryPath config core.autocrlf $autoCrlf\nif ($LASTEXITCODE -ne 0) {\n    throw 'Could not restore the snapshot line-ending configuration.'\n}\n$env:GIT_OPTIONAL_LOCKS = '0'\n\n\n\n# Prepare reviewable Git states in the owned recording copy.\n$PSNativeCommandUseErrorActionPreference = $true\n$env:GIT_OPTIONAL_LOCKS = '1'\n$gitIdentity = @('-c', 'user.name=Atlas Release', '-c', 'user.email=release@example.test')\nSet-Content -LiteralPath (Join-Path $repositoryPath 'release-experiment.md') 'Experiment: roll release candidates to one test ring.'\n& git @gitIdentity -C $repositoryPath stash push --include-untracked -m 'Showcase release experiment'\n& git @gitIdentity -C $repositoryPath tag -a showcase-v1.4 -m 'Preview the next release'\n$linkedWorktree = Join-Path $env:REWIND_DOCS_WORKSPACE 'review-worktree'\n& git -C $repositoryPath worktree add --detach $linkedWorktree HEAD\nSet-Content -LiteralPath (Join-Path $repositoryPath 'stage-manifest.json') '{\"release\":\"1.4\",\"ring\":\"preview\"}'\n& git -C $repositoryPath add -- stage-manifest.json\nSet-Content -LiteralPath (Join-Path $repositoryPath 'local-notes.md') 'Review the preview deployment logs.'\n$statusFile = Join-Path $env:REWIND_DOCS_WORKSPACE 'expected-git-status.txt'\n& git -C $repositoryPath status --porcelain=v1 | Set-Content -LiteralPath $statusFile\n$env:GIT_OPTIONAL_LOCKS = '0'\n"
           },
           {
             "name": "teardownScriptPath",
-            "source": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\nif (Test-Path -LiteralPath $repositoryPath) {\n    $status = & git -C $repositoryPath status --porcelain --untracked-files=no\n    if ($LASTEXITCODE -ne 0 -or $status) {\n        throw 'The read-only PowerShell repository snapshot was modified.'\n    }\n}\n"
+            "source": "[CmdletBinding()]\nparam()\n$ErrorActionPreference = 'Stop'\n$repositoryPath = Join-Path $env:REWIND_DOCS_WORKSPACE PowerShell\nif (Test-Path -LiteralPath $repositoryPath) {\n    $status = & git -C $repositoryPath status --porcelain=v1\n    $actualStatus = $status -join [Environment]::NewLine\n    $statusFile = Join-Path $env:REWIND_DOCS_WORKSPACE 'expected-git-status.txt'\n    $expectedStatus = (Get-Content -LiteralPath $statusFile) -join [Environment]::NewLine\n    if ($LASTEXITCODE -ne 0 -or $actualStatus -cne $expectedStatus) {\n        throw 'The read-only PowerShell repository snapshot was modified.'\n    }\n}\n"
           }
         ],
         "captureCast": "Show-GitManager.history.cast",
-        "captureSha256": "69b547f26c0d24581e899d10f6d479c1dfa6023c64da29f8b058f45e910e797e"
+        "captureSha256": "d90c9511d994238f1eec821207916116391fa29b4afef6335bcd8feb384f54a4"
       },
       "sourceRoot": "examples/Show-GitManager.history",
       "sourceState": "captured",
@@ -1177,16 +1177,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Show-GitHubManager.pullrequests.cast.zst",
-        "sha256": "ceed13f0b6a5fa78353968623b6cfbb4217d04fb112aae562104179357a59e96",
-        "playbookSha256": "80eeb2e08de24098d5c2acc8bdf82fee27d1609a8ad3430c2b64732935187cbe",
+        "sha256": "a1fc52e0644183f867d2bc6ca7a64bdbe1d81b7f699045b784b3be4bd9628ae3",
+        "playbookSha256": "c07559e32b82a8cdceebf6411dba5b014b55f07404f85154139f72e8e7b4ed73",
         "exitCode": 0,
-        "duration": 47.7762695,
+        "duration": 27.528828,
         "presentation": {
-          "sourceSha256": "3d00e8eac4e268dd9d48efe475c596ba7f8a6c828e32ec2963ec9aeafc3bee31",
-          "sourceDuration": 50.11504,
-          "startSeconds": 2.12758,
-          "endSeconds": 49.9038495,
-          "duration": 47.7762695,
+          "sourceSha256": "35377fa802fa5aee1a83fbc439c107527296b45c69a3e156e3a817a42d7071ea",
+          "sourceDuration": 29.5382912,
+          "startSeconds": 1.798125,
+          "endSeconds": 29.326953,
+          "duration": 27.528828,
           "preparationCuts": []
         },
         "dataSource": "public-github-readonly",
@@ -1196,20 +1196,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 50303.8434,
-          "outputBytes": 58185,
+          "wallMilliseconds": 29802.2405,
+          "outputBytes": 72131,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 2.8821
+          "presentationPreparationMilliseconds": 4.0551
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Show-GitHubManager.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "be2f49da9ffbdb9d30702d787b668af41ef76d875774522b868a3c6d5c8f9baa",
+          "sha256": "c340a454b252360f9deffd6a3935b820262ccace28ce49b08d7babb5bd37e50d",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-GitHubManager.pullrequests",
@@ -1232,7 +1232,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -1256,20 +1256,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -1586,14 +1586,14 @@
             {
               "role": "example",
               "path": "Show-GitHubManager.example.json",
-              "bytes": 541,
-              "sha256": "6227a5a0c11188cf27a9900046aba4612229cff6c001e9c5abaff091e16f0e49"
+              "bytes": 558,
+              "sha256": "ed01de65b679d02fd72cf98a4ac6811b0a3d8f639d634b8567c33718ab41dc68"
             },
             {
               "role": "example",
               "path": "Show-GitHubManager.json",
-              "bytes": 2767,
-              "sha256": "adfc691c4c5cd82e4091dcf7fae562c4a9fe6c1007c073524ba2057dd33e5a1d"
+              "bytes": 3969,
+              "sha256": "12d178b86f3ff94b9503129b4541f6aa8f5acc7e19f70a594cb8d6a428ede82f"
             },
             {
               "role": "help",
@@ -1610,18 +1610,18 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Show-GitHubManager.pullrequests.cast.zst",
-            "sha256": "ceed13f0b6a5fa78353968623b6cfbb4217d04fb112aae562104179357a59e96"
+            "sha256": "a1fc52e0644183f867d2bc6ca7a64bdbe1d81b7f699045b784b3be4bd9628ae3"
           }
         ],
-        "runId": "5e4949445bde4579b8521ab0f88d2cee",
+        "runId": "cfbe33933a1e4e099e43fde8633ef36f",
         "sourceCode": "Show-GitHubManager -Repository PowerShell/PowerShell -View PullRequests -ReadOnly",
         "sourceHooks": [
           {
@@ -1630,7 +1630,7 @@
           }
         ],
         "captureCast": "Show-GitHubManager.pullrequests.cast",
-        "captureSha256": "f9d6d69ce312ee38d64148def60d24eb9dae227f4820b699e22bf7635c57dd94"
+        "captureSha256": "b27621e2c61bbc4b3cf0cd0accf795c4832411d5029e5bf81e21e982cc033dba"
       },
       "sourceRoot": "examples/Show-GitHubManager.pullrequests",
       "sourceState": "captured",
@@ -1656,16 +1656,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Show-Commander.walkthrough.cast.zst",
-        "sha256": "7a5fa7a1e5dafc683b0e6a655d2553cfbc0df5c032e82ca568fa21bc9d7657a9",
-        "playbookSha256": "2d1f3300861ea9d40c4dbe48dfd1892a49ab7ee86f3f46b44ce0dd9ceffa91e8",
+        "sha256": "c9b17c8e4c94d7414e43ff194e1fc97df2fa77dd79ae22bfce360f32605baf64",
+        "playbookSha256": "e7fe3800ca0eb325391b010064c2b584e10f2bd94e3973a052cbda8bdaa0dc27",
         "exitCode": 0,
-        "duration": 33.005664,
+        "duration": 40.720247099999995,
         "presentation": {
-          "sourceSha256": "52afe036aef9c07e5421616d30bfb1c1e63680e3266a51b04d90b7141287ada7",
-          "sourceDuration": 34.3629707,
-          "startSeconds": 0.8749129,
-          "endSeconds": 33.8805769,
-          "duration": 33.005664,
+          "sourceSha256": "f54b7171f97f49fb83fbabffe1e17b4f8de68d31891b8be9b2b3862559572488",
+          "sourceDuration": 42.0787735,
+          "startSeconds": 0.8759135,
+          "endSeconds": 41.5961606,
+          "duration": 40.720247099999995,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
@@ -1675,20 +1675,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 34692.4846,
-          "outputBytes": 38981,
+          "wallMilliseconds": 42539.3689,
+          "outputBytes": 67709,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 2.7044
+          "presentationPreparationMilliseconds": 3.739
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Show-Commander.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "9a7ac4bbc4d93204b63f64da380f5deea37b7e2090f98ae29b5a7b6b35e9926b",
+          "sha256": "d852cb4ddca641e785334ca914517c343b02d16508fa7038d6c19561553995f5",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-Commander.walkthrough",
@@ -1711,7 +1711,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -1735,20 +1735,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -2065,14 +2065,14 @@
             {
               "role": "example",
               "path": "Show-Commander.example.json",
-              "bytes": 348,
-              "sha256": "b460d50c1aa25641c731d60b65f85392ec06ab6d18cd86398b92560a772de49f"
+              "bytes": 382,
+              "sha256": "1030ed002b0cbb24ea2522ecf6d1fac5550f098fb5669313993d5ca7e98cfb3b"
             },
             {
               "role": "example",
               "path": "Show-Commander.json",
-              "bytes": 3531,
-              "sha256": "f3dc4cf0adbc3a5fc8f36a1736b77800aaed4b6177b78e9419f7bcadedeed7f6"
+              "bytes": 4958,
+              "sha256": "20fdf5fa53bde7591b25a42c9e3cddfc4417519784d6fe80b5af8974967b485f"
             },
             {
               "role": "example",
@@ -2095,19 +2095,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Show-Commander.walkthrough.cast.zst",
-            "sha256": "7a5fa7a1e5dafc683b0e6a655d2553cfbc0df5c032e82ca568fa21bc9d7657a9"
+            "sha256": "c9b17c8e4c94d7414e43ff194e1fc97df2fa77dd79ae22bfce360f32605baf64"
           }
         ],
-        "runId": "8c8324b645b94f6696d5a92b5f41fdc9",
-        "sourceCode": "Show-Commander -LeftPath ./source -RightPath ./release",
+        "runId": "4ecbe5d36bb74269bb8b0e6ca3791db7",
+        "sourceCode": "Show-Commander -LeftPath ./release -RightPath ./source -ShowHidden\n\nShow-Commander -LeftPath ./source -RightPath ./release",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -2119,7 +2119,7 @@
           }
         ],
         "captureCast": "Show-Commander.walkthrough.cast",
-        "captureSha256": "049fb52a4ecfc5309c9d7e933aebecc1cfd79ebc6e8a14a290c9a2cb3a14d2be"
+        "captureSha256": "09f8d5cb4167b177b706629dcd35e49fa5fb98aa93459fab765411a206fbdabc"
       },
       "sourceRoot": "examples/Show-Commander.walkthrough",
       "sourceState": "captured",
@@ -2155,16 +2155,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Show-LogViewer.walkthrough.cast.zst",
-        "sha256": "fdaf4467cf8e21b22ecaa88146ac2a40370950e8a380859a81ee2b4ed11678d4",
-        "playbookSha256": "31c6ab6fcc366d8d84c8cf7ecb0b86e5763715374f28da795b751b5f003c403e",
+        "sha256": "e1e4901196c867ca87d7e71ba69d2a52d9a122a8a20baf67b0c03a98959fbd64",
+        "playbookSha256": "dfae58d64ba47a88ac663c863202daa2dfda492243969ab5c31a8950e9bd43bf",
         "exitCode": 0,
-        "duration": 36.222753,
+        "duration": 44.975774699999995,
         "presentation": {
-          "sourceSha256": "158593d59259b6f119f3e713c7019373e9cac4de900da84058aa662afbd5aa02",
-          "sourceDuration": 37.6720994,
-          "startSeconds": 0.8614794,
-          "endSeconds": 37.0842324,
-          "duration": 36.222753,
+          "sourceSha256": "585a4f4e034e847c5c351d8e3124a35d63643ea890fa4c3f1b5d86c83df8ac8b",
+          "sourceDuration": 46.4864995,
+          "startSeconds": 0.9228048,
+          "endSeconds": 45.8985795,
+          "duration": 44.975774699999995,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
@@ -2174,20 +2174,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 38024.7882,
-          "outputBytes": 32993,
+          "wallMilliseconds": 46945.8983,
+          "outputBytes": 42569,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 2.872
+          "presentationPreparationMilliseconds": 2.7377
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Show-LogViewer.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "bceb22055c0ae993667652d0d5a353798b51108244338269b9c7ea51095e00ce",
+          "sha256": "5f99bc80eb2c9ab5418a7a6e37a11d1cfac9a26b4d0afaffc6bcc2562d06c163",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-LogViewer.walkthrough",
@@ -2210,7 +2210,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -2234,20 +2234,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -2564,14 +2564,14 @@
             {
               "role": "example",
               "path": "Show-LogViewer.example.json",
-              "bytes": 350,
-              "sha256": "9c001c0f31ca2947797cbc4c659b690b9d931d3fc76cd685e785b576f495decf"
+              "bytes": 417,
+              "sha256": "ded056c888f455b538e2868b3fa2109e70444430d2ffc3b8644f00e0066a126e"
             },
             {
               "role": "example",
               "path": "Show-LogViewer.json",
-              "bytes": 3776,
-              "sha256": "bf9653eefd6683d6b81b3251643ace723bef964ecdd0f73689504b157136ca0f"
+              "bytes": 5505,
+              "sha256": "0140724b4e0a152f5d559083f01a8107c851d2a6c8685b7d40b12e76556bec46"
             },
             {
               "role": "example",
@@ -2594,19 +2594,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Show-LogViewer.walkthrough.cast.zst",
-            "sha256": "fdaf4467cf8e21b22ecaa88146ac2a40370950e8a380859a81ee2b4ed11678d4"
+            "sha256": "e1e4901196c867ca87d7e71ba69d2a52d9a122a8a20baf67b0c03a98959fbd64"
           }
         ],
-        "runId": "379a05c9effc4e11aa51de61d444a608",
-        "sourceCode": "Show-LogViewer -Path ./logs/*.log",
+        "runId": "f7fda95da4c940fa993caa71287f2115",
+        "sourceCode": "$liveLog = Join-Path $PWD.Path 'logs/release-live.log'\nSet-Content -LiteralPath $liveLog '2026-01-15T11:00:00Z INFO Release started'\n$writer = Start-ThreadJob -ArgumentList $liveLog -ScriptBlock {\n    param($path)\n    Start-Sleep -Seconds 2\n    Add-Content -LiteralPath $path '2026-01-15T11:00:02Z INFO Staging warmup complete'\n    Start-Sleep -Seconds 2\n    Add-Content -LiteralPath $path '2026-01-15T11:00:04Z WARN Health gate is retrying'\n    Start-Sleep -Seconds 2\n    Add-Content -LiteralPath $path '2026-01-15T11:00:06Z INFO Promoted'\n}\ntry {\n    Show-LogViewer -LiteralPath $liveLog -Follow -PollInterval 150\n}\nfinally {\n    Remove-Job -Job $writer -Force\n    Remove-Item -LiteralPath $liveLog\n}\n\nShow-LogViewer -Path ./logs/*.log",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -2618,7 +2618,7 @@
           }
         ],
         "captureCast": "Show-LogViewer.walkthrough.cast",
-        "captureSha256": "6cd30b93b555578c8e528ae2c140a34ecdf4d7438e8e6483cabdcfd47cc2daf6"
+        "captureSha256": "b34be4f1f3f2ad35475fa0242a3bc7275f334ff930ec89f3aceca78ea26f384d"
       },
       "sourceRoot": "examples/Show-LogViewer.walkthrough",
       "sourceState": "captured",
@@ -2660,16 +2660,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Show-FileManager.walkthrough.cast.zst",
-        "sha256": "ed829b8916dc13a304f610ab598da6238ef95f4cdfe4055848ca21bee64b010c",
-        "playbookSha256": "46595634a0d8b6fa8ba45506717597eb165a5c1416b48eb981733db04900e267",
+        "sha256": "e3ea5f771075369eacd426961d48cd2687ecc1c9369b76a21418bf7583f513a5",
+        "playbookSha256": "f88448587716263820058b6ad567495a1645ffdb9ce47c8a44470e259dfb66f0",
         "exitCode": 0,
-        "duration": 33.1893125,
+        "duration": 38.856093,
         "presentation": {
-          "sourceSha256": "07bd33c49a1bc35e03a4705c1b91f0d24b2e4b2d82e71578fa9c05d2769d56d9",
-          "sourceDuration": 34.5329095,
-          "startSeconds": 0.8611003,
-          "endSeconds": 34.0504128,
-          "duration": 33.1893125,
+          "sourceSha256": "ac75938fbbc9cf8f3c6a04e1da39ef59b4c2a2adde9364004be7064a4d148b28",
+          "sourceDuration": 40.2141464,
+          "startSeconds": 0.8755394,
+          "endSeconds": 39.7316324,
+          "duration": 38.856093,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
@@ -2679,20 +2679,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 34891.7964,
-          "outputBytes": 22249,
+          "wallMilliseconds": 40682.9834,
+          "outputBytes": 36637,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 1.7414
+          "presentationPreparationMilliseconds": 2.6366
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Show-FileManager.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "0ac58c0182ab2d6d95940ab7de668af1145dee299090cdb98def08aaf608b4cd",
+          "sha256": "00af832a514e5f60712a44b2a6dc175797f35bc995645d4cf222690cee56e321",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-FileManager.walkthrough",
@@ -2715,7 +2715,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -2739,20 +2739,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -3069,14 +3069,14 @@
             {
               "role": "example",
               "path": "Show-FileManager.example.json",
-              "bytes": 344,
-              "sha256": "2b258c6af3e90594f01bb17c19ca266ed76c006791da89591333af68b7f20314"
+              "bytes": 389,
+              "sha256": "71f70081c53bbe6586874d6ad5c05a964ec663bedbf2b305d2079a47425fe874"
             },
             {
               "role": "example",
               "path": "Show-FileManager.json",
-              "bytes": 3667,
-              "sha256": "b8af1cd6e8f816ef0aa244c30cd3f353bbdb445255385de531356aa5d1f1c235"
+              "bytes": 4825,
+              "sha256": "0de7e5c8128afaeedc4168639af9ffdd9d82023d79148558149cab7febe5c802"
             },
             {
               "role": "example",
@@ -3099,19 +3099,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Show-FileManager.walkthrough.cast.zst",
-            "sha256": "ed829b8916dc13a304f610ab598da6238ef95f4cdfe4055848ca21bee64b010c"
+            "sha256": "e3ea5f771075369eacd426961d48cd2687ecc1c9369b76a21418bf7583f513a5"
           }
         ],
-        "runId": "401bad4e56634a119c87ff99b1b3ebbe",
-        "sourceCode": "Show-FileManager -Path ./source",
+        "runId": "d6ccf934920b4b77871df60dbb2a1d59",
+        "sourceCode": "Show-FileManager -Path ./release -ShowHidden\n\nShow-FileManager -Path ./source",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -3123,7 +3123,7 @@
           }
         ],
         "captureCast": "Show-FileManager.walkthrough.cast",
-        "captureSha256": "8d3aa88beb06ce768b496e8d4d79ec6bb9479f62bfd7c6e40bb4b9e90b3a8d9a"
+        "captureSha256": "d9763f032dd7c0b3331d908938c5588ca5ea10d5eb1296eafd04de706cc43fcc"
       },
       "sourceRoot": "examples/Show-FileManager.walkthrough",
       "sourceState": "captured",
@@ -3159,16 +3159,16 @@
         "player": "official",
         "bundle": null,
         "cast": "fullscreen.layout-workflow.cast.zst",
-        "sha256": "ffb39cd4d2cb57fa01250ac401e46c858154e7addde8826363c5dfb47a78f3cf",
-        "playbookSha256": "a2834e436f4c4b47b708f6c234205ac920166bf949577e76ec2ac93c1a2b9371",
+        "sha256": "430a510f79f2c5d632ee91af708dbb112aff3be7ba3ab25967c88228b3e50940",
+        "playbookSha256": "67b948e1383c842de2c92391838fe67c16fa31738fac35d53764890fd29bcd66",
         "exitCode": 0,
-        "duration": 20.317316299999998,
+        "duration": 28.4767383,
         "presentation": {
-          "sourceSha256": "2f7cd6519af5ef1454706ee61fafc6769eaffa6a816003ba2b56a45ffbf22ada",
-          "sourceDuration": 21.2982143,
-          "startSeconds": 0.9054521,
-          "endSeconds": 21.2227684,
-          "duration": 20.317316299999998,
+          "sourceSha256": "54cbb106c171007dac9d843e4c476ddea1ffa2326f9b2ce5f978222e44230a4d",
+          "sourceDuration": 29.5955994,
+          "startSeconds": 1.0433558,
+          "endSeconds": 29.5200941,
+          "duration": 28.4767383,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
@@ -3178,20 +3178,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 21640.8868,
-          "outputBytes": 11180,
+          "wallMilliseconds": 30064.2885,
+          "outputBytes": 22153,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 1.4878
+          "presentationPreparationMilliseconds": 2.0759
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Invoke-Tui.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a802f183754d9930b77c223d9ed41ee9c25d383ceb36875e2c5c5c06864b4cb9",
+          "sha256": "b0cd8d27a4fdb6142dd6ae0031a74328e2bd597514be5734fa8d251dde6727c4",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "fullscreen.layout-workflow",
@@ -3214,7 +3214,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -3238,20 +3238,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -3562,14 +3562,14 @@
             {
               "role": "example",
               "path": "Invoke-Tui.example.json",
-              "bytes": 473,
-              "sha256": "58cb5b9d7e088cca31c49a4aef014be55d3faefd6fe2807aaccb7299b55e41b7"
+              "bytes": 592,
+              "sha256": "de10e549d7c9a9ade76f554fda7d2ee7133269bb181fdb4c786237c48ba0eb7f"
             },
             {
               "role": "example",
               "path": "Invoke-Tui.json",
-              "bytes": 2157,
-              "sha256": "8284fbcf7e4fb9fe08407e3742ae53ded0dc58f3598b11e24578f865e117fa42"
+              "bytes": 3620,
+              "sha256": "ecc0d7815a1da2fed8848cbc644edd080fcd44cfca3eb76c0902334ae78ba19d"
             },
             {
               "role": "example",
@@ -3590,6 +3590,12 @@
               "sha256": "4784fb9f0c611242f122c826833a6f98a99ad396fb87d9e3b76d101613f57318"
             },
             {
+              "role": "example",
+              "path": "fixtures/SettingsTabs.ps1",
+              "bytes": 3517,
+              "sha256": "7a57c644f3c9538169a26e62256916e39976cf755bd033d11a970c29a8361546"
+            },
+            {
               "role": "help",
               "path": "source.json",
               "bytes": 479,
@@ -3604,19 +3610,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "fullscreen.layout-workflow.cast.zst",
-            "sha256": "ffb39cd4d2cb57fa01250ac401e46c858154e7addde8826363c5dfb47a78f3cf"
+            "sha256": "430a510f79f2c5d632ee91af708dbb112aff3be7ba3ab25967c88228b3e50940"
           }
         ],
-        "runId": "f97336f16da94a5ba7ecf9f22aca50bc",
-        "sourceCode": "$result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n    param($tuiEvent, $state)\n    if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n        @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n    }\n}\n$result.Value",
+        "runId": "5ad7190081c04b9a878bd9367b52e1ec",
+        "sourceCode": "$settingsScript = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/SettingsTabs.ps1'\n$settings = & $settingsScript -DefinitionOnly\n$settings | Invoke-Tui -Theme Monokai -OnTick {}\n\n$result = Invoke-Tui -Path ./approval.tui.json -Theme $colors -TickInterval 200 -OnEvent {\n    param($tuiEvent, $state)\n    if ($tuiEvent.Id -eq 'accept' -and $tuiEvent.Kind -eq 'Click') {\n        @{ Close = $true; Value = [pscustomobject]@{ Name = $state.name; Approved = $true } }\n    }\n}\n$result.Value",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -3627,12 +3633,12 @@
             "source": "[CmdletBinding()]\nparam()\n\n$folder = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '.fixtures/long'))\n$expected = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '.fixtures/long'))\nif ($folder -ne $expected) {\n    throw 'Unexpected fixture cleanup path.'\n}\nif (Test-Path -LiteralPath $folder) {\n    Remove-Item -LiteralPath $folder -Recurse -Force\n}\n"
           },
           {
-            "name": "Scene1:postScriptPath",
+            "name": "Scene2:postScriptPath",
             "source": "[CmdletBinding()]\nparam()\nif ($result.Cancelled -or $result.Value.Name -ne 'Alex' -or -not $result.Value.Approved) {\n    throw 'Approval handler did not return the edited native object.'\n}\n"
           }
         ],
         "captureCast": "fullscreen.layout-workflow.cast",
-        "captureSha256": "4fdbdbccec68bfdb8d4e0408798ef1be389007d00331857eb0f9ee34f838efe8"
+        "captureSha256": "6f1078e29febbab895e60264ed167dbd8588a765a8df6b3831e90a6c3da35c09"
       },
       "sourceRoot": "examples/fullscreen.layout-workflow",
       "sourceState": "captured",
@@ -3669,21 +3675,21 @@
         "player": "addon",
         "bundle": "Show-TuiDesigner.mouse.rewind.zst",
         "cast": "Show-TuiDesigner.mouse.rewind.zst",
-        "sha256": "32f96cd04e4aafccc4c028957bceeede2dc39d2a274b5beba0f82a9c1effc102",
+        "sha256": "9bcaa4a1d85810a0dcc22ab7eed85e3055f8104d5db3494cf7f62afac29c2820",
         "playbookSha256": "3cefbc30fbaba7a4b967cc2f2eaa85548cc676111fd85ec9312a400b6c0a0076",
         "exitCode": 0,
-        "duration": 81.0418953,
+        "duration": 80.9819427,
         "presentation": {
-          "sourceSha256": "06088d2e9c4854c2a3216bdd8845b0dc257884144052654cf95958d8b5291041",
-          "sourceDuration": 82.4398628,
-          "startSeconds": 1.3215955,
-          "endSeconds": 82.3634908,
-          "duration": 81.0418953,
+          "sourceSha256": "db55003368f7383468dae05768e4870078ea777e86e758332cedce94ad3209f3",
+          "sourceDuration": 82.5248127,
+          "startSeconds": 1.4670403,
+          "endSeconds": 82.448983,
+          "duration": 80.9819427,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
         "synthetic": false,
-        "imageCount": 188,
+        "imageCount": 187,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
@@ -3691,10 +3697,10 @@
           "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 82943.6866,
-          "outputBytes": 259037,
-          "captureAllocatedBytes": 11152,
-          "presentationPreparationMilliseconds": 721.1459
+          "wallMilliseconds": 82972.8346,
+          "outputBytes": 259245,
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 403.3146
         },
         "presentationFeatures": [
           "images"
@@ -3703,7 +3709,7 @@
         "playbook": "Show-TuiDesigner.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "548b47d096d37a8d9624575a96806205b0015a77567addba87b734beb0895dca",
+          "sha256": "ab5526d8675b00e77771bcaf6186aef7cfd703c11ea5127385b45a2217de3b29",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-TuiDesigner.mouse",
@@ -3756,14 +3762,14 @@
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39920072,
-              "sha256": "7be76760dda60b38130e7080e39b7c7d82f8e15949fcefa516cd70649815865b"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "71bee7346e6c59d8fef9e22e601ac5c5a1e45539d626c9bd9c13090f029ee314"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -4130,10 +4136,10 @@
         "outputFiles": [
           {
             "path": "Show-TuiDesigner.mouse.rewind.zst",
-            "sha256": "32f96cd04e4aafccc4c028957bceeede2dc39d2a274b5beba0f82a9c1effc102"
+            "sha256": "9bcaa4a1d85810a0dcc22ab7eed85e3055f8104d5db3494cf7f62afac29c2820"
           }
         ],
-        "runId": "bdaa8ebe77f942e180378497259d7105",
+        "runId": "15b589446190458e9fd247184a9cb2b9",
         "sourceCode": "$edited = $layout | Show-TuiDesigner -Path $path -PassThru\n\nGet-Item -LiteralPath $path, $appPath\n\n& $editorPath -Nu NONE -n -i NONE -c 'set number cursorline nowrap' -c 'syntax enable' -c 'set filetype=ps1' -c 'colorscheme desert' -c '/STATE REFERENCE' -c 'normal! zt' -- $appPath\nif ($LASTEXITCODE -ne 0) { throw 'The terminal editor failed.' }\n$editedSource = Get-Content -Raw -LiteralPath $appPath\nforeach ($needle in 'Ready for review', 'Value = $state.selected', 'TotalSeconds') {\n    if (-not $editedSource.Contains($needle)) { throw \"The editor did not save: $needle\" }\n}\n$null = [scriptblock]::Create($editedSource)\n\n$accepted = & $appPath -Theme Monokai\nif (-not $accepted.Name) { throw 'The edited launcher did not return a deployment.' }\n$accepted",
         "sourceHooks": [
           {
@@ -4150,7 +4156,7 @@
           }
         ],
         "captureCast": "Show-TuiDesigner.mouse.cast",
-        "captureSha256": "977b22528ecbfb85088cf6bba1a1039bb7ad593e3f2b081ff1d30d32926f5d58"
+        "captureSha256": "cfb1cc89aaa1579cef263688630803eb0d0a122ab5472a3a4e2b1ba7d13e011c"
       },
       "sourceRoot": "examples/Show-TuiDesigner.mouse",
       "sourceState": "captured",
@@ -4177,42 +4183,44 @@
         "command": "New-TuiDefinition",
         "moduleVersion": "0.5.0",
         "kind": "cmdlet",
-        "player": "official",
-        "bundle": null,
-        "cast": "New-TuiDefinition.showcase.cast.zst",
-        "sha256": "bf2c07786ce8a36dd080bba8530a98001a0724035767dd3dcfc88a7d8837839b",
-        "playbookSha256": "2939274dbbb4d73992b070edd17ad16ad38aa1b323d6f206b2f1442f3c61377d",
+        "player": "addon",
+        "bundle": "New-TuiDefinition.showcase.rewind.zst",
+        "cast": "New-TuiDefinition.showcase.rewind.zst",
+        "sha256": "321fe083b7ac336fa9fe51acad03bbfd64c8c8fa5e4d32ae642c2215720a2eff",
+        "playbookSha256": "985dda229a259bdce53bebe79aa18d81f0197b44385fc3c6c9ceb2b109334f8f",
         "exitCode": 0,
-        "duration": 15.2530758,
+        "duration": 12.6828632,
         "presentation": {
-          "sourceSha256": "8f186f9ceb563a4e0f01b93ec5549444b459cab32eb9f7cbfa98fc3f28c4469e",
-          "sourceDuration": 15.7969893,
-          "startSeconds": 0.4684322,
-          "endSeconds": 15.721508,
-          "duration": 15.2530758,
+          "sourceSha256": "2eb35e084752bebefa3e8724bc17727ab1a94c175d51bc051f72505d4958ad11",
+          "sourceDuration": 13.440803,
+          "startSeconds": 0.6824445,
+          "endSeconds": 13.3653077,
+          "duration": 12.6828632,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
-        "imageCount": 0,
+        "imageCount": 15,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 15995.1488,
-          "outputBytes": 505,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.9969
+          "wallMilliseconds": 13693.3731,
+          "outputBytes": 27710,
+          "captureAllocatedBytes": 8096,
+          "presentationPreparationMilliseconds": 74.4601
         },
-        "presentationFeatures": [],
+        "presentationFeatures": [
+          "images"
+        ],
         "scriptPath": null,
         "playbook": "New-TuiDefinition.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "04ac55a0e70e994a3fd3497153709aa775abc75f36cdaff56926079386c1fdea",
+          "sha256": "6ff3cd86c94f0a9e537cb4cb4ac6cdf39948e8d64e9e7fcc9d348fd3518d10c7",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "New-TuiDefinition.showcase",
@@ -4235,7 +4243,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -4259,20 +4267,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -4583,14 +4591,20 @@
             {
               "role": "example",
               "path": "New-TuiDefinition.example.json",
-              "bytes": 341,
-              "sha256": "1750e478d85004de9f763028045bf2f8f4a260827331bddf12a95c9c9b9da57b"
+              "bytes": 405,
+              "sha256": "92ca76874c6226b4d2c0d123e9167671eacb58e77808c5c29d166f372f27a2a3"
             },
             {
               "role": "example",
               "path": "New-TuiDefinition.json",
-              "bytes": 746,
-              "sha256": "07822202cadfaadc5fa961ea9f20b58b75900c86733fdd73ec8ff05199bafc7e"
+              "bytes": 1701,
+              "sha256": "6281a4f7a3598579b876dbdebbc943e8de806d8b68b1635e9af4264e1d6707b9"
+            },
+            {
+              "role": "example",
+              "path": "fixtures/NativeLayout.psd1",
+              "bytes": 1125,
+              "sha256": "c2a137dac5b49247f7c1ef27e3e80336047a8ebaadab07401fe32b24d657c18f"
             },
             {
               "role": "help",
@@ -4607,19 +4621,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
-            "path": "New-TuiDefinition.showcase.cast.zst",
-            "sha256": "bf2c07786ce8a36dd080bba8530a98001a0724035767dd3dcfc88a7d8837839b"
+            "path": "New-TuiDefinition.showcase.rewind.zst",
+            "sha256": "321fe083b7ac336fa9fe51acad03bbfd64c8c8fa5e4d32ae642c2215720a2eff"
           }
         ],
-        "runId": "40a6b81d94444e67b1ccecb2cb19924f",
-        "sourceCode": "$rootControl = New-TuiControl TextBlock -Id heading -Text 'Atlas deployment review'\n$layout = New-TuiDefinition -Title 'Deployment review' -Root $rootControl\n$layout\n\n$layout.Root.Type\n$layout.Root.Text",
+        "runId": "cedaeb468bb24cd6b86026a6e12efb06",
+        "sourceCode": "$status = New-TuiControl TextBlock -Id status -Bind message\n$panel = New-TuiDefinition -Title 'Deployment status' -Root $status -State @{ message = 'Staging ready' }\n$panel\n\n$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'\n$starter = Import-TuiDefinition -LiteralPath $native\n$layout = New-TuiDefinition -Title 'Release load' -Root $starter.Root -State @{ name = 'Release worker'; load = 68 }\n$layout.Root.Children\n\n$layout | Invoke-Tui",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -4627,13 +4641,19 @@
           }
         ],
         "captureCast": "New-TuiDefinition.showcase.cast",
-        "captureSha256": "84aacf34e5a4482360f7c6adf3d7046bcd7cb6d05d93e904631a1587cf8d89a2"
+        "captureSha256": "ddce792d8adecefb3d1b43bcb490244b283b50373734a9e876b4e9ef0d0a5ae3"
       },
       "sourceRoot": "examples/New-TuiDefinition.showcase",
       "sourceState": "captured",
       "playbook": "New-TuiDefinition.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "fixtures/NativeLayout.psd1",
+          "resource": "examples/_shared/1/fixtures/NativeLayout.psd1"
+        }
+      ]
     },
     {
       "id": "Show-AzureDevOpsManager",
@@ -4649,43 +4669,45 @@
         ],
         "command": "Show-AzureDevOpsManager",
         "moduleVersion": "0.5.0",
-        "kind": "seeded-ui-replay",
-        "player": "official",
-        "bundle": null,
-        "cast": "Show-AzureDevOpsManager.cast.zst",
-        "sha256": "87b85190c99651485a7ec83d47ef7dfeeed532a5e479352726e4a55612d2acbb",
-        "playbookSha256": "c0a245050974d9e34e17b50bf124c951a287720805a722e5f79e5d41064b6f0c",
+        "kind": "fixture-ui-execution",
+        "player": "addon",
+        "bundle": "Show-AzureDevOpsManager.rewind.zst",
+        "cast": "Show-AzureDevOpsManager.rewind.zst",
+        "sha256": "4f5467801aae542c84e7e280aa8e492aeae925a85c80ab77133e57811f804259",
+        "playbookSha256": "0d0402f7f8243e3c3073229bd5e274a8071b37a07dbcebe82f5b8dd39198049b",
         "exitCode": 0,
-        "duration": 2.0349379,
+        "duration": 43.05436,
         "presentation": {
-          "sourceSha256": "4a7a7043a19fcc4434546e3fd80019ac0dca7283dcfcd0a84973ee34ce269bf5",
-          "sourceDuration": 3.3471651,
-          "startSeconds": 0.3324907,
-          "endSeconds": 2.3674286,
-          "duration": 2.0349379,
+          "sourceSha256": "10d09a3478ceb32ef55e79f3c0acf4115576e84ac852a0acae24849b6e18026c",
+          "sourceDuration": 44.6991172,
+          "startSeconds": 1.4334181,
+          "endSeconds": 44.4877781,
+          "duration": 43.05436,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
-        "imageCount": 0,
+        "imageCount": 24,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 3505.1487,
-          "outputBytes": 8546,
+          "wallMilliseconds": 44947.1144,
+          "outputBytes": 179803,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 1.1769
+          "presentationPreparationMilliseconds": 98.35
         },
-        "presentationFeatures": [],
-        "scriptPath": "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
+        "presentationFeatures": [
+          "images"
+        ],
+        "scriptPath": null,
         "playbook": "Show-AzureDevOpsManager.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "2d7d82be35ec3433de171d1d46c9ef63fae37c0371e7a42e5d49c38de3c1dde9",
+          "sha256": "cd33800300f81374cdc73568786d35e6aa14cea5961765524d3d4f692f128a79",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-AzureDevOpsManager",
@@ -4708,7 +4730,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -4732,20 +4754,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -5055,33 +5077,33 @@
             },
             {
               "role": "example",
+              "path": "Show-AzureDevOpsManager.1.pre.ps1",
+              "bytes": 193,
+              "sha256": "7571c63e521e86c7dcbd294728b385921d1f4e60ba23b38c9a068113a3d9237a"
+            },
+            {
+              "role": "example",
               "path": "Show-AzureDevOpsManager.example.json",
-              "bytes": 951,
-              "sha256": "8a33254b2f2d76e6597de8193478a449de8cc34c1a6336bfac56a03f6cafc21d"
+              "bytes": 732,
+              "sha256": "fb2b04fd03f0954b3f58199664f91048d2c55014b2b04f8937493332ba2fc3a8"
             },
             {
               "role": "example",
               "path": "Show-AzureDevOpsManager.json",
-              "bytes": 694,
-              "sha256": "c0a245050974d9e34e17b50bf124c951a287720805a722e5f79e5d41064b6f0c"
+              "bytes": 6925,
+              "sha256": "ffd4381e48c5145c7db168779cc7b0f2d8c2fc4129d3ff7ee5362bb1a27d8cdc"
+            },
+            {
+              "role": "example",
+              "path": "fixtures/azure-preview/AzurePreviewHandler.cs",
+              "bytes": 10502,
+              "sha256": "86220c7fb164cfdbd26130741fa55189f658e21c0792b6d331f71fe5f1ba0175"
             },
             {
               "role": "example",
               "path": "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
-              "bytes": 451,
-              "sha256": "5d3e5925681dd9336075067fae45ae6a185f2a3ef21e352a21b45fb54755ed76"
-            },
-            {
-              "role": "example",
-              "path": "fixtures/azure-preview/Signals.Setup.ps1",
-              "bytes": 189,
-              "sha256": "55cd6942f7a3ee97c366fa69245499f41a480547c649a3858cd5759ff3bc9584"
-            },
-            {
-              "role": "example",
-              "path": "fixtures/azure-preview/screen.ansi",
-              "bytes": 8532,
-              "sha256": "07dadcc2124bad3fec03fa912303a3c857c4426f69b75bfa6ce5a0ba498c03dc"
+              "bytes": 517,
+              "sha256": "06518566a361ee1f79f77739c912c859ed79359685de3fc4c89aa762c93af348"
             },
             {
               "role": "help",
@@ -5098,27 +5120,27 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
-            "path": "Show-AzureDevOpsManager.cast.zst",
-            "sha256": "87b85190c99651485a7ec83d47ef7dfeeed532a5e479352726e4a55612d2acbb"
+            "path": "Show-AzureDevOpsManager.rewind.zst",
+            "sha256": "4f5467801aae542c84e7e280aa8e492aeae925a85c80ab77133e57811f804259"
           }
         ],
-        "runId": "ed50fcb039b94081a64e302ab7bc927a",
-        "sourceCode": ". (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$ErrorActionPreference = 'Stop'\n$escape = [char]27\n[Console]::Write(\"$escape[2J$escape[H\")\n[Console]::Write([IO.File]::ReadAllText((Join-Path $PSScriptRoot screen.ansi)))\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/SEEDED_READY'), '')\nStart-Sleep -Seconds 2\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot '.signals/EXAMPLE_COMPLETE'), '')\nStart-Sleep -Seconds 1\n",
+        "runId": "5b304815bce24f5abec31dc215e2b5f0",
+        "sourceCode": "& $azureDemoPath",
         "sourceHooks": [
           {
-            "name": "fixtures/azure-preview/Signals.Setup.ps1",
-            "source": "$ErrorActionPreference = 'Stop'\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem -LiteralPath $signals -File | Remove-Item -Force\n"
+            "name": "setupScriptPath",
+            "source": "[CmdletBinding()]\nparam()\n\n. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$azureDemoPath = Join-Path $PSScriptRoot 'fixtures/azure-preview/Show-AzureDevOpsManager.ps1'\n"
           }
         ],
         "captureCast": "Show-AzureDevOpsManager.cast",
-        "captureSha256": "b3d783805024090727b942d5b87c9a4124dd5abcbcaff0679d0785fdda819b28"
+        "captureSha256": "16cc5b08a4fb822498fbccdc27ec97582accd768f8d310ee5c43421bf6e242f2"
       },
       "sourceRoot": "examples/Show-AzureDevOpsManager",
       "sourceState": "captured",
@@ -5144,16 +5166,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Export-TuiDefinition.showcase.cast.zst",
-        "sha256": "e2f680250631da28c1a4a5754f856ed4857611c3c33522d6de1b2d65941cc0ef",
-        "playbookSha256": "79a929e29c30c83a556cbb8955eb138e38abed0547ae4ef4b853f7bd49ffb98b",
+        "sha256": "dd1481017d978716dc466739a95ce6454dc0a1ac5d0f4fd33abd4062ac62815e",
+        "playbookSha256": "d06279d09b955578431b3a2d971ff9db7f5cbb68e2093e0c0bace26c9c9b562a",
         "exitCode": 0,
-        "duration": 14.258938500000001,
+        "duration": 13.2550308,
         "presentation": {
-          "sourceSha256": "b176ec3d076d26b9cf793f4ce9913a52198d10c4d466254c0c734ec85771ef4e",
-          "sourceDuration": 14.8044779,
-          "startSeconds": 0.4699298,
-          "endSeconds": 14.7288683,
-          "duration": 14.258938500000001,
+          "sourceSha256": "a16535fbafa21d35092a4b117e91aec04be76e687a68757aa9151a6dcd01d2cb",
+          "sourceDuration": 13.9076873,
+          "startSeconds": 0.5771237,
+          "endSeconds": 13.8321545,
+          "duration": 13.2550308,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -5163,20 +5185,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 15025.6815,
-          "outputBytes": 1048,
+          "wallMilliseconds": 14166.8966,
+          "outputBytes": 11180,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.5967
+          "presentationPreparationMilliseconds": 1.1095
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Export-TuiDefinition.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "7235d3faae1edbb1a516733cd1e870520ce1e259d99d13e657478bebd4ee39f6",
+          "sha256": "b17219baa51757ee71a66bcff831a6f30472b4555b270c23cd35f325103fa829",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Export-TuiDefinition.showcase",
@@ -5199,7 +5221,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -5223,20 +5245,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -5547,14 +5569,20 @@
             {
               "role": "example",
               "path": "Export-TuiDefinition.example.json",
-              "bytes": 386,
-              "sha256": "c3e9704a6c18818df1e006294a87f44697bb2acd2b057ed03927e60cb747017e"
+              "bytes": 397,
+              "sha256": "6bacc91cf2b3bbdc2f3b6d8131ef45f2fe29e766ab243cf57ad8d32604dddb39"
             },
             {
               "role": "example",
               "path": "Export-TuiDefinition.json",
-              "bytes": 802,
-              "sha256": "a618ea0c1ad678d6039b0aee27b1de3bebabd72f2e5e69013ec423cd79977c8f"
+              "bytes": 1383,
+              "sha256": "bb2abfda9749d123fe475004eb438252d9ca6d2420ca46b4daf98dfae0609401"
+            },
+            {
+              "role": "example",
+              "path": "fixtures/NativeLayout.psd1",
+              "bytes": 1125,
+              "sha256": "c2a137dac5b49247f7c1ef27e3e80336047a8ebaadab07401fe32b24d657c18f"
             },
             {
               "role": "help",
@@ -5571,19 +5599,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Export-TuiDefinition.showcase.cast.zst",
-            "sha256": "e2f680250631da28c1a4a5754f856ed4857611c3c33522d6de1b2d65941cc0ef"
+            "sha256": "dd1481017d978716dc466739a95ce6454dc0a1ac5d0f4fd33abd4062ac62815e"
           }
         ],
-        "runId": "1c602b1b859d471a875141c7a159729d",
-        "sourceCode": "$layoutPath = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json\n$layout = New-TuiDefinition -Title 'Deployment review'\n$layout | Export-TuiDefinition -Path $layoutPath -Script:$false\nGet-Item $layoutPath\n\nImport-TuiDefinition -LiteralPath $layoutPath",
+        "runId": "9f0f8def25fb46c58b45daaea6cf8404",
+        "sourceCode": "$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'\n$layout = Import-TuiDefinition -LiteralPath $native\n$file = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json\n$layout | Export-TuiDefinition -Path $file -Script:$false\nGet-Item -LiteralPath $file\n\n$launcher = Join-Path $env:REWIND_DOCS_WORKSPACE review-app.ps1\n$layout | Export-TuiDefinition -Path $launcher -LinkedLayout\nGet-ChildItem -LiteralPath $env:REWIND_DOCS_WORKSPACE -Filter 'review-app*'\n\n(Import-TuiDefinition -LiteralPath $file).Root.Children",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -5591,13 +5619,19 @@
           }
         ],
         "captureCast": "Export-TuiDefinition.showcase.cast",
-        "captureSha256": "b97e522172005493876df8af0600e7209e59c006901107f024df65fdb40968e4"
+        "captureSha256": "cd53dd576a04b802ef88fe6d4dea78c74970865c55bfd3195620bf039c616ea9"
       },
       "sourceRoot": "examples/Export-TuiDefinition.showcase",
       "sourceState": "captured",
       "playbook": "Export-TuiDefinition.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "fixtures/NativeLayout.psd1",
+          "resource": "examples/_shared/1/fixtures/NativeLayout.psd1"
+        }
+      ]
     },
     {
       "id": "Get-FullscreenTheme.showcase",
@@ -5614,42 +5648,44 @@
         "command": "Get-FullscreenTheme",
         "moduleVersion": "0.5.0",
         "kind": "cmdlet",
-        "player": "official",
-        "bundle": null,
-        "cast": "Get-FullscreenTheme.showcase.cast.zst",
-        "sha256": "5c3462c3b824d881b960c7ee5acfec56277241c22d713613e0ff2bfd166e4d23",
-        "playbookSha256": "c4827537ef1a34e164801ef6cb0f82b4f073fd30e56d30e2806ba3556e32761d",
+        "player": "addon",
+        "bundle": "Get-FullscreenTheme.showcase.rewind.zst",
+        "cast": "Get-FullscreenTheme.showcase.rewind.zst",
+        "sha256": "63f7e636d3eefb4ac87cc6efd9d5b696ce290df3fd5d3d7a55eadfb96fa52845",
+        "playbookSha256": "826c0536ff82e12ef27b054c58550239c6ecd7e56ab353cb274c6ef3805f0bf9",
         "exitCode": 0,
-        "duration": 11.1539831,
+        "duration": 18.0603629,
         "presentation": {
-          "sourceSha256": "c218d59f309584736cf0cffaa1de70248116f998cd9024bf72609b46156d53a0",
-          "sourceDuration": 11.6975928,
-          "startSeconds": 0.4679727,
-          "endSeconds": 11.6219558,
-          "duration": 11.1539831,
+          "sourceSha256": "7b7e13d146521ce22c2170c7e61f344133232d9a36b5c80fa6780190747d509b",
+          "sourceDuration": 18.710634,
+          "startSeconds": 0.574526,
+          "endSeconds": 18.6348889,
+          "duration": 18.0603629,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
-        "imageCount": 0,
+        "imageCount": 36,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 11898.4286,
-          "outputBytes": 556,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.5954
+          "wallMilliseconds": 18963.3435,
+          "outputBytes": 27316,
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 65.878
         },
-        "presentationFeatures": [],
+        "presentationFeatures": [
+          "images"
+        ],
         "scriptPath": null,
         "playbook": "Get-FullscreenTheme.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "4f6fb9f72e6a9184f73c457d67ef346c15cadcf248587774d4f791c38bb5599c",
+          "sha256": "211f5b6579fe9f35988a431d934bcd0b2da1dd8036a50431df26fc95666ee8b1",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Get-FullscreenTheme.showcase",
@@ -5672,7 +5708,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -5696,20 +5732,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -6020,14 +6056,20 @@
             {
               "role": "example",
               "path": "Get-FullscreenTheme.example.json",
-              "bytes": 383,
-              "sha256": "eca63d4a855e5f220f6d3d5e75584f819e538a904f9ff4a28eceb96b7d2b3b78"
+              "bytes": 400,
+              "sha256": "652f7bc13f2ddfdf4e87e10e14feeada83930e5a04adae97b98c84d9544441d2"
             },
             {
               "role": "example",
               "path": "Get-FullscreenTheme.json",
-              "bytes": 700,
-              "sha256": "4fb9244bcdb9bd57362cc3d5d630c6fb3c9d607f84afdf0445bb6e5fb00d226b"
+              "bytes": 2233,
+              "sha256": "fc608cd16df78c544b91fe5189186142d830bf40d38f885b38103a7faa0b20e1"
+            },
+            {
+              "role": "example",
+              "path": "fixtures/NativeLayout.psd1",
+              "bytes": 1125,
+              "sha256": "c2a137dac5b49247f7c1ef27e3e80336047a8ebaadab07401fe32b24d657c18f"
             },
             {
               "role": "help",
@@ -6044,19 +6086,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
-            "path": "Get-FullscreenTheme.showcase.cast.zst",
-            "sha256": "5c3462c3b824d881b960c7ee5acfec56277241c22d713613e0ff2bfd166e4d23"
+            "path": "Get-FullscreenTheme.showcase.rewind.zst",
+            "sha256": "63f7e636d3eefb4ac87cc6efd9d5b696ce290df3fd5d3d7a55eadfb96fa52845"
           }
         ],
-        "runId": "6fede804789a41dd804aca9d320fc5c3",
-        "sourceCode": "$theme = Get-FullscreenTheme -Name Monokai\n\n$theme.Colors.GetEnumerator() | Where-Object Key -In Accent,Background,Keyword,ChartBlue,ChartGreen,ChartPurple",
+        "runId": "66237e5afa124502b29e8c23e3a4eaf2",
+        "sourceCode": "$theme = Get-FullscreenTheme -Name Monokai\n$theme.Colors.GetEnumerator() | Where-Object Key -In Accent,Background,Keyword,ChartBlue\n\n$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'\n$layout = Import-TuiDefinition -LiteralPath $native\n$layout.Title = 'Palette comparison'\n\n$layout | Invoke-Tui -Theme 'Solarized Light'\n\n$layout | Invoke-Tui -Theme @{ Base = 'Monokai'; Accent = '#58d5e6'; ChartBlue = '#eaca70' }",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -6064,13 +6106,19 @@
           }
         ],
         "captureCast": "Get-FullscreenTheme.showcase.cast",
-        "captureSha256": "04054f6b01b1eab0631ccc6601e2d16f9946da6e09bee54fdad4776a164480ba"
+        "captureSha256": "aab338e974a68190a75751ba148de3258b462df1db7a2732ef92140c806d3b90"
       },
       "sourceRoot": "examples/Get-FullscreenTheme.showcase",
       "sourceState": "captured",
       "playbook": "Get-FullscreenTheme.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "fixtures/NativeLayout.psd1",
+          "resource": "examples/_shared/1/fixtures/NativeLayout.psd1"
+        }
+      ]
     },
     {
       "id": "Get-TuiControl.showcase",
@@ -6090,16 +6138,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TuiControl.showcase.cast.zst",
-        "sha256": "caa9cfb2d4f9623f92b671594c405fc21b2e0675fec761e60ca0c0b8537730de",
-        "playbookSha256": "c23d4ca034199d7147413b260bad8643e568b1118ff1020cf387958a5e65a302",
+        "sha256": "b75ec566a9470ed337467ebc79ec4de8cb0593d90b2a92d440935db31ad63e42",
+        "playbookSha256": "7452e78952884cdabcb6555e252ceadfb329b68a0d0dbf8bc9d2d237c3166389",
         "exitCode": 0,
-        "duration": 18.2537277,
+        "duration": 17.3248391,
         "presentation": {
-          "sourceSha256": "fffd526e9b4db10e063d238d06ecb9a5b8d9cb66cf58579eb3d1a04b36b22fba",
-          "sourceDuration": 18.7987517,
-          "startSeconds": 0.4695757,
-          "endSeconds": 18.7233034,
-          "duration": 18.2537277,
+          "sourceSha256": "7d727c0cfd88541c0d7a22885f11fd47d0f7585af1481135aa03a19cbcacce3e",
+          "sourceDuration": 17.9744608,
+          "startSeconds": 0.5739674,
+          "endSeconds": 17.8988065,
+          "duration": 17.3248391,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
@@ -6109,20 +6157,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 18997.2896,
-          "outputBytes": 1307,
-          "captureAllocatedBytes": 8024,
-          "presentationPreparationMilliseconds": 0.6138
+          "wallMilliseconds": 18227.7508,
+          "outputBytes": 3310,
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 0.7886
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TuiControl.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a6882d5c98830c4812b5489570ffdca99ccaaaae18edc7474d33fe208015079f",
+          "sha256": "403300da2936bcadae9ded46aa1a1f61a4d06b73fe43cf5b5a0646f37c976867",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Get-TuiControl.showcase",
@@ -6145,7 +6193,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -6169,20 +6217,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -6493,14 +6541,14 @@
             {
               "role": "example",
               "path": "Get-TuiControl.example.json",
-              "bytes": 396,
-              "sha256": "f89185a15897709d4cdb1726317e5d0054e8a1a0d8721e93ffcba62334396f5b"
+              "bytes": 417,
+              "sha256": "b3b20b6456229a8b3d5d33091424d2f3ab436c61bd7821cd2ce49b476fa96d0f"
             },
             {
               "role": "example",
               "path": "Get-TuiControl.json",
-              "bytes": 662,
-              "sha256": "f59ae3b013bad779c27c5266efb0a4e6477953f78ec7cd4a20d73d35b1f138e6"
+              "bytes": 1140,
+              "sha256": "7bce7ef88ae78ddab91472b03788713f2f671d11a43e10d1604f66fbb466d6c7"
             },
             {
               "role": "help",
@@ -6517,19 +6565,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Get-TuiControl.showcase.cast.zst",
-            "sha256": "caa9cfb2d4f9623f92b671594c405fc21b2e0675fec761e60ca0c0b8537730de"
+            "sha256": "b75ec566a9470ed337467ebc79ec4de8cb0593d90b2a92d440935db31ad63e42"
           }
         ],
-        "runId": "6d4358ffeb804b00858c06860711971f",
-        "sourceCode": "$control = Get-TuiControl -Name FTable\n$control\n\n$control.PropertyDetails | Where-Object Name -In Bind,Columns,SelectionBind",
+        "runId": "7219ffae879d41398a77583add554b10",
+        "sourceCode": "Get-TuiControl -Name FTable\n\n(Get-TuiControl -Name FTable).PropertyDetails | Where-Object Name -In Bind,Columns,SelectionBind\n\n(Get-TuiControl -Name Chart).PropertyDetails | Where-Object Name -In Bind,GraphKind,XProperty,YProperty\n\n(Get-TuiControl -Name Button).PropertyDetails | Where-Object Name -In Text,Close,Id",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -6537,7 +6585,7 @@
           }
         ],
         "captureCast": "Get-TuiControl.showcase.cast",
-        "captureSha256": "69f29dbdefad936f23956def1b382da5da2535a316df46cc9c8c5a32f07e2d6f"
+        "captureSha256": "b731eb084115e8819fb0844f428e85e020906ee3534436b271b95f802fb012a5"
       },
       "sourceRoot": "examples/Get-TuiControl.showcase",
       "sourceState": "captured",
@@ -6560,42 +6608,44 @@
         "command": "Import-TuiDefinition",
         "moduleVersion": "0.5.0",
         "kind": "cmdlet",
-        "player": "official",
-        "bundle": null,
-        "cast": "Import-TuiDefinition.showcase.cast.zst",
-        "sha256": "e747b0aab00870bae3e46b5f23d3b19651c21b05303265626a5fe68c7ac5c2f3",
-        "playbookSha256": "2c3ba83dedd4ac7bdee989ea29c0eed459fa6b0f00171d327006ff77dc77858c",
+        "player": "addon",
+        "bundle": "Import-TuiDefinition.showcase.rewind.zst",
+        "cast": "Import-TuiDefinition.showcase.rewind.zst",
+        "sha256": "58738d998ef1d66ef51ef78328f08cb45376a993939c790e99ce16e5cc0a3d9a",
+        "playbookSha256": "83e1cb9f912d8aed8609195ae299723e30ab869cec3a4fcce9d42ed853a84fc6",
         "exitCode": 0,
-        "duration": 15.255024800000001,
+        "duration": 12.8897832,
         "presentation": {
-          "sourceSha256": "784a7a824038879265e25d87e544563a63f7f876382e06d66816172814f19776",
-          "sourceDuration": 15.7994046,
-          "startSeconds": 0.4686188,
-          "endSeconds": 15.7236436,
-          "duration": 15.255024800000001,
+          "sourceSha256": "3c9e5cbc41af7b9e654ac72d06759471db9b56327acacc1c0bc27bcca647b81b",
+          "sourceDuration": 13.5394461,
+          "startSeconds": 0.5742245,
+          "endSeconds": 13.4640077,
+          "duration": 12.8897832,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
-        "imageCount": 0,
+        "imageCount": 16,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 15978.5529,
-          "outputBytes": 689,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.7202
+          "wallMilliseconds": 13791.5977,
+          "outputBytes": 27368,
+          "captureAllocatedBytes": 72,
+          "presentationPreparationMilliseconds": 61.8758
         },
-        "presentationFeatures": [],
+        "presentationFeatures": [
+          "images"
+        ],
         "scriptPath": null,
         "playbook": "Import-TuiDefinition.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "186ca1d99bf2ed532711b7ed2c173a237b6e1f91336b8f4fe89cca927e63eea4",
+          "sha256": "8a8175e1d6bbcf596f54c1924f76d95cb96398731b037c718c7aaaf8dec27d3f",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Import-TuiDefinition.showcase",
@@ -6618,7 +6668,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -6642,20 +6692,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -6966,14 +7016,20 @@
             {
               "role": "example",
               "path": "Import-TuiDefinition.example.json",
-              "bytes": 347,
-              "sha256": "c212212e5352ffa495afb1694a3e5ec4ad0ed1f33792aa5361970d5bafda8efe"
+              "bytes": 393,
+              "sha256": "e2b511c81a61ccb9400b7eb6deceeffe7f3f06ec21773d13853588e61ef6c4e9"
             },
             {
               "role": "example",
               "path": "Import-TuiDefinition.json",
-              "bytes": 912,
-              "sha256": "47385eb69357c6096abc991b74a71468c428c6101a3f9a56fa130e4be04b4658"
+              "bytes": 1657,
+              "sha256": "40f88397fc8b200d17a566ab721c9c5106baacf4bae23d91d429cae37cab95f5"
+            },
+            {
+              "role": "example",
+              "path": "fixtures/NativeLayout.psd1",
+              "bytes": 1125,
+              "sha256": "c2a137dac5b49247f7c1ef27e3e80336047a8ebaadab07401fe32b24d657c18f"
             },
             {
               "role": "help",
@@ -6990,19 +7046,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
-            "path": "Import-TuiDefinition.showcase.cast.zst",
-            "sha256": "e747b0aab00870bae3e46b5f23d3b19651c21b05303265626a5fe68c7ac5c2f3"
+            "path": "Import-TuiDefinition.showcase.rewind.zst",
+            "sha256": "58738d998ef1d66ef51ef78328f08cb45376a993939c790e99ce16e5cc0a3d9a"
           }
         ],
-        "runId": "6a690a5f421240109e2ca7a90ce66d92",
-        "sourceCode": "$root = New-TuiControl TextBlock -Id heading -Text 'Review staging deployment'\n$layoutPath = Join-Path $env:REWIND_DOCS_WORKSPACE review.tui.json\nNew-TuiDefinition -Title 'Deployment review' -Root $root | Export-TuiDefinition -Path $layoutPath -Script:$false\n$layout = Import-TuiDefinition -LiteralPath $layoutPath\n$layout\n\n$layout.Root.Type\n$layout.Root.Text",
+        "runId": "37c3fca8be0f4451b12e0a8000856f8a",
+        "sourceCode": "$native = Join-Path $env:REWIND_EXAMPLE_ROOT 'fixtures/NativeLayout.psd1'\n$layout = Import-TuiDefinition -LiteralPath $native\n$layout.Root.Children\n\n$layout.Title = 'Deployment review'\n$file = Join-Path $env:REWIND_DOCS_WORKSPACE imported.tui.json\n$layout | Export-TuiDefinition -Path $file -Script:$false\n$imported = Import-TuiDefinition -LiteralPath $file\n$imported\n$imported.State\n\n$imported | Invoke-Tui",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -7010,13 +7066,19 @@
           }
         ],
         "captureCast": "Import-TuiDefinition.showcase.cast",
-        "captureSha256": "0b69747bfc6c38b50df0da64aad9027309982ab7cbd9e333f1430599088ac685"
+        "captureSha256": "7d26ae6b0e3fe36f1cb92f7fa8203a794331050e88f7e2e907296298b39737d2"
       },
       "sourceRoot": "examples/Import-TuiDefinition.showcase",
       "sourceState": "captured",
       "playbook": "Import-TuiDefinition.json",
       "checks": null,
-      "label": null
+      "label": null,
+      "sharedInputs": [
+        {
+          "path": "fixtures/NativeLayout.psd1",
+          "resource": "examples/_shared/1/fixtures/NativeLayout.psd1"
+        }
+      ]
     },
     {
       "id": "New-TuiControl.showcase",
@@ -7033,42 +7095,44 @@
         "command": "New-TuiControl",
         "moduleVersion": "0.5.0",
         "kind": "cmdlet",
-        "player": "official",
-        "bundle": null,
-        "cast": "New-TuiControl.showcase.cast.zst",
-        "sha256": "acbc59c41fd710deacf2a7514aaa0d10ae9b05cde546f75c11ac9c3f40b512f9",
-        "playbookSha256": "ecb6edee86cdf1302a6b0b0b866eef48cf63ef9367b4527a08c07dcf7aadcc50",
+        "player": "addon",
+        "bundle": "New-TuiControl.showcase.rewind.zst",
+        "cast": "New-TuiControl.showcase.rewind.zst",
+        "sha256": "e21bc023ba4f06a64e6c3c65afbcd49852b14bbedfa51fbfcbee74bed00cc0b9",
+        "playbookSha256": "2c24afddaaf382d07a1d01256abde8bdcf3f88130193ee82ae39222a548fda62",
         "exitCode": 0,
-        "duration": 24.423236,
+        "duration": 13.4083777,
         "presentation": {
-          "sourceSha256": "a6cbc62b0f45c39d0f610e3ca75e25a445266901fb0d7629a6018dfbb4bd6c7c",
-          "sourceDuration": 24.9669143,
-          "startSeconds": 0.4681715,
-          "endSeconds": 24.8914075,
-          "duration": 24.423236,
+          "sourceSha256": "7d33b1cbc45e198555f9b7720a7fb2d31c365807c38a01984b4d9ccd1594238c",
+          "sourceDuration": 14.0580305,
+          "startSeconds": 0.5742049,
+          "endSeconds": 13.9825826,
+          "duration": 13.4083777,
           "preparationCuts": []
         },
         "dataSource": "synthetic",
         "synthetic": true,
-        "imageCount": 0,
+        "imageCount": 18,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 25177.3428,
-          "outputBytes": 367,
-          "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 0.6972
+          "wallMilliseconds": 14310.2613,
+          "outputBytes": 28123,
+          "captureAllocatedBytes": 8096,
+          "presentationPreparationMilliseconds": 76.198
         },
-        "presentationFeatures": [],
+        "presentationFeatures": [
+          "images"
+        ],
         "scriptPath": null,
         "playbook": "New-TuiControl.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "52b78f2e63839547f7de1e0780e2f0058b1594f7e86b3e8a6ae5b33bf0c9a913",
+          "sha256": "dbdc60edad1795341aeaa8a248a4eddbef79aec02e0c96aa3654e7b470abd174",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "New-TuiControl.showcase",
@@ -7091,7 +7155,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -7115,20 +7179,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -7439,14 +7503,14 @@
             {
               "role": "example",
               "path": "New-TuiControl.example.json",
-              "bytes": 348,
-              "sha256": "3af67c732504c901ea82a978bd1ed3436b6c87fba9e7e2e35c4a17cad7ad4b67"
+              "bytes": 358,
+              "sha256": "bd37f2a78d3e99a923a81de96c851e47b7c8b50a79c07cc3ff5784ae86c25474"
             },
             {
               "role": "example",
               "path": "New-TuiControl.json",
-              "bytes": 1119,
-              "sha256": "2dcf0bd1618c2b21d784958e88a37799289c677b6bfd980afa4f30c8be3ff2d4"
+              "bytes": 1734,
+              "sha256": "047eb85c83af994bc80697518d18f0c2a9af99912e240ca179e311806dc720ee"
             },
             {
               "role": "help",
@@ -7463,19 +7527,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
-            "path": "New-TuiControl.showcase.cast.zst",
-            "sha256": "acbc59c41fd710deacf2a7514aaa0d10ae9b05cde546f75c11ac9c3f40b512f9"
+            "path": "New-TuiControl.showcase.rewind.zst",
+            "sha256": "e21bc023ba4f06a64e6c3c65afbcd49852b14bbedfa51fbfcbee74bed00cc0b9"
           }
         ],
-        "runId": "4238da94d9ba44c7886b2283b719ebd8",
-        "sourceCode": "$button = New-TuiControl Button -Id approve -Text 'Approve deployment'\n$button.Id\n$button.Type\n$button.Text\n\n$panel = New-TuiControl VStack -Id actions -Child @($button)\n\n$panel.Children.Id\n\n$panel.Children[0].Text = 'Approve staging'\n$panel.Children.Text",
+        "runId": "6bb3b27a24884d2c8f9ff8cc121a3d24",
+        "sourceCode": "$close = New-TuiControl Button -Id close -Text 'Done' -Property @{ Close = $true }\n$actions = New-TuiControl HStack -Id actions -Child @($close)\n$status = New-TuiControl TextBlock -Id status -Bind message\n$actions.Children\n\n$chart = New-TuiControl Chart -Id load -Bind usage -Text 'Deployment worker load' -Property @{ GraphKind = 'Area'; Maximum = 100; Height = 8 }\n$root = New-TuiControl VStack -Id root -Child @($status,$chart,$actions)\n$root.Children\n\nNew-TuiDefinition -Root $root -State @{ message = 'Staging healthy'; usage = 62 } | Invoke-Tui",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -7483,7 +7547,7 @@
           }
         ],
         "captureCast": "New-TuiControl.showcase.cast",
-        "captureSha256": "ea747db5650d4ade1b937ae4f7d8c9a3c5b79937ad0bf4927f255ac98487103c"
+        "captureSha256": "340158584b7e76d17d67aa6bfc82ae28a8d146c1867cbc90d8c0fa7f27fb26a3"
       },
       "sourceRoot": "examples/New-TuiControl.showcase",
       "sourceState": "captured",
@@ -7509,32 +7573,32 @@
         "player": "addon",
         "bundle": "Out-Chart.sixel.rewind.zst",
         "cast": "Out-Chart.sixel.rewind.zst",
-        "sha256": "a1983c03c395d22dd2b5ba2ea7e0dcbeda3e7c91dc165d5236339570d608a35f",
-        "playbookSha256": "cea54e725e34a7b71f9b9623bda33be0262b659ffcbf94725d46e5cf22536773",
+        "sha256": "918ae37a82612f329f69eb1e5fb66e25c8720bef1159253fac61ec9a6b8a4c68",
+        "playbookSha256": "6d820362f5d213d69fe274620663bf7f4b9353403d6de313f33a13dedfa528bc",
         "exitCode": 0,
-        "duration": 39.9249166,
+        "duration": 52.920847800000004,
         "presentation": {
-          "sourceSha256": "4522a9b1186bb2f28dae1ce1382c9e7a0957b1728d38a23c7889d8a43440fcc2",
-          "sourceDuration": 41.4351341,
-          "startSeconds": 1.0276308,
-          "endSeconds": 40.9525474,
-          "duration": 39.9249166,
+          "sourceSha256": "503e8f4d2c936cf00b5e5bc162abc9993ca0319d102ac76e28c01bbbb1ab8e29",
+          "sourceDuration": 54.6120733,
+          "startSeconds": 1.2080255,
+          "endSeconds": 54.1288733,
+          "duration": 52.920847800000004,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
         "synthetic": false,
-        "imageCount": 50,
+        "imageCount": 58,
         "recordingProfile": {
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 41814.675,
-          "outputBytes": 252515,
+          "wallMilliseconds": 55075.7106,
+          "outputBytes": 307509,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 206.1983
+          "presentationPreparationMilliseconds": 330.0345
         },
         "presentationFeatures": [
           "images"
@@ -7543,7 +7607,7 @@
         "playbook": "Out-Chart.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "380e2b6152bfe7cb9d7768254e9f15a4e2e74e2911f794a877f69b7513d9a6c1",
+          "sha256": "8d1c028711278132eb882457ab1a4eb62d4f47e022adea5a1e933e70eb3cd4ce",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Out-Chart.sixel",
@@ -7566,7 +7630,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -7590,20 +7654,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -7914,20 +7978,20 @@
             {
               "role": "example",
               "path": "Out-Chart.1.pre.ps1",
-              "bytes": 1936,
-              "sha256": "fdb2aab072c072237e0364324d3e038bfaae25cccef80889e97d9e25198df5d4"
+              "bytes": 2841,
+              "sha256": "160fdedb7e5b692abb0b7a8186b67b73482235c5547e7b1291f51b8a50208e8c"
             },
             {
               "role": "example",
               "path": "Out-Chart.example.json",
-              "bytes": 395,
-              "sha256": "f3eccb45b6047b4ebe8ddda02aaba5472a72d719c430bdd37fdc2cad760a551b"
+              "bytes": 755,
+              "sha256": "e46ae5539792aacef3af7c559e1b68d6cea2cabbe9fcf3f2a98de608368e77f8"
             },
             {
               "role": "example",
               "path": "Out-Chart.json",
-              "bytes": 4377,
-              "sha256": "b2470135bbfe3e299775383b3827fb1f07b0027ccaa5f000631c194d0196ba16"
+              "bytes": 6791,
+              "sha256": "efb06c91d1a0352a29b8f8003bc6bd2a83c10e533a86811561d6f7467102eb22"
             },
             {
               "role": "example",
@@ -7950,23 +8014,23 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Out-Chart.sixel.rewind.zst",
-            "sha256": "a1983c03c395d22dd2b5ba2ea7e0dcbeda3e7c91dc165d5236339570d608a35f"
+            "sha256": "918ae37a82612f329f69eb1e5fb66e25c8720bef1159253fac61ec9a6b8a4c68"
           }
         ],
-        "runId": "98eb2d0d8977437fb232f3bb42001d1f",
-        "sourceCode": "Out-Chart -Refresh {\n    $elapsedSeconds = $global:fullscreenDocsClock.Elapsed.TotalSeconds\n    $services = @('Gateway', 'Catalog', 'Search', 'Checkout', 'Payments', 'Notifications')\n    for ($index = 0; $index -lt $services.Count; $index++) {\n        [pscustomobject]@{\n            Service = $services[$index]\n            LatencyMs = [math]::Round(35 + 18 * $index + 12 * [math]::Sin($elapsedSeconds / 10 + $index), 1)\n            RequestsPerSecond = 1200 - 150 * $index\n            ErrorPercent = @(0.02, 0.04, 0.18, 0.08, 0.03, 0.01)[$index]\n            Owner = @('Platform', 'Commerce', 'Discovery', 'Commerce', 'Billing', 'Platform')[$index]\n        }\n    }\n} -RefreshInterval 1000 -XProperty Service -YProperty LatencyMs -GraphType Bars -Title 'Service latency' -ChartRenderer Sixel -ShowTooltips",
+        "runId": "88bd2c0000134ad091a1a00f7c354a72",
+        "sourceCode": "Out-Chart -Refresh {\n    $elapsedSeconds = $global:fullscreenDocsClock.Elapsed.TotalSeconds\n    $services = @('Gateway', 'Catalog', 'Search', 'Checkout', 'Payments', 'Notifications')\n    for ($index = 0; $index -lt $services.Count; $index++) {\n        [pscustomobject]@{\n            Service = $services[$index]\n            LatencyMs = [math]::Round(35 + 18 * $index + 12 * [math]::Sin($elapsedSeconds / 10 + $index), 1)\n            RequestsPerSecond = 1200 - 150 * $index\n            ErrorPercent = @(0.02, 0.04, 0.18, 0.08, 0.03, 0.01)[$index]\n            Owner = @('Platform', 'Commerce', 'Discovery', 'Commerce', 'Billing', 'Platform')[$index]\n        }\n    }\n} -RefreshInterval 1000 -XProperty Service -YProperty LatencyMs -GraphType Bars -Title 'Service latency' -ChartRenderer Sixel -ShowTooltips\n\n$chartRows | Out-Chart -XProperty Category -YProperty Change,Target -GraphType Heatmap -Title 'Release margin by category' -ChartRenderer Sixel -ShowLegend -ShowTooltips\n\n$loadRows | Out-Chart -XProperty Category -YProperty Load,Target -GraphType Radar -Title 'Worker load versus target' -ChartRenderer Sixel -ShowLegend -ShowTooltips",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
-            "source": "[CmdletBinding()]\nparam()\n\n. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$ErrorActionPreference = 'Stop'\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem -LiteralPath $signals -File | Remove-Item -Force\n$folder = Join-Path $PSScriptRoot '.fixtures/long'\nforeach ($name in @('source', 'release', 'logs')) {\n    New-Item (Join-Path $folder $name) -ItemType Directory -Force | Out-Null\n}\nSet-Content (Join-Path $folder 'source/README.md') \"# Atlas sample project`n`nA fictional deployment service.\"\nSet-Content (Join-Path $folder 'source/settings.json') '{\"region\":\"north\",\"replicas\":3,\"environment\":\"staging\"}'\nSet-Content (Join-Path $folder 'source/deploy.ps1') \"Write-Output 'Preview deployment only'\"\nSet-Content (Join-Path $folder 'source/.sample-hidden') 'A harmless hidden-file example.'\nSet-Content (Join-Path $folder 'release/version.json') '{\"version\":\"1.4.0\",\"channel\":\"preview\"}'\nSet-Content (Join-Path $folder 'release/CHANGELOG.md') \"# Preview release`n`n- Improve retry handling`n- Add deployment health checks\"\n$lines = foreach ($index in 1..36) {\n    '2026-01-15T10:{0:00}:00Z {1} Atlas request={2:000} {3} latency={4}ms' -f $index, @('INFO', 'INFO', 'WARN', 'ERROR')[$index % 4], $index, $(if ($index % 4 -eq 3) {\n            'timeout'\n        }\n        else {\n            'completed'\n        }), (10 + $index)\n}\nSet-Content (Join-Path $folder 'logs/app.log') $lines\nSet-Content (Join-Path $folder 'logs/worker.log') @('2026-01-15T10:00:00Z INFO Worker started', '2026-01-15T10:01:00Z WARN Retry scheduled')\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$global:fullscreenDocsClock = [Diagnostics.Stopwatch]::StartNew()\n"
+            "source": "[CmdletBinding()]\nparam()\n\n. (Join-Path $env:REWIND_DOCS_DEPENDENCY_PRESENTATION 'Initialize.ps1')\n$ErrorActionPreference = 'Stop'\n$signals = Join-Path $PSScriptRoot '.signals'\n[void][IO.Directory]::CreateDirectory($signals)\nGet-ChildItem -LiteralPath $signals -File | Remove-Item -Force\n$folder = Join-Path $PSScriptRoot '.fixtures/long'\nforeach ($name in @('source', 'release', 'logs')) {\n    New-Item (Join-Path $folder $name) -ItemType Directory -Force | Out-Null\n}\nSet-Content (Join-Path $folder 'source/README.md') \"# Atlas sample project`n`nA fictional deployment service.\"\nSet-Content (Join-Path $folder 'source/settings.json') '{\"region\":\"north\",\"replicas\":3,\"environment\":\"staging\"}'\nSet-Content (Join-Path $folder 'source/deploy.ps1') \"Write-Output 'Preview deployment only'\"\nSet-Content (Join-Path $folder 'source/.sample-hidden') 'A harmless hidden-file example.'\nSet-Content (Join-Path $folder 'release/version.json') '{\"version\":\"1.4.0\",\"channel\":\"preview\"}'\nSet-Content (Join-Path $folder 'release/CHANGELOG.md') \"# Preview release`n`n- Improve retry handling`n- Add deployment health checks\"\n$lines = foreach ($index in 1..36) {\n    '2026-01-15T10:{0:00}:00Z {1} Atlas request={2:000} {3} latency={4}ms' -f $index, @('INFO', 'INFO', 'WARN', 'ERROR')[$index % 4], $index, $(if ($index % 4 -eq 3) {\n            'timeout'\n        }\n        else {\n            'completed'\n        }), (10 + $index)\n}\nSet-Content (Join-Path $folder 'logs/app.log') $lines\nSet-Content (Join-Path $folder 'logs/worker.log') @('2026-01-15T10:00:00Z INFO Worker started', '2026-01-15T10:01:00Z WARN Retry scheduled')\n$ErrorActionPreference = 'Stop'\nRemove-Item Env:NO_COLOR -ErrorAction SilentlyContinue\n$env:TERM = 'xterm-256color'\n$env:COLORTERM = 'truecolor'\nImport-Module $env:REWIND_DOCS_MODULE_PATH -ErrorAction Stop\nSet-Location (Join-Path $PSScriptRoot '.fixtures/long')\n$global:fullscreenDocsClock = [Diagnostics.Stopwatch]::StartNew()\n\n# Signed matrix from fullscreen's examples/WaterfallHeatmap.ps1.\n$chartRows = @(\n    [pscustomobject]@{ Category = 'Sales';   Change = 20;    Target = -20 }\n    [pscustomobject]@{ Category = 'Costs';   Change = -5;    Target = 0 }\n    [pscustomobject]@{ Category = 'Flat';    Change = 0;     Target = 15 }\n    [pscustomobject]@{ Category = 'Missing'; Change = $null; Target = 25 }\n    [pscustomobject]@{ Category = 'Refunds'; Change = -25;   Target = 0 }\n    [pscustomobject]@{ Category = 'Other';   Change = 15;    Target = 10 }\n)\n\n# Load and target spokes from fullscreen's examples/RadialCharts.ps1.\n$loadRows = @(\n    [pscustomobject]@{ Category = 'CPU';     Load = 25;  Target = 50 }\n    [pscustomobject]@{ Category = 'Memory';  Load = 50;  Target = 60 }\n    [pscustomobject]@{ Category = 'Disk';    Load = 75;  Target = 70 }\n    [pscustomobject]@{ Category = 'Network'; Load = 100; Target = 80 }\n)\n"
           },
           {
             "name": "teardownScriptPath",
@@ -7974,7 +8038,7 @@
           }
         ],
         "captureCast": "Out-Chart.sixel.cast",
-        "captureSha256": "f2956d2d351dd9ff82f89d8e74ea0564279e2fb7592ae2ff08fa80e7fa7fde69"
+        "captureSha256": "b34d32c569c887761e0572fd9666f242091589577dae757cb4d5e7c0c13dfb38"
       },
       "sourceRoot": "examples/Out-Chart.sixel",
       "sourceState": "captured",
@@ -8014,16 +8078,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Show-ObjectTable.help-3.cast.zst",
-        "sha256": "d43d40a609bff74fc37a2d6771cfbee43ecc15db91e376dc7012d16e1e0e62eb",
-        "playbookSha256": "e5e83e71a7def960ee44605b53d7c90025593275b0961fb4c74e6efc38ec5465",
+        "sha256": "388798e4b5da6b6b3ed7d2330a0f571b8db942dd3a6d99c041d7815307038662",
+        "playbookSha256": "2da217253a0e8bf96f66ea3362ddaf8f01ba536d2f3333e89715ee1bf982858c",
         "exitCode": 0,
-        "duration": 33.7552769,
+        "duration": 45.585338400000005,
         "presentation": {
-          "sourceSha256": "e7beb6f1b54e7a75b314f4011243867d08a9eb8365ed2193faffcb32f7e711da",
-          "sourceDuration": 34.6770768,
-          "startSeconds": 0.7103861,
-          "endSeconds": 34.465663,
-          "duration": 33.7552769,
+          "sourceSha256": "f0232b30bcde0776767edfd134223f05a2b410ae9f24ed305b51d8dfd97fd584",
+          "sourceDuration": 46.687908,
+          "startSeconds": 0.8913387,
+          "endSeconds": 46.4766771,
+          "duration": 45.585338400000005,
           "preparationCuts": []
         },
         "dataSource": "unspecified",
@@ -8033,20 +8097,20 @@
           "path": "recording-profile.json",
           "environmentKeys": [],
           "sourceSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-          "themeSourceSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+          "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 35057.8463,
-          "outputBytes": 25253,
+          "wallMilliseconds": 47166.7329,
+          "outputBytes": 45320,
           "captureAllocatedBytes": 72,
-          "presentationPreparationMilliseconds": 3.0661
+          "presentationPreparationMilliseconds": 2.9323
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Show-ObjectTable.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "37cb9e7e41ad6af001911fcef53917794d6ea873519e60287caf9e0a83080c68",
+          "sha256": "677ab513f14a6b46d00f2ced5eda9eff95d2206b0df8163b98006d814d0f60d1",
           "policy": {
             "documentationId": "fullscreen",
             "exampleId": "Show-ObjectTable.help-3",
@@ -8069,7 +8133,7 @@
             },
             "respondToTerminalQueries": true,
             "recordingProfileSha256": "ad6fb5d69464ad7b61d505064421066eae4bbaa9424a92cb77dbf7431ad53604",
-            "recordingThemeSha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467",
+            "recordingThemeSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d",
             "powerShell": "7.7.1",
             "runtime": ".NET 11.0.1",
             "platform": "Ubuntu 26.04.1 LTS",
@@ -8093,20 +8157,20 @@
             {
               "role": "artifact",
               "path": "dependency/Presentation/theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/PowerShell.zip",
-              "bytes": 39918439,
-              "sha256": "2739acc4c9ccfb6119a6dd77f8c93c1d5b51b40a3c3d8e5281228d58c05d831f"
+              "bytes": 39921548,
+              "sha256": "4b07b2b84cc0f22d5fbeddc61e6ba435117d797455fb108ba30d2edf19d35ac1"
             },
             {
               "role": "artifact",
               "path": "dependency/PublicGit/provenance.json",
               "bytes": 210,
-              "sha256": "8ddda2c7d7fcbd8b53001836c87b4c397175902924bcc9f4dc0482e2dbb0a92c"
+              "sha256": "38b9d1015b60615184160f2a399708b301ee69ef0ec8f875cca45a133521a4f1"
             },
             {
               "role": "artifact",
@@ -8429,14 +8493,14 @@
             {
               "role": "example",
               "path": "Show-ObjectTable.example.json",
-              "bytes": 370,
-              "sha256": "75fb1caa4c6d93b140c11939b0034557e5c2810879a69a96f76f5ad79fa81023"
+              "bytes": 454,
+              "sha256": "035790514feea0a0212f22d0118b53d6c6901544f16a3a492e07485d26e8dc14"
             },
             {
               "role": "example",
               "path": "Show-ObjectTable.json",
-              "bytes": 2695,
-              "sha256": "715bae83fc1fdb88bbe039300fc2c77f9da25e8d916e57cd756493470914fd50"
+              "bytes": 4968,
+              "sha256": "022abc93e59913f017fad3a74d9de0bd8f65a5440d08533ceaa0b67c3aeada57"
             },
             {
               "role": "help",
@@ -8453,19 +8517,19 @@
             {
               "role": "profile",
               "path": "theme.json",
-              "bytes": 3900,
-              "sha256": "87aa122253a962e90ded9402b5ddfca14bb29b422d43cf26f8331798f58a5467"
+              "bytes": 3946,
+              "sha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
             }
           ]
         },
         "outputFiles": [
           {
             "path": "Show-ObjectTable.help-3.cast.zst",
-            "sha256": "d43d40a609bff74fc37a2d6771cfbee43ecc15db91e376dc7012d16e1e0e62eb"
+            "sha256": "388798e4b5da6b6b3ed7d2330a0f571b8db942dd3a6d99c041d7815307038662"
           }
         ],
-        "runId": "8d86b3f7d6d14ce7804e006327d2bf8f",
-        "sourceCode": "$records | Show-ObjectTable -Property ProcessName,Id,CPU,WorkingSet -Title 'Investigate worker health'",
+        "runId": "d9ea31257b0f4565a39ad45ab4f79303",
+        "sourceCode": "$picked = @($records | Show-ObjectTable -Property ProcessName,CPU,WorkingSet -SortBy CPU -Descending -PassThru -Title 'Pick busy workers')\nif ($picked.Count -ne 2 -or 'worker-07' -notin $picked.ProcessName -or 'worker-08' -notin $picked.ProcessName) { throw 'Expected the two highest-CPU worker objects.' }\n$picked\n\n$records | Show-ObjectTable -Property ProcessName,Id,CPU,WorkingSet -Title 'Investigate worker health'",
         "sourceHooks": [
           {
             "name": "setupScriptPath",
@@ -8477,7 +8541,7 @@
           }
         ],
         "captureCast": "Show-ObjectTable.help-3.cast",
-        "captureSha256": "b9f407d988df502212a90d051a21b53d878d3ae19cb431d58dbf582b64b2d7df"
+        "captureSha256": "9c8b8fec8d8b462bdddfbd6f25cafe41b35dc7c6c6d82bd75ead8dccf058edbd"
       },
       "sourceRoot": "examples/Show-ObjectTable.help-3",
       "sourceState": "captured",
@@ -8604,8 +8668,8 @@
     {
       "role": "media",
       "path": "recordings/Show-SystemMonitor.showcase.rewind.zst",
-      "bytes": 1560551,
-      "sha256": "5e45b760c396123515b5bd94979e84795a72e535810a34b83101ac68367b37e7"
+      "bytes": 1536287,
+      "sha256": "b8016fbcc26b78026d600a53e02f9c94c0017662e57244984588d01a10503f12"
     },
     {
       "role": "source",
@@ -8634,8 +8698,8 @@
     {
       "role": "media",
       "path": "recordings/Show-GitManager.history.cast.zst",
-      "bytes": 8561,
-      "sha256": "fbf886e52f3a8fac8d3df039c3eb44bd8fa8316eb82baac5a61413ea03a036bf"
+      "bytes": 9049,
+      "sha256": "2de2fbb2483aed2f6c9f02fcc582ef1a02945cfcc3bf976cc12793f0ce4e1323"
     },
     {
       "role": "source",
@@ -8646,32 +8710,32 @@
     {
       "role": "source",
       "path": "examples/Show-GitManager.history/Show-GitManager.1.post.ps1",
-      "bytes": 375,
-      "sha256": "dc0b9c8d2bb00b3f198612b4c4f155e9325ee909417bce62c1b550e676682ecc"
+      "bytes": 612,
+      "sha256": "4bf2f4f61453be529df19c849982c7c95962ac836ada486e9a2d39c2353da8bc"
     },
     {
       "role": "source",
       "path": "examples/Show-GitManager.history/Show-GitManager.1.pre.ps1",
-      "bytes": 1217,
-      "sha256": "93be81579a23b493b1900798a62ee56a7b55f5cc9629b6aa86f467bcec40666d"
+      "bytes": 2379,
+      "sha256": "359553333eb39fb01fbc069156be9091d252002e0e48fab43a8fb94968e73e72"
     },
     {
       "role": "source",
       "path": "examples/Show-GitManager.history/Show-GitManager.example.json",
-      "bytes": 500,
-      "sha256": "61aa99c56200264e4ab3cca6f515973e877d7e29ae4823e992114afb24934a02"
+      "bytes": 593,
+      "sha256": "0d2fa646e388b6af1a58a830fe6b3b3a28e3522da624e0923ad1ceb0a4ee7c23"
     },
     {
       "role": "source",
       "path": "examples/Show-GitManager.history/Show-GitManager.json",
-      "bytes": 3081,
-      "sha256": "65c110928fbfc7cadd3a389fea287e6cec09200bfd08b8f338770fc05586e56e"
+      "bytes": 4674,
+      "sha256": "834de30dc91e3104361acdd436eaeb767626379bb76d8222dbf35961e096a6c9"
     },
     {
       "role": "media",
       "path": "recordings/Show-GitHubManager.pullrequests.cast.zst",
-      "bytes": 9410,
-      "sha256": "ceed13f0b6a5fa78353968623b6cfbb4217d04fb112aae562104179357a59e96"
+      "bytes": 10651,
+      "sha256": "a1fc52e0644183f867d2bc6ca7a64bdbe1d81b7f699045b784b3be4bd9628ae3"
     },
     {
       "role": "source",
@@ -8682,56 +8746,56 @@
     {
       "role": "source",
       "path": "examples/Show-GitHubManager.pullrequests/Show-GitHubManager.example.json",
-      "bytes": 541,
-      "sha256": "6227a5a0c11188cf27a9900046aba4612229cff6c001e9c5abaff091e16f0e49"
+      "bytes": 558,
+      "sha256": "ed01de65b679d02fd72cf98a4ac6811b0a3d8f639d634b8567c33718ab41dc68"
     },
     {
       "role": "source",
       "path": "examples/Show-GitHubManager.pullrequests/Show-GitHubManager.json",
-      "bytes": 2767,
-      "sha256": "adfc691c4c5cd82e4091dcf7fae562c4a9fe6c1007c073524ba2057dd33e5a1d"
+      "bytes": 3969,
+      "sha256": "12d178b86f3ff94b9503129b4541f6aa8f5acc7e19f70a594cb8d6a428ede82f"
     },
     {
       "role": "media",
       "path": "recordings/Show-Commander.walkthrough.cast.zst",
-      "bytes": 3752,
-      "sha256": "7a5fa7a1e5dafc683b0e6a655d2553cfbc0df5c032e82ca568fa21bc9d7657a9"
+      "bytes": 4724,
+      "sha256": "c9b17c8e4c94d7414e43ff194e1fc97df2fa77dd79ae22bfce360f32605baf64"
     },
     {
       "role": "source",
       "path": "examples/Show-Commander.walkthrough/Show-Commander.example.json",
-      "bytes": 348,
-      "sha256": "b460d50c1aa25641c731d60b65f85392ec06ab6d18cd86398b92560a772de49f"
+      "bytes": 382,
+      "sha256": "1030ed002b0cbb24ea2522ecf6d1fac5550f098fb5669313993d5ca7e98cfb3b"
     },
     {
       "role": "source",
       "path": "examples/Show-Commander.walkthrough/Show-Commander.json",
-      "bytes": 3531,
-      "sha256": "f3dc4cf0adbc3a5fc8f36a1736b77800aaed4b6177b78e9419f7bcadedeed7f6"
+      "bytes": 4958,
+      "sha256": "20fdf5fa53bde7591b25a42c9e3cddfc4417519784d6fe80b5af8974967b485f"
     },
     {
       "role": "media",
       "path": "recordings/Show-LogViewer.walkthrough.cast.zst",
-      "bytes": 4207,
-      "sha256": "fdaf4467cf8e21b22ecaa88146ac2a40370950e8a380859a81ee2b4ed11678d4"
+      "bytes": 4817,
+      "sha256": "e1e4901196c867ca87d7e71ba69d2a52d9a122a8a20baf67b0c03a98959fbd64"
     },
     {
       "role": "source",
       "path": "examples/Show-LogViewer.walkthrough/Show-LogViewer.example.json",
-      "bytes": 350,
-      "sha256": "9c001c0f31ca2947797cbc4c659b690b9d931d3fc76cd685e785b576f495decf"
+      "bytes": 417,
+      "sha256": "ded056c888f455b538e2868b3fa2109e70444430d2ffc3b8644f00e0066a126e"
     },
     {
       "role": "source",
       "path": "examples/Show-LogViewer.walkthrough/Show-LogViewer.json",
-      "bytes": 3776,
-      "sha256": "bf9653eefd6683d6b81b3251643ace723bef964ecdd0f73689504b157136ca0f"
+      "bytes": 5505,
+      "sha256": "0140724b4e0a152f5d559083f01a8107c851d2a6c8685b7d40b12e76556bec46"
     },
     {
       "role": "media",
       "path": "recordings/Show-FileManager.walkthrough.cast.zst",
-      "bytes": 3532,
-      "sha256": "ed829b8916dc13a304f610ab598da6238ef95f4cdfe4055848ca21bee64b010c"
+      "bytes": 4308,
+      "sha256": "e3ea5f771075369eacd426961d48cd2687ecc1c9369b76a21418bf7583f513a5"
     },
     {
       "role": "source",
@@ -8742,32 +8806,32 @@
     {
       "role": "source",
       "path": "examples/Show-FileManager.walkthrough/Show-FileManager.example.json",
-      "bytes": 344,
-      "sha256": "2b258c6af3e90594f01bb17c19ca266ed76c006791da89591333af68b7f20314"
+      "bytes": 389,
+      "sha256": "71f70081c53bbe6586874d6ad5c05a964ec663bedbf2b305d2079a47425fe874"
     },
     {
       "role": "source",
       "path": "examples/Show-FileManager.walkthrough/Show-FileManager.json",
-      "bytes": 3667,
-      "sha256": "b8af1cd6e8f816ef0aa244c30cd3f353bbdb445255385de531356aa5d1f1c235"
+      "bytes": 4825,
+      "sha256": "0de7e5c8128afaeedc4168639af9ffdd9d82023d79148558149cab7febe5c802"
     },
     {
       "role": "media",
       "path": "recordings/fullscreen.layout-workflow.cast.zst",
-      "bytes": 2258,
-      "sha256": "ffb39cd4d2cb57fa01250ac401e46c858154e7addde8826363c5dfb47a78f3cf"
+      "bytes": 3020,
+      "sha256": "430a510f79f2c5d632ee91af708dbb112aff3be7ba3ab25967c88228b3e50940"
     },
     {
       "role": "source",
       "path": "examples/fullscreen.layout-workflow/Invoke-Tui.example.json",
-      "bytes": 473,
-      "sha256": "58cb5b9d7e088cca31c49a4aef014be55d3faefd6fe2807aaccb7299b55e41b7"
+      "bytes": 592,
+      "sha256": "de10e549d7c9a9ade76f554fda7d2ee7133269bb181fdb4c786237c48ba0eb7f"
     },
     {
       "role": "source",
       "path": "examples/fullscreen.layout-workflow/Invoke-Tui.json",
-      "bytes": 2157,
-      "sha256": "8284fbcf7e4fb9fe08407e3742ae53ded0dc58f3598b11e24578f865e117fa42"
+      "bytes": 3620,
+      "sha256": "ecc0d7815a1da2fed8848cbc644edd080fcd44cfca3eb76c0902334ae78ba19d"
     },
     {
       "role": "source",
@@ -8782,10 +8846,16 @@
       "sha256": "5fb2cd5b2e31c79206ba0cd0496170a5e7e273f99853f377027b23ee961e7429"
     },
     {
+      "role": "source",
+      "path": "examples/fullscreen.layout-workflow/fixtures/SettingsTabs.ps1",
+      "bytes": 3517,
+      "sha256": "7a57c644f3c9538169a26e62256916e39976cf755bd033d11a970c29a8361546"
+    },
+    {
       "role": "media",
       "path": "recordings/Show-TuiDesigner.mouse.rewind.zst",
-      "bytes": 179614,
-      "sha256": "32f96cd04e4aafccc4c028957bceeede2dc39d2a274b5beba0f82a9c1effc102"
+      "bytes": 187106,
+      "sha256": "9bcaa4a1d85810a0dcc22ab7eed85e3055f8104d5db3494cf7f62afac29c2820"
     },
     {
       "role": "source",
@@ -8825,177 +8895,183 @@
     },
     {
       "role": "media",
-      "path": "recordings/New-TuiDefinition.showcase.cast.zst",
-      "bytes": 1449,
-      "sha256": "bf2c07786ce8a36dd080bba8530a98001a0724035767dd3dcfc88a7d8837839b"
+      "path": "recordings/New-TuiDefinition.showcase.rewind.zst",
+      "bytes": 19353,
+      "sha256": "321fe083b7ac336fa9fe51acad03bbfd64c8c8fa5e4d32ae642c2215720a2eff"
     },
     {
       "role": "source",
       "path": "examples/New-TuiDefinition.showcase/New-TuiDefinition.example.json",
-      "bytes": 341,
-      "sha256": "1750e478d85004de9f763028045bf2f8f4a260827331bddf12a95c9c9b9da57b"
+      "bytes": 405,
+      "sha256": "92ca76874c6226b4d2c0d123e9167671eacb58e77808c5c29d166f372f27a2a3"
     },
     {
       "role": "source",
       "path": "examples/New-TuiDefinition.showcase/New-TuiDefinition.json",
-      "bytes": 746,
-      "sha256": "07822202cadfaadc5fa961ea9f20b58b75900c86733fdd73ec8ff05199bafc7e"
+      "bytes": 1701,
+      "sha256": "6281a4f7a3598579b876dbdebbc943e8de806d8b68b1635e9af4264e1d6707b9"
     },
     {
       "role": "media",
-      "path": "recordings/Show-AzureDevOpsManager.cast.zst",
-      "bytes": 2419,
-      "sha256": "87b85190c99651485a7ec83d47ef7dfeeed532a5e479352726e4a55612d2acbb"
+      "path": "recordings/Show-AzureDevOpsManager.rewind.zst",
+      "bytes": 45359,
+      "sha256": "4f5467801aae542c84e7e280aa8e492aeae925a85c80ab77133e57811f804259"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/Show-AzureDevOpsManager.1.pre.ps1",
+      "bytes": 193,
+      "sha256": "7571c63e521e86c7dcbd294728b385921d1f4e60ba23b38c9a068113a3d9237a"
     },
     {
       "role": "source",
       "path": "examples/Show-AzureDevOpsManager/Show-AzureDevOpsManager.example.json",
-      "bytes": 951,
-      "sha256": "8a33254b2f2d76e6597de8193478a449de8cc34c1a6336bfac56a03f6cafc21d"
+      "bytes": 732,
+      "sha256": "fb2b04fd03f0954b3f58199664f91048d2c55014b2b04f8937493332ba2fc3a8"
     },
     {
       "role": "source",
       "path": "examples/Show-AzureDevOpsManager/Show-AzureDevOpsManager.json",
-      "bytes": 694,
-      "sha256": "c0a245050974d9e34e17b50bf124c951a287720805a722e5f79e5d41064b6f0c"
+      "bytes": 6925,
+      "sha256": "ffd4381e48c5145c7db168779cc7b0f2d8c2fc4129d3ff7ee5362bb1a27d8cdc"
+    },
+    {
+      "role": "source",
+      "path": "examples/Show-AzureDevOpsManager/fixtures/azure-preview/AzurePreviewHandler.cs",
+      "bytes": 10502,
+      "sha256": "86220c7fb164cfdbd26130741fa55189f658e21c0792b6d331f71fe5f1ba0175"
     },
     {
       "role": "source",
       "path": "examples/Show-AzureDevOpsManager/fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
-      "bytes": 451,
-      "sha256": "5d3e5925681dd9336075067fae45ae6a185f2a3ef21e352a21b45fb54755ed76"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-AzureDevOpsManager/fixtures/azure-preview/Signals.Setup.ps1",
-      "bytes": 189,
-      "sha256": "55cd6942f7a3ee97c366fa69245499f41a480547c649a3858cd5759ff3bc9584"
-    },
-    {
-      "role": "source",
-      "path": "examples/Show-AzureDevOpsManager/fixtures/azure-preview/screen.ansi",
-      "bytes": 8532,
-      "sha256": "07dadcc2124bad3fec03fa912303a3c857c4426f69b75bfa6ce5a0ba498c03dc"
+      "bytes": 517,
+      "sha256": "06518566a361ee1f79f77739c912c859ed79359685de3fc4c89aa762c93af348"
     },
     {
       "role": "media",
       "path": "recordings/Export-TuiDefinition.showcase.cast.zst",
-      "bytes": 1771,
-      "sha256": "e2f680250631da28c1a4a5754f856ed4857611c3c33522d6de1b2d65941cc0ef"
+      "bytes": 3904,
+      "sha256": "dd1481017d978716dc466739a95ce6454dc0a1ac5d0f4fd33abd4062ac62815e"
     },
     {
       "role": "source",
       "path": "examples/Export-TuiDefinition.showcase/Export-TuiDefinition.example.json",
-      "bytes": 386,
-      "sha256": "c3e9704a6c18818df1e006294a87f44697bb2acd2b057ed03927e60cb747017e"
+      "bytes": 397,
+      "sha256": "6bacc91cf2b3bbdc2f3b6d8131ef45f2fe29e766ab243cf57ad8d32604dddb39"
     },
     {
       "role": "source",
       "path": "examples/Export-TuiDefinition.showcase/Export-TuiDefinition.json",
-      "bytes": 802,
-      "sha256": "a618ea0c1ad678d6039b0aee27b1de3bebabd72f2e5e69013ec423cd79977c8f"
+      "bytes": 1383,
+      "sha256": "bb2abfda9749d123fe475004eb438252d9ca6d2420ca46b4daf98dfae0609401"
     },
     {
       "role": "media",
-      "path": "recordings/Get-FullscreenTheme.showcase.cast.zst",
-      "bytes": 1445,
-      "sha256": "5c3462c3b824d881b960c7ee5acfec56277241c22d713613e0ff2bfd166e4d23"
+      "path": "recordings/Get-FullscreenTheme.showcase.rewind.zst",
+      "bytes": 18517,
+      "sha256": "63f7e636d3eefb4ac87cc6efd9d5b696ce290df3fd5d3d7a55eadfb96fa52845"
     },
     {
       "role": "source",
       "path": "examples/Get-FullscreenTheme.showcase/Get-FullscreenTheme.example.json",
-      "bytes": 383,
-      "sha256": "eca63d4a855e5f220f6d3d5e75584f819e538a904f9ff4a28eceb96b7d2b3b78"
+      "bytes": 400,
+      "sha256": "652f7bc13f2ddfdf4e87e10e14feeada83930e5a04adae97b98c84d9544441d2"
     },
     {
       "role": "source",
       "path": "examples/Get-FullscreenTheme.showcase/Get-FullscreenTheme.json",
-      "bytes": 700,
-      "sha256": "4fb9244bcdb9bd57362cc3d5d630c6fb3c9d607f84afdf0445bb6e5fb00d226b"
+      "bytes": 2233,
+      "sha256": "fc608cd16df78c544b91fe5189186142d830bf40d38f885b38103a7faa0b20e1"
     },
     {
       "role": "media",
       "path": "recordings/Get-TuiControl.showcase.cast.zst",
-      "bytes": 1756,
-      "sha256": "caa9cfb2d4f9623f92b671594c405fc21b2e0675fec761e60ca0c0b8537730de"
+      "bytes": 2446,
+      "sha256": "b75ec566a9470ed337467ebc79ec4de8cb0593d90b2a92d440935db31ad63e42"
     },
     {
       "role": "source",
       "path": "examples/Get-TuiControl.showcase/Get-TuiControl.example.json",
-      "bytes": 396,
-      "sha256": "f89185a15897709d4cdb1726317e5d0054e8a1a0d8721e93ffcba62334396f5b"
+      "bytes": 417,
+      "sha256": "b3b20b6456229a8b3d5d33091424d2f3ab436c61bd7821cd2ce49b476fa96d0f"
     },
     {
       "role": "source",
       "path": "examples/Get-TuiControl.showcase/Get-TuiControl.json",
-      "bytes": 662,
-      "sha256": "f59ae3b013bad779c27c5266efb0a4e6477953f78ec7cd4a20d73d35b1f138e6"
+      "bytes": 1140,
+      "sha256": "7bce7ef88ae78ddab91472b03788713f2f671d11a43e10d1604f66fbb466d6c7"
     },
     {
       "role": "media",
-      "path": "recordings/Import-TuiDefinition.showcase.cast.zst",
-      "bytes": 1571,
-      "sha256": "e747b0aab00870bae3e46b5f23d3b19651c21b05303265626a5fe68c7ac5c2f3"
+      "path": "recordings/Import-TuiDefinition.showcase.rewind.zst",
+      "bytes": 16437,
+      "sha256": "58738d998ef1d66ef51ef78328f08cb45376a993939c790e99ce16e5cc0a3d9a"
     },
     {
       "role": "source",
       "path": "examples/Import-TuiDefinition.showcase/Import-TuiDefinition.example.json",
-      "bytes": 347,
-      "sha256": "c212212e5352ffa495afb1694a3e5ec4ad0ed1f33792aa5361970d5bafda8efe"
+      "bytes": 393,
+      "sha256": "e2b511c81a61ccb9400b7eb6deceeffe7f3f06ec21773d13853588e61ef6c4e9"
     },
     {
       "role": "source",
       "path": "examples/Import-TuiDefinition.showcase/Import-TuiDefinition.json",
-      "bytes": 912,
-      "sha256": "47385eb69357c6096abc991b74a71468c428c6101a3f9a56fa130e4be04b4658"
+      "bytes": 1657,
+      "sha256": "40f88397fc8b200d17a566ab721c9c5106baacf4bae23d91d429cae37cab95f5"
     },
     {
       "role": "media",
-      "path": "recordings/New-TuiControl.showcase.cast.zst",
-      "bytes": 1455,
-      "sha256": "acbc59c41fd710deacf2a7514aaa0d10ae9b05cde546f75c11ac9c3f40b512f9"
+      "path": "recordings/New-TuiControl.showcase.rewind.zst",
+      "bytes": 20661,
+      "sha256": "e21bc023ba4f06a64e6c3c65afbcd49852b14bbedfa51fbfcbee74bed00cc0b9"
     },
     {
       "role": "source",
       "path": "examples/New-TuiControl.showcase/New-TuiControl.example.json",
-      "bytes": 348,
-      "sha256": "3af67c732504c901ea82a978bd1ed3436b6c87fba9e7e2e35c4a17cad7ad4b67"
+      "bytes": 358,
+      "sha256": "bd37f2a78d3e99a923a81de96c851e47b7c8b50a79c07cc3ff5784ae86c25474"
     },
     {
       "role": "source",
       "path": "examples/New-TuiControl.showcase/New-TuiControl.json",
-      "bytes": 1119,
-      "sha256": "2dcf0bd1618c2b21d784958e88a37799289c677b6bfd980afa4f30c8be3ff2d4"
+      "bytes": 1734,
+      "sha256": "047eb85c83af994bc80697518d18f0c2a9af99912e240ca179e311806dc720ee"
     },
     {
       "role": "media",
       "path": "recordings/Out-Chart.sixel.rewind.zst",
-      "bytes": 195943,
-      "sha256": "a1983c03c395d22dd2b5ba2ea7e0dcbeda3e7c91dc165d5236339570d608a35f"
+      "bytes": 225060,
+      "sha256": "918ae37a82612f329f69eb1e5fb66e25c8720bef1159253fac61ec9a6b8a4c68"
     },
     {
       "role": "source",
       "path": "examples/Out-Chart.sixel/Out-Chart.1.pre.ps1",
-      "bytes": 1936,
-      "sha256": "fdb2aab072c072237e0364324d3e038bfaae25cccef80889e97d9e25198df5d4"
+      "bytes": 2841,
+      "sha256": "160fdedb7e5b692abb0b7a8186b67b73482235c5547e7b1291f51b8a50208e8c"
     },
     {
       "role": "source",
       "path": "examples/Out-Chart.sixel/Out-Chart.example.json",
-      "bytes": 395,
-      "sha256": "f3eccb45b6047b4ebe8ddda02aaba5472a72d719c430bdd37fdc2cad760a551b"
+      "bytes": 755,
+      "sha256": "e46ae5539792aacef3af7c559e1b68d6cea2cabbe9fcf3f2a98de608368e77f8"
     },
     {
       "role": "source",
       "path": "examples/Out-Chart.sixel/Out-Chart.json",
-      "bytes": 4377,
-      "sha256": "b2470135bbfe3e299775383b3827fb1f07b0027ccaa5f000631c194d0196ba16"
+      "bytes": 6791,
+      "sha256": "efb06c91d1a0352a29b8f8003bc6bd2a83c10e533a86811561d6f7467102eb22"
     },
     {
       "role": "media",
       "path": "recordings/Show-ObjectTable.help-3.cast.zst",
-      "bytes": 3740,
-      "sha256": "d43d40a609bff74fc37a2d6771cfbee43ecc15db91e376dc7012d16e1e0e62eb"
+      "bytes": 5128,
+      "sha256": "388798e4b5da6b6b3ed7d2330a0f571b8db942dd3a6d99c041d7815307038662"
+    },
+    {
+      "role": "source",
+      "path": "examples/_shared/1/fixtures/NativeLayout.psd1",
+      "bytes": 1125,
+      "sha256": "c2a137dac5b49247f7c1ef27e3e80336047a8ebaadab07401fe32b24d657c18f"
     },
     {
       "role": "source",
@@ -9006,14 +9082,14 @@
     {
       "role": "source",
       "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.example.json",
-      "bytes": 370,
-      "sha256": "75fb1caa4c6d93b140c11939b0034557e5c2810879a69a96f76f5ad79fa81023"
+      "bytes": 454,
+      "sha256": "035790514feea0a0212f22d0118b53d6c6901544f16a3a492e07485d26e8dc14"
     },
     {
       "role": "source",
       "path": "examples/Show-ObjectTable.help-3/Show-ObjectTable.json",
-      "bytes": 2695,
-      "sha256": "715bae83fc1fdb88bbe039300fc2c77f9da25e8d916e57cd756493470914fd50"
+      "bytes": 4968,
+      "sha256": "022abc93e59913f017fad3a74d9de0bd8f65a5440d08533ceaa0b67c3aeada57"
     },
     {
       "role": "source",

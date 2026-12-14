@@ -17,109 +17,166 @@
       "timeoutSeconds": 150,
       "interactions": [
         {
-          "text": "GITHUB",
           "action": "WaitForText",
-          "timeoutSeconds": 45
+          "text": "GITHUB",
+          "timeoutSeconds": 40
         },
         {
-          "milliseconds": 1500,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 900
         },
         {
-          "text": "Showcase start",
-          "action": "Marker"
+          "action": "Marker",
+          "text": "Showcase start"
         },
         {
-          "text": "Browse real PowerShell/PowerShell data",
-          "action": "Marker"
+          "action": "Marker",
+          "text": "Read a pull request and its review status"
         },
         {
-          "milliseconds": 6000,
-          "action": "Delay"
+          "action": "MouseMove",
+          "x": 29,
+          "y": 6,
+          "durationMilliseconds": 450
         },
         {
-          "key": "Down",
-          "action": "SendKey"
+          "action": "MouseClick",
+          "x": 29,
+          "y": 6,
+          "button": "Left"
         },
         {
-          "milliseconds": 3500,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 2600
         },
         {
-          "key": "Down",
-          "action": "SendKey"
+          "action": "Delay",
+          "milliseconds": 1900
         },
         {
-          "milliseconds": 3500,
-          "action": "Delay"
+          "action": "Marker",
+          "text": "Compare issues with recent workflow runs"
         },
         {
-          "text": "Issues: browse the public backlog",
-          "action": "Marker"
+          "action": "MouseMove",
+          "x": 6,
+          "y": 1,
+          "durationMilliseconds": 450
         },
         {
-          "text": "1",
-          "action": "SendText"
+          "action": "MouseClick",
+          "x": 6,
+          "y": 1,
+          "button": "Left"
         },
         {
-          "milliseconds": 8000,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 3000
         },
         {
-          "key": "Down",
-          "action": "SendKey"
+          "action": "SendKey",
+          "key": "Down"
         },
         {
-          "milliseconds": 3500,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 1500
         },
         {
-          "text": "Runs: inspect workflow results",
-          "action": "Marker"
+          "action": "MouseMove",
+          "x": 34,
+          "y": 1,
+          "durationMilliseconds": 450
         },
         {
-          "text": "3",
-          "action": "SendText"
+          "action": "MouseClick",
+          "x": 34,
+          "y": 1,
+          "button": "Left"
         },
         {
-          "milliseconds": 8000,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 3500
         },
         {
-          "key": "Down",
-          "action": "SendKey"
+          "action": "SendKey",
+          "key": "Down"
         },
         {
-          "milliseconds": 4000,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 2100
         },
         {
-          "text": "Workflows: discover automation in the same repository",
-          "action": "Marker"
+          "action": "Marker",
+          "text": "Open a workflow run and inspect the job flow"
         },
         {
-          "text": "4",
-          "action": "SendText"
+          "action": "SendKey",
+          "key": "Enter"
         },
         {
-          "milliseconds": 7000,
-          "action": "Delay"
+          "action": "WaitForText",
+          "text": "Artifacts",
+          "timeoutSeconds": 25
         },
         {
-          "text": "2",
-          "action": "SendText"
+          "action": "SendKey",
+          "key": "Down"
         },
         {
-          "milliseconds": 4000,
-          "action": "Delay"
+          "action": "Delay",
+          "milliseconds": 3000
         },
         {
-          "text": "Showcase end",
-          "action": "Marker"
+          "action": "SendText",
+          "text": "2"
         },
         {
-          "text": "q",
-          "action": "SendText"
+          "action": "Delay",
+          "milliseconds": 2200
+        },
+        {
+          "action": "SendKey",
+          "key": "Escape"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 750
+        },
+        {
+          "action": "Marker",
+          "text": "Find the workflow behind the runs"
+        },
+        {
+          "action": "MouseMove",
+          "x": 44,
+          "y": 1,
+          "durationMilliseconds": 450
+        },
+        {
+          "action": "MouseClick",
+          "x": 44,
+          "y": 1,
+          "button": "Left"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3200
+        },
+        {
+          "action": "SendKey",
+          "key": "Down"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 1600
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendText",
+          "text": "q"
         }
       ]
     }
