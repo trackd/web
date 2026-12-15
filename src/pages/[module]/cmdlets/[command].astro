@@ -3,6 +3,7 @@ import {site} from '../../../lib/catalog.mjs';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Recording from '../../../components/Recording.astro';
 import HelpText from '../../../components/HelpText.astro';
+import DesignerMarketplaceLink from '../../../components/DesignerMarketplaceLink.astro';
 export function getStaticPaths(){return site.modules.flatMap(module=>module.commands.map(command=>({params:{module:module.slug,command:command.help.name.toLowerCase()},props:{module,command}})));}
 const {module,command}=Astro.props;
 const {help,primary,additional,hasAddon}=command;
@@ -15,7 +16,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
   {module.slug==='fullscreen'&&help.name==='Show-TuiDesigner'&&process.env.FULLSCREEN_DESIGNER_DIST&&
     <p><a class="button secondary" href={base+'/fullscreen/designer/'}>Open browser designer</a></p>}
   {module.slug==='fullscreen'&&help.name==='Show-TuiDesigner'&&
-    <p><a href="https://marketplace.visualstudio.com/items?itemName=trackd.fullscreen-designer">Install fullscreen Designer for VS Code</a></p>}
+    <p><DesignerMarketplaceLink /></p>}
   <h2 id="examples">Recorded examples</h2>
   {primary?<Recording recording={primary} module={module} primary/>:<p>No recording yet. See the help examples below.</p>}
   {additional.map(recording=><Recording recording={recording} module={module}/>)}

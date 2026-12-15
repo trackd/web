@@ -1,6 +1,7 @@
 ---
 import {site} from '../../lib/catalog.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import DesignerMarketplaceLink from '../../components/DesignerMarketplaceLink.astro';
 export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
 const {module}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
@@ -9,7 +10,7 @@ const showcases=(module.showcaseCommands??[]).map(name=>module.commands.find(com
 <SiteLayout title={module.name} module={module} sections={[['overview','Overview'],['install','Install'],['start','First example'],...(showcases.length ? [['watch','Recordings']] : []),['examples','Command reference']]}>
   <section class="hero module-hero" id="overview"><div class="eyebrow"><a href={`${base}/`}>Modules</a> / <a href={`${base}${module.path}/`}>{module.name}</a></div><h1>{module.name}</h1><p class="lead">{module.description}</p><div class="actions">{showcases.length>0&&<a class="button" href="#watch">Watch recordings</a>}<a class={showcases.length ? "button secondary" : "button"} href="#examples">Commands</a>{module.slug==='fullscreen'&&process.env.FULLSCREEN_DESIGNER_DIST&&<a class="button secondary" href={base+'/fullscreen/designer/'}>Open browser designer</a>}<a href={module.repository}>Source on GitHub</a></div></section>
   {module.status&&<p class="notice">{module.status}</p>}
-  {module.slug==='fullscreen'&&<p><a href="https://marketplace.visualstudio.com/items?itemName=trackd.fullscreen-designer">Install fullscreen Designer for VS Code</a></p>}
+  {module.slug==='fullscreen'&&<p><DesignerMarketplaceLink /></p>}
   <p>{module.commands.length} commands · {module.packageIndex.recordings.length} recorded examples</p>
   <h2 id="install">Install</h2><p>{module.isLatest?'Install from your configured PowerShell repository.':'Install this version to follow its command help and examples.'}</p>
   <pre><code>{module.install??`Install-PSResource ${module.package??module.name}${module.isLatest?'':` -Version ${module.version}`}\nImport-Module ${module.package??module.name}${module.isLatest?'':` -RequiredVersion ${module.version}`}`}</code></pre>
