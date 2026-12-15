@@ -51,15 +51,13 @@
     }
   ],
   "rows": 36,
-  "module": "sftp",
-  "inputPaths": [
-    "Connect-SftpServer.example.json"
-  ],
   "columns": 120,
-  "commands": [
-    "Connect-SftpServer"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Upload and download a report",
+    "useCase": "Connect to a local test server, upload a report and download it again.",
+    "whatToNotice": "The session pins the server host key. After the transfer, SHA-256 hashes check that the files match. The final sync leaves unrelated remote files in place.",
+    "id": "Connect-SftpServer.showcase",
+    "dataSource": "synthetic"
+  }
 }

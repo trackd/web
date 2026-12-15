@@ -44,12 +44,25 @@ module's sources and explicitly locked dependencies. A command refresh restores
 its cache from the existing package and preserves every unselected recording.
 The run directory is printed and retained for review; nothing is pushed or published.
 
-Without `examples/rewind.docs.json`, Rewind discovers the module's help examples.
-Add `examples/Get-Thing.1.json` to replace example 1. Playbooks contain the visible
-commands and interactions; optional setup/teardown scripts prepare fixtures.
-Existing curated catalogs retain their command associations and verification checks.
-Current example wording lives in `examples/<command>.example.json` and can be edited
-without recording again. Version pages use the captured wording.
+Each curated example is one `examples/<command>.json` playbook. Its `documentation`
+object owns the title, use case, observations and capture overrides. Module and
+command names are inferred from the registration and filename; explicit overrides
+remain available. Commands and interactions stay visible; setup/teardown scripts
+prepare reusable fixtures. No separate catalog or description JSON is required.
+Without curated examples, Rewind discovers module help and optional
+`examples/Get-Thing.1.json` replacements.
+
+Each version's output contains one normalized index, compressed recordings and
+any binary fixtures. Help and captured source text are stored once in that index.
+Pages use small playback manifests; starting a recording does not fetch the index.
+Capture diagnostics stay in local runs or an explicitly requested external debug
+directory. They are never published as player assets.
+
+Recording playback is independent of this documentation workflow. The addon can
+load a direct `.cast`, `.cast.zst`, `.rewind` or `.rewind.zst` URL without any docs
+package. This site derives optional flat `{cast, sha256}` manifests at build time
+for delivery integrity. Neither the browser player nor ordinary recording needs
+module help, example catalogs or the documentation exporter.
 
 Add a module by creating `input/<identity>/module.json`:
 

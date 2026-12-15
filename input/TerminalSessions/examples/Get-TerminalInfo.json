@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Get-TerminalInfo"
-  ],
-  "module": "TerminalSessions",
   "steps": [
     {
       "timeoutSeconds": 60,
@@ -18,11 +14,13 @@
     }
   ],
   "rows": 36,
-  "inputPaths": [
-    "Get-TerminalInfo.example.json"
-  ],
   "columns": 180,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Read session activity",
+    "useCase": "Read information and a traffic counter for the current Windows session.",
+    "whatToNotice": "The example prints the native session information object, then IncomingBytes. A local console may report no remote-client traffic.",
+    "id": "Get-TerminalInfo.showcase",
+    "dataSource": "local-session"
+  }
 }

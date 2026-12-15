@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Get-TerminalSession"
-  ],
-  "module": "TerminalSessions",
   "steps": [
     {
       "timeoutSeconds": 60,
@@ -12,11 +8,13 @@
     }
   ],
   "rows": 36,
-  "inputPaths": [
-    "Get-TerminalSession.example.json"
-  ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "List Windows sessions",
+    "useCase": "List active and disconnected Windows sessions.",
+    "whatToNotice": "The module displays native session objects with their registered formatting. The recording shows the Windows CI runner sessions; querying them does not change any sessions.",
+    "id": "Get-TerminalSession.showcase",
+    "dataSource": "local-session"
+  }
 }

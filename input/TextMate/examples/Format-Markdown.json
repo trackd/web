@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Format-Markdown"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Format-Markdown.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -25,5 +17,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Read a release brief and runbook",
+    "useCase": "Render a release table in the terminal, then open a compact runbook with a fenced PowerShell example.",
+    "whatToNotice": "Look for the aligned traffic table, highlighted PowerShell and task-list checkboxes.",
+    "id": "Format-Markdown.showcase",
+    "dataSource": "synthetic"
+  }
 }

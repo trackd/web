@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Resolve-DnsRecord"
-  ],
-  "module": "DnsResolver",
   "steps": [
     {
       "title": "Resolve IPv4 and IPv6 records as native objects",
@@ -24,11 +20,13 @@
     }
   ],
   "rows": 40,
-  "inputPaths": [
-    "Resolve-DnsRecord.example.json"
-  ],
   "columns": 120,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Look up address records explicitly",
+    "useCase": "Inspect the A records returned by the runner system resolver.",
+    "whatToNotice": "This is a live lookup of example.com. Addresses and TTL values can change between captures.",
+    "id": "Resolve-DnsRecord.showcase",
+    "dataSource": "public-network"
+  }
 }

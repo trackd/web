@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Remove-SftpFile.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Remove-SftpFile"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Preview and remove disposable temporary files",
+    "useCase": "Check a wildcard deletion before applying it to an owned staging folder.",
+    "whatToNotice": "WhatIf runs first. The actual deletion is restricted to the fixture upload folder.",
+    "id": "Remove-SftpFile.showcase",
+    "dataSource": "synthetic"
+  }
 }

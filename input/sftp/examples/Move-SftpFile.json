@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Move-SftpFile.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Move-SftpFile"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Publish a staged report by renaming it",
+    "useCase": "Rename a temporary file after its contents are ready for consumers.",
+    "whatToNotice": "Both paths belong to the disposable server root. The final listing shows the published name.",
+    "id": "Move-SftpFile.showcase",
+    "dataSource": "synthetic"
+  }
 }

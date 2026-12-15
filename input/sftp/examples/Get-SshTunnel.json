@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Get-SshTunnel.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Get-SshTunnel"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Inspect active forwarding definitions",
+    "useCase": "Review the local and remote endpoints before using an SSH tunnel.",
+    "whatToNotice": "The fixture tunnel is created for this recording and removed during cleanup.",
+    "id": "Get-SshTunnel.showcase",
+    "dataSource": "synthetic"
+  }
 }

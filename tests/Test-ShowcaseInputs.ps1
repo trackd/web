@@ -43,8 +43,20 @@ try {
         $identity = $registration.documentationId ?? $registration.slug
         $directory = Get-Item -LiteralPath (Join-Path $siteRoot "input/$identity/examples")
         $catalogPath = Join-Path $directory.FullName rewind.docs.json
-        if (-not (Test-Path -LiteralPath $catalogPath)) { continue }
-        $catalog = Get-Content $catalogPath -Raw | ConvertFrom-Json
+        if ($RecorderRoot -and @((Get-ChildItem $directory.FullName -Filter '*.json') | Where-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).documentation }).Count) {
+            $prepared = Export-RewindExample -Path $directory.FullName -Destination (Join-Path $temporaryRoot "$identity-catalog") -PassThru
+            $catalog = Get-Content $prepared.ManifestPath -Raw | ConvertFrom-Json
+        }
+        elseif (Test-Path -LiteralPath $catalogPath) { $catalog = Get-Content $catalogPath -Raw | ConvertFrom-Json }
+        else {
+            # Build-only validation does not load the recorder. Derive associations
+            # from the single authored owner rather than maintaining a second catalog.
+            $examplesFound = foreach ($file in Get-ChildItem $directory.FullName -Filter '*.json') {
+                $book = Get-Content $file.FullName -Raw | ConvertFrom-Json
+                if ($book.documentation) { [pscustomobject]@{ id = $book.documentation.id ?? $file.BaseName; playbook = $file.Name } }
+            }
+            $catalog = [pscustomobject]@{id = $identity; examples = @($examplesFound)}
+        }
         if ($catalog.id -cne $identity -or $catalog.themePath -or (Test-Path (Join-Path $directory.FullName presentation))) {
             throw "Showcase identity differs or shared presentation was copied: $($identity)"
         }
@@ -70,7 +82,7 @@ try {
                     throw "Commands or interactions changed: $($example.id)"
                 }
             }
-            if ($book.module) {
+            if ($book.module -or ($book.documentation -and @($book.steps | Where-Object command).Count)) {
                 if (-not $book.setupScriptPath -or 'presentation' -in $book.inputPaths) {
                     throw "An authored example is missing its explicit fixture: $($example.id)"
                 }

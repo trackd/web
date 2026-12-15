@@ -1,12 +1,5 @@
 {
-  "commands": [
-    "Show-SystemMonitor"
-  ],
-  "inputPaths": [
-    "Show-SystemMonitor.example.json"
-  ],
   "rows": 38,
-  "module": "fullscreen",
   "steps": [
     {
       "interactions": [
@@ -190,8 +183,23 @@
       "postScriptPath": "Show-SystemMonitor.post.ps1"
     }
   ],
-  "version": 1,
   "columns": 140,
   "setupScriptPath": "Show-SystemMonitor.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "ftop: all seven tabs",
+    "whatToNotice": "The graphs have some history when the recording starts. The other tabs show processes, services, network rates, disks and users. GPU data depends on the runner hardware. The full capture includes the time spent collecting graph history.",
+    "useCase": "Browse Dashboard, Processes, Services, Network, GPU, Disks and Users on the CI runner.",
+    "id": "Show-SystemMonitor.showcase",
+    "dataSource": "local-system",
+    "verification": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        2,
+        10,
+        52
+      ],
+      "changingImages": true,
+      "allowNoMidpointImages": true
+    }
+  }
 }

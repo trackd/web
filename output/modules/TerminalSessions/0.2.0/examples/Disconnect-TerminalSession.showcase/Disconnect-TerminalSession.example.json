@@ -1,9 +1,0 @@
-{
-  "format": "rewind-example-information",
-  "version": 1,
-  "command": "Disconnect-TerminalSession",
-  "title": "Guard a disconnect when nothing is selected",
-  "useCase": "Keep an empty selection from becoming an unintended session-management action.",
-  "whatToNotice": "This is a guarded code example. The disconnect branch is deliberately not executed because this cmdlet has no WhatIf parameter.",
-  "mode": "guarded-example"
-}

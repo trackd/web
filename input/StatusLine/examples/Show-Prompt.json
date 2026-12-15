@@ -1,14 +1,6 @@
 {
-  "version": 1,
-  "module": "StatusLine",
-  "commands": [
-    "Show-Prompt"
-  ],
   "columns": 96,
   "rows": 24,
-  "inputPaths": [
-    "Show-Prompt.example.json"
-  ],
   "setupScriptPath": "Preview-Styles.ps1",
   "steps": [
     {
@@ -27,5 +19,11 @@
       "holdMilliseconds": 3000
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Preview three prompt states",
+    "useCase": "Compare a minimal prompt, a rounded two-row prompt, and its failed-command state.",
+    "whatToNotice": "Status and duration blocks show how the prompt looks after a failed command.",
+    "id": "Show-Prompt.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Show-ObjectTable"
-  ],
   "setupScriptPath": "Show-ObjectTable.3.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 130,
@@ -216,8 +211,10 @@
       ]
     }
   ],
-  "inputPaths": [
-    "Show-ObjectTable.example.json"
-  ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Pick busy workers and explore Table, Inspect and JSON",
+    "useCase": "Return marked PowerShell objects, expand nested health data, and inspect its serialized JSON from the same object table.",
+    "whatToNotice": "The picker returns original PowerShell objects, and the Inspect tree and JSON expose the same nested metadata.",
+    "id": "Show-ObjectTable.help-3"
+  }
 }

@@ -1,16 +1,7 @@
 {
-  "version": 1,
-  "module": "StatusLine",
-  "commands": [
-    "New-StatusLineBlock"
-  ],
-  "session": "Interactive",
   "columns": 96,
   "rows": 18,
   "setupScriptPath": "Enable-Prompt.pre.ps1",
-  "inputPaths": [
-    "New-StatusLineBlock.example.json"
-  ],
   "steps": [
     {
       "title": "Build the pulse block",
@@ -42,5 +33,13 @@
       "command": "Disable-StatusLine",
       "holdMilliseconds": 1800
     }
-  ]
+  ],
+  "documentation": {
+    "title": "Build two live blocks with different refresh rates",
+    "useCase": "Add a pulsing indicator and a file counter to the same status row.",
+    "whatToNotice": "The pulse changes every half second. The file counter scans the demo project every two seconds and picks up new files while the prompt sits idle.",
+    "id": "New-StatusLineBlock.showcase",
+    "requiresAddon": true,
+    "dataSource": "synthetic"
+  }
 }

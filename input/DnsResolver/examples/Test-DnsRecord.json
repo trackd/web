@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Test-DnsRecord"
-  ],
-  "module": "DnsResolver",
   "steps": [
     {
       "timeoutSeconds": 60,
@@ -12,11 +8,13 @@
     }
   ],
   "rows": 28,
-  "inputPaths": [
-    "Test-DnsRecord.example.json"
-  ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Test DNS availability before another task",
+    "useCase": "Use a small DNS check as a condition before starting a dependent operation.",
+    "whatToNotice": "The example uses a reserved documentation domain and the runner resolver; it does not change DNS configuration.",
+    "id": "Test-DnsRecord.showcase",
+    "dataSource": "public-network"
+  }
 }

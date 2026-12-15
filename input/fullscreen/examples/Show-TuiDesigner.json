@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Show-TuiDesigner"
-  ],
   "setupScriptPath": "Show-TuiDesigner.1.pre.ps1",
   "teardownScriptPath": "Show-TuiDesigner.1.post.ps1",
   "columns": 146,
@@ -390,8 +385,23 @@
     }
   ],
   "inputPaths": [
-    "Show-TuiDesigner.example.json",
     "fixtures/ReusableControls.ps1"
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Build a deployment workbench from a generated PowerShell scaffold",
+    "useCase": "Open the repo deployment workbench, edit its visual layout, and wire the generated PowerShell handlers for selection and the live chart.",
+    "whatToNotice": "The Designer creates a linked layout and launcher. The highlighted editor shows the generated state and event reference before adding three callbacks.",
+    "links": [
+      {
+        "label": "Reusable controls deployment workbench",
+        "url": "https://github.com/trackd/fullscreen/blob/main/examples/ReusableControls.ps1"
+      }
+    ],
+    "id": "Show-TuiDesigner.mouse",
+    "verification": {
+      "endingIncludes": [
+        "production"
+      ]
+    }
+  }
 }

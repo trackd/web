@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Get-FullscreenTheme"
-  ],
-  "module": "fullscreen",
   "steps": [
     {
       "title": "Find the chart and accent roles in Monokai",
@@ -74,11 +70,15 @@
   ],
   "rows": 28,
   "inputPaths": [
-    "Get-FullscreenTheme.example.json",
     "fixtures/NativeLayout.psd1"
   ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Compare built-in palettes and preview a chart accent",
+    "useCase": "Start a custom theme from a built-in palette instead of guessing color names.",
+    "whatToNotice": "Read the color roles, compare Nord and Monokai on identical data, and preview an accent override.",
+    "id": "Get-FullscreenTheme.showcase",
+    "dataSource": "synthetic"
+  }
 }

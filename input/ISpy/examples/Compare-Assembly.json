@@ -26,19 +26,19 @@
     }
   ],
   "rows": 40,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "Compare-Assembly.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 120,
-  "commands": [
-    "Compare-Assembly"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Compare two versions of an assembly",
+    "useCase": "Check what changed in a sample assembly before updating a dependency.",
+    "whatToNotice": "Start with $changes, then open $changes.Differences for the declarations. Before.Source and After.Source show the method bodies.",
+    "id": "Compare-Assembly.showcase",
+    "dataSource": "synthetic"
+  }
 }

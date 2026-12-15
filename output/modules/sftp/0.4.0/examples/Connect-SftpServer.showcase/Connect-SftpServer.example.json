@@ -1,9 +1,0 @@
-{
-  "format": "rewind-example-information",
-  "version": 1,
-  "command": "Connect-SftpServer",
-  "title": "Upload and download a report",
-  "useCase": "Connect to a local test server, upload a report and download it again.",
-  "whatToNotice": "The session pins the server host key. After the transfer, SHA-256 hashes check that the files match. The final sync leaves unrelated remote files in place.",
-  "mode": "execution"
-}

@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "StatusLine",
-  "inputPaths": [
-    "Measure-Codepoint.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Measure-Codepoint"
-  ],
-  "version": 1,
   "setupScriptPath": "use-case.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Measure graphemes and display width",
+    "useCase": "Avoid treating UTF-16 string length as the width of terminal text.",
+    "whatToNotice": "Japanese text and a joined emoji show why character storage and displayed columns are different measurements.",
+    "id": "Measure-Codepoint.showcase",
+    "dataSource": "synthetic"
+  }
 }

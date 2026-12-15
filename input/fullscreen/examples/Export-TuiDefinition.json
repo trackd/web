@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Export-TuiDefinition"
-  ],
-  "module": "fullscreen",
   "steps": [
     {
       "title": "Save portable JSON without a launcher",
@@ -35,11 +31,15 @@
   ],
   "rows": 40,
   "inputPaths": [
-    "Export-TuiDefinition.example.json",
     "fixtures/NativeLayout.psd1"
   ],
   "columns": 120,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Save portable JSON and generate a linked PowerShell app",
+    "useCase": "Check a TUI definition into a project as a portable JSON document.",
+    "whatToNotice": "Export the same native layout as data for source control and as a linked app with a companion layout.",
+    "id": "Export-TuiDefinition.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Get-xkcd"
-  ],
-  "module": "sixkcd",
   "steps": [
     {
       "title": "Select a typed comic result",
@@ -18,11 +14,23 @@
     }
   ],
   "rows": 44,
-  "inputPaths": [
-    "Get-xkcd.example.json"
-  ],
   "columns": 110,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Display a comic from a search result",
+    "useCase": "Find a comic, inspect its metadata, then display it.",
+    "whatToNotice": "The search result is passed to -xkcd. The taller terminal leaves room for the comic and its alt text.",
+    "links": [
+      {
+        "url": "https://xkcd.com/353/",
+        "label": "Python (#353), by Randall Munroe"
+      },
+      {
+        "url": "https://creativecommons.org/licenses/by-nc/2.5/",
+        "label": "Comic license: CC BY-NC 2.5"
+      }
+    ],
+    "id": "Get-xkcd.showcase",
+    "dataSource": "public-network"
+  }
 }

@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Get-TextMateGrammar"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Get-TextMateGrammar.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -31,5 +23,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Find grammar IDs, then put one to work",
+    "useCase": "Filter the installed catalog by ID and use a discovered grammar to highlight a file.",
+    "whatToNotice": "The catalog reports grammar IDs and scopes. The YAML grammar then colors the route file.",
+    "id": "Get-TextMateGrammar.showcase",
+    "dataSource": "synthetic"
+  }
 }

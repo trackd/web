@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Get-SshHostKey.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Get-SshHostKey"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Inspect the host key before trusting it",
+    "useCase": "Collect an SSH server fingerprint for comparison with a trusted out-of-band value.",
+    "whatToNotice": "Discovery alone does not establish trust. The fixture supplies the expected host key separately when its session is connected.",
+    "id": "Get-SshHostKey.showcase",
+    "dataSource": "synthetic"
+  }
 }

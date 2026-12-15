@@ -42,7 +42,13 @@ $entry = [ordered]@{
     modulePath = $registration.modulePath ?? "$identity/$($registration.package).psd1"
 }
 $catalog = Join-Path $SiteRoot "input/$identity/examples/rewind.docs.json"
-if (Test-Path -LiteralPath $catalog) {
+$examples = Join-Path $SiteRoot "input/$identity/examples"
+$authored = @(Get-ChildItem -LiteralPath $examples -Filter '*.json' -File -ErrorAction SilentlyContinue | Where-Object { (Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).documentation })
+if ($authored.Count) {
+    $entry.examplesPath = [IO.Path]::GetFullPath($examples)
+    $entry.authoredCatalog = $true
+}
+elseif (Test-Path -LiteralPath $catalog) {
     $entry.manifestPath = [IO.Path]::GetFullPath($catalog)
 }
 else {

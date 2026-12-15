@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Test-TextMate"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Test-TextMate.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -34,5 +26,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Check formatter support before rendering",
+    "useCase": "Check language IDs and use an extension test to gate a highlighting pipeline.",
+    "whatToNotice": "Green indicates an available grammar. Yellow indicates a missing grammar. The supported YAML file is highlighted.",
+    "id": "Test-TextMate.showcase",
+    "dataSource": "synthetic"
+  }
 }

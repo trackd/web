@@ -20,19 +20,19 @@
     }
   ],
   "rows": 40,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "Expand-Type.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 120,
-  "commands": [
-    "Expand-Type"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Decompile a type and a method",
+    "useCase": "Read a method implementation when its signature does not tell you enough.",
+    "whatToNotice": "The example finds the sample Calculator type, decompiles Add, then reads Math.Truncate. These show type lookup and direct method input.",
+    "id": "Expand-Type.showcase",
+    "dataSource": "synthetic"
+  }
 }

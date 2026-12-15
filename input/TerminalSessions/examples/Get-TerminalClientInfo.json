@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Get-TerminalClientInfo"
-  ],
-  "module": "TerminalSessions",
   "steps": [
     {
       "timeoutSeconds": 60,
@@ -12,11 +8,13 @@
     }
   ],
   "rows": 36,
-  "inputPaths": [
-    "Get-TerminalClientInfo.example.json"
-  ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Read session client information",
+    "useCase": "Check the resolution and color depth reported for a Windows session.",
+    "whatToNotice": "This recording runs in a local console session. Remote display fields are unavailable there and show zero.",
+    "id": "Get-TerminalClientInfo.showcase",
+    "dataSource": "local-session"
+  }
 }

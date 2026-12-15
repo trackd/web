@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Send-TerminalMessage"
-  ],
-  "module": "TerminalSessions",
   "steps": [
     {
       "timeoutSeconds": 60,
@@ -12,11 +8,14 @@
     }
   ],
   "rows": 28,
-  "inputPaths": [
-    "Send-TerminalMessage.example.json"
-  ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Guard a notification when nothing is selected",
+    "useCase": "Require an explicit session selection before sending a maintenance notification.",
+    "whatToNotice": "This is a guarded code example. No popup is sent to the user or another session.",
+    "id": "Send-TerminalMessage.showcase",
+    "kind": "guarded-example",
+    "dataSource": "local-session"
+  }
 }

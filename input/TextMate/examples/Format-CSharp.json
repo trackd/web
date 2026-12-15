@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Format-CSharp"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Format-CSharp.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -25,5 +17,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Review C# snippets and files",
+    "useCase": "Highlight a calculation directly from text, then review a source file with line numbers.",
+    "whatToNotice": "The first view highlights numeric constants and the second shows a record and a switch expression.",
+    "id": "Format-CSharp.showcase",
+    "dataSource": "synthetic"
+  }
 }

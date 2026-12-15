@@ -24,7 +24,7 @@ try {
         $package = Join-Path $root $registration.documentationPath
         $cache = Join-Path $temporary $module
         Import-RewindDocumentation -Path $package -Destination $cache
-        $index = Get-Content (Join-Path $package 'rewind-docs.json') -Raw | ConvertFrom-Json
+        $index = & (Join-Path $root tools/Read-DocumentationPackage.ps1) -Path $package
         foreach ($recording in $index.recordings) {
             $published = $recording.metadata
             $meta = Get-Content (Join-Path $cache ([IO.Path]::ChangeExtension($published.captureCast, '.json'))) -Raw | ConvertFrom-Json

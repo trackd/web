@@ -26,19 +26,19 @@
     }
   ],
   "rows": 40,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "Test-AssemblyCompatibility.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 120,
-  "commands": [
-    "Test-AssemblyCompatibility"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Check assembly compatibility",
+    "useCase": "Check two sample assemblies for breaking public API changes.",
+    "whatToNotice": "The report includes status and scope. Findings contains rule IDs, severity and the Changes behind each finding.",
+    "id": "Test-AssemblyCompatibility.showcase",
+    "dataSource": "synthetic"
+  }
 }

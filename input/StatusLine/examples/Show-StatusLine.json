@@ -1,14 +1,6 @@
 {
-  "version": 1,
-  "module": "StatusLine",
-  "commands": [
-    "Show-StatusLine"
-  ],
   "columns": 96,
   "rows": 24,
-  "inputPaths": [
-    "Show-StatusLine.example.json"
-  ],
   "setupScriptPath": "Preview-Styles.ps1",
   "steps": [
     {
@@ -37,5 +29,11 @@
       "holdMilliseconds": 3000
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Five status row layouts",
+    "useCase": "Compare two full-width gradients, three separate groups, a compact left group, and a plain split row.",
+    "whatToNotice": "Every layout uses the same terminal width so the background, alignment and gaps are easy to compare.",
+    "id": "Show-StatusLine.showcase",
+    "dataSource": "synthetic"
+  }
 }

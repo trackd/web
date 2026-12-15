@@ -8,19 +8,19 @@
     }
   ],
   "rows": 28,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "Get-AssemblyInfo.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 100,
-  "commands": [
-    "Get-AssemblyInfo"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Inspect an assembly before loading it",
+    "useCase": "Check identity and target-framework metadata during dependency review.",
+    "whatToNotice": "The setup script compiles the sample assembly used in this recording.",
+    "id": "Get-AssemblyInfo.showcase",
+    "dataSource": "synthetic"
+  }
 }

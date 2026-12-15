@@ -14,19 +14,19 @@
     }
   ],
   "rows": 40,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "Get-DecompiledSource.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 120,
-  "commands": [
-    "Get-DecompiledSource"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Read a decompilation result",
+    "useCase": "Get decompiled source together with the assembly and type it came from.",
+    "whatToNotice": "The first result contains the metadata and source. Reading its Source property prints the code.",
+    "id": "Get-DecompiledSource.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -6,6 +6,19 @@ import {createHash} from 'node:crypto';
 import {zstdDecompressSync} from 'node:zlib';
 import {site} from '../src/lib/catalog.mjs';
 
+test('normalized module output has one JSON owner and no public debug inventories',()=>{
+  for(const module of site.modules) {
+    const index=JSON.parse(readFileSync(join(module.packageRoot,'rewind-docs.json'),'utf8'));
+    assert.equal(index.version,3);
+    assert.deepEqual(readdirSync(module.packageRoot,{recursive:true}).filter(path=>path.endsWith('.json')),['rewind-docs.json']);
+    for(const entry of index.recordings) {
+      for(const field of ['inputFingerprint','sourceCode','sourceHooks','captureMetrics','moduleVersion','player','sha256','outputFiles'])assert.equal(entry.metadata[field],undefined,field+' was duplicated in published metadata');
+      assert.equal(entry.commands,undefined,'Command associations have one owner');
+      for(const reference of Object.values(entry.inputs))assert.ok(Object.hasOwn(index.sources,reference));
+    }
+  }
+});
+
 test('captured dependencies share one resource per logical path and exact version',()=>{
   for(const module of site.modules) {
     const resources=new Map(module.packageIndex.files.map(file=>[file.path,file]));

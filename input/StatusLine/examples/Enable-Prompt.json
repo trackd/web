@@ -1,15 +1,6 @@
 {
-  "version": 1,
-  "module": "StatusLine",
-  "commands": [
-    "Enable-Prompt"
-  ],
   "columns": 96,
   "rows": 24,
-  "inputPaths": [
-    "Enable-Prompt.example.json"
-  ],
-  "session": "Interactive",
   "steps": [
     {
       "title": "Mint Powerline prompt",
@@ -47,5 +38,12 @@
       "holdMilliseconds": 3000
     }
   ],
-  "setupScriptPath": "Enable-Prompt.pre.ps1"
+  "setupScriptPath": "Enable-Prompt.pre.ps1",
+  "documentation": {
+    "title": "Switch live prompt styles",
+    "useCase": "Try mint Powerline, a connected two-row prompt, and a minimal transient prompt in one PowerShell session.",
+    "whatToNotice": "Each command runs under the prompt installed by Enable-Prompt. Watch the directory, command duration, and prompt history as the session progresses.",
+    "id": "Enable-Prompt.showcase",
+    "dataSource": "synthetic"
+  }
 }

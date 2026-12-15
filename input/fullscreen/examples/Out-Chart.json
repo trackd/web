@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Out-Chart"
-  ],
   "setupScriptPath": "Out-Chart.1.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 110,
@@ -271,8 +266,30 @@
       ]
     }
   ],
-  "inputPaths": [
-    "Out-Chart.example.json"
-  ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Live latency, signed heatmap and resource radar",
+    "useCase": "Compare latency across six sample services, then inspect their other fields in the chart.",
+    "whatToNotice": "Watch live latency samples change, inspect a service, compare signed changes in a heatmap, then compare actual and target load on a radar chart.",
+    "links": [
+      {
+        "url": "https://github.com/trackd/fullscreen/blob/main/examples/WaterfallHeatmap.ps1",
+        "label": "Waterfall and heatmap example"
+      },
+      {
+        "url": "https://github.com/trackd/fullscreen/blob/main/examples/RadialCharts.ps1",
+        "label": "Radial charts example"
+      }
+    ],
+    "id": "Out-Chart.sixel",
+    "requiresSixel": true,
+    "verification": {
+      "activeImageCount": 1,
+      "imageTimes": [
+        0.1,
+        3.8
+      ],
+      "changingImages": true,
+      "allowNoMidpointImages": true
+    }
+  }
 }
