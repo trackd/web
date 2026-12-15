@@ -15,7 +15,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
   {module.slug==='fullscreen'&&help.name==='Show-TuiDesigner'&&process.env.FULLSCREEN_DESIGNER_DIST&&
     <p><a class="button secondary" href={base+'/fullscreen/designer/'}>Open browser designer</a></p>}
   {module.slug==='fullscreen'&&help.name==='Show-TuiDesigner'&&
-    <p><a href="https://marketplace.visualstudio.com/items?itemName=trackd.fullscreen-designer">Install Fullscreen Designer for VS Code</a></p>}
+    <p><a href="https://marketplace.visualstudio.com/items?itemName=trackd.fullscreen-designer">Install fullscreen Designer for VS Code</a></p>}
   <h2 id="examples">Recorded examples</h2>
   {primary?<Recording recording={primary} module={module} primary/>:<p>No recording yet. See the help examples below.</p>}
   {additional.map(recording=><Recording recording={recording} module={module}/>)}
