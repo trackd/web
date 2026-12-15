@@ -83,16 +83,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Disconnect-TerminalSession.showcase.cast.zst",
-        "sha256": "6ba0990292c3164032f7cfc7133a450238d538fecbc31fdec08fa10a7ae334b3",
+        "sha256": "ff6e98c620cd09adbf08b58b1a72ae9fc334a084b4f06c728b4ea1f4fd5b2a5c",
         "playbookSha256": "6deab469463fd64679090d6e4c2b2321bd2e1a434a8fc87a769d734690b62012",
         "exitCode": 0,
-        "duration": 6.5681024,
+        "duration": 6.5694444,
         "presentation": {
-          "sourceSha256": "a4b0145d8bf478700a324e2c2a258663525236b3e32038b1caf3ee09512e11eb",
-          "sourceDuration": 7.3918774,
-          "startSeconds": 0.7317056999999999,
-          "endSeconds": 7.2998081,
-          "duration": 6.5681024,
+          "sourceSha256": "2d68c3a9d0e91ae6269768198fd3a8d10c71abf441ccabc8760105c0785b75cf",
+          "sourceDuration": 7.3906703,
+          "startSeconds": 0.7315156,
+          "endSeconds": 7.30096,
+          "duration": 6.5694444,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -105,17 +105,17 @@
           "themeSourceSha256": "4d57d6fa11f900aa8ff2ad0a5dc8a936186d093b56c430b397079831025ef30c"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7915.2108,
+          "wallMilliseconds": 7797.6272,
           "outputBytes": 396,
           "captureAllocatedBytes": 264,
-          "presentationPreparationMilliseconds": 27.3988
+          "presentationPreparationMilliseconds": 22.5705
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Disconnect-TerminalSession.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "a9925ba1d5ce960bb35430a86b1eea64dd12eddd4a058e5e407de2fe51337266",
+          "sha256": "e6d44f1763db8c2fe95954949eae000a6470306686704d7270173dc78f8333fb",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Disconnect-TerminalSession.showcase",
@@ -127,6 +127,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -228,8 +229,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -282,14 +283,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -378,8 +379,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -464,10 +465,10 @@
         "outputFiles": [
           {
             "path": "Disconnect-TerminalSession.showcase.cast.zst",
-            "sha256": "6ba0990292c3164032f7cfc7133a450238d538fecbc31fdec08fa10a7ae334b3"
+            "sha256": "ff6e98c620cd09adbf08b58b1a72ae9fc334a084b4f06c728b4ea1f4fd5b2a5c"
           }
         ],
-        "runId": "0c8f4af58709403e8869c954e4d72393",
+        "runId": "405ed5ff89c0439fb6c7662f975fc884",
         "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Disconnect-TerminalSession -SessionInfo $selectedSession\n    }\n    else {\n        'No session selected. No disconnect was attempted.'\n    }",
         "sourceHooks": [
           {
@@ -476,7 +477,7 @@
           }
         ],
         "captureCast": "Disconnect-TerminalSession.showcase.cast",
-        "captureSha256": "c73aa5181fc32c80515256b2eb7ff663f63c4cbc3801d8a05ef6d7eb8badaa5e"
+        "captureSha256": "3a52cd41fdcc780a13de9b20e132b3505464c7945cd94f65b103e9301e72f9fd"
       },
       "sourceRoot": "examples/Disconnect-TerminalSession.showcase",
       "sourceState": "captured",
@@ -502,16 +503,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TerminalClientInfo.showcase.cast.zst",
-        "sha256": "e319f77439c04438913235b6690f9fada6109dd26b3bf1e5095421e27783001b",
+        "sha256": "928b5e651b18ef5af387e79a17776cc68ecfd12f268cfc1e75df5f80e42a738c",
         "playbookSha256": "cbbcf72ab2343be969de90cd9436cab5f08172521b09520ceef18cad0716aa43",
         "exitCode": 0,
-        "duration": 9.1875655,
+        "duration": 9.1821282,
         "presentation": {
-          "sourceSha256": "42e8f785488ed532524065cfb5f35cf798e847f206f98ad3b1c6a1b781d59bd4",
-          "sourceDuration": 10.0995189,
-          "startSeconds": 0.8286557,
-          "endSeconds": 10.0162212,
-          "duration": 9.1875655,
+          "sourceSha256": "72c7713355d9d3dd63a66dc815b72cf226f688bb1e05d84ea86dc5e053126cb7",
+          "sourceDuration": 9.8688724,
+          "startSeconds": 0.6047083,
+          "endSeconds": 9.7868365,
+          "duration": 9.1821282,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -524,17 +525,17 @@
           "themeSourceSha256": "4d57d6fa11f900aa8ff2ad0a5dc8a936186d093b56c430b397079831025ef30c"
         },
         "captureMetrics": {
-          "wallMilliseconds": 10543.1921,
+          "wallMilliseconds": 10213.0008,
           "outputBytes": 736,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 3.9306
+          "presentationPreparationMilliseconds": 2.8032
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TerminalClientInfo.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "cf69ee4fae85e92fab4019199adc643c130b2c484763efab958b0e519a4d2623",
+          "sha256": "ee7d5fa3eb429a7ea9a996d69dd7b30ea8c6cdd236d3755c468a5ce27072f903",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Get-TerminalClientInfo.showcase",
@@ -546,6 +547,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -647,8 +649,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -701,14 +703,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -797,8 +799,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -883,10 +885,10 @@
         "outputFiles": [
           {
             "path": "Get-TerminalClientInfo.showcase.cast.zst",
-            "sha256": "e319f77439c04438913235b6690f9fada6109dd26b3bf1e5095421e27783001b"
+            "sha256": "928b5e651b18ef5af387e79a17776cc68ecfd12f268cfc1e75df5f80e42a738c"
           }
         ],
-        "runId": "2da2d32cc3c648e28f2a22374c5ec1fe",
+        "runId": "158c7419c0ad4407a00fd0005e4efbbe",
         "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Get-TerminalClientInfo",
         "sourceHooks": [
           {
@@ -895,7 +897,7 @@
           }
         ],
         "captureCast": "Get-TerminalClientInfo.showcase.cast",
-        "captureSha256": "8c58b4cdc419960a596ab2e5883d9cd9ad0668fc6f0a623234dd8a265cc44c3e"
+        "captureSha256": "fc7e29818734c1e10f634921da3d261a65defcb03ab8ef6ad64167c2d242cd1c"
       },
       "sourceRoot": "examples/Get-TerminalClientInfo.showcase",
       "sourceState": "captured",
@@ -921,16 +923,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TerminalInfo.showcase.cast.zst",
-        "sha256": "016e049055b0a7350c221da927dd457072ce83cfb908b2ab5042d11354880634",
+        "sha256": "48d1949c9ce9fc46c40dc9d9d90945325328a7f4d08c4a4d51be3afe5f4fa547",
         "playbookSha256": "5e5b473491a4781ee2bdec9a9409dfc855954f744298399ea6ff841666fbba72",
         "exitCode": 0,
-        "duration": 14.278780000000001,
+        "duration": 14.2792647,
         "presentation": {
-          "sourceSha256": "1d3d7ba78538103b12a9541e87d4d86b22d9da9c2d62111557d69fe2a9d2c366",
-          "sourceDuration": 15.1891856,
-          "startSeconds": 0.8287263000000001,
-          "endSeconds": 15.1075063,
-          "duration": 14.278780000000001,
+          "sourceSha256": "836c28e294d628c5302d4335ac278f5bd269fc01424310c8b9eb55c14e2cd20d",
+          "sourceDuration": 14.9676923,
+          "startSeconds": 0.6071139,
+          "endSeconds": 14.8863786,
+          "duration": 14.2792647,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -943,17 +945,17 @@
           "themeSourceSha256": "4d57d6fa11f900aa8ff2ad0a5dc8a936186d093b56c430b397079831025ef30c"
         },
         "captureMetrics": {
-          "wallMilliseconds": 15616.5203,
+          "wallMilliseconds": 15312.0919,
           "outputBytes": 957,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.5799
+          "presentationPreparationMilliseconds": 2.1656
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TerminalInfo.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "e9c0717c5c88bfe6e12b4bd9aca209afbb739cba155ef16e596a1f7f308b717a",
+          "sha256": "11f31774f06b04fc242307b42ddbec637fa6d0e218d8c09a0ab1c44a4fe7c191",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Get-TerminalInfo.showcase",
@@ -965,6 +967,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -1066,8 +1069,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -1120,14 +1123,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -1216,8 +1219,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -1302,10 +1305,10 @@
         "outputFiles": [
           {
             "path": "Get-TerminalInfo.showcase.cast.zst",
-            "sha256": "016e049055b0a7350c221da927dd457072ce83cfb908b2ab5042d11354880634"
+            "sha256": "48d1949c9ce9fc46c40dc9d9d90945325328a7f4d08c4a4d51be3afe5f4fa547"
           }
         ],
-        "runId": "b35e5c45dfba4ed7ae0d3bc8041c9e0b",
+        "runId": "d6636cc0fb0344d78f0df7c27c1436f4",
         "sourceCode": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo\n$details\n\n$details.IncomingBytes",
         "sourceHooks": [
           {
@@ -1314,7 +1317,7 @@
           }
         ],
         "captureCast": "Get-TerminalInfo.showcase.cast",
-        "captureSha256": "1d282a1c5aefde33b2862b9605c8a43c2cf4b5b950a9cc8bec95946440e38e1e"
+        "captureSha256": "0ceaf70565581c6c320450c52cbe8a775cb5040626a1b95c8b58c226f5869505"
       },
       "sourceRoot": "examples/Get-TerminalInfo.showcase",
       "sourceState": "captured",
@@ -1340,16 +1343,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Get-TerminalSession.showcase.cast.zst",
-        "sha256": "38b277b723d0108100551e5d12d761376164353e4cb839cdd9062d639bd2cb4a",
+        "sha256": "b6fc05cc759e7139e8337b2ddb99a2229eff66c0a69f5dc56f2b51c3878939f9",
         "playbookSha256": "67370247f7a023d72c877bdb447771d39341606b113062a84c7ffb7ffc0482c4",
         "exitCode": 0,
-        "duration": 9.182185,
+        "duration": 9.1779119,
         "presentation": {
-          "sourceSha256": "09460977e0dfb8fb6905c34f30818dfffa98cfd34c7789929174b4c1e2885181",
-          "sourceDuration": 9.9831345,
-          "startSeconds": 0.7188769,
-          "endSeconds": 9.9010619,
-          "duration": 9.182185,
+          "sourceSha256": "151d835a8aac42f5406bda45cb7dacc06478a998a08d584af86e8d4d6039b41a",
+          "sourceDuration": 9.8719539,
+          "startSeconds": 0.6124467,
+          "endSeconds": 9.7903586,
+          "duration": 9.1779119,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -1362,17 +1365,17 @@
           "themeSourceSha256": "4d57d6fa11f900aa8ff2ad0a5dc8a936186d093b56c430b397079831025ef30c"
         },
         "captureMetrics": {
-          "wallMilliseconds": 10424.0171,
+          "wallMilliseconds": 10196.6134,
           "outputBytes": 563,
-          "captureAllocatedBytes": 8016,
-          "presentationPreparationMilliseconds": 2.8196
+          "captureAllocatedBytes": 0,
+          "presentationPreparationMilliseconds": 2.5009
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Get-TerminalSession.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "dc617ab5d757a498713459f54c1bd17c9e63e29076649a4ae7a5e37576cbe68a",
+          "sha256": "4bd2c06b540c9ea05d6bdf82689b93fe7b82cdd8a082b9a3b3ebecbb0646cbc5",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Get-TerminalSession.showcase",
@@ -1384,6 +1387,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -1485,8 +1489,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -1539,14 +1543,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -1635,8 +1639,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -1721,10 +1725,10 @@
         "outputFiles": [
           {
             "path": "Get-TerminalSession.showcase.cast.zst",
-            "sha256": "38b277b723d0108100551e5d12d761376164353e4cb839cdd9062d639bd2cb4a"
+            "sha256": "b6fc05cc759e7139e8337b2ddb99a2229eff66c0a69f5dc56f2b51c3878939f9"
           }
         ],
-        "runId": "737fed6bb0ce4f75a6a60145c22965f4",
+        "runId": "fa40406581df4fb894bae40b0e417613",
         "sourceCode": "Get-TerminalSession",
         "sourceHooks": [
           {
@@ -1733,7 +1737,7 @@
           }
         ],
         "captureCast": "Get-TerminalSession.showcase.cast",
-        "captureSha256": "a4879dd9657ccbc1658806d88438516b3feea86010b670943537e9de5a36164d"
+        "captureSha256": "4df4eb4be776f1319584365ce5ba6865c5733f782c2346fbb7e4523418da72dc"
       },
       "sourceRoot": "examples/Get-TerminalSession.showcase",
       "sourceState": "captured",
@@ -1759,16 +1763,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Remove-TerminalSession.showcase.cast.zst",
-        "sha256": "26f40a03cf68459239e579a3b9ee927b2e01aa23970e6dca6d15ce47ed38acc2",
+        "sha256": "8fb05806e46cc449ac9f4b1d1a2f8925041ff8c21d30bbcdee7e11dc4469048a",
         "playbookSha256": "19bf26d53dd0501d46c96b8cbd8047d2dc8e4e60eb7b054f369333955ec43def",
         "exitCode": 0,
-        "duration": 6.678969299999999,
+        "duration": 6.6766303,
         "presentation": {
-          "sourceSha256": "4f130c398ed89ac1ac118be1f0c0e0f88ef1bef4ea750c4252b870cba61c816c",
-          "sourceDuration": 7.4838754,
-          "startSeconds": 0.7231192,
-          "endSeconds": 7.4020885,
-          "duration": 6.678969299999999,
+          "sourceSha256": "54b27ea003465743caa5dbf7de7cae6d931376c02e7425bf1460b79facdf6e6d",
+          "sourceDuration": 7.3624586,
+          "startSeconds": 0.6045045,
+          "endSeconds": 7.2811348,
+          "duration": 6.6766303,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -1781,17 +1785,17 @@
           "themeSourceSha256": "4d57d6fa11f900aa8ff2ad0a5dc8a936186d093b56c430b397079831025ef30c"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7918.5265,
+          "wallMilliseconds": 7695.688,
           "outputBytes": 425,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.9818
+          "presentationPreparationMilliseconds": 2.6125
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Remove-TerminalSession.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "9f87d8fe0ef0950857e8eb8f455ee04f24b3d44283e6a5d5a94e940d312f63c7",
+          "sha256": "97bb74b23c3be114f85cad3ade441298dc50dcc3114a460b1310a9a4b5aa1c8d",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Remove-TerminalSession.showcase",
@@ -1803,6 +1807,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -1904,8 +1909,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -1958,14 +1963,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -2054,8 +2059,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -2140,10 +2145,10 @@
         "outputFiles": [
           {
             "path": "Remove-TerminalSession.showcase.cast.zst",
-            "sha256": "26f40a03cf68459239e579a3b9ee927b2e01aa23970e6dca6d15ce47ed38acc2"
+            "sha256": "8fb05806e46cc449ac9f4b1d1a2f8925041ff8c21d30bbcdee7e11dc4469048a"
           }
         ],
-        "runId": "ff41281427e84b32b38442a6b7fcdb18",
+        "runId": "2bf1541a5c7544898e08ac9a51c2e6c9",
         "sourceCode": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Remove-TerminalSession -WhatIf",
         "sourceHooks": [
           {
@@ -2152,7 +2157,7 @@
           }
         ],
         "captureCast": "Remove-TerminalSession.showcase.cast",
-        "captureSha256": "0401a2dfd3aa281df57b5ab8a678880af256b07364a4cec3b4c159bb98dc0e1f"
+        "captureSha256": "e1e00082dcd5c3336197d35219d88c220cfa98396975c8782eb57823764b2d22"
       },
       "sourceRoot": "examples/Remove-TerminalSession.showcase",
       "sourceState": "captured",
@@ -2178,16 +2183,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Send-TerminalMessage.showcase.cast.zst",
-        "sha256": "fd10f9e653d13cfbe11e313ef541296c0b80571000ed1fac78403b427b09bccb",
+        "sha256": "b5aec643c1fcb111e0dc269552871c5e6002bea21d779c83ad3fe11e3ddeb92f",
         "playbookSha256": "12a5c4dc37307516cb558bc2bd3adb9eb26ccad5520e4bff446a4cf46f375c89",
         "exitCode": 0,
-        "duration": 6.565904499999999,
+        "duration": 6.5723880999999995,
         "presentation": {
-          "sourceSha256": "d9aabce4b58eb8dc0b5faa420c8a831e6d1b25118ab3cdb2d5ee841ad43b868f",
-          "sourceDuration": 7.3680761,
-          "startSeconds": 0.7203565,
-          "endSeconds": 7.286261,
-          "duration": 6.565904499999999,
+          "sourceSha256": "360e01c6e11defceef2530ac8d203550452a7f19b51b1859457cf874ea5520c0",
+          "sourceDuration": 7.2715092,
+          "startSeconds": 0.618807,
+          "endSeconds": 7.1911951,
+          "duration": 6.5723880999999995,
           "preparationCuts": []
         },
         "dataSource": "local-session",
@@ -2200,17 +2205,17 @@
           "themeSourceSha256": "4d57d6fa11f900aa8ff2ad0a5dc8a936186d093b56c430b397079831025ef30c"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7803.0387,
+          "wallMilliseconds": 7607.1653,
           "outputBytes": 474,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 2.5689
+          "presentationPreparationMilliseconds": 1.8408
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Send-TerminalMessage.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "df3ecb0cf832c112a8467f0fefcbdb6fa8e7b0bbf544fb583e71d6941b6e64c2",
+          "sha256": "789ade705480a55385b760c14198234820c7c82e5e0ae23b9e4b1f67c3ab727d",
           "policy": {
             "documentationId": "TerminalSessions",
             "exampleId": "Send-TerminalMessage.showcase",
@@ -2222,6 +2227,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -2323,8 +2329,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -2377,14 +2383,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -2473,8 +2479,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -2559,10 +2565,10 @@
         "outputFiles": [
           {
             "path": "Send-TerminalMessage.showcase.cast.zst",
-            "sha256": "fd10f9e653d13cfbe11e313ef541296c0b80571000ed1fac78403b427b09bccb"
+            "sha256": "b5aec643c1fcb111e0dc269552871c5e6002bea21d779c83ad3fe11e3ddeb92f"
           }
         ],
-        "runId": "3e3604ea1b8c47a1bac9f3492017ab27",
+        "runId": "4a19081512164b86b0a49c6e1abbaead",
         "sourceCode": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
         "sourceHooks": [
           {
@@ -2571,7 +2577,7 @@
           }
         ],
         "captureCast": "Send-TerminalMessage.showcase.cast",
-        "captureSha256": "53604c8fef8b978c217ada9ab0ebd3ce2848af51b3b35676587248d2febd8b6d"
+        "captureSha256": "959ebb86777f3b651c741466932fc4429b7bf50b2ba16d520a325b131f4164d8"
       },
       "sourceRoot": "examples/Send-TerminalMessage.showcase",
       "sourceState": "captured",
@@ -2626,8 +2632,8 @@
     {
       "role": "media",
       "path": "recordings/Disconnect-TerminalSession.showcase.cast.zst",
-      "bytes": 1348,
-      "sha256": "6ba0990292c3164032f7cfc7133a450238d538fecbc31fdec08fa10a7ae334b3"
+      "bytes": 1365,
+      "sha256": "ff6e98c620cd09adbf08b58b1a72ae9fc334a084b4f06c728b4ea1f4fd5b2a5c"
     },
     {
       "role": "source",
@@ -2644,8 +2650,8 @@
     {
       "role": "media",
       "path": "recordings/Get-TerminalClientInfo.showcase.cast.zst",
-      "bytes": 1511,
-      "sha256": "e319f77439c04438913235b6690f9fada6109dd26b3bf1e5095421e27783001b"
+      "bytes": 1526,
+      "sha256": "928b5e651b18ef5af387e79a17776cc68ecfd12f268cfc1e75df5f80e42a738c"
     },
     {
       "role": "source",
@@ -2662,8 +2668,8 @@
     {
       "role": "media",
       "path": "recordings/Get-TerminalInfo.showcase.cast.zst",
-      "bytes": 1680,
-      "sha256": "016e049055b0a7350c221da927dd457072ce83cfb908b2ab5042d11354880634"
+      "bytes": 1709,
+      "sha256": "48d1949c9ce9fc46c40dc9d9d90945325328a7f4d08c4a4d51be3afe5f4fa547"
     },
     {
       "role": "source",
@@ -2680,8 +2686,8 @@
     {
       "role": "media",
       "path": "recordings/Get-TerminalSession.showcase.cast.zst",
-      "bytes": 1426,
-      "sha256": "38b277b723d0108100551e5d12d761376164353e4cb839cdd9062d639bd2cb4a"
+      "bytes": 1441,
+      "sha256": "b6fc05cc759e7139e8337b2ddb99a2229eff66c0a69f5dc56f2b51c3878939f9"
     },
     {
       "role": "source",
@@ -2698,8 +2704,8 @@
     {
       "role": "media",
       "path": "recordings/Remove-TerminalSession.showcase.cast.zst",
-      "bytes": 1408,
-      "sha256": "26f40a03cf68459239e579a3b9ee927b2e01aa23970e6dca6d15ce47ed38acc2"
+      "bytes": 1422,
+      "sha256": "8fb05806e46cc449ac9f4b1d1a2f8925041ff8c21d30bbcdee7e11dc4469048a"
     },
     {
       "role": "source",
@@ -2716,8 +2722,8 @@
     {
       "role": "media",
       "path": "recordings/Send-TerminalMessage.showcase.cast.zst",
-      "bytes": 1425,
-      "sha256": "fd10f9e653d13cfbe11e313ef541296c0b80571000ed1fac78403b427b09bccb"
+      "bytes": 1437,
+      "sha256": "b5aec643c1fcb111e0dc269552871c5e6002bea21d779c83ad3fe11e3ddeb92f"
     },
     {
       "role": "source",
