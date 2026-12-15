@@ -29,6 +29,7 @@ export default defineConfig({
           }
           const target='./.generated/public/fullscreen/designer';
           cpSync(published,target,{recursive:true});
+          cpSync(resolve("src/assets/fullscreen-designer.png"),join(target,"designer-logo.png"));
           const index=join(target,'index.html');
           const canonical=new URL(base.replace(/\/$/,'')+'/fullscreen/designer/',origin).href;
           const html=readFileSync(index,'utf8');

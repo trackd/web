@@ -1,3 +1,8 @@
+.brand-icon {
+    background: url("../fullscreen/designer/designer-logo.png") center / contain no-repeat;
+    border: 0;
+    color: transparent;
+}
 :root[data-site-theme] {
     background: var(--site-bg);
     color: var(--site-ink);
@@ -13,7 +18,7 @@
     color: var(--site-ink);
     border-color: var(--line);
 }
-[data-site-theme] :is(.secondary, .tabs button, .control, .brand-icon, .layer:hover, .layer[aria-pressed=true]) {
+[data-site-theme] :is(.secondary, .tabs button, .control, .layer:hover, .layer[aria-pressed=true]) {
     background: var(--site-panel2);
     border-color: var(--line);
 }

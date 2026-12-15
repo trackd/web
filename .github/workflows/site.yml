@@ -107,7 +107,7 @@ jobs:
       - name: Validate pages and recordings
         shell: pwsh -NoProfile -File {0}
         run: |
-          foreach ($designerFile in 'index.html', 'app.html', '_framework/blazor.webassembly.js') {
+          foreach ($designerFile in 'index.html', 'app.html', 'designer-logo.png', '_framework/blazor.webassembly.js') {
             if (-not (Test-Path -LiteralPath "./output/site/fullscreen/designer/$designerFile" -PathType Leaf)) {
               throw "The built site is missing fullscreen Designer file '$designerFile'."
             }
