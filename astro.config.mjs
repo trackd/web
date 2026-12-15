@@ -25,14 +25,21 @@ export default defineConfig({
         if(designer) {
           const published=resolve(designer);
           if(!existsSync(join(published,'index.html'))||!existsSync(join(published,'_framework','blazor.webassembly.js'))) {
-            throw new Error('FULLSCREEN_DESIGNER_DIST must point to the published Fullscreen Designer wwwroot.');
+            throw new Error('FULLSCREEN_DESIGNER_DIST must point to the published fullscreen Designer wwwroot.');
           }
           const target='./.generated/public/fullscreen/designer';
           cpSync(published,target,{recursive:true});
           const index=join(target,'index.html');
           const canonical=new URL(base.replace(/\/$/,'')+'/fullscreen/designer/',origin).href;
           const html=readFileSync(index,'utf8');
-          writeFileSync(join(target,'app.html'),html.replace('</head>',`  <link rel="canonical" href="${canonical}">\n</head>`));
+          const assets=base.replace(/\/$/,'')+'/assets';
+          writeFileSync(join(target,'app.html'),html.replace('</head>',[
+            `  <link rel="canonical" href="${canonical}">`,
+            `  <link rel="stylesheet" href="${assets}/player/addon/rewind-addon.min.css">`,
+            `  <link rel="stylesheet" href="${assets}/designer-embed.css">`,
+            `  <script src="${assets}/designer-embed.js"></script>`,
+            '</head>'
+          ].join('\n')));
           // Astro owns the public index. Keep the WASM bundle beside the embedded app.
           for(const suffix of ['','.br','.gz']) rmSync(index+suffix,{force:true});
         }
