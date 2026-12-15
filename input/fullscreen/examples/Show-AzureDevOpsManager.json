@@ -7,15 +7,18 @@
   "setupScriptPath": "Show-AzureDevOpsManager.1.pre.ps1",
   "columns": 130,
   "rows": 36,
-  "typingIntervalMilliseconds": 0,
+  "typingIntervalMilliseconds": 30,
   "exitTimeoutSeconds": 8,
   "steps": [
     {
       "command": "& $azureDemoPath",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 210,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "Release stories",
@@ -23,7 +26,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "text": "Read the team dashboard and board analytics graphs",
@@ -312,5 +315,6 @@
     "fixtures/azure-preview/AzurePreviewHandler.cs",
     "fixtures/azure-preview/Show-AzureDevOpsManager.ps1",
     "Show-AzureDevOpsManager.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

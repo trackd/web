@@ -11,6 +11,10 @@
     {
       "interactions": [
         {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
+        {
           "action": "WaitForText",
           "timeoutSeconds": 30,
           "text": "CPU"
@@ -29,7 +33,7 @@
           "action": "Delay"
         },
         {
-          "text": "Showcase start",
+          "text": "Preparation end",
           "action": "Marker"
         },
         {
@@ -182,12 +186,12 @@
         }
       ],
       "command": "Show-SystemMonitor -View Dashboard -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
-      "displayCommand": false,
       "timeoutSeconds": 280,
       "postScriptPath": "Show-SystemMonitor.post.ps1"
     }
   ],
   "version": 1,
   "columns": 140,
-  "setupScriptPath": "Show-SystemMonitor.pre.ps1"
+  "setupScriptPath": "Show-SystemMonitor.pre.ps1",
+  "session": "Interactive"
 }

@@ -8,15 +8,18 @@
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 110,
   "rows": 28,
-  "typingIntervalMilliseconds": 0,
+  "typingIntervalMilliseconds": 30,
   "exitTimeoutSeconds": 8,
   "steps": [
     {
       "command": "Show-Commander -LeftPath ./release -RightPath ./source -ShowHidden",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 90,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "FULLSCREEN COMMANDER",
@@ -24,7 +27,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Marker",
@@ -82,7 +85,6 @@
     },
     {
       "command": "Show-Commander -LeftPath ./source -RightPath ./release",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
@@ -232,5 +234,6 @@
   ],
   "inputPaths": [
     "Show-Commander.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

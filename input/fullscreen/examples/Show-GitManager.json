@@ -8,15 +8,18 @@
   "teardownScriptPath": "Show-GitManager.1.post.ps1",
   "columns": 140,
   "rows": 36,
-  "typingIntervalMilliseconds": 0,
+  "typingIntervalMilliseconds": 30,
   "exitTimeoutSeconds": 8,
   "steps": [
     {
       "command": "Show-GitManager -Path $repositoryPath -View History -ReadOnly",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "History page",
@@ -24,7 +27,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Marker",
@@ -212,5 +215,6 @@
   "inputPaths": [
     "PowerShell.repository.json",
     "Show-GitManager.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

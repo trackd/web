@@ -8,15 +8,18 @@
   "teardownScriptPath": "Show-TuiDesigner.1.post.ps1",
   "columns": 146,
   "rows": 43,
-  "typingIntervalMilliseconds": 0,
+  "typingIntervalMilliseconds": 30,
   "steps": [
     {
       "command": "$edited = $layout | Show-TuiDesigner -Path $path -PassThru",
       "postScriptPath": "Show-TuiDesigner.1.verify.ps1",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "CONTROLS",
@@ -28,7 +31,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Delay",
@@ -154,7 +157,6 @@
     },
     {
       "command": "Get-Item -LiteralPath $path, $appPath",
-      "displayCommand": true,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
@@ -178,7 +180,6 @@
         "}",
         "$null = [scriptblock]::Create($editedSource)"
       ],
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
@@ -319,7 +320,6 @@
         "if (-not $accepted.Name) { throw 'The edited launcher did not return a deployment.' }",
         "$accepted"
       ],
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
@@ -392,5 +392,6 @@
   "inputPaths": [
     "Show-TuiDesigner.example.json",
     "fixtures/ReusableControls.ps1"
-  ]
+  ],
+  "session": "Interactive"
 }
