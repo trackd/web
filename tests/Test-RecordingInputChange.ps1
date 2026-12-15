@@ -20,6 +20,8 @@ try {
     $examplePath = Join-Path $testRoot input/Demo/examples/Get-Demo.json
     '{"slug":"Demo","package":"Demo","description":"Old prose"}' | Set-Content $modulePath
     '{"steps":[{"command":"Get-Demo"}],"documentation":{"title":"Old title","id":"demo"}}' | Set-Content $examplePath
+    '{"steps":[{"command":"Get-Demo"}],"documentation":{"title":"Title only"}}' | Set-Content (Join-Path $testRoot input/Demo/examples/TitleOnly.json)
+    '{"steps":[{"command":"Get-Demo"}]}' | Set-Content (Join-Path $testRoot input/Demo/examples/Unauthored.json)
     & git -C $testRoot add .
     & git -C $testRoot commit --quiet -m baseline
     if ($LASTEXITCODE -ne 0) { throw 'Fixture commit failed.' }
@@ -30,6 +32,9 @@ try {
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"documentation":{"id":"demo","title":"New title","links":["https://example.com"]},"steps":[{"command":"Get-Demo"}]}'; Expected = $false }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Other"}],"documentation":{"id":"demo"}}'; Expected = $true }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Demo"}],"documentation":{"id":"new-id"}}'; Expected = $true }
+        @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Demo"}],"documentation":{"id":"demo","primary":false}}'; Expected = $true }
+        @{ Path = 'input/Demo/examples/TitleOnly.json'; Text = '{"steps":[{"command":"Get-Demo"}]}'; Expected = $true }
+        @{ Path = 'input/Demo/examples/Unauthored.json'; Text = '{"steps":[{"command":"Get-Demo"}],"documentation":{"title":"New authored example"}}'; Expected = $true }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Demo"}],"documentation":{"id":"demo","verification":{"text":"ready"}}}'; Expected = $true }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{invalid'; Expected = $true }
         @{ Path = 'input/Demo/examples/New.json'; Text = '{}'; Expected = $true }
