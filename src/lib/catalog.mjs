@@ -83,7 +83,7 @@ export function loadCatalog(directory) {
       const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';
       const authoredInformationPath=join(directory,module.inputPath,'examples',(command??entry.commands[0])+'.example.json');
       const information=documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):indexed.has(informationPath)?readIndexed(informationPath):null;
-      return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataPath:typeof entry.metadata==='string'?entry.metadata:'rewind-docs.json'};
+      return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataPath:'recordings/'+meta.cast+'.playback.json',detailsMetadataPath:typeof entry.metadata==='string'?entry.metadata:'rewind-docs.json'};
     }
     const commands=index.commands.map(command=>{
       const help=readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;
@@ -119,6 +119,11 @@ export function stageAssets(directory=root,catalog=loadCatalog(directory),player
     for(const file of module.packageIndex.files) {
       const destination=within(publicRoot,file.path);
       mkdirSync(dirname(destination),{recursive:true});cpSync(within(module.packageRoot,file.path),destination);
+    }
+    for(const command of module.commands)for(const recording of [command.primary,...command.additional].filter(Boolean)) {
+      const {player,cast,sha256,bundle,outputFiles}=recording.meta;
+      const manifest={player,cast,sha256,...(bundle?{bundle,outputFiles:outputFiles?.filter(file=>file.path===bundle)}:{})};
+      writeFileSync(within(publicRoot,recording.metadataPath),JSON.stringify(manifest));
     }
   }
   writeFileSync(join(target,'.nojekyll'),'');
