@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Receive-ScpFile.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Receive-ScpFile"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Download a report with SCP",
+    "useCase": "Retrieve a known remote file using the SCP transfer path.",
+    "whatToNotice": "The file contains fictional sales figures. The downloaded content is read back for verification.",
+    "id": "Receive-ScpFile.showcase",
+    "dataSource": "synthetic"
+  }
 }

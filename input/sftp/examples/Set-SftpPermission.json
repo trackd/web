@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Set-SftpPermission.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Set-SftpPermission"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Set script permissions",
+    "useCase": "Set a remote script mode with a Unix permission string.",
+    "whatToNotice": "The result is read back after the change. The local test server may emulate Unix modes when running on Windows.",
+    "id": "Set-SftpPermission.showcase",
+    "dataSource": "synthetic"
+  }
 }

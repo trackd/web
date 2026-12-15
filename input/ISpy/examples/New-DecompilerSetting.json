@@ -8,19 +8,19 @@
     }
   ],
   "rows": 28,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "New-DecompilerSetting.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 100,
-  "commands": [
-    "New-DecompilerSetting"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Keep braces in decompiled output",
+    "useCase": "Make generated source easier to compare and annotate during a review.",
+    "whatToNotice": "AlwaysUseBraces changes presentation while the underlying method remains untouched.",
+    "id": "New-DecompilerSetting.showcase",
+    "dataSource": "synthetic"
+  }
 }

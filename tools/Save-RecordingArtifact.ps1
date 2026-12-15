@@ -126,7 +126,7 @@ foreach ($module in $selectedModules) {
     $packageRoot = Join-Path $artifactRoot $packageRelative
     $indexPath = Join-Path $packageRoot rewind-docs.json
     $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json
-    if ($index.format -ne 'rewind-docs' -or $index.version -notin @(1, 2) -or $index.id -cne $identity -or $index.module.version -cne $version) {
+    if ($index.format -ne 'rewind-docs' -or $index.version -notin @(1, 2, 3) -or $index.id -cne $identity -or $index.module.version -cne $version) {
         throw 'Recording package identity differs from site configuration.'
     }
     $kept = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

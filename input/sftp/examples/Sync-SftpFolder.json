@@ -15,15 +15,13 @@
     }
   ],
   "rows": 36,
-  "module": "sftp",
-  "inputPaths": [
-    "Sync-SftpFolder.example.json"
-  ],
   "columns": 120,
-  "commands": [
-    "Sync-SftpFolder"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Sync a report folder",
+    "useCase": "Upload a local report folder to a remote staging directory.",
+    "whatToNotice": "The example uses its own test server and leaves unrelated remote files in place.",
+    "id": "Sync-SftpFolder.showcase",
+    "dataSource": "synthetic"
+  }
 }

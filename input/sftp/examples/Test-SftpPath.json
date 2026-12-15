@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Test-SftpPath.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Test-SftpPath"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Branch on remote file availability",
+    "useCase": "Check for an expected report before attempting to process it.",
+    "whatToNotice": "One path exists and one does not. No network error is used as ordinary control flow.",
+    "id": "Test-SftpPath.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Remove-SshTunnel.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Remove-SshTunnel"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Close a forwarding port explicitly",
+    "useCase": "Release a temporary tunnel when the dependent operation is finished.",
+    "whatToNotice": "The final list is limited to this isolated process; other terminal sessions are unaffected.",
+    "id": "Remove-SshTunnel.showcase",
+    "dataSource": "synthetic"
+  }
 }

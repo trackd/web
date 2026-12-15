@@ -26,19 +26,19 @@
     }
   ],
   "rows": 40,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "New-Decompiler.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 120,
-  "commands": [
-    "New-Decompiler"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Reuse a configured decompiler",
+    "useCase": "Avoid rebuilding decompiler configuration for several reads of the same assembly.",
+    "whatToNotice": "The created decompiler is passed explicitly into the source extraction call.",
+    "id": "New-Decompiler.showcase",
+    "dataSource": "synthetic"
+  }
 }

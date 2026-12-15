@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Search-xkcd"
-  ],
-  "module": "sixkcd",
   "steps": [
     {
       "title": "Search and retain a native xkcd object",
@@ -18,11 +14,13 @@
     }
   ],
   "rows": 36,
-  "inputPaths": [
-    "Search-xkcd.example.json"
-  ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Find a comic and keep its metadata",
+    "useCase": "Search a comic catalog by title without rendering every matching image.",
+    "whatToNotice": "List returns objects that can be selected and passed to another command. The module checks its upstream catalog at import.",
+    "id": "Search-xkcd.showcase",
+    "dataSource": "public-network"
+  }
 }

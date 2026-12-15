@@ -1,16 +1,7 @@
 {
-  "version": 1,
-  "module": "StatusLine",
-  "commands": [
-    "Disable-Prompt"
-  ],
-  "session": "Interactive",
   "columns": 96,
   "rows": 18,
   "setupScriptPath": "Enable-Prompt.pre.ps1",
-  "inputPaths": [
-    "Disable-Prompt.example.json"
-  ],
   "steps": [
     {
       "title": "Start with an existing custom prompt",
@@ -42,5 +33,12 @@
       "command": "Pop-Location",
       "holdMilliseconds": 2200
     }
-  ]
+  ],
+  "documentation": {
+    "title": "Restore your original prompt",
+    "useCase": "Try a rounded gradient prompt, then return to the custom prompt you were using before.",
+    "whatToNotice": "The atlas> prompt gives way to the rounded directory prompt. As soon as Disable-Prompt runs, atlas> returns and you can keep working.",
+    "id": "Disable-Prompt.showcase",
+    "dataSource": "synthetic"
+  }
 }

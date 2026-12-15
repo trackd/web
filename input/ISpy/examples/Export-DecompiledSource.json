@@ -8,19 +8,19 @@
     }
   ],
   "rows": 28,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "Export-DecompiledSource.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 100,
-  "commands": [
-    "Export-DecompiledSource"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Export one type for offline inspection",
+    "useCase": "Save a focused piece of decompiled source instead of dumping an entire dependency.",
+    "whatToNotice": "Only the fictional Calculator type is exported to the temporary workspace.",
+    "id": "Export-DecompiledSource.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Remove-TerminalSession"
-  ],
-  "module": "TerminalSessions",
   "steps": [
     {
       "timeoutSeconds": 60,
@@ -12,11 +8,13 @@
     }
   ],
   "rows": 28,
-  "inputPaths": [
-    "Remove-TerminalSession.example.json"
-  ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Preview a logoff target",
+    "useCase": "Review the selected session before applying a logoff operation.",
+    "whatToNotice": "WhatIf prevents logoff. The recording never ends the runner or the interactive user session.",
+    "id": "Remove-TerminalSession.showcase",
+    "dataSource": "local-session"
+  }
 }

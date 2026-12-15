@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Disconnect-TerminalSession"
-  ],
-  "module": "TerminalSessions",
   "steps": [
     {
       "timeoutSeconds": 60,
@@ -12,11 +8,14 @@
     }
   ],
   "rows": 28,
-  "inputPaths": [
-    "Disconnect-TerminalSession.example.json"
-  ],
   "columns": 100,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Guard a disconnect when nothing is selected",
+    "useCase": "Keep an empty selection from becoming an unintended session-management action.",
+    "whatToNotice": "This is a guarded code example. The disconnect branch is deliberately not executed because this cmdlet has no WhatIf parameter.",
+    "id": "Disconnect-TerminalSession.showcase",
+    "kind": "guarded-example",
+    "dataSource": "local-session"
+  }
 }

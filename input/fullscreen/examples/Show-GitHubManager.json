@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Show-GitHubManager"
-  ],
   "setupScriptPath": "Show-GitHubManager.1.pre.ps1",
   "columns": 140,
   "rows": 36,
@@ -184,8 +179,17 @@
       ]
     }
   ],
-  "inputPaths": [
-    "Show-GitHubManager.example.json"
-  ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Tour all four GitHub tabs and open a run monitor",
+    "useCase": "Review pull requests and issues, inspect the job flow and artifacts in a workflow run, and browse the workflow list.",
+    "whatToNotice": "The manager reads a public repository and opens the run monitor without dispatching a workflow.",
+    "links": [
+      {
+        "url": "https://github.com/PowerShell/PowerShell",
+        "label": "PowerShell/PowerShell"
+      }
+    ],
+    "id": "Show-GitHubManager.pullrequests",
+    "dataSource": "public-github-readonly"
+  }
 }

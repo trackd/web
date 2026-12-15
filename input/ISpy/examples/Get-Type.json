@@ -8,19 +8,19 @@
     }
   ],
   "rows": 28,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "Get-Type.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 100,
-  "commands": [
-    "Get-Type"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Find a public type by namespace",
+    "useCase": "Narrow assembly inspection to the public API you actually consume.",
+    "whatToNotice": "The namespace and name filter select the single fictional Calculator type.",
+    "id": "Get-Type.showcase",
+    "dataSource": "synthetic"
+  }
 }

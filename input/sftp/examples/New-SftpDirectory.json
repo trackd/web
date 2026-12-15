@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "New-SftpDirectory.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "New-SftpDirectory"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Create a dated archive hierarchy",
+    "useCase": "Prepare nested remote folders without manually creating every parent.",
+    "whatToNotice": "Force creates missing parents inside the fixture; it is not an overwrite approval.",
+    "id": "New-SftpDirectory.showcase",
+    "dataSource": "synthetic"
+  }
 }

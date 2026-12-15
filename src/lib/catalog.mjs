@@ -1,6 +1,7 @@
 import {readFileSync,readdirSync,existsSync,mkdirSync,cpSync,writeFileSync,rmSync} from 'node:fs';
 import {resolve,relative,isAbsolute,dirname,join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {readDocumentationPackage} from './documentation-package.mjs';
 export const root=resolve(process.env.DOCS_CONTENT_ROOT??process.cwd());
 export function within(base,path) {
   const target=resolve(base,path),part=relative(resolve(base),target);
@@ -48,7 +49,7 @@ export function loadCatalog(directory) {
     const latest=paths.map(path=>({path,version:json(join(directory,path,'rewind-docs.json')).module.version})).sort(newestFirst)[0].path;
     module.documentationPath=latest;
     const loaded=paths.map(documentationPath=>{
-    const packageRoot=within(directory,documentationPath),index=json(join(packageRoot,'rewind-docs.json'));
+    const packageRoot=within(directory,documentationPath),resources=readDocumentationPackage(packageRoot),index=resources.index;
     if(index.format!=='rewind-docs'||![1,2].includes(index.version))throw Error('Unsupported Rewind.Docs package');
     versionParts(index.module.version);
     if(index.module.version!==documentationPath.split('/').at(-1))throw Error('Package version differs from its output directory');
@@ -58,11 +59,11 @@ export function loadCatalog(directory) {
       if(indexed.has(file.path))throw Error('Duplicate package resource');
       indexed.add(file.path);
       const path=within(packageRoot,file.path);
-      if(!existsSync(path)||createHash('sha256').update(readFileSync(path)).digest('hex')!==file.sha256)throw Error('Package integrity failed: '+file.path);
+      if(createHash('sha256').update(resources.bytes(file.path)).digest('hex')!==file.sha256)throw Error('Package integrity failed: '+file.path);
     }
     function readIndexed(path) {
       if(!indexed.has(path))throw Error('Unindexed documentation resource: '+path);
-      return json(within(packageRoot,path));
+      return JSON.parse(resources.bytes(path).toString('utf8').replace(/^\uFEFF/,''));
     }
     const byId=new Map(index.recordings.map(entry=>[entry.id,entry]));
     function recording(id,command) {
@@ -78,11 +79,15 @@ export function loadCatalog(directory) {
         if(shared&&!indexed.has(shared.resource))throw Error('Unindexed shared captured input');
         return shared?within(packageRoot,shared.resource):within(exampleRoot,logical);
       };
-      const source=meta.sourceCode??(book.scriptPath?readFileSync(sourcePath(book.scriptPath),'utf8'):'');
-      const hooks=meta.sourceHooks??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readFileSync(sourcePath(book[key]),'utf8')}));
+      const readSource=path=>resources.bytes(relative(packageRoot,sourcePath(path)).replaceAll('\\','/')).toString('utf8').replace(/^\uFEFF/,'');
+      const source=meta.sourceCode??(book.steps?.some(step=>Object.hasOwn(step,'command'))?book.steps.map(step=>step.scriptPath?readSource(step.scriptPath):Array.isArray(step.command)?step.command.join('\n'):step.command??'').join('\n\n'):book.scriptPath?readSource(book.scriptPath):'');
+      const hooks=meta.sourceHooks??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readSource(book[key])}));
       const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';
       const authoredInformationPath=join(directory,module.inputPath,'examples',(command??entry.commands[0])+'.example.json');
-      const information=documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):indexed.has(informationPath)?readIndexed(informationPath):null;
+      const authoredBookPath=within(directory,module.inputPath+'/examples/'+entry.playbook);
+      const authoredInformation=documentationPath===module.documentationPath&&existsSync(authoredBookPath)?json(authoredBookPath).documentation:null;
+      const capturedInformation=entry.sharedInputs?.find(input=>input.path===(command??entry.commands[0])+'.example.json')?.resource??informationPath;
+      const information=authoredInformation??book.documentation??(documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):indexed.has(capturedInformation)?readIndexed(capturedInformation):null);
       return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataPath:'recordings/'+meta.cast+'.playback.json',detailsMetadataPath:typeof entry.metadata==='string'?entry.metadata:'rewind-docs.json'};
     }
     const commands=index.commands.map(command=>{
@@ -91,7 +96,7 @@ export function loadCatalog(directory) {
       const additional=command.examples.filter(id=>id!==command.primary).map(id=>recording(id,command.name));
       return {help,primary,additional,hasAddon:[primary,...additional].some(example=>example?.meta.player==='addon')};
     });
-    return {...module,version:index.module.version,commands,packageRoot,packageIndex:index};
+    return {...module,version:index.module.version,commands,packageRoot,packageIndex:index,virtualResources:resources.texts};
     }).sort(newestFirst);
     const unique=[];
     for(const entry of loaded){const previous=unique.find(item=>item.version===entry.version);if(previous){if(JSON.stringify(previous.packageIndex)!==JSON.stringify(entry.packageIndex))throw Error('Conflicting documentation snapshots for '+module.slug+' '+entry.version);}else unique.push(entry);}
@@ -117,6 +122,7 @@ export function stageAssets(directory=root,catalog=loadCatalog(directory),player
     mkdirSync(publicRoot,{recursive:true});
     cpSync(join(module.packageRoot,'rewind-docs.json'),join(publicRoot,'rewind-docs.json'));
     for(const file of module.packageIndex.files) {
+      if(module.virtualResources?.has(file.path))continue;
       const destination=within(publicRoot,file.path);
       mkdirSync(dirname(destination),{recursive:true});cpSync(within(module.packageRoot,file.path),destination);
     }

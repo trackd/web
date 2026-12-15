@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Invoke-Tui"
-  ],
   "setupScriptPath": "Invoke-Tui.review.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 120,
@@ -150,8 +145,25 @@
     }
   ],
   "inputPaths": [
-    "Invoke-Tui.example.json",
     "fixtures/SettingsTabs.ps1"
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Navigate settings tabs and submit a typed approval",
+    "useCase": "Connect a saved layout to application state and return a decision to the calling script.",
+    "whatToNotice": "Open the fullscreen settings example and move between its tabs, then edit and submit an approval backed by native PowerShell state.",
+    "links": [
+      {
+        "url": "https://github.com/trackd/fullscreen/blob/main/examples/SettingsTabs.ps1",
+        "label": "Settings tabs example"
+      }
+    ],
+    "id": "fullscreen.layout-workflow",
+    "verification": {
+      "endingIncludes": [
+        "Alex",
+        "True"
+      ]
+    },
+    "label": "Shared layout workflow · real cmdlet executions · synthetic data"
+  }
 }

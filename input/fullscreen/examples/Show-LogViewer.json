@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Show-LogViewer"
-  ],
   "setupScriptPath": "Show-Commander.1.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 110,
@@ -236,8 +231,17 @@
       ]
     }
   ],
-  "inputPaths": [
-    "Show-LogViewer.example.json"
-  ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Follow a live release log and investigate an incident",
+    "useCase": "Read a sample application log while new entries are being written.",
+    "whatToNotice": "Tail a fixture as new release events arrive, then filter the merged logs by severity, search for timeouts, and bookmark an entry.",
+    "id": "Show-LogViewer.walkthrough",
+    "verification": {
+      "endingIncludes": [
+        "timeout",
+        "1 marked",
+        "Warning+"
+      ]
+    }
+  }
 }

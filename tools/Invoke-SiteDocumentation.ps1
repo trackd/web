@@ -113,6 +113,11 @@ try {
         if ($entry.manifestPath) {
             $catalog = [IO.Path]::GetFullPath($entry.manifestPath, $planRoot)
         }
+        elseif ($entry.authoredCatalog) {
+            $examples = [IO.Path]::GetFullPath($entry.examplesPath, $planRoot)
+            $prepared = Export-RewindExample -Path $examples -Destination (Join-Path $moduleOutput authored) -PassThru
+            $catalog = $prepared.ManifestPath
+        }
         else {
             # Discover help examples and numbered overrides; the site slug is the package identity.
             $discovery = @{ ModulePath = $moduleFile; Destination = (Join-Path $moduleOutput discovered); PassThru = $true }
@@ -157,7 +162,7 @@ try {
             throw "Catalog identity mismatch: $($entry.slug)"
         }
         $primary = @($package.commands | Where-Object primary)
-        if ($entry.manifestPath -and $primary.Count -ne @($commands).Count) {
+        if (($entry.manifestPath -or $entry.authoredCatalog) -and $primary.Count -ne @($commands).Count) {
             throw "A curated showcase needs one primary recording per exported command: $($entry.slug)"
         }
         $coverage.Add([pscustomobject]@{

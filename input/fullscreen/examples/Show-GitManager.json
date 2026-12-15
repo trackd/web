@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Show-GitManager"
-  ],
   "setupScriptPath": "Show-GitManager.1.pre.ps1",
   "teardownScriptPath": "Show-GitManager.1.post.ps1",
   "columns": 140,
@@ -213,8 +208,19 @@
     }
   ],
   "inputPaths": [
-    "PowerShell.repository.json",
-    "Show-GitManager.example.json"
+    "PowerShell.repository.json"
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Tour all eight Git views in a disposable PowerShell checkout",
+    "useCase": "Open a commit diff, inspect the working tree and index, then browse branches, worktrees, remotes, stashes, and tags.",
+    "whatToNotice": "The pinned checkout gets disposable staged, untracked, stash, tag, and worktree fixtures before opening the read-only UI.",
+    "links": [
+      {
+        "url": "https://github.com/PowerShell/PowerShell",
+        "label": "PowerShell/PowerShell"
+      }
+    ],
+    "id": "Show-GitManager.history",
+    "dataSource": "public-github-repository"
+  }
 }

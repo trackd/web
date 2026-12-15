@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "New-TuiControl"
-  ],
-  "module": "fullscreen",
   "steps": [
     {
       "title": "Create an action row and a bound status label",
@@ -51,11 +47,13 @@
     }
   ],
   "rows": 40,
-  "inputPaths": [
-    "New-TuiControl.example.json"
-  ],
   "columns": 120,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Build a reusable action row and a bound chart",
+    "useCase": "Create a few controls and combine them into a layout.",
+    "whatToNotice": "Compose named controls into a status panel with a live range chart and a clear exit action.",
+    "id": "New-TuiControl.showcase",
+    "dataSource": "synthetic"
+  }
 }

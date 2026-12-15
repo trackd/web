@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Invoke-SshCommand.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Invoke-SshCommand"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Check a remote command exit status",
+    "useCase": "Run a small deployment probe and inspect both its output and success status.",
+    "whatToNotice": "The fixture implements echo; it is not a general production shell.",
+    "id": "Invoke-SshCommand.showcase",
+    "dataSource": "synthetic"
+  }
 }

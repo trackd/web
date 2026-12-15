@@ -95,7 +95,7 @@ foreach ($entry in $coverage) {
         throw "Unknown site module: $($entry.slug)"
     }
     $package = Join-Path $outputDirectory "$($entry.slug)/package"
-    $index = Get-Content -LiteralPath (Join-Path $package rewind-docs.json) -Raw | ConvertFrom-Json
+    $index = & (Join-Path $PSScriptRoot Read-DocumentationPackage.ps1) -Path $package
     if ($CommandName) {
         $catalog = Get-Content -LiteralPath $entry.CatalogPath -Raw | ConvertFrom-Json
         $selectedIds = @($catalog.examples | Where-Object { $CommandName -in $_.commands } | ForEach-Object id)
@@ -103,7 +103,7 @@ foreach ($entry in $coverage) {
             throw 'The requested command has no dedicated example.'
         }
         $registration = $config.modules | Where-Object { ($_.documentationId ?? $_.slug) -ieq $Module }
-        $original = Get-Content -LiteralPath (Join-Path $siteRoot "$($registration.documentationPath)/rewind-docs.json") -Raw | ConvertFrom-Json
+        $original = & (Join-Path $PSScriptRoot Read-DocumentationPackage.ps1) -Path (Join-Path $siteRoot $registration.documentationPath)
         foreach ($recording in $original.recordings) {
             $updated = @($index.recordings | Where-Object id -CEQ $recording.id)
             if ($updated.Count -ne 1) { throw 'A recording association was lost during command refresh.' }

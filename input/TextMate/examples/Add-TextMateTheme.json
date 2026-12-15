@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Add-TextMateTheme"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Add-TextMateTheme.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -31,5 +23,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Preview two palettes on the same script",
+    "useCase": "Register two local themes and compare their syntax colors on identical source.",
+    "whatToNotice": "Watch keywords shift from mint to coral and strings from gold to blue.",
+    "id": "Add-TextMateTheme.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -8,18 +8,18 @@
     }
   ],
   "rows": 24,
-  "module": "Sixel",
   "inputPaths": [
-    "ConvertTo-SixelGif.example.json",
     "motion.gif",
     "New-DocumentationImage.ps1",
     "sample.png"
   ],
   "columns": 100,
-  "commands": [
-    "ConvertTo-SixelGif"
-  ],
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Play a pipeline animation",
+    "useCase": "Play a short build-progress animation in the terminal.",
+    "whatToNotice": "The animation has 21 frames and runs twice with LoopCount 2. Both the PNG and GIF are created by the included setup script.",
+    "id": "ConvertTo-SixelGif.showcase",
+    "dataSource": "synthetic"
+  }
 }

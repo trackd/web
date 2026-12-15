@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "New-SshTunnel.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "New-SshTunnel"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Open an ephemeral local forwarding port",
+    "useCase": "Create a forwarding definition without hard-coding an available local port.",
+    "whatToNotice": "The target is loopback. No application request is sent through the tunnel in this example.",
+    "id": "New-SshTunnel.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -1,16 +1,7 @@
 {
-  "version": 1,
-  "module": "StatusLine",
-  "commands": [
-    "Disable-StatusLine"
-  ],
-  "session": "Interactive",
   "columns": 96,
   "rows": 18,
   "setupScriptPath": "Enable-Prompt.pre.ps1",
-  "inputPaths": [
-    "Disable-StatusLine.example.json"
-  ],
   "steps": [
     {
       "title": "Start with an empty status area",
@@ -42,5 +33,13 @@
       "command": "Get-ChildItem -Name",
       "holdMilliseconds": 2200
     }
-  ]
+  ],
+  "documentation": {
+    "title": "Remove a live status row",
+    "useCase": "Put a full-width status row on screen for a task, then remove it as the shell session continues.",
+    "whatToNotice": "The blue-to-teal row stays at the bottom while commands run. Disable-StatusLine clears that row and leaves the shell ready for the next command.",
+    "id": "Disable-StatusLine.showcase",
+    "requiresAddon": true,
+    "dataSource": "synthetic"
+  }
 }

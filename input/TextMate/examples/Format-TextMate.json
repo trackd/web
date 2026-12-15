@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Format-TextMate"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Format-TextMate.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -25,5 +17,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Highlight JSON and YAML with one cmdlet",
+    "useCase": "Select a grammar for a string and let TextMate infer a grammar for a file.",
+    "whatToNotice": "Compare JSON strings and booleans with YAML comments, keys and numbers.",
+    "id": "Format-TextMate.showcase",
+    "dataSource": "synthetic"
+  }
 }

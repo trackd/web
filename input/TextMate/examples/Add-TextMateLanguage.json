@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Add-TextMateLanguage"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Add-TextMateLanguage.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -28,5 +20,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Teach TextMate a flight-plan language",
+    "useCase": "Register a local grammar, then highlight a flight plan by alias and by file extension.",
+    "whatToNotice": "The same grammar colors flight commands, quoted relay names, numbers and comments in both examples.",
+    "id": "Add-TextMateLanguage.showcase",
+    "dataSource": "synthetic"
+  }
 }

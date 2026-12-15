@@ -15,15 +15,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Get-SftpDiskSpace.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Get-SftpDiskSpace"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Check remote disk space",
+    "useCase": "Check available storage before uploading files.",
+    "whatToNotice": "The test server returns small sample values. They round to zero in the GB column; these are not measurements of a remote production disk.",
+    "id": "Get-SftpDiskSpace.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -108,13 +108,13 @@ if (-not (Test-RewindDocumentation -Path (Join-Path $testRoot output/docs-demo/p
 if (Test-Path -LiteralPath (Join-Path $testRoot output/docs-demo/authored)) {
     throw 'The default workflow still requires a generated demo harness.'
 }
-$index = Get-Content (Join-Path $coverage.PackagePath rewind-docs.json) -Raw | ConvertFrom-Json
+$index = & (Join-Path $siteRoot tools/Read-DocumentationPackage.ps1) -Path $coverage.PackagePath
 if ($index.id -cne 'docs-demo' -or $index.module.module -cne 'DocsDemo') {
     throw 'Site routing identity must remain separate from module identity.'
 }
 $cachePath = Join-Path $testRoot cache
 $refreshed = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RecorderRoot $RecorderRoot -Destination (Join-Path $testRoot refreshed) -RecordingPath $cachePath -CommandName Get-DemoItem
-$after = Get-Content (Join-Path $refreshed.PackagePath rewind-docs.json) -Raw | ConvertFrom-Json
+$after = & (Join-Path $siteRoot tools/Read-DocumentationPackage.ps1) -Path $refreshed.PackagePath
 foreach ($beforeRecording in $index.recordings) {
     $afterRecording = @($after.recordings | Where-Object id -CEQ $beforeRecording.id)
     if ($afterRecording.Count -ne 1) {
@@ -137,4 +137,20 @@ $curated = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath 
 if ($curated.Recordings -ne 3 -or (Get-FileHash -LiteralPath $refreshed.CatalogPath).Hash -cne $catalogHash -or (Test-Path (Join-Path $testRoot curated/docs-demo/authored))) {
     throw 'The curated path must consume the portable catalog without rewriting it.'
 }
-Write-Host "PASS registration, help discovery, numbered override, fixture and validated capture: $testRoot"
+@{
+    documentation = @{ title = 'Read the prepared value' }
+    setupScriptPath = 'prepare.ps1'
+    typingIntervalMilliseconds = 1
+    steps = @(@{ command = 'Get-DemoItem -Name $demoName'; holdMilliseconds = 0; commandHoldMilliseconds = 0 })
+} | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $authorRoot Get-DemoItem.json)
+@{
+    documentation = @{ title = 'Show a status line' }
+    typingIntervalMilliseconds = 1
+    steps = @(@{ command = 'Get-DemoStatus'; holdMilliseconds = 0; commandHoldMilliseconds = 0 })
+} | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $authorRoot Get-DemoStatus.json)
+$authoredPlan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module docs-demo -SiteRoot $testRoot
+if (-not $authoredPlan.modules[0].authoredCatalog -or $authoredPlan.modules[0].manifestPath) { throw 'Self-contained playbooks should prepare their catalog automatically.' }
+$authoredPlan | ConvertTo-Json -Depth 10 | Set-Content $planPath
+$authored = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RecorderRoot $RecorderRoot -Destination (Join-Path $testRoot authored-output)
+if ($authored.Recordings -ne 2 -or -not (Test-RewindDocumentation -Path $authored.PackagePath -RequireComplete)) { throw 'The normalized authoring route did not capture both commands.' }
+Write-Output "PASS registration, help discovery, numbered override, normalized authoring, fixtures and validated capture: $testRoot"

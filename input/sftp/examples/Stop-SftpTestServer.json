@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Stop-SftpTestServer.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Stop-SftpTestServer"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Stop a local server with pipeline input",
+    "useCase": "Use a finally block to release the server even when a test fails.",
+    "whatToNotice": "The example stops an extra fixture server and reports completion. It does not stop a system SSH service.",
+    "id": "Stop-SftpTestServer.showcase",
+    "dataSource": "synthetic"
+  }
 }

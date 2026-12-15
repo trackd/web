@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Format-PowerShell"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Format-PowerShell.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -25,5 +17,11 @@
       "holdMilliseconds": 3200
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Read PowerShell source in color",
+    "useCase": "Inspect a pipeline before running it, then review a script file with a different theme and line numbers.",
+    "whatToNotice": "Look for parameters, variables, types and strings in distinct colors.",
+    "id": "Format-PowerShell.showcase",
+    "dataSource": "synthetic"
+  }
 }

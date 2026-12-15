@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": [
-    "Show-FileManager"
-  ],
   "setupScriptPath": "Show-Commander.1.pre.ps1",
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 110,
@@ -228,8 +223,10 @@
       ]
     }
   ],
-  "inputPaths": [
-    "Show-FileManager.example.json"
-  ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Preview release files and browse hidden source files",
+    "useCase": "Browse a sample project and preview its source and data files.",
+    "whatToNotice": "Inspect a release folder with previews, then search and mark files in the source folder and switch tabs.",
+    "id": "Show-FileManager.walkthrough"
+  }
 }

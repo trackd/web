@@ -15,8 +15,8 @@ foreach ($module in $config.modules) {
         }
     }
     $packageRoot = Join-Path $siteRoot "documentation/$($module.slug)"
-    $package = Get-Content (Join-Path $packageRoot rewind-docs.json) -Raw | ConvertFrom-Json
-    if ($package.format -ne 'rewind-docs' -or $package.version -notin @(1, 2)) { throw 'Unsupported documentation package.' }
+    $package = & (Join-Path $PSScriptRoot Read-DocumentationPackage.ps1) -Path $packageRoot
+    if ($package.format -ne 'rewind-docs' -or $package.version -notin @(1, 2, 3)) { throw 'Unsupported documentation package.' }
     foreach ($file in $package.files) {
         $target = [IO.Path]::GetFullPath($file.path, $packageRoot)
         $relative = [IO.Path]::GetRelativePath($packageRoot, $target)
@@ -25,14 +25,25 @@ foreach ($module in $config.modules) {
     }
     foreach ($command in $package.commands) {
         $name = $command.name
-        $help = Get-Content -LiteralPath (Join-Path $packageRoot $command.help) -Raw | ConvertFrom-Json
+        $help = if ($package.version -eq 3) { $command.help } else { Get-Content -LiteralPath (Join-Path $packageRoot $command.help) -Raw | ConvertFrom-Json }
         if (-not $command.primary) { throw "Dedicated example missing: $($module.slug)/$name" }
         $primary = $package.recordings | Where-Object id -EQ $command.primary
         if ($primary.playbook -cne "$name.json") { throw "Dedicated playbook missing: $($module.slug)/$name" }
-        $informationPath = $primary.sourceRoot + "/$name.example.json"
-        if ($informationPath -notin $package.files.path) { throw "Example explanation missing: $($module.slug)/$name" }
-        $information = Get-Content -LiteralPath (Join-Path $packageRoot $informationPath) -Raw | ConvertFrom-Json
-        if ($information.command -cne $name -or -not $information.useCase -or -not $information.whatToNotice) { throw "Incomplete example explanation: $($module.slug)/$name" }
+        if ($package.version -eq 3) {
+            $source = $package.sources.PSObject.Properties[$primary.inputs.PSObject.Properties[$primary.playbook].Value].Value
+            $book = $source | ConvertFrom-Json
+            $information = $book.documentation
+            if (-not $information) {
+                $reference = $primary.inputs.PSObject.Properties["$name.example.json"].Value
+                $information = $package.sources.PSObject.Properties[$reference].Value | ConvertFrom-Json
+            }
+        }
+        else {
+            $informationPath = $primary.sourceRoot + "/$name.example.json"
+            if ($informationPath -notin $package.files.path) { throw "Example explanation missing: $($module.slug)/$name" }
+            $information = Get-Content -LiteralPath (Join-Path $packageRoot $informationPath) -Raw | ConvertFrom-Json
+        }
+        if (-not $information.useCase -or -not $information.whatToNotice) { throw "Incomplete example explanation: $($module.slug)/$name" }
         $page = Join-Path $siteRoot "$($module.slug)/cmdlets/$($name.ToLowerInvariant())/index.html"
         $html = Get-Content $page -Raw
         $commandPath = "/$($module.slug)/cmdlets/$($name.ToLowerInvariant())/"
@@ -71,7 +82,7 @@ foreach ($module in $config.modules) {
         $cast = Join-Path $packageRoot ('recordings/' + $meta.cast)
         if ($meta.exitCode -ne 0 -or (Get-FileHash $cast).Hash.ToLowerInvariant() -ne $meta.sha256) { throw 'Recording integrity failed.' }
         # Rewind exports version 2 packages: compressed media, inline metadata, no raw source casts.
-        if ($package.version -ne 2 -or $meta.cast -notmatch '\.(cast|rewind)\.zst$') { throw 'Published recordings must be compressed version 2 resources.' }
+        if ($package.version -notin @(2, 3) -or $meta.cast -notmatch '\.(cast|rewind)\.zst$') { throw 'Published recordings must be compressed resources.' }
     }
 }
 foreach ($file in Get-ChildItem $siteRoot -Filter *.html -Recurse) {

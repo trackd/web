@@ -1,8 +1,4 @@
 {
-  "version": 1,
-  "module": "fullscreen",
-  "commands": ["Show-SystemMonitor"],
-  "session": "Interactive",
   "columns": 110,
   "rows": 30,
   "setupScriptPath": "Show-SystemMonitor.pre.ps1",
@@ -12,25 +8,88 @@
       "timeoutSeconds": 90,
       "postScriptPath": "Show-SystemMonitor.post.ps1",
       "interactions": [
-        {"action": "Marker", "text": "Preparation start"},
-        {"action": "WaitForText", "text": "CPU", "timeoutSeconds": 30},
-        {"action": "Delay", "milliseconds": 25000, "timeoutSeconds": 30},
-        {"action": "SendKey", "key": "Ctrl+u"},
-        {"action": "Marker", "text": "Preparation end"},
-        {"action": "Marker", "text": "Dashboard: live CPU, memory, disk and network histories"},
-        {"action": "Delay", "milliseconds": 4000},
-        {"action": "SendText", "text": "1"},
-        {"action": "Marker", "text": "Processes: live CPU and memory"},
-        {"action": "Delay", "milliseconds": 3000},
-        {"action": "SendText", "text": "3"},
-        {"action": "Marker", "text": "Network: active interfaces and throughput"},
-        {"action": "Delay", "milliseconds": 3000},
-        {"action": "SendText", "text": "5"},
-        {"action": "Marker", "text": "Disks: capacity and activity"},
-        {"action": "Delay", "milliseconds": 3000},
-        {"action": "Marker", "text": "Showcase end"},
-        {"action": "SendText", "text": "q"}
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
+        {
+          "action": "WaitForText",
+          "text": "CPU",
+          "timeoutSeconds": 30
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 25000,
+          "timeoutSeconds": 30
+        },
+        {
+          "action": "SendKey",
+          "key": "Ctrl+u"
+        },
+        {
+          "action": "Marker",
+          "text": "Preparation end"
+        },
+        {
+          "action": "Marker",
+          "text": "Dashboard: live CPU, memory, disk and network histories"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 4000
+        },
+        {
+          "action": "SendText",
+          "text": "1"
+        },
+        {
+          "action": "Marker",
+          "text": "Processes: live CPU and memory"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3000
+        },
+        {
+          "action": "SendText",
+          "text": "3"
+        },
+        {
+          "action": "Marker",
+          "text": "Network: active interfaces and throughput"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3000
+        },
+        {
+          "action": "SendText",
+          "text": "5"
+        },
+        {
+          "action": "Marker",
+          "text": "Disks: capacity and activity"
+        },
+        {
+          "action": "Delay",
+          "milliseconds": 3000
+        },
+        {
+          "action": "Marker",
+          "text": "Showcase end"
+        },
+        {
+          "action": "SendText",
+          "text": "q"
+        }
       ]
     }
-  ]
+  ],
+  "documentation": {
+    "title": "A short ftop tour: dashboard, processes, network and disks",
+    "useCase": "Live local data and SIXEL histories in a compact homepage preview.",
+    "primary": false,
+    "requiresSixel": true,
+    "dataSource": "local-system"
+  }
 }

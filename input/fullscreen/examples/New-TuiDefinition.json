@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "New-TuiDefinition"
-  ],
-  "module": "fullscreen",
   "steps": [
     {
       "title": "Build a deployment status panel",
@@ -52,11 +48,15 @@
   ],
   "rows": 40,
   "inputPaths": [
-    "New-TuiDefinition.example.json",
     "fixtures/NativeLayout.psd1"
   ],
   "columns": 120,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Build a status panel and a live load layout",
+    "useCase": "Create a layout that can be inspected, saved or passed to Invoke-Tui.",
+    "whatToNotice": "Compose a bound status panel, then create a chart layout that uses the same window and control definitions as a full TUI.",
+    "id": "New-TuiDefinition.showcase",
+    "dataSource": "synthetic"
+  }
 }

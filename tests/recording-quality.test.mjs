@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {site,root} from '../src/lib/catalog.mjs';
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
 
 test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
   for(const module of site.modules){
-    const folder=resolve(root,'input',module.documentationId??module.slug,'examples'),catalog=json(resolve(folder,'rewind.docs.json'));
-    const names=Object.keys(catalog.primary);
-    for(const [name,cast] of Object.entries(catalog.primary))assert.equal(catalog.examples.filter(example=>example.cast===cast&&example.commands.includes(name)).length,1,'Publish one primary per command');
+    const folder=resolve(root,'input',module.documentationId??module.slug,'examples');
+    const books=readdirSync(folder).filter(name=>name.endsWith('.json')).map(name=>({name,book:json(resolve(folder,name))})).filter(entry=>entry.book.documentation);
+    const names=module.commands.map(command=>command.help.name);
+    for(const command of module.commands)assert.ok(books.some(({name,book})=>(book.documentation.id??name.slice(0,-5))===command.primary?.id),'Publish one primary per command');
     for(const name of names){
       const book=json(resolve(folder,name+'.json'));
       const code=book.steps.map(step=>[].concat(step.command??[]).join('\n')).join('\n');
@@ -24,7 +25,7 @@ test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
   assert.match(monitor.steps[0].command,/-ChartRenderer Sixel/);
   assert.match(monitor.steps[0].command,/-SampleInterval 1000/);
   assert.ok(monitor.steps[0].interactions.filter(action=>action.action==='Delay').reduce((total,action)=>total+action.milliseconds,0)>=40000);
-  assert.ok(!json(resolve(root,'input/fullscreen/examples/rewind.docs.json')).examples.some(example=>example.kind==='seeded-ui-replay'&&example.commands.includes('Show-SystemMonitor')));
+  assert.notEqual(monitor.documentation.kind,'seeded-ui-replay');
 });
 
 test('HomepageMonitorIsShortAndSeparateFromTheFullDocsTour',()=>{

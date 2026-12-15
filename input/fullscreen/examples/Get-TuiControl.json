@@ -1,8 +1,4 @@
 {
-  "commands": [
-    "Get-TuiControl"
-  ],
-  "module": "fullscreen",
   "steps": [
     {
       "title": "Discover a reusable table",
@@ -30,11 +26,13 @@
     }
   ],
   "rows": 40,
-  "inputPaths": [
-    "Get-TuiControl.example.json"
-  ],
   "columns": 120,
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Find controls and compare table and chart bindings",
+    "useCase": "Inspect a reusable control and its supported properties before authoring a layout.",
+    "whatToNotice": "Inspect the table's row and selection bindings, then use chart metadata to compare a different control's properties.",
+    "id": "Get-TuiControl.showcase",
+    "dataSource": "synthetic"
+  }
 }

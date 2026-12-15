@@ -9,15 +9,13 @@
     }
   ],
   "rows": 28,
-  "module": "sftp",
-  "inputPaths": [
-    "Set-SftpContent.example.json"
-  ],
   "columns": 100,
-  "commands": [
-    "Set-SftpContent"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Write a small remote readiness marker",
+    "useCase": "Signal that a staged deployment is ready for its next step.",
+    "whatToNotice": "The marker is written to the owned server and read back immediately.",
+    "id": "Set-SftpContent.showcase",
+    "dataSource": "synthetic"
+  }
 }

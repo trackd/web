@@ -14,18 +14,18 @@
     }
   ],
   "rows": 24,
-  "module": "Sixel",
   "inputPaths": [
-    "ConvertTo-Sixel.example.json",
     "motion.gif",
     "New-DocumentationImage.ps1",
     "sample.png"
   ],
   "columns": 100,
-  "commands": [
-    "ConvertTo-Sixel"
-  ],
-  "version": 1,
   "setupScriptPath": "dependency:Presentation/Initialize.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Display an image at two sizes",
+    "useCase": "Display a local build diagram at two sizes in the terminal.",
+    "whatToNotice": "The image first fits within 60 columns, then within eight rows. Its proportions stay the same. The source includes the script that creates the diagram.",
+    "id": "ConvertTo-Sixel.showcase",
+    "dataSource": "synthetic"
+  }
 }

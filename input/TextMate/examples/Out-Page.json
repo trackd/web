@@ -1,13 +1,5 @@
 {
-  "version": 1,
-  "module": "TextMate",
-  "commands": [
-    "Out-Page"
-  ],
   "setupScriptPath": "cmdlet.pre.ps1",
-  "inputPaths": [
-    "Out-Page.example.json"
-  ],
   "columns": 92,
   "rows": 24,
   "typingIntervalMilliseconds": 14,
@@ -114,5 +106,11 @@
       "title": "Follow a color-coded release stream"
     }
   ],
-  "session": "Interactive"
+  "documentation": {
+    "title": "Search a release guide and follow live logs",
+    "useCase": "Navigate highlighted Markdown, then watch a simulated release pipeline stream colored events.",
+    "whatToNotice": "Page down, search for rollback and jump between matches. In the log view, follow mode keeps the latest events in view.",
+    "id": "Out-Page.showcase",
+    "dataSource": "synthetic"
+  }
 }

@@ -8,19 +8,19 @@
     }
   ],
   "rows": 28,
-  "module": "ISpy",
   "inputPaths": [
     "assemblies/after/Calculator.cs",
     "assemblies/after/DemoLibrary.csproj",
     "assemblies/before/Calculator.cs",
-    "assemblies/before/DemoLibrary.csproj",
-    "New-DecompilerFormattingOption.example.json"
+    "assemblies/before/DemoLibrary.csproj"
   ],
   "columns": 100,
-  "commands": [
-    "New-DecompilerFormattingOption"
-  ],
-  "version": 1,
   "setupScriptPath": "cmdlet.pre.ps1",
-  "session": "Interactive"
+  "documentation": {
+    "title": "Choose a readable C# brace style",
+    "useCase": "Make decompiled snippets fit the formatting conventions used in a code review.",
+    "whatToNotice": "These options affect emitted C# text, not the behavior of the inspected assembly.",
+    "id": "New-DecompilerFormattingOption.showcase",
+    "dataSource": "synthetic"
+  }
 }
