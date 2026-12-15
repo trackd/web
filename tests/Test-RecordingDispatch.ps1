@@ -57,13 +57,28 @@ try {
         @{ Paths = @('input/shared-presentation/theme.json'); Expected = $expected }
         @{ Paths = @('input/TextMate/examples/Out-Page.json'); Expected = @('TextMate') }
         @{ Paths = @('input/fullscreen/examples/Out-Chart.json', 'input/TextMate/examples/Out-Page.json'); Expected = @('fullscreen', 'TextMate') }
+        @{ Paths = @('tools/recording/Rewind.zip', 'input/runtime.lock.json', 'output/modules/TextMate/0.4.1/rewind-docs.json', 'player-assets.lock.json'); Expected = @() }
+        @{ Paths = @('README.md', 'src/lib/catalog.mjs', 'tools/Get-RecordingPlan.ps1'); Expected = @() }
+        @{ Paths = @('input/TextMate/README.md', 'input/TextMate/examples/old.example.json'); Expected = @() }
+        @{ Paths = @('input/TextMate/examples/Out-Page.json', 'tools/recording/Rewind.zip', 'src/lib/catalog.mjs'); Expected = @('TextMate') }
+        @{ Paths = @('input/defaults.json', 'README.md'); Expected = $expected }
     )) {
         $changedPaths = $case.Paths
         $requests.Clear()
         $null = & $dispatcher -Module all -BeforeCommit ('a' * 40)
-        if (@(Compare-Object @($case.Expected | Sort-Object) @($requests | Sort-Object)).Count) {
+        if ((($case.Expected | Sort-Object) -join ',') -cne (($requests | Sort-Object) -join ',')) {
             throw "Incorrect recording dispatch for $($changedPaths -join ', ')"
         }
+    }
+    $requests.Clear()
+    $null = & $dispatcher -Module all
+    if ((($expected | Sort-Object) -join ',') -cne (($requests | Sort-Object) -join ',')) {
+        throw 'Manual refresh no longer dispatches all modules.'
+    }
+    $requests.Clear()
+    $null = & $dispatcher -Module TextMate -Version '0.4.1'
+    if ($requests.Count -ne 1 -or $requests[0] -cne 'TextMate') {
+        throw 'Release refresh no longer dispatches the requested module.'
     }
     $publisher = Join-Path $siteRoot tools/Publish-RecordedDocumentation.ps1
     $requests.Clear()

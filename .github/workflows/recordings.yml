@@ -2,7 +2,9 @@ name: Refresh documentation recordings
 on:
   push:
     branches: [main]
-    paths: ['input/**', '!input/**/*.example.json', '!input/**/README.md', 'tools/recording/**', 'tools/*Recording*.ps1', 'tools/Invoke-SiteDocumentation.ps1', 'tools/Get-SiteConfiguration.ps1']
+    # Recorder, harness and player updates do not invalidate existing recordings.
+    # Use workflow_dispatch when deliberately re-recording after those updates.
+    paths: ['input/**', '!input/runtime.lock.json', '!input/**/*.example.json', '!input/**/README.md']
   repository_dispatch:
     types: [module-release]
   workflow_dispatch:

@@ -3,7 +3,8 @@
 Starts independent GitHub Actions recording runs for selected modules.
 .DESCRIPTION
 Dispatches one Record module workflow per selected module. Changes limited to
-module examples refresh only those modules. Shared changes refresh all modules.
+module examples refresh only those modules. Shared recording inputs refresh all
+modules. Packaging, site and editorial changes do not refresh recordings.
 .PARAMETER Module
 Configured module name, or all.
 .PARAMETER CommandName
@@ -59,12 +60,20 @@ if ($Module -eq 'all' -and $BeforeCommit -and $BeforeCommit -notmatch '^0+$') {
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not inspect the changed recording inputs.'
     }
-    $paths = @($paths | Where-Object { -not $_.StartsWith('output/', [StringComparison]::Ordinal) })
-    $shared = @($paths | Where-Object { $_ -notmatch '^input/([^/]+)/' -or ($_ -split '/')[1] -notin $modules })
+    $paths = @($paths | Where-Object {
+        $_ -cmatch '^input/' -and
+        $_ -cne 'input/runtime.lock.json' -and
+        $_ -cnotmatch '(?:/README\.md$|\.example\.json$)' -and
+        (& (Join-Path $PSScriptRoot Test-RecordingInputChange.ps1) -SiteRoot $siteRoot -Path $_ -BeforeCommit $BeforeCommit)
+    })
+    $shared = @($paths | Where-Object { $_ -ceq 'input/defaults.json' -or $_ -clike 'input/shared-presentation/*' })
     if ($shared.Count -eq 0) {
         $changed = @($paths | ForEach-Object { ($_ -split '/')[1] } | Sort-Object -Unique)
         $modules = @($modules | Where-Object { $_ -in $changed })
     }
+}
+if ($modules.Count -eq 0) {
+    Write-Output 'No recording inputs changed; skipping recording refresh.'
 }
 foreach ($moduleName in $modules) {
     if ($PSCmdlet.ShouldProcess("$env:GITHUB_REPOSITORY / $moduleName / $CommandName", 'Dispatch Record module workflow')) {

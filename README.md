@@ -133,7 +133,10 @@ outputs and their release locks. Conflicting source edits require a fresh run.
 ## Automation
 
 **Record module** refreshes a module or one command. Input changes dispatch independent
-module runs; shared input changes refresh all modules. Successful persistence sends
+module runs; shared presentation/default inputs refresh all modules. Editorial-only
+JSON changes, generated packages, recorder pins, player assets and harness updates
+reuse the existing recordings. Use the manual **Refresh documentation recordings**
+workflow to deliberately re-record after a recorder or harness change. Successful persistence sends
 `documentation-recorded`, which publishes the site. Staging branches do not publish.
 
 A source release can notify the site after its Gallery publication:
