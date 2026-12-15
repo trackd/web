@@ -125,6 +125,8 @@ jobs:
           npm ci --prefix $designerTests --no-audit --no-fund
           npx --prefix $designerTests playwright-core install --with-deps chromium
           npm run test:web --prefix $designerTests
+          $env:DESIGNER_BROWSER_HELPERS = (Resolve-Path "$designerTests/browser.mjs").Path
+          node --test tests/designer-viewport.mjs
       - name: Upload review artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
