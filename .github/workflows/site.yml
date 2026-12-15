@@ -83,7 +83,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: trackd/fullscreen
-          ref: 3aa3610f28744bf55d46846e3b77030d62308c19
+          ref: d3f3f07ea274efa780754e5a038a0435fc21dabc
           path: .sources/fullscreen
           persist-credentials: false
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
