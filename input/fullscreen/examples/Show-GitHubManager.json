@@ -7,15 +7,18 @@
   "setupScriptPath": "Show-GitHubManager.1.pre.ps1",
   "columns": 140,
   "rows": 36,
-  "typingIntervalMilliseconds": 0,
+  "typingIntervalMilliseconds": 30,
   "exitTimeoutSeconds": 8,
   "steps": [
     {
       "command": "Show-GitHubManager -Repository PowerShell/PowerShell -View PullRequests -ReadOnly",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "GITHUB",
@@ -27,7 +30,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Marker",
@@ -183,5 +186,6 @@
   ],
   "inputPaths": [
     "Show-GitHubManager.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

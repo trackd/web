@@ -4,7 +4,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Recording from '../components/Recording.astro';
 const previewModule=site.modules.find(module=>module.slug==='fullscreen');
 const previewCommand=previewModule.commands.find(command=>command.help.name==='Show-SystemMonitor');
-const previewRecording=previewCommand.primary;
+const previewRecording=[previewCommand.primary,...previewCommand.additional].find(recording=>recording?.id===previewModule.homepageRecording);
+if(!previewRecording)throw new Error('The configured homepage recording is missing.');
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <SiteLayout title={site.description} hasRecording sections={[['modules','Modules'],['news','News']]}>

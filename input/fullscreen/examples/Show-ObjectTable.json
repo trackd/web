@@ -8,7 +8,7 @@
   "teardownScriptPath": "Show-ObjectTable.3.post.ps1",
   "columns": 130,
   "rows": 36,
-  "typingIntervalMilliseconds": 0,
+  "typingIntervalMilliseconds": 30,
   "exitTimeoutSeconds": 8,
   "steps": [
     {
@@ -17,10 +17,13 @@
         "if ($picked.Count -ne 2 -or 'worker-07' -notin $picked.ProcessName -or 'worker-08' -notin $picked.ProcessName) { throw 'Expected the two highest-CPU worker objects.' }",
         "$picked"
       ],
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 90,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "Pick busy workers",
@@ -28,7 +31,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Marker",
@@ -84,7 +87,6 @@
     },
     {
       "command": "$records | Show-ObjectTable -Property ProcessName,Id,CPU,WorkingSet -Title 'Investigate worker health'",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 120,
       "interactions": [
@@ -216,5 +218,6 @@
   ],
   "inputPaths": [
     "Show-ObjectTable.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

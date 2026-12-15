@@ -13,10 +13,13 @@
   "steps": [
     {
       "command": "Show-FileManager -Path ./release -ShowHidden",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 90,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "CHANGELOG.md",
@@ -24,7 +27,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Marker",
@@ -70,7 +73,6 @@
     },
     {
       "command": "Show-FileManager -Path ./source",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
@@ -228,5 +230,6 @@
   ],
   "inputPaths": [
     "Show-FileManager.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

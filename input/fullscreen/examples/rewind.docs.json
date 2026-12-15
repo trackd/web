@@ -275,6 +275,19 @@
       "title": "Pick busy workers and explore Table, Inspect and JSON",
       "description": "Return marked PowerShell objects, expand nested health data, and inspect its serialized JSON from the same object table.",
       "presentation": true
+    },
+    {
+      "id": "Show-SystemMonitor.homepage",
+      "commands": [
+        "Show-SystemMonitor"
+      ],
+      "cast": "Show-SystemMonitor.homepage.cast",
+      "playbook": "Show-SystemMonitor.homepage.json",
+      "title": "A short ftop tour: dashboard, processes, network and disks",
+      "description": "Live local data and SIXEL histories in a compact homepage preview.",
+      "presentation": true,
+      "requiresSixel": true,
+      "dataSource": "local-system"
     }
   ],
   "enableKitty": true

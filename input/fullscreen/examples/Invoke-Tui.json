@@ -16,10 +16,13 @@
         "$settings = & $settingsScript -DefinitionOnly",
         "$settings | Invoke-Tui -Theme Monokai -OnTick {}"
       ],
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 90,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "General settings",
@@ -27,7 +30,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Marker",
@@ -85,7 +88,6 @@
         "}",
         "$result.Value"
       ],
-      "displayCommand": true,
       "holdMilliseconds": 0,
       "timeoutSeconds": 60,
       "interactions": [
@@ -150,5 +152,6 @@
   "inputPaths": [
     "Invoke-Tui.example.json",
     "fixtures/SettingsTabs.ps1"
-  ]
+  ],
+  "session": "Interactive"
 }

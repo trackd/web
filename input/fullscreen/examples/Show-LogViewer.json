@@ -32,10 +32,13 @@
         "    Remove-Item -LiteralPath $liveLog",
         "}"
       ],
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 90,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "action": "WaitForText",
           "text": "LIVE TAIL",
@@ -43,7 +46,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Marker",
@@ -74,7 +77,6 @@
     },
     {
       "command": "Show-LogViewer -Path ./logs/*.log",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
@@ -236,5 +238,6 @@
   ],
   "inputPaths": [
     "Show-LogViewer.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

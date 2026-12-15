@@ -9,7 +9,7 @@ test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
   for(const module of site.modules){
     const folder=resolve(root,'input',module.documentationId??module.slug,'examples'),catalog=json(resolve(folder,'rewind.docs.json'));
     const names=Object.keys(catalog.primary);
-    assert.equal(catalog.examples.length,names.length,'Publish one primary per command');
+    for(const [name,cast] of Object.entries(catalog.primary))assert.equal(catalog.examples.filter(example=>example.cast===cast&&example.commands.includes(name)).length,1,'Publish one primary per command');
     for(const name of names){
       const book=json(resolve(folder,name+'.json'));
       const code=book.steps.map(step=>[].concat(step.command??[]).join('\n')).join('\n');
@@ -25,6 +25,19 @@ test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
   assert.match(monitor.steps[0].command,/-SampleInterval 1000/);
   assert.ok(monitor.steps[0].interactions.filter(action=>action.action==='Delay').reduce((total,action)=>total+action.milliseconds,0)>=40000);
   assert.ok(!json(resolve(root,'input/fullscreen/examples/rewind.docs.json')).examples.some(example=>example.kind==='seeded-ui-replay'&&example.commands.includes('Show-SystemMonitor')));
+});
+
+test('HomepageMonitorIsShortAndSeparateFromTheFullDocsTour',()=>{
+  const module=site.modules.find(module=>module.slug==='fullscreen');
+  const command=module.commands.find(command=>command.help.name==='Show-SystemMonitor');
+  const preview=command.additional.find(recording=>recording.id===module.homepageRecording);
+  assert.ok(preview,'The homepage uses its own recording');
+  assert.equal(command.primary.id,'Show-SystemMonitor.showcase');
+  assert.ok(preview.meta.duration<=20);
+  assert.ok(readFileSync(resolve(module.packageRoot,'recordings',preview.meta.cast)).length<200000);
+  const book=json(resolve(root,'input/fullscreen/examples/Show-SystemMonitor.homepage.json'));
+  const tabs=book.steps[0].interactions.filter(action=>action.action==='SendText').map(action=>action.text);
+  assert.deepEqual(tabs,['1','3','5','q']);
 });
 
 test('PublishedHelpRetainsParameterTypesAndFeaturedCommandsExist',()=>{

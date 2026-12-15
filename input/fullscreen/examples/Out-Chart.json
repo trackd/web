@@ -27,10 +27,13 @@
         "    }",
         "} -RefreshInterval 1000 -XProperty Service -YProperty LatencyMs -GraphType Bars -Title 'Service latency' -ChartRenderer Sixel -ShowTooltips"
       ],
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [
+        {
+          "action": "Marker",
+          "text": "Preparation start"
+        },
         {
           "text": "Service latency",
           "timeoutSeconds": 30,
@@ -42,7 +45,7 @@
         },
         {
           "action": "Marker",
-          "text": "Showcase start"
+          "text": "Preparation end"
         },
         {
           "action": "Delay",
@@ -169,7 +172,6 @@
     },
     {
       "command": "$chartRows | Out-Chart -XProperty Category -YProperty Change,Target -GraphType Heatmap -Title 'Release margin by category' -ChartRenderer Sixel -ShowLegend -ShowTooltips",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 60,
       "interactions": [
@@ -218,7 +220,6 @@
     },
     {
       "command": "$loadRows | Out-Chart -XProperty Category -YProperty Load,Target -GraphType Radar -Title 'Worker load versus target' -ChartRenderer Sixel -ShowLegend -ShowTooltips",
-      "displayCommand": false,
       "holdMilliseconds": 0,
       "timeoutSeconds": 60,
       "interactions": [
@@ -272,5 +273,6 @@
   ],
   "inputPaths": [
     "Out-Chart.example.json"
-  ]
+  ],
+  "session": "Interactive"
 }

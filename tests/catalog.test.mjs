@@ -79,6 +79,11 @@ test('StageOnlyIndexedPackageFilesAndDropStaleAssets',()=>{
   const {root,write}=fixture();write('output/modules/Alpha/1.0/.signals/private.json',{secret:true});write('.generated/public/old-module/secret.txt','stale');
   stageAssets(root);
   assert.equal(readFileSync(join(root,'.generated/public/documentation/OtherTools/recordings/demo.cast'),'utf8'),'raw recording');
+  const playback=loadCatalog(root).modules.find(module=>module.slug==='OtherTools').commands[0].primary;
+  assert.notEqual(playback.metadataPath,'rewind-docs.json');
+  const manifest=JSON.parse(readFileSync(join(root,'.generated/public/documentation/OtherTools',playback.metadataPath),'utf8'));
+  assert.deepEqual(manifest,{player:'official',cast:'demo.cast'});
+  assert.equal(playback.detailsMetadataPath,'recordings/demo.json');
   assert.equal(existsSync(join(root,'.generated/public/documentation/Alpha/.signals')),false);assert.equal(existsSync(join(root,'.generated/public/old-module')),false);
 });
 
