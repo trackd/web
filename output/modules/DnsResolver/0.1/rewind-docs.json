@@ -47,16 +47,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Resolve-DnsRecord.showcase.cast.zst",
-        "sha256": "08118ca10a8277440dae3bdb7117ebaa6998bf5233256b2c19d4bba2a6654cb7",
+        "sha256": "4b3aed4c4b809d360c8bc43ab774defb94217f1eae03126e5bab8f026b041df4",
         "playbookSha256": "3bff7bb92723873c5ea299e2fc0bef8e56772c4cb84c11df3381e5039ab10e11",
         "exitCode": 0,
-        "duration": 22.3583763,
+        "duration": 22.350196099999998,
         "presentation": {
-          "sourceSha256": "8593ab41e8f37f25fb9e04b5611fa9448b1dca423079c1b8e0cbd21e0128db6d",
-          "sourceDuration": 23.2733867,
-          "startSeconds": 0.807848,
-          "endSeconds": 23.1662243,
-          "duration": 22.3583763,
+          "sourceSha256": "3125ecf8e8551bea97757e04a37f99394115e3a790c0bc02191386593763bf26",
+          "sourceDuration": 23.1186905,
+          "startSeconds": 0.6918784,
+          "endSeconds": 23.0420745,
+          "duration": 22.350196099999998,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -69,17 +69,17 @@
           "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 23837.0583,
+          "wallMilliseconds": 23547.0109,
           "outputBytes": 1058,
           "captureAllocatedBytes": 208,
-          "presentationPreparationMilliseconds": 26.8895
+          "presentationPreparationMilliseconds": 23.4736
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Resolve-DnsRecord.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "fe3131c9d9a074fd6d8c86942f1732bae3bc82b0733d42027b497dbd04cb399c",
+          "sha256": "1ae15ec73a90758ac0ed5cf33c89be6d5614141cdcd179c6e045586d19fe456a",
           "policy": {
             "documentationId": "DnsResolver",
             "exampleId": "Resolve-DnsRecord.showcase",
@@ -91,6 +91,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -186,8 +187,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -240,14 +241,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -336,8 +337,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -422,10 +423,10 @@
         "outputFiles": [
           {
             "path": "Resolve-DnsRecord.showcase.cast.zst",
-            "sha256": "08118ca10a8277440dae3bdb7117ebaa6998bf5233256b2c19d4bba2a6654cb7"
+            "sha256": "4b3aed4c4b809d360c8bc43ab774defb94217f1eae03126e5bab8f026b041df4"
           }
         ],
-        "runId": "17511d5910ad463288f1946689ddc041",
+        "runId": "94356e046c1c4cda8108725ea3762672",
         "sourceCode": "$records = Resolve-DnsRecord -Name example.com -Type A,AAAA -TimeoutSec 10\n$records\n\n$records | Group-Object Type\n\n$records | Where-Object Type -EQ A",
         "sourceHooks": [
           {
@@ -434,7 +435,7 @@
           }
         ],
         "captureCast": "Resolve-DnsRecord.showcase.cast",
-        "captureSha256": "36523defac1b480b86855682e5718b4a2a55c7938fab3ecd7c488ae9d7b95bae"
+        "captureSha256": "7948abc847d2e2acd270fb3b94ad5d74b4621ce18ab2a007f8df5f7f32a5d6ae"
       },
       "sourceRoot": "examples/Resolve-DnsRecord.showcase",
       "sourceState": "captured",
@@ -460,16 +461,16 @@
         "player": "official",
         "bundle": null,
         "cast": "Test-DnsRecord.showcase.cast.zst",
-        "sha256": "6fdcae0df9f289b80e05298a222f62c416dcb982df94850de070fe96c47a68f7",
+        "sha256": "dd15317010d9896b87b163d3308c2cd9c2856f490f59aba5b2ed2dd7aa97f425",
         "playbookSha256": "5ce467babf4bb658e57e2f9c377abf02842d3c91813ee0ea9c988f91525c8a2f",
         "exitCode": 0,
-        "duration": 6.6785244,
+        "duration": 6.6800806,
         "presentation": {
-          "sourceSha256": "a76031e037805c730a87ae950388bc20fac767326ed39ebdb6dfe37b6dae7353",
-          "sourceDuration": 7.6508546,
-          "startSeconds": 0.7908976,
-          "endSeconds": 7.469422,
-          "duration": 6.6785244,
+          "sourceSha256": "f501654c981f057b71cb13894546d37412f52d47f9a3a1e783e7b5fdd0b4953d",
+          "sourceDuration": 7.3315177,
+          "startSeconds": 0.5758425,
+          "endSeconds": 7.2559231,
+          "duration": 6.6800806,
           "preparationCuts": []
         },
         "dataSource": "public-network",
@@ -482,17 +483,17 @@
           "themeSourceSha256": "9ea38ca440924c769ed855c596e4523def9f1ff7b7eec7578de5a46f16a7663d"
         },
         "captureMetrics": {
-          "wallMilliseconds": 7974.8713,
+          "wallMilliseconds": 7567.2659,
           "outputBytes": 82,
           "captureAllocatedBytes": 0,
-          "presentationPreparationMilliseconds": 3.1333
+          "presentationPreparationMilliseconds": 1.9418
         },
         "presentationFeatures": [],
         "scriptPath": null,
         "playbook": "Test-DnsRecord.json",
         "inputFingerprint": {
           "version": 1,
-          "sha256": "c9ea59365baa81bfa04a002364a9b3037700faabfa9b6730485d5a4d01f69ca1",
+          "sha256": "b40c51730e78db526a2f17a0cf5db1900d7579e1d2450db5738d66f37f0563f3",
           "policy": {
             "documentationId": "DnsResolver",
             "exampleId": "Test-DnsRecord.showcase",
@@ -504,6 +505,7 @@
             "moduleArtifactVerified": true,
             "enableSixel": false,
             "enableKitty": false,
+            "captureInput": true,
             "presentation": true,
             "requiresSixel": false,
             "requiresAddon": false,
@@ -599,8 +601,8 @@
             {
               "role": "artifact",
               "path": "rewind-docs/Rewind.Docs.dll",
-              "bytes": 180224,
-              "sha256": "111dc04dd6b2b0039b1f8443e82580de2201553efe1b966b889436af179d6ab7"
+              "bytes": 183296,
+              "sha256": "c71562a3cd797ef5cf7f58167bf3e074b17bbd0a76ed5504174bf071e1130a0c"
             },
             {
               "role": "artifact",
@@ -653,14 +655,14 @@
             {
               "role": "artifact",
               "path": "rewind/Rewind.dll",
-              "bytes": 543744,
-              "sha256": "82d953be6d6e535df5c8407867ce3514c26c8e341d234a515f6f97a0a3663fd2"
+              "bytes": 604160,
+              "sha256": "34a6dbc01c1d18a022d99bfc579c76cebff2364982e5a7f68720b3275fec2bb1"
             },
             {
               "role": "artifact",
               "path": "rewind/Rewind.format.ps1xml",
-              "bytes": 1526,
-              "sha256": "05d8e3201fc86461cc215893b1ef55ce4c65394fea0f370d21b98803719d964c"
+              "bytes": 3456,
+              "sha256": "b05c8159f4a95acd04715025756fbdb35681cdbdc9a1d0b73acb5e69707d02d7"
             },
             {
               "role": "artifact",
@@ -749,8 +751,8 @@
             {
               "role": "artifact",
               "path": "rewind/en-US/Rewind.dll-Help.xml",
-              "bytes": 233730,
-              "sha256": "7848aa77ed81693329eabe9eccd92ed6677012b67d7086607879c9d379b6ed5e"
+              "bytes": 271170,
+              "sha256": "570317fbf1fdbf0a3b783d628e162d6946ac31752c859db5854c031b08e23807"
             },
             {
               "role": "artifact",
@@ -835,10 +837,10 @@
         "outputFiles": [
           {
             "path": "Test-DnsRecord.showcase.cast.zst",
-            "sha256": "6fdcae0df9f289b80e05298a222f62c416dcb982df94850de070fe96c47a68f7"
+            "sha256": "dd15317010d9896b87b163d3308c2cd9c2856f490f59aba5b2ed2dd7aa97f425"
           }
         ],
-        "runId": "bad36c176c1b4c5b853737b21b30b912",
+        "runId": "9888046b04824957b9d4e3840329dbbb",
         "sourceCode": "Test-DnsRecord -Name example.com -Type A -TimeoutSec 10",
         "sourceHooks": [
           {
@@ -847,7 +849,7 @@
           }
         ],
         "captureCast": "Test-DnsRecord.showcase.cast",
-        "captureSha256": "992d7394eb5764c808e568c8bbed93dcb787a212d048c98e741e47e6f02b5528"
+        "captureSha256": "f3a4b9ad3fcc81c8a210fcec7e1f548460982efc1749c267752f266ae213d92f"
       },
       "sourceRoot": "examples/Test-DnsRecord.showcase",
       "sourceState": "captured",
@@ -878,8 +880,8 @@
     {
       "role": "media",
       "path": "recordings/Resolve-DnsRecord.showcase.cast.zst",
-      "bytes": 1613,
-      "sha256": "08118ca10a8277440dae3bdb7117ebaa6998bf5233256b2c19d4bba2a6654cb7"
+      "bytes": 1653,
+      "sha256": "4b3aed4c4b809d360c8bc43ab774defb94217f1eae03126e5bab8f026b041df4"
     },
     {
       "role": "source",
@@ -896,8 +898,8 @@
     {
       "role": "media",
       "path": "recordings/Test-DnsRecord.showcase.cast.zst",
-      "bytes": 1141,
-      "sha256": "6fdcae0df9f289b80e05298a222f62c416dcb982df94850de070fe96c47a68f7"
+      "bytes": 1158,
+      "sha256": "dd15317010d9896b87b163d3308c2cd9c2856f490f59aba5b2ed2dd7aa97f425"
     },
     {
       "role": "source",
