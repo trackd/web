@@ -82,7 +82,7 @@ test('StageOnlyIndexedPackageFilesAndDropStaleAssets',()=>{
   const playback=loadCatalog(root).modules.find(module=>module.slug==='OtherTools').commands[0].primary;
   assert.notEqual(playback.metadataPath,'rewind-docs.json');
   const manifest=JSON.parse(readFileSync(join(root,'.generated/public/documentation/OtherTools',playback.metadataPath),'utf8'));
-  assert.deepEqual(manifest,{player:'official',cast:'demo.cast'});
+  assert.deepEqual(manifest,{cast:'demo.cast'});
   assert.equal(playback.detailsMetadataPath,'recordings/demo.json');
   assert.equal(existsSync(join(root,'.generated/public/documentation/Alpha/.signals')),false);assert.equal(existsSync(join(root,'.generated/public/old-module')),false);
 });

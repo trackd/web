@@ -58,6 +58,12 @@ Pages use small playback manifests; starting a recording does not fetch the inde
 Capture diagnostics stay in local runs or an explicitly requested external debug
 directory. They are never published as player assets.
 
+Recording playback is independent of this documentation workflow. The addon can
+load a direct `.cast`, `.cast.zst`, `.rewind` or `.rewind.zst` URL without any docs
+package. This site derives optional flat `{cast, sha256}` manifests at build time
+for delivery integrity. Neither the browser player nor ordinary recording needs
+module help, example catalogs or the documentation exporter.
+
 Add a module by creating `input/<identity>/module.json`:
 
 ```json

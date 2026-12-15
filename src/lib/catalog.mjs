@@ -127,8 +127,8 @@ export function stageAssets(directory=root,catalog=loadCatalog(directory),player
       mkdirSync(dirname(destination),{recursive:true});cpSync(within(module.packageRoot,file.path),destination);
     }
     for(const command of module.commands)for(const recording of [command.primary,...command.additional].filter(Boolean)) {
-      const {player,cast,sha256,bundle,outputFiles}=recording.meta;
-      const manifest={player,cast,sha256,...(bundle?{bundle,outputFiles:outputFiles?.filter(file=>file.path===bundle)}:{})};
+      const {cast,sha256}=recording.meta;
+      const manifest={cast,sha256};
       writeFileSync(within(publicRoot,recording.metadataPath),JSON.stringify(manifest));
     }
   }
