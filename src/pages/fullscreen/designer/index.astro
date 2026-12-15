@@ -3,11 +3,11 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const embedded=Boolean(process.env.FULLSCREEN_DESIGNER_DIST);
 ---
-<SiteLayout title="Fullscreen Designer" description="Design and preview Fullscreen terminal apps in your browser." workspace>
-  <h1 class="designer-heading">Fullscreen Designer</h1>
+<SiteLayout title="fullscreen Designer" description="Design and preview fullscreen terminal apps in your browser." workspace>
+  <h1 class="designer-heading">fullscreen Designer</h1>
   {embedded
-    ? <iframe class="designer-workspace" src={base+'/fullscreen/designer/app.html'} title="Fullscreen Designer workspace" allow="clipboard-read; clipboard-write"></iframe>
-    : <p>The designer runtime is unavailable in this build. <a href={base+'/fullscreen/'}>See the Fullscreen documentation.</a></p>}
+    ? <iframe class="designer-workspace" src={base+'/fullscreen/designer/app.html'} title="fullscreen Designer workspace" allow="clipboard-read; clipboard-write"></iframe>
+    : <p>The designer runtime is unavailable in this build. <a href={base+'/fullscreen/'}>See the fullscreen documentation.</a></p>}
 </SiteLayout>
 <style is:global>
   .frame.workspace-frame { max-width: none; padding: 0; }
