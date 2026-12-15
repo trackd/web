@@ -82,8 +82,7 @@ jobs:
       - name: Check out Fullscreen designer source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: trackd/fullscreen
-          ref: 44dc1a6ab3e52cb95d46cefdac841bdc14dcfe74
+ba777ad11f0ae2f432af37a4bc293901d3869077
           path: .sources/fullscreen
           persist-credentials: false
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
