@@ -38,7 +38,7 @@ function Get-AddonEntry {
         throw 'Addon package identity mismatch.'
     }
     foreach ($file in $Package.files) {
-        if ($file.path -cnotin $expectedAddonFiles -and $file.path -cnotmatch '^fonts/[A-Za-z0-9_-]+\.ttf$') {
+        if ($file.path -cnotin $expectedAddonFiles -and $file.path -cnotmatch '^fonts/[A-Za-z0-9_-]+\.(?:ttf|woff2)$') {
             throw 'Unexpected addon asset path.'
         }
     }
