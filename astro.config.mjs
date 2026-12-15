@@ -36,7 +36,6 @@ export default defineConfig({
           const assets=base.replace(/\/$/,'')+'/assets';
           writeFileSync(join(target,'app.html'),html.replace('</head>',[
             `  <link rel="canonical" href="${canonical}">`,
-            `  <link rel="stylesheet" href="${assets}/player/addon/rewind-addon.min.css">`,
             `  <link rel="stylesheet" href="${assets}/designer-embed.css">`,
             `  <script src="${assets}/designer-embed.js"></script>`,
             '</head>'

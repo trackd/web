@@ -31,6 +31,9 @@ const versionHref=(version)=>{
   <link rel="stylesheet" href={href('/assets/site.css')}/>
   {hasRecording&&<PlayerAssets/>}
   <script is:inline type="module" src={href('/assets/site.js')}></script>
+  <!-- Cloudflare Web Analytics -->
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "747b96495d734156972e97165eabd2ce"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
