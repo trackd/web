@@ -1,20 +1,38 @@
 {
+  "setupScriptPath": "SampleFarm.pre.ps1",
+  "inputPaths": [
+    "fixtures/SampleFarm.ps1"
+  ],
+  "columns": 110,
+  "rows": 24,
+  "typingIntervalMilliseconds": 25,
   "steps": [
     {
-      "timeoutSeconds": 60,
-      "title": "Inspect remote-display characteristics",
-      "command": "Get-TerminalSession |\n        Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId) |\n        Get-TerminalClientInfo",
-      "holdMilliseconds": 9000
+      "title": "Console sessions have no remote client",
+      "command": "Get-TerminalSession | Get-TerminalClientInfo -Verbose",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Read client details for a sample farm",
+      "command": "$farmClients",
+      "holdMilliseconds": 4500,
+      "timeoutSeconds": 30
+    },
+    {
+      "title": "Find clients connecting over IPv6",
+      "command": "$farmClients | Where-Object ClientAddressFamily -EQ InterNetworkV6",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 30
     }
   ],
-  "rows": 36,
-  "columns": 100,
-  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "Read session client information",
-    "useCase": "Check the resolution and color depth reported for a Windows session.",
-    "whatToNotice": "This recording runs in a local console session. Remote display fields are unavailable there and show zero.",
+    "title": "Read remote client addresses and displays",
+    "useCase": "See which device, address and screen resolution each remote session connects from.",
+    "whatToNotice": "The first step is the recording machine's real console session, which has no remote client, so it is skipped with a verbose message. The rest is sample data: fictional RDS01/RDS02 clients as real ClientInfo objects, with IPv4 and IPv6 addresses as IPAddress values and the resolution shown as width x height.",
+    "followAlongCode": "Get-TerminalSession -ComputerName RDS01, RDS02 -OnlineOnly | Get-TerminalClientInfo",
     "id": "Get-TerminalClientInfo.showcase",
-    "dataSource": "local-session"
+    "dataSource": "synthetic",
+    "label": "Local console · sample farm"
   }
 }

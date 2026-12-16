@@ -1,21 +1,42 @@
 {
+  "setupScriptPath": "SampleFarm.pre.ps1",
+  "inputPaths": [
+    "fixtures/SampleFarm.ps1"
+  ],
+  "columns": 110,
+  "rows": 26,
+  "typingIntervalMilliseconds": 25,
   "steps": [
     {
-      "timeoutSeconds": 60,
-      "title": "Guard a notification when nothing is selected",
-      "command": "$selectedSession = $null\n    if ($selectedSession) {\n        Send-TerminalMessage -SessionInfo $selectedSession -Title Maintenance -Body 'A fictional maintenance window starts soon.' -TimeoutSeconds 10\n    }\n    else {\n        'No session selected. No notification was sent.'\n    }",
-      "holdMilliseconds": 6500
+      "title": "Read per-session results for a maintenance notice",
+      "command": [
+        "# Live: $results = $sessions | Send-TerminalMessage -Title Maintenance -Body 'Restart at 18:00' -Type BUTTON_OK -TimeoutSeconds 30",
+        "$results = $farmMessages",
+        "$results"
+      ],
+      "holdMilliseconds": 4500,
+      "timeoutSeconds": 30
+    },
+    {
+      "title": "Inspect the session that failed",
+      "command": [
+        "$failed = $results | Where-Object Success -EQ $false",
+        "$failed",
+        "$failed.Error",
+        "$failed.NativeErrorCode"
+      ],
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 30
     }
   ],
-  "rows": 28,
-  "columns": 100,
-  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "Guard a notification when nothing is selected",
-    "useCase": "Require an explicit session selection before sending a maintenance notification.",
-    "whatToNotice": "This is a guarded code example. No popup is sent to the user or another session.",
+    "title": "Check who saw a maintenance notice",
+    "useCase": "Send one notice to many sessions and read back each session's response or error.",
+    "whatToNotice": "This is a guarded example with sample data: no message is sent. The fictional RDS01/RDS02 results are real SendMessageResult objects. Each session reports its own outcome, so a timeout or one failed session, with its Windows error code, does not hide the others.",
+    "followAlongCode": "Get-TerminalSession -ComputerName RDS01, RDS02 -OnlineOnly | Send-TerminalMessage -Title Maintenance -Body 'Restart at 18:00' -Type BUTTON_OK -TimeoutSeconds 30",
     "id": "Send-TerminalMessage.showcase",
     "kind": "guarded-example",
-    "dataSource": "local-session"
+    "dataSource": "synthetic",
+    "label": "Sample farm · nothing sent"
   }
 }

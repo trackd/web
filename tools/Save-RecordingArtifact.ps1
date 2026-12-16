@@ -38,6 +38,9 @@ param(
     [string]$ModuleName
 )
 $ErrorActionPreference = 'Stop'
+if ($env:GITHUB_ACTIONS -cne 'true' -and -not $WhatIfPreference) {
+    throw 'Recording persistence is CI-only. Run Record module in GitHub Actions; local artifacts are for review only.'
+}
 $repositoryRoot = (Resolve-Path -LiteralPath $RepositoryPath).Path
 $artifactRoot = (Resolve-Path -LiteralPath $ArtifactPath).Path
 function Test-IndependentModuleChange {
