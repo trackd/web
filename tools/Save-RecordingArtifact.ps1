@@ -200,6 +200,11 @@ for ($offset = 0; $offset -lt $copies.Count; $offset += 16) {
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not stage recording artifacts.'
     }
+    # Re-read tracked content even if the copy preserved the file size and timestamp.
+    & git -C $repositoryRoot add --renormalize -- @paths
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Could not refresh staged recording artifacts.'
+    }
 }
 & git -C $repositoryRoot diff --cached --quiet
 if ($LASTEXITCODE -eq 0) {

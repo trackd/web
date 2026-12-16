@@ -175,6 +175,10 @@
         "}",
         "$null = [scriptblock]::Create($editedSource)"
       ],
+      "post": [
+        "# Start the launcher scene on a clean terminal after Vim restores its private terminal modes.",
+        "[Console]::Write(\"`ec\")"
+      ],
       "holdMilliseconds": 0,
       "timeoutSeconds": 150,
       "interactions": [

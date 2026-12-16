@@ -10,7 +10,11 @@
       "title": "Render that specific comic at a readable size",
       "timeoutSeconds": 90,
       "holdMilliseconds": 12000,
-      "command": "Get-xkcd -xkcd $comic -Width 44"
+      "command": "Get-xkcd -xkcd $comic -Width 44",
+      "post": [
+        "# Give the terminal a known cursor position below the SIXEL frame before PSReadLine starts the next prompt.",
+        "[Console]::Write(\"`e[999;1H\")"
+      ]
     }
   ],
   "rows": 44,
