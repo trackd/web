@@ -22,3 +22,12 @@ test('cache signatures detect edits, publication and removal but ignore order an
   assert.notEqual(original,releaseCacheSignature([first]));
   for(const change of [{body:'Edited'},{name:'Renamed'},{prerelease:true}])assert.notEqual(original,releaseCacheSignature([first,{...second,release:{...second.release,...change}}]));
 });
+
+test('server renderer retains task checkboxes and code while rejecting unsafe URLs',()=>{
+  const html=cachedReleaseHtml({url:'https://github.com/trackd/TextMate/releases/tag/v1',html:'<ul><li><input type="checkbox" checked onclick="bad()">Fixed</li></ul><pre><code class="language-powershell arbitrary">Get-Process</code></pre><img src="https://example.com/image.png" onerror="bad()" alt="Image">'});
+  assert.match(html,/<input[^>]*type="checkbox"[^>]*disabled/);
+  assert.match(html,/class="language-powershell"/);
+  assert.match(html,/src="https:\/\/example.com\/image.png"/);
+  assert.doesNotMatch(html,/onclick|onerror|arbitrary/);
+  assert.equal(cachedReleaseHtml({text:'No notes yet.'}),'<p>No notes yet.</p>');
+});

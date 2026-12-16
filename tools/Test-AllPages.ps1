@@ -6,6 +6,8 @@ Reviews the built release, including pinned versions, share pages and embeds.
 Does not execute recordings or contact external sites.
 .PARAMETER Path
 The generated Astro output directory.
+.PARAMETER ReportPath
+Optional report destination outside the published site.
 .EXAMPLE
 pwsh.exe -NoProfile -File ./tools/Test-AllPages.ps1 -Path ./output/site
 .OUTPUTS
@@ -14,7 +16,7 @@ A page and link count; a JSON report is written in the build directory.
 Use browser playback review alongside this structural check.
 #>
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$Path)
+param([Parameter(Mandatory)][string]$Path, [string]$ReportPath)
 $ErrorActionPreference = 'Stop'
 $buildRoot = (Resolve-Path -LiteralPath $Path).Path
 $documents = [Collections.Generic.Dictionary[string, string]]::new([StringComparer]::OrdinalIgnoreCase)
@@ -119,7 +121,7 @@ foreach ($entry in $documents.GetEnumerator()) {
     localLinks = $linksChecked
     failures = $failures.ToArray()
     results = $results.ToArray()
-} | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $buildRoot all-pages-validation.json)
+} | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $(if ($ReportPath) { $ReportPath } else { Join-Path $buildRoot all-pages-validation.json })
 if ($failures.Count) {
     $failures | ForEach-Object { [pscustomobject]$_ } | Format-Table page, issue -Wrap
     throw "$($failures.Count) page review failures"

@@ -1,0 +1,23 @@
+name: Notify release notes through OIDC
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Exchange the caller identity for a short-lived token
+        id: identity
+        uses: octo-sts/action@f603d3be9d8dd9871a265776e625a27b00effe05 # v1.1.1, Node 24
+        with:
+          scope: trackd/web
+          identity: release-notes
+      - name: Start only the release-cache refresh
+        env:
+          GH_TOKEN: ${{ steps.identity.outputs.token }}
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          gh workflow run release-cache.yml --repo trackd/web --ref main
+          if ($LASTEXITCODE -ne 0) { throw 'Release refresh dispatch failed.' }

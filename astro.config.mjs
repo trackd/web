@@ -1,9 +1,11 @@
 import {cpSync,existsSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'astro/config';
 import {stageAssets, site} from './src/lib/catalog.mjs';
 import {stageSharing} from './src/lib/stage-sharing.mjs';
 import {restorePlayerAssets,loadPlayerPackage} from './src/lib/player-assets.mjs';
+import {prepareReleaseRefresh} from './src/lib/release-refresh.mjs';
 
 restorePlayerAssets();
 const player=await loadPlayerPackage();
@@ -44,7 +46,8 @@ export default defineConfig({
           for(const suffix of ['','.br','.gz']) rmSync(index+suffix,{force:true});
         }
         await stageSharing(process.cwd(),site);
-      }
+      },
+      'astro:build:done':({dir})=>prepareReleaseRefresh(fileURLToPath(dir))
     }
   }]
 });

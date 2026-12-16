@@ -1,20 +1,12 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import ReleaseAssets from './ReleaseAssets.astro';
-import {cachedReleaseHtml} from '../lib/release-html.mjs';
+import {releaseArticle} from '../lib/release-render.mjs';
 const {module,release}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <SiteLayout title={release?`${module.name} ${release.name}`:`${module.name} release`} description={release?`Release notes for ${module.name} ${release.tag}.`:`${module.name} release notes.`}>
   <link rel="stylesheet" href={`${base}/assets/release-markdown.css`}/>
-  <article class="blog-post" data-release-page={!release||undefined} data-release-cache={`${base}/release-cache/${module.slug}.json`} data-repository={module.repository} data-module-name={module.name}>
-    <p><a href={`${base}/notes/`}>← All notes</a> · <a href={`${base}/${module.slug}/releases/`}>All {module.name} releases</a></p>
-    <p class="eyebrow" data-release-date>{release?.published?.slice(0,10)}{release?.prerelease?' · Prerelease':''}</p>
-    <h1 data-release-title>{release?`${module.name} ${release.name}`:`${module.name} release`}</h1>
-    {!release&&<p data-release-status role="status">Loading saved release notes…</p>}
-    <div data-release-body class="release-markdown" set:html={release?cachedReleaseHtml(release):''}></div>
-    <p><a data-release-source href={release?.url??`${module.repository}/releases`}>Release on GitHub</a></p>
-    <p class="scope">Release notes refresh about every 30 minutes.</p>
+  <article class="blog-post" data-refresh-release>
+    <Fragment set:html={releaseArticle(module,release,base)}/>
   </article>
-  {!release&&<><noscript><p>Choose a release from the module release list, or read it on GitHub.</p></noscript><ReleaseAssets entry="release-page.js"/></>}
 </SiteLayout>

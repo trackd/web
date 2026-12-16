@@ -1,0 +1,11 @@
+# Copy to .github/workflows/web-release-notes.yml in a monitored module repository.
+# Requires the Octo STS App on trackd/web and its checked-in release-notes policy.
+name: Refresh x64.se release notes
+on:
+  release:
+    types: [published, edited, deleted, unpublished, released, prereleased]
+permissions:
+  id-token: write
+jobs:
+  notify:
+    uses: trackd/web/.github/workflows/notify-release-notes-oidc.yml@main

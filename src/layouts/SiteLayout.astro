@@ -9,7 +9,6 @@ const designerPath=href('/fullscreen/designer/');
 const versionHref=(version)=>{
   let suffix='';
   if(current&&version.commands.includes(current.toLowerCase()))suffix=`/cmdlets/${current.toLowerCase()}`;
-  else if(Astro.url.pathname.endsWith('/releases/'))suffix='/releases';
   return href(`${version.path}${suffix}/`);
 };
 ---
@@ -45,7 +44,7 @@ const versionHref=(version)=>{
       <label class="version-label" for="module-version">Documentation version</label>
       <div class="version-control"><select id="module-version" data-version-select aria-label={`${module.name} documentation version`}>{module.versions.map(version=><option value={versionHref(version)} selected={version.version===module.version}>v{version.version}{version.version===module.latestVersion?' (latest)':''}</option>)}</select></div>
       {module?<>
-        <a href={href(`${module.path}/`)}>Overview</a><a href={href(`${module.path}/releases/`)}>Release notes</a><a href={href(`/${module.slug}/compare/`)}>Compare help versions</a>
+        <a href={href(`${module.path}/`)}>Overview</a><a href={href(`/${module.slug}/releases/`)}>Release notes</a><a href={href(`/${module.slug}/compare/`)}>Compare help versions</a>
         <h3>Command reference · {module.commands.length}</h3>
         <input class="search" data-search aria-label={`Filter ${module.name} commands`} placeholder="Filter commands…"/>
         <div class="commands">{module.commands.map(command=><a data-command-link class:list={{active:current===command.help.name}} aria-current={current===command.help.name?'page':undefined} href={href(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`)}>{command.help.name}</a>)}</div>
@@ -57,4 +56,5 @@ const versionHref=(version)=>{
   </div>
 </body>
 </html>
+
 

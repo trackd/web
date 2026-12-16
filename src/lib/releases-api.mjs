@@ -9,9 +9,6 @@ export function releaseEndpoint(repository, page = 1) {
 
 export function releasePagePath(module, tag) {
   if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(module.slug) || typeof tag !== 'string' || !tag) throw new Error('Invalid release page.');
-  if (tag === 'read' || module.releaseTags && !module.releaseTags.includes(tag)) {
-    return `/${module.slug}/releases/read/?tag=${encodeURIComponent(tag)}`;
-  }
   return `/${module.slug}/releases/${tag.split('/').map(part=>encodeURIComponent(part)).join('/')}/`;
 }
 
@@ -47,14 +44,4 @@ export async function fetchReleases(repository, page = 1, request = fetch) {
   if (!Array.isArray(items)) throw new Error('GitHub returned an unexpected release response.');
   const releases = items.filter(item => !item.draft).map(item => releaseFromApi(item,repository));
   return {releases, hasMore: /;\s*rel="next"/.test(response.headers.get('Link') || '')};
-}
-
-export async function fetchRelease(repository, tag, request = fetch) {
-  if (typeof tag !== 'string' || !tag.trim()) throw new Error('Choose a release tag.');
-  const endpoint = releaseEndpoint(repository).split('?')[0] + '/tags/' + encodeURIComponent(tag);
-  const response = await request(endpoint, {
-    cache: 'no-store', credentials: 'omit', headers: {Accept: 'application/vnd.github.full+json'}, signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error(response.status === 404 ? 'This release was not found on GitHub.' : 'Could not load this release. Try again or use the GitHub link.');
-  return releaseFromApi(await response.json(),repository);
 }
