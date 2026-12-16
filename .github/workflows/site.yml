@@ -50,6 +50,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event_name == 'repository_dispatch' && 'main' || github.sha }}
+          fetch-depth: 2
+      - name: Keep generated recordings owned by CI
+        if: github.event_name == 'pull_request'
+        shell: pwsh -NoProfile -File {0}
+        env:
+          RECORDING_BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: |
+          $changed = @(git diff --name-only $env:RECORDING_BASE_COMMIT HEAD -- output/modules/)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not inspect generated output changes.' }
+          if ($changed.Count -gt 0) {
+              throw 'Generated module packages must be committed by Record module on main. Keep them out of source pull requests.'
+          }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.22.3'

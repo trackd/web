@@ -19,6 +19,7 @@ $ErrorActionPreference = 'Stop'
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) ('web-recording-save-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($testRoot)
 $saveScript = Join-Path (Split-Path $PSScriptRoot -Parent) tools/Save-RecordingArtifact.ps1
+$previousActions = $env:GITHUB_ACTIONS
 function Invoke-TestGit {
     param([string]$Path, [string[]]$Argument)
     $result = & git -C $Path @Argument 2>&1
@@ -44,6 +45,16 @@ function Assert-RejectedArtifact {
     }
 }
 try {
+    $env:GITHUB_ACTIONS = $null
+    $localRejected = $false
+    try {
+        & $saveScript -ArtifactPath $testRoot -RepositoryPath $testRoot -ExpectedCommit ('a' * 40)
+    }
+    catch {
+        $localRejected = $_.Exception.Message -like 'Recording persistence is CI-only.*'
+    }
+    if (-not $localRejected) { throw 'Local recording persistence must be rejected before any repository writes.' }
+    $env:GITHUB_ACTIONS = 'true'
     $remote = Join-Path $testRoot remote.git
     $checkout = Join-Path $testRoot checkout
     $artifact = Join-Path $testRoot artifact
@@ -53,13 +64,14 @@ try {
     Invoke-TestGit $checkout @('init', '--quiet', '--initial-branch=main') | Out-Null
     Invoke-TestGit $checkout @('config', 'core.autocrlf', 'true') | Out-Null
     Copy-Item -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) .gitattributes) -Destination (Join-Path $checkout .gitattributes)
+    Copy-Item -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) .gitignore) -Destination (Join-Path $checkout .gitignore)
     $config = @{ modules = @(@{ slug = 'Alpha'; version = '1.0'; documentationPath = 'output/modules/Alpha/1.0' }, @{ slug = 'Beta'; version = '1.0' }) }
     & (Join-Path $PSScriptRoot Set-TestRegistration.ps1) -Root $checkout -Module $config.modules
     [void][IO.Directory]::CreateDirectory((Join-Path $checkout output/modules/Alpha/1.0))
     Set-Content -LiteralPath (Join-Path $checkout output/modules/Alpha/1.0/content.txt) -Value before
     Set-Content -LiteralPath (Join-Path $checkout output/modules/Alpha/1.0/obsolete.raw.cast) -Value 'Old unindexed recording'
     Set-Content -LiteralPath (Join-Path $checkout README.md) -Value 'Authored source must be preserved.'
-    Invoke-TestGit $checkout @('add', '--force', '--', '.gitattributes', 'README.md', 'site.json', 'input', 'output/modules/Alpha/1.0/content.txt', 'output/modules/Alpha/1.0/obsolete.raw.cast') | Out-Null
+    Invoke-TestGit $checkout @('add', '--force', '--', '.gitattributes', '.gitignore', 'README.md', 'site.json', 'input', 'output/modules/Alpha/1.0/content.txt', 'output/modules/Alpha/1.0/obsolete.raw.cast') | Out-Null
     Invoke-TestGit $checkout @('-c', 'user.name=Test', '-c', 'user.email=test@example.test', 'commit', '--quiet', '-m', 'Initial source') | Out-Null
     Invoke-TestGit $checkout @('remote', 'add', 'origin', $remote) | Out-Null
     Invoke-TestGit $checkout @('push', '--quiet', 'origin', 'main') | Out-Null
@@ -156,9 +168,10 @@ try {
     if ((Invoke-TestGit $remote @('show', 'refs/heads/main:README.md')) -ne 'A newer authored change.') {
         throw 'Concurrent source was not preserved.'
     }
-    Write-Output 'PASS 9 recording persistence checks against an independent local Git remote'
+    Write-Output 'PASS CI-only persistence and 9 recording persistence checks against an independent local Git remote'
 }
 finally {
+    $env:GITHUB_ACTIONS = $previousActions
     $resolvedRoot = [IO.Path]::GetFullPath($testRoot)
     $temporaryRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
     if (-not $resolvedRoot.StartsWith($temporaryRoot, [StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($resolvedRoot) -notlike 'web-recording-save-*') {

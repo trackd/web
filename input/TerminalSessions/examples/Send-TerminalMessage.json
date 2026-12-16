@@ -19,7 +19,12 @@
     },
     {
       "title": "Inspect the session that failed",
-      "command": "$results | Where-Object Success -EQ $false | Format-List ComputerName, SessionId, UserName, Error, NativeErrorCode",
+      "command": [
+        "$failed = $results | Where-Object Success -EQ $false",
+        "$failed",
+        "$failed.Error",
+        "$failed.NativeErrorCode"
+      ],
       "holdMilliseconds": 4000,
       "timeoutSeconds": 30
     }

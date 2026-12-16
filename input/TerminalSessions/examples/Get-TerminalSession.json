@@ -35,8 +35,12 @@
       "timeoutSeconds": 30
     },
     {
-      "title": "Show every property of one session",
-      "command": "$farm[0] | Format-List",
+      "title": "Read a disconnected session's idle time in hours",
+      "command": [
+        "$farm[2]",
+        "# IdleTime remains a TimeSpan behind the compact table value",
+        "$farm[2].IdleTime.TotalHours"
+      ],
       "holdMilliseconds": 3500,
       "timeoutSeconds": 30
     }

@@ -43,6 +43,9 @@ examples, and exports a portable package. The controller restores only the selec
 module's sources and explicitly locked dependencies. A command refresh restores
 its cache from the existing package and preserves every unselected recording.
 The run directory is printed and retained for review; nothing is pushed or published.
+Generated module output is ignored locally. Only the GitHub Actions persistence
+job commits it, using explicit force-staging after validation. Source pull requests
+must not include generated module packages, including edits to tracked recordings.
 
 Each curated example is one `examples/<command>.json` playbook. Its `documentation`
 object owns the title, use case, observations and capture overrides. Module and
@@ -139,6 +142,18 @@ reuse the existing recordings. Use the manual **Refresh documentation recordings
 workflow to deliberately re-record after a recorder or harness change. Successful persistence sends
 `documentation-recorded`, which publishes the site. Staging branches do not publish.
 
+For a newly published Gallery version, run **Record module** on `main` with the
+module name and exact version, leaving the command filter empty. For example:
+
+```powershell
+gh workflow run record-module.yml --repo trackd/web --ref main -f module=TerminalSessions -f version=0.3.0
+```
+
+The run updates the package lock, generates help and recordings under the new
+version, commits the validated output and publishes the site. Previous versions
+remain available. The site discovers the new output automatically; there is no
+separate version index to edit. Merge example changes before starting this run.
+
 A source release can notify the site after its Gallery publication:
 
 ```yaml
@@ -158,7 +173,7 @@ are in `tools/templates/`. Recording uses read-only credentials; persistence wri
 only after validation. The reviewed recorder ZIP contains runtime modules and licenses,
 not private Rewind source.
 
-Release notes and the blog are rendered at build time. Release notifications and a
+Release notes and Notes are rendered at build time. Release notifications and a
 30-minute comparison refresh notes without re-recording examples. Visitors need no
 GitHub token; failed refreshes leave the last deployed website available.
 

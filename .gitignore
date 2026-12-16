@@ -1,7 +1,7 @@
-# Include authored inputs and generated packages even with global media ignores.
+# Include authored inputs even with global media ignores.
 !output/
-!output/modules/
-!output/modules/**
+# Only CI persistence force-stages generated documentation packages.
+/output/modules/
 !input/**
 
 !src/**
