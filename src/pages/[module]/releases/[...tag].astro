@@ -1,7 +1,7 @@
 ---
 import {releasePages} from '../../../lib/release-pages.mjs';
 import ReleasePage from '../../../components/ReleasePage.astro';
-export async function getStaticPaths(){return (await releasePages()).filter(({release})=>release.tag!=='read').map(({module,release})=>({params:{module:module.slug,tag:release.tag},props:{module,release}}));}
+export async function getStaticPaths(){return (await releasePages()).map(({module,release})=>({params:{module:module.slug,tag:release.tag},props:{module,release}}));}
 const {module,release}=Astro.props;
 ---
 <ReleasePage module={module} release={release}/>

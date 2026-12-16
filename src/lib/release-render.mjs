@@ -1,4 +1,4 @@
-import {releasePagePath} from '../../assets/releases-api.js';
+import {releasePagePath} from './releases-api.mjs';
 import {newestUpdates,releaseSummary} from './update-feed.mjs';
 import {cachedReleaseHtml} from './release-html.mjs';
 
@@ -29,4 +29,3 @@ export function notesFeed(site,records,origin,base='') {
   const items=updates(site,records).slice(0,100).map(item=>`<item><title>${escape(item.title)}</title><link>${escape(url(item.url))}</link><guid>${escape(item.guid??url(item.url))}</guid><pubDate>${new Date(item.date).toUTCString()}</pubDate><description>${escape(item.summary)}</description></item>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${escape(site.title)} notes</title><link>${escape(url('/notes/'))}</link><description>${escape(site.description)}</description><language>en</language>${items}</channel></rss>`;
 }
-

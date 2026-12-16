@@ -14,19 +14,18 @@ function fixture(t) {
   const write=(path,data)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),data);};
   const initial=[{module,release:release('v1')}];
   const site={url:'https://example.test',basePath:'/nested',title:'trackd',description:'Docs',modules:[module],snapshots:[{...module,path:'/Alpha/versions/0.9',version:'0.9'}],posts:[{slug:'example',title:'An example',date:'2026-12-15',summary:'A note'}]};
-  const shell='<!doctype html><html><head><title>Release</title><meta name="description" content="old"><meta property="og:title" content="old"><meta property="og:description" content="old"><meta property="og:url" content="old"><link rel="canonical" href="old"></head><body><header>Brand</header><article data-refresh-release data-release-page></article><div data-release-fallback>Loading<script>throw Error("fallback")</script></div><footer>Footer</footer></body></html>';
-  write('Alpha/releases/read/index.html',shell);
+  const shell='<!doctype html><html><head><title>Release</title><meta name="description" content="old"><meta property="og:title" content="old"><meta property="og:description" content="old"><meta property="og:url" content="old"><link rel="canonical" href="old"></head><body><header>Brand</header><article data-refresh-release></article><footer>Footer</footer></body></html>';
+  write('release-template/index.html',shell);
   write('Alpha/releases/v1/index.html','Old page');
   for(const path of ['Alpha/releases/index.html','Alpha/versions/0.9/releases/index.html'])write(path,'<html><section data-refresh-release-list>Old list</section></html>');
   write('notes/index.html','<html><div data-refresh-notes>Old cards</div></html>');
   write('notes/feed.xml','old');write('blog/feed.xml','old');
   write('sitemap.xml','<urlset><url><loc>https://example.test/nested/Alpha/releases/v1/</loc></url><url><loc>https://example.test/nested/Alpha/cmdlets/get-alpha/</loc></url></urlset>');
-  write('release-cache/Alpha.json',JSON.stringify({releases:initial.map(record=>record.release)}));
-  write('release-cache.json',JSON.stringify({signature:releaseCacheSignature(initial)}));
+  write('release-refresh.json',JSON.stringify({version:2,sourceCommit:'a'.repeat(40),origin:site.url,base:site.basePath,title:site.title,description:site.description,modules:[module],posts:site.posts,lists:[...site.modules,...site.snapshots].map(item=>({slug:item.slug,path:item.path.replace(/^\//,'')+'/releases/index.html'})),releasePaths:['Alpha/releases/v1/index.html'],signature:releaseCacheSignature(initial)}));
   write('documentation/Alpha/recordings/example.cast.zst',Buffer.from([0,255,42,128]));
   write('assets/player/addon.js','pinned-player');write('fullscreen/designer/app.wasm',Buffer.from([1,2,3]));
   write('Alpha/cmdlets/get-alpha/index.html','command help');
-  prepareReleaseRefresh(root,site,{sourceCommit:'a'.repeat(40)});
+  prepareReleaseRefresh(root);
   return {root,initial,write,read:path=>readFileSync(join(root,path),'utf8')};
 }
 test('unchanged release data leaves every deployed byte untouched',t=>{
@@ -47,13 +46,14 @@ test('new and edited releases refresh real pages, lists, Notes, feeds and sitema
   assert.ok(f.read('Alpha/releases/v1/index.html').includes('Corrected notes'));
   for(const path of ['Alpha/releases/index.html','Alpha/versions/0.9/releases/index.html','notes/index.html','notes/feed.xml','blog/feed.xml','sitemap.xml'])assert.ok(f.read(path).includes('/nested/Alpha/releases/v2/'),path);
   const after=siteHashes(f.root);
-  for(const path of ['documentation/Alpha/recordings/example.cast.zst','assets/player/addon.js','fullscreen/designer/app.wasm','Alpha/cmdlets/get-alpha/index.html','Alpha/releases/read/index.html'])assert.equal(before.get(path),after.get(path),path);
+  for(const path of ['documentation/Alpha/recordings/example.cast.zst','assets/player/addon.js','fullscreen/designer/app.wasm','Alpha/cmdlets/get-alpha/index.html'])assert.equal(before.get(path),after.get(path),path);
 });
-test('deleted and unpublished releases disappear without removing the reader or fixed sitemap entries',t=>{
+test('deleted and unpublished releases disappear without removing fixed sitemap entries',t=>{
   const f=fixture(t);
   refreshReleaseSite(f.root,[]);
   assert.equal(existsSync(join(f.root,'Alpha/releases/v1/index.html')),false);
-  assert.ok(existsSync(join(f.root,'Alpha/releases/read/index.html')));
+  assert.equal(existsSync(join(f.root,'release-template/index.html')),false);
+  assert.doesNotMatch(f.read('release-refresh.json'),/Initial notes|Corrected notes|release-cache/);
   assert.ok(f.read('sitemap.xml').includes('/Alpha/cmdlets/get-alpha/'));
   assert.ok(!f.read('sitemap.xml').includes('/releases/v1/'));
   assert.ok(f.read('notes/index.html').includes('An example'));

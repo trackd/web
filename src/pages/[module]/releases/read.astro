@@ -1,7 +1,0 @@
----
-import {site} from '../../../lib/catalog.mjs';
-import ReleasePage from '../../../components/ReleasePage.astro';
-export function getStaticPaths(){return site.modules.map(module=>({params:{module:module.slug},props:{module}}));}
-const {module}=Astro.props;
----
-<ReleasePage module={module}/>

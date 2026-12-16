@@ -1,5 +1,5 @@
 import {parse, ELEMENT_NODE, TEXT_NODE, DOCUMENT_NODE} from 'ultrahtml';
-import {allowed,blocked,releaseContentUrl} from '../../assets/release-markdown.js';
+import {allowed,blocked,releaseContentUrl} from './release-policy.mjs';
 
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function decode(value) {

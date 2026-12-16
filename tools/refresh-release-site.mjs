@@ -5,7 +5,7 @@ import {refreshReleaseSite,siteHashes} from '../src/lib/release-refresh.mjs';
 
 const root=resolve(process.argv[2]??''),force=process.argv.includes('--force');
 const manifest=JSON.parse(readFileSync(join(root,'release-refresh.json'),'utf8'));
-if(manifest.version!==1)throw Error('The published site needs one full build to enable lightweight release refreshes.');
+if(manifest.version!==2)throw Error('The published site needs one full build to enable lightweight release refreshes.');
 const request=(url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(30000),headers:{...options.headers,...(process.env.GH_TOKEN?{Authorization:`Bearer ${process.env.GH_TOKEN}`}:{})}});
 const records=await collectReleases(manifest.modules,request);
 const before=siteHashes(root);
@@ -13,7 +13,7 @@ const result=refreshReleaseSite(root,records,{force});
 const after=siteHashes(root);
 const changed=[...new Set([...before.keys(),...after.keys()])].filter(path=>before.get(path)!==after.get(path));
 const newManifest=JSON.parse(readFileSync(join(root,'release-refresh.json'),'utf8'));
-const allowed=new Set(['release-refresh.json','release-cache.json','notes/index.html','notes/feed.xml','blog/feed.xml','sitemap.xml',...manifest.lists.map(list=>list.path),...manifest.releasePaths,...newManifest.releasePaths,...manifest.modules.map(module=>`release-cache/${module.slug}.json`)]);
+const allowed=new Set(['release-refresh.json','notes/index.html','notes/feed.xml','blog/feed.xml','sitemap.xml',...manifest.lists.map(list=>list.path),...manifest.releasePaths,...newManifest.releasePaths]);
 for(const path of changed)if(!allowed.has(path))throw Error('Release refresh modified protected site content: '+path);
 const report={...result,baselineSourceCommit:manifest.sourceCommit,changedFiles:changed,unchangedFiles:[...before.keys()].filter(path=>before.get(path)===after.get(path)).length};
 writeFileSync(join(dirname(root),'release-refresh-report.json'),JSON.stringify(report,null,2));

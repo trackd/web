@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {fetchReleases} from '../../assets/releases-api.js';
+import {fetchReleases} from './releases-api.mjs';
 
 export function releaseCacheSignature(records) {
   const values=records.map(({module,release})=>({module:module.slug,tag:release.tag,name:release.name,body:release.body,url:release.url,published:release.published,prerelease:release.prerelease})).sort((a,b)=>(a.module+'/'+a.tag).localeCompare(b.module+'/'+b.tag));

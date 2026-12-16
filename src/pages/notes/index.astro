@@ -13,7 +13,6 @@ const releases=await releasePages();
   <section>
     <p><a href={`${base}/notes/feed.xml`}>RSS feed</a></p>
     <div class="cards" data-refresh-notes set:html={noteCards(site,releases,base)}/>
-    <p class="scope">Release notes refresh about every 30 minutes.</p>
   </section>
   <details><summary>Release notes by module</summary><ul>{site.modules.map(module=><li><a href={`${module.repository}/releases`}>{module.name}</a> · <a href={`${module.repository}/releases.atom`}>Atom feed</a></li>)}</ul></details>
 

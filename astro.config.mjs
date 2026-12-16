@@ -47,7 +47,7 @@ export default defineConfig({
         }
         await stageSharing(process.cwd(),site);
       },
-      'astro:build:done':({dir})=>prepareReleaseRefresh(fileURLToPath(dir),site,{origin,base,sourceCommit:process.env.GITHUB_SHA??''})
+      'astro:build:done':({dir})=>prepareReleaseRefresh(fileURLToPath(dir))
     }
   }]
 });

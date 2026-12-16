@@ -1,6 +1,6 @@
 import {site} from '../lib/catalog.mjs';
 import {releasePages} from '../lib/release-pages.mjs';
-import {releasePagePath} from '../../assets/releases-api.js';
+import {releasePagePath} from '../lib/releases-api.mjs';
 
 export async function GET({site: origin}) {
   const base=(process.env.DOCS_BASE_PATH??site.basePath??'').replace(/\/$/,'');
