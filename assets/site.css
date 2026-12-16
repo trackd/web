@@ -24,3 +24,8 @@ header nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;
   header { gap:6px; padding-inline:10px; }
   header nav { gap:8px; font-size:13px; }
 }
+.release{padding:24px 0;border-top:1px solid var(--line)}
+.release time{font-size:14px;color:var(--muted)}
+.release h2{margin:8px 0 12px}
+.release p{margin:0 0 14px;max-width:75ch}
+.release-link{color:var(--accent);font-weight:600}
