@@ -173,8 +173,15 @@ are in `tools/templates/`. Recording uses read-only credentials; persistence wri
 only after validation. The reviewed recorder ZIP contains runtime modules and licenses,
 not private Rewind source.
 
+**Refresh release notes** also checks registered GitHub repositories for missing
+stable release recordings going back to each module's first documented version.
+Once the exact package is available in PowerShell
+Gallery, trackd/web queues **Record module** with the existing playbooks. Missing
+packages are checked again on the next run. This requires no secrets in the
+module repositories. Use **Run workflow** to check manually.
+
 Release notes refresh separately from the documentation build. **Refresh release
-notes** checks GitHub every 30 minutes. When notes change, it restores the deployed
+notes** checks GitHub hourly. When notes change, it restores the deployed
 site and updates release pages, module lists, Notes, feeds and the sitemap. It does
 not build Astro, the designer, or recordings. Unchanged notes skip deployment.
 Visitors need no GitHub token. A failed refresh leaves the published site in place.

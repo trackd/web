@@ -2,7 +2,7 @@ name: Refresh release notes
 run-name: Refresh release cache${{ inputs.force && ' (forced verification)' || '' }}
 on:
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '17 * * * *'
   repository_dispatch:
     types: [release-notes, module-release]
   workflow_dispatch:
@@ -17,6 +17,20 @@ concurrency:
   group: github-pages
   cancel-in-progress: false
 jobs:
+  discover:
+    if: github.ref == 'refs/heads/main' && github.event.action != 'module-release'
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Discover published module versions
+        shell: pwsh -NoProfile -File {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/Find-ModuleRelease.ps1 -Verbose
   refresh:
     if: github.ref == 'refs/heads/main'
     outputs:

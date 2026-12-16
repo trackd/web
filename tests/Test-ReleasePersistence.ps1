@@ -103,7 +103,19 @@ try {
         if (-not $rejectedArchive) { throw }
     }
     if (-not $rejectedArchive -or (Invoke-CheckedGit $checkout @('status', '--porcelain'))) { throw 'Archived version replacement was accepted or modified source.' }
-    Write-Output 'PASS release persistence, version retention, archived replacement rejection and verified local push'
+    $missingArchive = Join-Path $artifact output/modules/Demo/1.0.5
+    [void][IO.Directory]::CreateDirectory($missingArchive)
+    @{ format = 'rewind-docs'; version = 2; id = 'Demo'; module = @{ version = '1.0.5' }; files = @() } |
+        ConvertTo-Json -Depth 10 | Set-Content (Join-Path $missingArchive rewind-docs.json)
+    Copy-Item -LiteralPath (Join-Path $checkout input/Demo/module.lock.json) -Destination (Join-Path $artifact input/Demo/module.lock.json) -Force
+    $archive = & $save -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $result[-1].Commit -ModuleName Demo -Version '1.0.5'
+    $archiveIndex = Invoke-CheckedGit $remote @('show', 'refs/heads/main:output/modules/Demo/1.0.5/rewind-docs.json')
+    $archiveLock = Invoke-CheckedGit $remote @('show', 'refs/heads/main:input/Demo/module.lock.json')
+    if (-not $archive[-1].Changed -or ($archiveIndex -join "`n" | ConvertFrom-Json).module.version -cne '1.0.5' -or
+        ($archiveLock -join "`n" | ConvertFrom-Json).packages[0].version -cne '1.1.0') {
+        throw 'A missing archive was not published with the active lock preserved.'
+    }
+    Write-Output 'PASS release persistence, archive backfill, archived replacement rejection and verified local push'
 }
 finally {
     $env:GITHUB_ACTIONS = $previousActions

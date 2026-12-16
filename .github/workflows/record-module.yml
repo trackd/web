@@ -1,5 +1,5 @@
 name: Record module
-run-name: Record ${{ inputs.module }}${{ inputs.command && format(' / {0}', inputs.command) || '' }}
+run-name: Record ${{ inputs.module }}${{ inputs.version && format(' @ {0}', inputs.version) || '' }}${{ inputs.command && format(' / {0}', inputs.command) || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -45,25 +45,14 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
           dotnet-version: '10.0.405'
-      - name: Lock requested Gallery release
-        if: inputs.version != ''
-        shell: pwsh -NoProfile -File {0}
-        env:
-          DOCS_MODULE: ${{ inputs.module }}
-          DOCS_VERSION: ${{ inputs.version }}
-        run: ./tools/Update-RecordingModule.ps1 -Module $env:DOCS_MODULE -Version $env:DOCS_VERSION
-      - name: Restore pinned recording inputs
-        shell: pwsh -NoProfile -File {0}
-        env:
-          DOCS_MODULE: ${{ inputs.module }}
-        run: ./tools/Initialize-RecordingInput.ps1 -Destination ./inputs -Module $env:DOCS_MODULE
       - name: Record and validate module packages
         shell: pwsh -NoProfile -File {0}
         env:
           DOCS_MODULE: ${{ inputs.module }}
           DOCS_COMMAND: ${{ inputs.command }}
+          DOCS_VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
-        run: ./tools/Invoke-RecordingRefresh.ps1 -BundleRoot ./inputs -Destination ./.local/recording-refresh -Module $env:DOCS_MODULE -CommandName $env:DOCS_COMMAND
+        run: ./tools/Record-Module.ps1 -Module $env:DOCS_MODULE -CommandName $env:DOCS_COMMAND -Version $env:DOCS_VERSION -RunPath ./.local/recording
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.22.3'
@@ -86,7 +75,7 @@ jobs:
           ./tests/Test-CaptureRetry.ps1
           ./tests/Test-RecordingRelease.ps1
           ./tests/Test-ReleasePersistence.ps1
-          ./tests/Test-DocumentationDefaults.ps1 -RecorderRoot ./inputs/recorder
+          ./tests/Test-DocumentationDefaults.ps1 -RecorderRoot ./.local/recording/inputs/recorder
           ./tests/Test-RecordingPersistence.ps1
           npm run build
           if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }
@@ -103,20 +92,22 @@ jobs:
             output/modules
             input/*/module.lock.json
             input/runtime.lock.json
-            inputs/inputs.sha256.json
-            inputs/restoration.json
-            inputs/modules/PublicGit/provenance.json
-            .local/recording-refresh
+            .local/recording/inputs/inputs.sha256.json
+            .local/recording/inputs/restoration.json
+            .local/recording/inputs/modules/PublicGit/provenance.json
+            .local/recording/results
           include-hidden-files: true
           if-no-files-found: error
       - name: Select this module's validated output for persistence
         shell: pwsh -NoProfile -File {0}
         env:
           DOCS_MODULE: ${{ inputs.module }}
+          DOCS_VERSION: ${{ inputs.version }}
         run: |
           $module = (& ./tools/Get-SiteConfiguration.ps1 -Module $env:DOCS_MODULE).modules[0]
           $identity = $module.documentationId ?? $module.slug
-          $relative = "output/modules/$identity/$($module.version)"
+          $version = if ($env:DOCS_VERSION) { $env:DOCS_VERSION } else { $module.version }
+          $relative = "output/modules/$identity/$version"
           $target = Join-Path .local/persist $relative
           [void][IO.Directory]::CreateDirectory((Split-Path $target -Parent))
           Copy-Item -LiteralPath $relative -Destination $target -Recurse
@@ -149,8 +140,9 @@ jobs:
         shell: pwsh -NoProfile -File {0}
         env:
           DOCS_MODULE: ${{ inputs.module }}
+          DOCS_VERSION: ${{ inputs.version }}
           RECORDING_BASE_COMMIT: ${{ github.sha }}
-        run: ./tools/Save-RecordingArtifact.ps1 -ArtifactPath ./.local/recording-source -ExpectedCommit $env:RECORDING_BASE_COMMIT -ModuleName $env:DOCS_MODULE
+        run: ./tools/Save-RecordingArtifact.ps1 -ArtifactPath ./.local/recording-source -ExpectedCommit $env:RECORDING_BASE_COMMIT -ModuleName $env:DOCS_MODULE -Version $env:DOCS_VERSION
       - name: Publish persisted documentation
         shell: pwsh -NoProfile -File {0}
         env:

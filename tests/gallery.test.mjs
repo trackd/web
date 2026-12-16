@@ -27,7 +27,8 @@ test('fullscreen uses its published lowercase identity and routes',()=>{
   const layout=module.commands.find(command=>command.help.name==='Invoke-Tui').primary;
   assert.equal(layout.id,'fullscreen.layout-workflow');
   assert.equal(layout.meta.cast,'fullscreen.layout-workflow.cast.zst');
-  assert.equal(layout.sourceRoot,'examples/fullscreen.layout-workflow');
+  assert.equal(layout.metadataPath,'recordings/fullscreen.layout-workflow.cast.zst.playback.json');
+  assert.equal(layout.detailsMetadataPath,'rewind-docs.json');
   for(const file of module.packageIndex.files)assert.ok(!file.path.split('/').some(part=>/^Fullscreen(?:\.|$)/.test(part)),'Noncanonical module URL: '+file.path);
   assert.ok(site.snapshots.filter(snapshot=>snapshot.slug==='fullscreen').every(snapshot=>snapshot.path.startsWith('/fullscreen/versions/')));
   for(const command of module.commands)for(const match of (command.help.syntax??'').matchAll(/\b(\w+)\\/g))assert.equal(match[1],module.name);

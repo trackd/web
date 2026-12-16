@@ -1,7 +1,6 @@
 import {readFileSync,readdirSync,existsSync,mkdirSync,cpSync,writeFileSync,rmSync} from 'node:fs';
 import {resolve,relative,isAbsolute,dirname,join} from 'node:path';
 import {createHash} from 'node:crypto';
-import {readDocumentationPackage} from './documentation-package.mjs';
 export const root=resolve(process.env.DOCS_CONTENT_ROOT??process.cwd());
 export function within(base,path) {
   const target=resolve(base,path),part=relative(resolve(base),target);
@@ -49,54 +48,88 @@ export function loadCatalog(directory) {
     const latest=paths.map(path=>({path,version:json(join(directory,path,'rewind-docs.json')).module.version})).sort(newestFirst)[0].path;
     module.documentationPath=latest;
     const loaded=paths.map(documentationPath=>{
-    const packageRoot=within(directory,documentationPath),resources=readDocumentationPackage(packageRoot),index=resources.index;
-    if(index.format!=='rewind-docs'||![1,2].includes(index.version))throw Error('Unsupported Rewind.Docs package');
+    const packageRoot=within(directory,documentationPath),index=json(join(packageRoot,'rewind-docs.json'));
+    const normalized=index.version===3;
+    if(index.format!=='rewind-docs'||![1,2,3].includes(index.version))throw Error('Unsupported Rewind.Docs package');
     versionParts(index.module.version);
     if(index.module.version!==documentationPath.split('/').at(-1))throw Error('Package version differs from its output directory');
     if(index.id!==(module.documentationId??module.slug))throw Error('Documentation package module identity mismatch');
-    const indexed=new Set();
+    const indexed=new Map();
     for(const file of index.files) {
       if(indexed.has(file.path))throw Error('Duplicate package resource');
-      indexed.add(file.path);
+      indexed.set(file.path,file.sha256);
       const path=within(packageRoot,file.path);
-      if(createHash('sha256').update(resources.bytes(file.path)).digest('hex')!==file.sha256)throw Error('Package integrity failed: '+file.path);
+      if(createHash('sha256').update(readFileSync(path)).digest('hex')!==file.sha256)throw Error('Package integrity failed: '+file.path);
     }
     function readIndexed(path) {
       if(!indexed.has(path))throw Error('Unindexed documentation resource: '+path);
-      return JSON.parse(resources.bytes(path).toString('utf8').replace(/^\uFEFF/,''));
+      return json(within(packageRoot,path));
+    }
+    const sources=new Map();
+    if(normalized) {
+      for(const [hash,value] of Object.entries(index.sources)) {
+        const actual=typeof value==='string'?createHash('sha256').update(value).digest('hex'):indexed.get(value.file);
+        if(hash!==actual)throw Error('Captured source integrity failed');
+        sources.set(hash,value);
+      }
+      for(const entry of index.recordings) {
+        for(const hash of Object.values(entry.inputs))if(!sources.has(hash))throw Error('Missing captured source');
+      }
+    }
+    function capturedSource(hash) {
+      if(!sources.has(hash))throw Error('Missing captured source');
+      const value=sources.get(hash);
+      return typeof value==='string'?value:readFileSync(within(packageRoot,value.file),'utf8');
     }
     const byId=new Map(index.recordings.map(entry=>[entry.id,entry]));
     function recording(id,command) {
       const entry=byId.get(id);
       if(!entry)throw Error('Unknown recording association: '+id);
-      const meta=typeof entry.metadata==='string'?readIndexed(entry.metadata):entry.metadata;
+      const meta=typeof entry.metadata==='string'?readIndexed(entry.metadata):{...entry.metadata};
+      if(normalized) {
+        meta.sha256=indexed.get('recordings/'+meta.cast);
+        meta.player=meta.cast.endsWith('.rewind.zst')?'addon':'official';
+        if(meta.player==='addon')meta.bundle=meta.cast;
+        meta.imageCount??=0;
+        meta.kind??='cmdlet';
+      }
       if(!['official','addon'].includes(meta.player))throw Error('Unknown recording player');
       for(const path of [meta.cast,meta.bundle].filter(Boolean))if(!indexed.has('recordings/'+path))throw Error('Missing recording resource: '+path);
-      const exampleRoot=within(packageRoot,entry.sourceRoot),bookPath=within(exampleRoot,entry.playbook),book=readIndexed(entry.sourceRoot+'/'+entry.playbook);
-      const sourcePath=path=>{
-        const logical=relative(exampleRoot,resolve(dirname(bookPath),path)).replaceAll('\\','/');
+      const exampleRoot=normalized?packageRoot:within(packageRoot,entry.sourceRoot);
+      const bookPath=within(exampleRoot,entry.playbook);
+      const book=normalized?JSON.parse(capturedSource(entry.inputs[entry.playbook]).replace(/^\uFEFF/,'')):readIndexed(entry.sourceRoot+'/'+entry.playbook);
+      const readSource=path=>{
+        const target=within(exampleRoot,resolve(dirname(bookPath),path));
+        const logical=relative(exampleRoot,target).replaceAll('\\','/');
+        if(normalized)return capturedSource(entry.inputs[logical]).replace(/^\uFEFF/,'');
         const shared=entry.sharedInputs?.find(input=>input.path===logical);
         if(shared&&!indexed.has(shared.resource))throw Error('Unindexed shared captured input');
-        return shared?within(packageRoot,shared.resource):within(exampleRoot,logical);
+        return readFileSync(shared?within(packageRoot,shared.resource):target,'utf8').replace(/^\uFEFF/,'');
       };
-      const readSource=path=>resources.bytes(relative(packageRoot,sourcePath(path)).replaceAll('\\','/')).toString('utf8').replace(/^\uFEFF/,'');
-      const source=meta.sourceCode??(book.steps?.some(step=>Object.hasOwn(step,'command'))?book.steps.map(step=>step.scriptPath?readSource(step.scriptPath):Array.isArray(step.command)?step.command.join('\n'):step.command??'').join('\n\n'):book.scriptPath?readSource(book.scriptPath):'');
-      const hooks=meta.sourceHooks??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readSource(book[key])}));
-      const informationPath=entry.sourceRoot+'/'+(command??entry.commands[0])+'.example.json';
-      const authoredInformationPath=join(directory,module.inputPath,'examples',(command??entry.commands[0])+'.example.json');
+      const source=(normalized&&entry.code?capturedSource(entry.code):meta.sourceCode)??(book.steps?.some(step=>Object.hasOwn(step,'command'))?book.steps.map(step=>step.scriptPath?readSource(step.scriptPath):Array.isArray(step.command)?step.command.join('\n'):step.command??'').join('\n\n'):book.scriptPath?readSource(book.scriptPath):'');
+      const hooks=(normalized?(entry.hooks??[]).map(hook=>({name:hook.name,source:capturedSource(hook.source)})):meta.sourceHooks)??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readSource(book[key])}));
+      const informationName=command+'.example.json';
+      const authoredInformationPath=join(directory,module.inputPath,'examples',informationName);
       const authoredBookPath=within(directory,module.inputPath+'/examples/'+entry.playbook);
       const authoredInformation=documentationPath===module.documentationPath&&existsSync(authoredBookPath)?json(authoredBookPath).documentation:null;
-      const capturedInformation=entry.sharedInputs?.find(input=>input.path===(command??entry.commands[0])+'.example.json')?.resource??informationPath;
-      const information=authoredInformation??book.documentation??(documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):indexed.has(capturedInformation)?readIndexed(capturedInformation):null);
+      const capturedInformation=()=>{
+        if(normalized) {
+          const hash=entry.inputs[informationName];
+          return hash?JSON.parse(capturedSource(hash).replace(/^\uFEFF/,'')):null;
+        }
+        const path=entry.sharedInputs?.find(input=>input.path===informationName)?.resource??entry.sourceRoot+'/'+informationName;
+        return indexed.has(path)?readIndexed(path):null;
+      };
+      const information=authoredInformation??book.documentation??(documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):capturedInformation());
       return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataPath:'recordings/'+meta.cast+'.playback.json',detailsMetadataPath:typeof entry.metadata==='string'?entry.metadata:'rewind-docs.json'};
     }
     const commands=index.commands.map(command=>{
-      const help=readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;
+      const help=normalized?{...command.help,name:command.name}:readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;
       if(typeof help.syntax==='string')help.syntax=help.syntax.replaceAll(index.id+'\\',module.name+'\\');
       const additional=command.examples.filter(id=>id!==command.primary).map(id=>recording(id,command.name));
       return {help,primary,additional,hasAddon:[primary,...additional].some(example=>example?.meta.player==='addon')};
     });
-    return {...module,version:index.module.version,commands,packageRoot,packageIndex:index,virtualResources:resources.texts};
+    return {...module,version:index.module.version,commands,packageRoot,packageIndex:index};
     }).sort(newestFirst);
     const unique=[];
     for(const entry of loaded){const previous=unique.find(item=>item.version===entry.version);if(previous){if(JSON.stringify(previous.packageIndex)!==JSON.stringify(entry.packageIndex))throw Error('Conflicting documentation snapshots for '+module.slug+' '+entry.version);}else unique.push(entry);}
@@ -122,7 +155,6 @@ export function stageAssets(directory=root,catalog=loadCatalog(directory),player
     mkdirSync(publicRoot,{recursive:true});
     cpSync(join(module.packageRoot,'rewind-docs.json'),join(publicRoot,'rewind-docs.json'));
     for(const file of module.packageIndex.files) {
-      if(module.virtualResources?.has(file.path))continue;
       const destination=within(publicRoot,file.path);
       mkdirSync(dirname(destination),{recursive:true});cpSync(within(module.packageRoot,file.path),destination);
     }

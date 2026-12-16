@@ -11,6 +11,8 @@ One configured module, or all. TerminalSessions requires Windows.
 New directory for runtime, recorder, modules, plan, examples and integrity evidence.
 .PARAMETER SiteRoot
 Website checkout containing the standalone module inputs.
+.PARAMETER ModuleLockPath
+Optional staged release lock for the selected module.
 .EXAMPLE
 pwsh.exe -NoProfile -File ./tools/Initialize-RecordingInput.ps1 -Destination ./.local/inputs
 .EXAMPLE
@@ -26,7 +28,8 @@ param(
     [Parameter(Mandatory)]
     [string]$Destination,
     [string]$Module = 'all',
-    [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent)
+    [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent),
+    [string]$ModuleLockPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -45,7 +48,7 @@ if ($Module -ne 'all') {
     $resolvedPlan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module -SiteRoot $SiteRoot
     $Module = $resolvedPlan.modules[0].slug
 }
-$lock = & (Join-Path $PSScriptRoot Get-RecordingLock.ps1) -Module $Module -SiteRoot $SiteRoot
+$lock = & (Join-Path $PSScriptRoot Get-RecordingLock.ps1) -Module $Module -SiteRoot $SiteRoot -ModuleLockPath $ModuleLockPath
 if ($lock.version -ne 1) {
     throw 'Unsupported recording input lock.'
 }
@@ -136,7 +139,12 @@ Copy-Item -LiteralPath (Join-Path $siteRoot input/shared-presentation) -Destinat
 $entries = foreach ($registration in $config.modules | Where-Object { $Module -eq 'all' -or ($_.documentationId ?? $_.slug) -ieq $Module }) {
     $identity = $registration.documentationId ?? $registration.slug
     Copy-Item -LiteralPath (Join-Path $siteRoot "input/$identity") -Destination $bundleInputs -Recurse
-    $entry = (& (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $registration.slug -SiteRoot $SiteRoot).modules[0]
+    $entry = if ($resolvedPlan) { $resolvedPlan.modules[0] } else {
+        (& (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $registration.slug -SiteRoot $SiteRoot).modules[0]
+    }
+    if ($ModuleLockPath) {
+        Copy-Item -LiteralPath $ModuleLockPath -Destination (Join-Path $bundleInputs "$identity/module.lock.json")
+    }
     foreach ($name in 'manifestPath', 'examplesPath') {
         if ($entry.$name) {
             $entry.$name = [IO.Path]::GetRelativePath($siteRoot, $entry.$name).Replace('\', '/')

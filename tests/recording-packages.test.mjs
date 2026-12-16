@@ -24,14 +24,14 @@ test('captured dependencies share one resource per logical path and exact versio
     const resources=new Map(module.packageIndex.files.map(file=>[file.path,file]));
     const versions=new Map();
     for(const entry of module.packageIndex.recordings) {
-      for(const input of entry.metadata.inputFingerprint.files.filter(file=>file.role==='example')) {
-        const shared=entry.sharedInputs?.find(reference=>reference.path===input.path);
-        const resource=shared?.resource??`${entry.sourceRoot}/${input.path}`;
-        assert.equal(resources.get(resource)?.sha256,input.sha256,resource+' lost its captured bytes');
-        if(input.path===entry.playbook||input.path.endsWith('.example.json'))continue;
-        const key=input.path+'\0'+input.sha256;
-        if(versions.has(key))assert.equal(resource,versions.get(key),'Duplicated captured dependency: '+input.path);
-        versions.set(key,resource);
+      for(const [path,hash] of Object.entries(entry.inputs)) {
+        const source=module.packageIndex.sources[hash];
+        const actual=typeof source==='string'?createHash('sha256').update(source).digest('hex'):resources.get(source.file)?.sha256;
+        assert.equal(actual,hash,path+' lost its captured bytes');
+        if(typeof source==='string'||path===entry.playbook||path.endsWith('.example.json'))continue;
+        const key=path+'\0'+hash;
+        if(versions.has(key))assert.equal(source.file,versions.get(key),'Duplicated captured dependency: '+path);
+        versions.set(key,source.file);
       }
     }
   }
@@ -40,16 +40,21 @@ test('captured dependencies share one resource per logical path and exact versio
 test('every published example has one compressed recording with unchanged cast bytes and timing',()=>{
   for(const module of site.modules) {
     const index=module.packageIndex;
-    assert.equal(index.version,2);
+    assert.equal(index.version,3);
+    for(const command of module.commands) {
+      for(const example of [command.primary,...command.additional].filter(Boolean)) {
+        if(example.meta.player==='addon')assert.equal(example.meta.bundle,example.meta.cast);
+      }
+    }
     const files=readdirSync(join(module.packageRoot,'recordings')).sort();
     assert.deepEqual(files,index.recordings.map(entry=>entry.metadata.cast).sort());
     for(const entry of index.recordings) {
       const meta=entry.metadata;
-      assert.match(meta.cast,meta.player==='addon'?/\.rewind\.zst$/:/\.cast\.zst$/);
+      assert.match(meta.cast,/\.(cast|rewind)\.zst$/);
       assert.equal(meta.presentation?.sourceCast,undefined);
       const decoded=zstdDecompressSync(readFileSync(join(module.packageRoot,'recordings',meta.cast)),{maxOutputLength:128*1024*1024});
       let cast=decoded;
-      if(meta.player==='addon') {
+      if(meta.cast.endsWith('.rewind.zst')) {
         assert.equal(decoded.subarray(0,8).toString(),'REWIND1\n');
         const length=Number(decoded.readBigInt64LE(8));
         assert.ok(length>0&&length<=decoded.length-16);

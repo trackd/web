@@ -8,6 +8,8 @@ Independent modules can pin different dependency versions in separate runs.
 Input directory identity, or all to combine the registered modules.
 .PARAMETER SiteRoot
 Website checkout containing input/runtime.lock.json.
+.PARAMETER ModuleLockPath
+Optional replacement lock for the selected module.
 .EXAMPLE
 ./tools/Get-RecordingLock.ps1 -Module Sixel
 .EXAMPLE
@@ -18,7 +20,8 @@ One runtime lock with only the required package inventory.
 Does not download, install or execute any package.
 #>
 [CmdletBinding()]
-param([string]$Module = 'all', [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent))
+param([string]$Module = 'all', [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent), [string]$ModuleLockPath)
+if ($ModuleLockPath -and $Module -eq 'all') { throw 'A replacement lock requires one module.' }
 $ErrorActionPreference = 'Stop'
 $lock = Get-Content -LiteralPath (Join-Path $SiteRoot input/runtime.lock.json) -Raw | ConvertFrom-Json
 $directories = if ($Module -eq 'all') {
@@ -30,7 +33,8 @@ else {
 }
 $packages = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::OrdinalIgnoreCase)
 foreach ($directory in $directories) {
-    $moduleLock = Get-Content -LiteralPath (Join-Path $directory.FullName module.lock.json) -Raw | ConvertFrom-Json
+    $lockPath = if ($ModuleLockPath) { $ModuleLockPath } else { Join-Path $directory.FullName module.lock.json }
+    $moduleLock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
     if ($moduleLock.version -ne 1) { throw 'Unsupported module input lock.' }
     foreach ($package in $moduleLock.packages) {
         if ($packages.ContainsKey($package.slug) -and ($packages[$package.slug] | ConvertTo-Json -Compress) -cne ($package | ConvertTo-Json -Compress)) {

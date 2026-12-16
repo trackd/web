@@ -16,6 +16,8 @@ Optional root for reusable per-module recording caches.
 One configured module to refresh, or all to use the plan index.
 .PARAMETER SiteRoot
 Website checkout whose module output is updated.
+.PARAMETER Version
+Expected release version when the bundle uses a staged module lock.
 .EXAMPLE
 ./tools/Invoke-RecordingRefresh.ps1 -BundleRoot ./inputs -Destination ./.local/review-1
 .EXAMPLE
@@ -34,7 +36,8 @@ param(
     [string]$RecordingPath,
     [string]$Module = 'all',
     [string]$CommandName,
-    [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent)
+    [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent),
+    [string]$Version
 )
 
 $ErrorActionPreference = 'Stop'
@@ -59,6 +62,7 @@ if (-not $IsWindows -and -not $IsLinux) {
 $runtime = Join-Path $bundle $(if ($IsWindows) { 'powershell/pwsh.exe' } else { 'powershell/pwsh' })
 $runner = Join-Path $PSScriptRoot Invoke-SiteDocumentation.ps1
 $outputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
+if ($Version -and ($CommandName -or $Module -eq 'all')) { throw 'A release update records one whole module.' }
 if ($CommandName -and $Module -eq 'all') {
     throw 'Select one module when refreshing a command.'
 }
@@ -119,7 +123,7 @@ foreach ($entry in $coverage) {
         }
     }
     $siteModule = $config.modules | Where-Object { $_.slug -ieq $entry.slug -or $_.documentationId -ieq $entry.slug }
-    if ($index.module.version -cne $siteModule.version -or $index.id -cne $entry.slug) { throw 'Generated package differs from the selected locked module.' }
+    if ($index.module.version -cne ($Version ? $Version : $siteModule.version) -or $index.id -cne $entry.slug) { throw 'Generated package differs from the selected locked module.' }
     $target = Join-Path $siteRoot "output/modules/$($entry.slug)/$($index.module.version)"
     if ((Test-Path -LiteralPath (Join-Path $target rewind-docs.json)) -and $index.module.version -cne (Split-Path $siteModule.documentationPath -Leaf)) {
         throw 'Refusing to overwrite an archived module version.'

@@ -14,6 +14,23 @@ $dispatcher = Join-Path $siteRoot tools/Start-ModuleRecording.ps1
 $config = & (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1)
 $expected = @($config.modules | ForEach-Object { $_.documentationId ?? $_.slug })
 $requests = [Collections.Generic.List[string]]::new()
+$releaseRequests = [Collections.Generic.List[string]]::new()
+$galleryVersions = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+[void]$galleryVersions.Add('TextMate 9.0.1')
+[void]$galleryVersions.Add('Sixel 9.0.0')
+$recordingRuns = @(
+    @{ display_title = 'Record Sixel / ConvertTo-Sixel'; status = 'queued' }
+    @{ display_title = 'Record TextMate @ 9.0.0'; status = 'completed'; id = 100 }
+)
+function Find-PSResource {
+    param([string]$Name, [string]$Repository, [string]$Version)
+
+    if ($Repository -cne 'PSGallery' -or $Version -notmatch '^\[([\d.]+)\]$') { throw 'Expected an exact version from Gallery.' }
+    $exactVersion = $Matches[1]
+    if ("$Name $exactVersion" -in $galleryVersions) {
+        [pscustomobject]@{ Version = [version]$exactVersion }
+    }
+}
 $changedPaths = @()
 function git {
     $global:LASTEXITCODE = 0
@@ -27,8 +44,22 @@ function Invoke-RestMethod {
         [Alias('Uri')]$RequestUri,
         [Alias('Headers')]$RequestHeaders,
         $ContentType,
+        $TimeoutSec,
         [Alias('Body')]$RequestBody
     )
+    if ($RequestUri -match '^https://api.github.com/repos/trackd/([A-Za-z0-9_-]+)/releases\?per_page=100&page=1$') {
+        $tags = switch ($Matches[1]) {
+            'TextMate' { 'v9.0.1'; 'v9.0.0' }
+            'Sixel' { 'v9.0.0' }
+        }
+        foreach ($tag in $tags) {
+            @{ tag_name = $tag; published_at = '2026-01-01T00:00:00Z'; draft = $false; prerelease = $false }
+        }
+        return
+    }
+    if ($RequestUri -eq 'https://api.github.com/repos/trackd/web/actions/workflows/record-module.yml/runs?branch=main&per_page=100') {
+        return @{ workflow_runs = $recordingRuns }
+    }
     if ($RequestMethod -ne 'Post' -or $RequestHeaders.Authorization -ne 'Bearer local-test-only' -or $ContentType -ne 'application/json') {
         throw 'Unexpected dispatch request.'
     }
@@ -42,7 +73,11 @@ function Invoke-RestMethod {
     if ($RequestUri -ne 'https://api.github.com/repos/trackd/web/actions/workflows/record-module.yml/dispatches') {
         throw 'Unexpected recording endpoint.'
     }
-    $requests.Add(($RequestBody | ConvertFrom-Json).inputs.module)
+    $requestInputs = ($RequestBody | ConvertFrom-Json).inputs
+    $requests.Add($requestInputs.module)
+    if ($requestInputs.version) {
+        $releaseRequests.Add("$($requestInputs.module) $($requestInputs.version)")
+    }
 }
 $previous = @{}
 foreach ($name in @('GH_TOKEN', 'GITHUB_REPOSITORY', 'GITHUB_REF_NAME')) {
@@ -79,6 +114,21 @@ try {
     $null = & $dispatcher -Module TextMate -Version '0.4.1'
     if ($requests.Count -ne 1 -or $requests[0] -cne 'TextMate') {
         throw 'Release refresh no longer dispatches the requested module.'
+    }
+    $requests.Clear()
+    $releaseRequests.Clear()
+    & (Join-Path $siteRoot tools/Find-ModuleRelease.ps1) | Out-Null
+    if ($releaseRequests.Count -ne 1 -or $releaseRequests[0] -cne 'TextMate 9.0.1' -or $requests.Count -ne 1) {
+        throw 'Release polling must use exact available GitHub releases and skip active recording runs.'
+    }
+    # Gallery catches up between checks. A failed earlier run must not suppress a retry.
+    [void]$galleryVersions.Add('TextMate 9.0.0')
+    $recordingRuns += @{ display_title = 'Record TextMate @ 9.0.1'; status = 'completed'; id = 101 }
+    $requests.Clear()
+    $releaseRequests.Clear()
+    & (Join-Path $siteRoot tools/Find-ModuleRelease.ps1) | Out-Null
+    if ($releaseRequests.Count -ne 1 -or $releaseRequests[0] -cne 'TextMate 9.0.0') {
+        throw 'A previously unavailable GitHub release was not retried.'
     }
     $publisher = Join-Path $siteRoot tools/Publish-RecordedDocumentation.ps1
     $requests.Clear()
