@@ -61,6 +61,29 @@ foreach ($file in $before) {
 '<package><metadata><id>Demo</id><version>1.1.0</version></metadata></package>' |
     Set-Content (Join-Path $packageRoot Demo.nuspec)
 [IO.Compression.ZipFile]::CreateFromDirectory($packageRoot, $releaseState.Fixture)
+$fixtureTools = Join-Path $testRoot tools
+[void][IO.Directory]::CreateDirectory($fixtureTools)
+foreach ($scriptName in 'Record-Module', 'Get-RecordingPlan', 'Get-SiteConfiguration', 'Update-RecordingModule', 'Initialize-RecordingInput', 'Get-RecordingLock') {
+    Copy-Item -LiteralPath (Join-Path $siteRoot "tools/$scriptName.ps1") -Destination $fixtureTools
+}
+$runPath = Join-Path $testRoot failed-recording
+# Restoration deliberately stops at the runtime download, after reading the staged lock.
+@{
+    version = 1
+    runtime = @{ url = 'https://fixture.invalid/runtime.zip'; sha256 = '0' * 64 }
+    linuxRuntime = @{ url = 'https://fixture.invalid/runtime.zip'; sha256 = '0' * 64 }
+} | ConvertTo-Json | Set-Content (Join-Path $testRoot input/runtime.lock.json)
+try {
+    & (Join-Path $fixtureTools Record-Module.ps1) -Module demo -Version 1.1.0 -RunPath $runPath
+    throw 'The test unexpectedly restored the runtime.'
+}
+catch {
+    if ($_.Exception.Message -cne 'Unexpected release URL.') { throw }
+}
+$stagedLock = Get-Content -LiteralPath (Join-Path $runPath module.lock.json) -Raw | ConvertFrom-Json
+if ($stagedLock.packages[0].version -cne '1.1.0') { throw 'The requested release was not staged.' }
+if ((Get-FileHash $before[1].Path).Hash -cne $before[1].Hash) { throw 'Failed recording updated the checkout lock.' }
+
 $result = & $update -Module demo -Version 1.1.0 -SiteRoot $testRoot
 if ($result.sha256 -ine (Get-FileHash $releaseState.Fixture).Hash) {
     throw 'Release digest differs from the downloaded bytes.'

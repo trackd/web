@@ -13,6 +13,8 @@ Commit from which the recording job ran.
 Clean site checkout. Defaults to this script's repository root.
 .PARAMETER ModuleName
 Persist only this module and allow independent module commits to advance main.
+.PARAMETER Version
+Exact refreshed version when recording a release, including a missing archive.
 .PARAMETER Branch
 Destination branch. Defaults to main.
 .EXAMPLE
@@ -35,9 +37,11 @@ param(
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9/_-]*$')]
     [string]$Branch = 'main',
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]*$')]
-    [string]$ModuleName
+    [string]$ModuleName,
+    [string]$Version
 )
 $ErrorActionPreference = 'Stop'
+if ($Version -and -not $ModuleName) { throw 'Select one module when persisting a release.' }
 if ($env:GITHUB_ACTIONS -cne 'true' -and -not $WhatIfPreference) {
     throw 'Recording persistence is CI-only. Run Record module in GitHub Actions; local artifacts are for review only.'
 }
@@ -120,16 +124,20 @@ foreach ($module in $selectedModules) {
     if ((ConvertTo-Json -InputObject $previousDependencies -Depth 40 -Compress) -cne (ConvertTo-Json -InputObject $nextDependencies -Depth 40 -Compress)) {
         throw 'Release artifact changes unrelated recording inputs.'
     }
-    $version = $selected[0].version
-    if ($version -notmatch '^\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$') { throw 'Invalid package version.' }
-    $packageRelative = "output/modules/$identity/$version"
-    if ($version -cne (Split-Path $module.documentationPath -Leaf) -and (Test-Path (Join-Path $repositoryRoot "$packageRelative/rewind-docs.json"))) {
+    $targetVersion = if ($Version) { $Version } else { $selected[0].version }
+    if ($targetVersion -cne $selected[0].version -and
+        (ConvertTo-Json -InputObject $nextLock -Depth 40 -Compress) -cne (ConvertTo-Json -InputObject $currentLock -Depth 40 -Compress)) {
+        throw 'A recording for a missing archive cannot change the active module lock.'
+    }
+    if ($targetVersion -notmatch '^\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$') { throw 'Invalid package version.' }
+    $packageRelative = "output/modules/$identity/$targetVersion"
+    if ($targetVersion -cne (Split-Path $module.documentationPath -Leaf) -and (Test-Path (Join-Path $repositoryRoot "$packageRelative/rewind-docs.json"))) {
         throw 'Refusing to overwrite an archived module version.'
     }
     $packageRoot = Join-Path $artifactRoot $packageRelative
     $indexPath = Join-Path $packageRoot rewind-docs.json
     $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json
-    if ($index.format -ne 'rewind-docs' -or $index.version -notin @(1, 2, 3) -or $index.id -cne $identity -or $index.module.version -cne $version) {
+    if ($index.format -ne 'rewind-docs' -or $index.version -notin @(1, 2, 3) -or $index.id -cne $identity -or $index.module.version -cne $targetVersion) {
         throw 'Recording package identity differs from site configuration.'
     }
     $kept = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

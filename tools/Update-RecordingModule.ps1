@@ -10,6 +10,8 @@ Registered site slug or documentation identity.
 Exact published Gallery version; never inferred from an untrusted download URL.
 .PARAMETER SiteRoot
 Site checkout to update. Defaults to this script's repository.
+.PARAMETER OutputPath
+Optional destination for the lock. Defaults to the module lock in the checkout.
 .EXAMPLE
 ./tools/Update-RecordingModule.ps1 -Module TextMate -Version 0.4.1 -WhatIf
 .EXAMPLE
@@ -25,7 +27,8 @@ param(
     [Parameter(Mandatory)]
     [ValidatePattern('^\d+\.\d+(?:\.\d+){0,2}(?:-[A-Za-z0-9][A-Za-z0-9.-]*)?$')]
     [string]$Version,
-    [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent)
+    [string]$SiteRoot = (Split-Path $PSScriptRoot -Parent),
+    [string]$OutputPath
 )
 $ErrorActionPreference = 'Stop'
 $plan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module -SiteRoot $SiteRoot
@@ -82,7 +85,8 @@ try {
         sha256 = (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant()
     }
     $lock.packages = @($lock.packages | Where-Object slug -INE $identity) + @($package)
-    $lock | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $lockPath -Encoding utf8NoBOM
+    $destination = if ($OutputPath) { $OutputPath } else { $lockPath }
+    $lock | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $destination -Encoding utf8NoBOM
     $package
 }
 finally {
