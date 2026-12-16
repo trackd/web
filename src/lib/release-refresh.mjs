@@ -38,8 +38,6 @@ function page(html,title,description,url) {
 // The build emits metadata once; the hook adds the common HTML shell after all pages exist.
 export function prepareReleaseRefresh(root) {
   const manifest=json(within(root,'release-refresh.json'));
-  const releaseUrls=new Set(manifest.releasePaths.map(path=>new URL(manifest.base+'/'+path.replace(/index\.html$/,''),manifest.origin).href));
-  manifest.fixedSitemap=[...readFileSync(within(root,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1].replaceAll('&amp;','&')).filter(url=>!releaseUrls.has(url));
   manifest.template=readFileSync(within(root,'release-template/index.html'),'utf8');
   rmSync(within(root,'release-template'),{recursive:true});
   write(root,'release-refresh.json',JSON.stringify(manifest));
@@ -64,6 +62,8 @@ export function refreshReleaseSite(root,records,{force=false}={}) {
     if(!path.startsWith('/'+module.slug+'/releases/')||release.tag.split('/').some(part=>!part||part==='.'||part==='..'))throw Error('Invalid release tag path.');
     within(root,pageFile(path));
   }
+  const previousUrls=new Set(manifest.releasePaths.map(path=>new URL(base+'/'+path.replace(/index\.html$/,''),origin).href));
+  const fixedSitemap=[...readFileSync(within(root,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1].replaceAll('&amp;','&')).filter(url=>!previousUrls.has(url));
   const releasePaths=[];
   for(const {module,release} of records) {
     const path=releasePagePath(module,release.tag),file=pageFile(path);
@@ -83,7 +83,7 @@ export function refreshReleaseSite(root,records,{force=false}={}) {
   replace(notes,'[data-refresh-notes]',noteCards(manifest,records,base));write(root,'notes/index.html',renderSync(notes));
   const feed=notesFeed(manifest,records,origin,base);
   for(const file of ['notes/feed.xml','blog/feed.xml'])if(existsSync(within(root,file)))write(root,file,feed);
-  const urls=[...new Set([...manifest.fixedSitemap,...records.map(({module,release})=>new URL(base+releasePagePath(module,release.tag),origin).href)])];
+  const urls=[...new Set([...fixedSitemap,...records.map(({module,release})=>new URL(base+releasePagePath(module,release.tag),origin).href)])];
   write(root,'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url=>`<url><loc>${escape(url)}</loc></url>`).join('')}</urlset>`);
   write(root,'release-refresh.json',JSON.stringify({...manifest,releasePaths,signature,checkedAt:new Date().toISOString()}));
   return {changed:true,signature,releases:records.length};
