@@ -2,15 +2,9 @@
 import {site} from '../../lib/catalog.mjs';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import {releasePages} from '../../lib/release-pages.mjs';
-import {newestUpdates,releaseSummary} from '../../lib/update-feed.mjs';
-import {releasePagePath} from '../../../assets/releases-api.js';
+import {noteCards} from '../../lib/release-render.mjs';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const posts=site.posts.filter(post=>!post.draft);
 const releases=await releasePages();
-const updates=newestUpdates([
-  ...posts.map(post=>({...post,date:post.date+'T00:00:00Z',url:`/notes/${post.slug}/`,kind:'Note'})),
-  ...releases.map(({module,release})=>({title:`${module.name} ${release.name}`,date:release.published,url:releasePagePath(module,release.tag),kind:release.prerelease?'Prerelease':'Release',summary:releaseSummary(release)}))
-]);
 ---
 <SiteLayout title="Notes">
   <div class="eyebrow">trackd</div>
@@ -18,9 +12,9 @@ const updates=newestUpdates([
   <p class="lead">Release notes, examples and other things I'm working on.</p>
   <section>
     <p><a href={`${base}/notes/feed.xml`}>RSS feed</a></p>
-    <div class="cards">{updates.map(item=><article class="card"><time datetime={item.date}>{item.date.slice(0,10)} · {item.kind}</time><h2><a href={base+item.url}>{item.title}</a></h2><p>{item.summary}</p></article>)}</div>
+    <div class="cards" data-refresh-notes set:html={noteCards(site,releases,base)}/>
     <p class="scope">Release notes refresh about every 30 minutes.</p>
   </section>
   <details><summary>Release notes by module</summary><ul>{site.modules.map(module=><li><a href={`${module.repository}/releases`}>{module.name}</a> · <a href={`${module.repository}/releases.atom`}>Atom feed</a></li>)}</ul></details>
-  {!updates.length&&<p>No updates yet.</p>}
+
 </SiteLayout>

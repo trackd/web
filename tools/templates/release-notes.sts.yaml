@@ -1,0 +1,10 @@
+# Only release-event jobs executing our trusted notifier may obtain this token.
+issuer: https://token.actions.githubusercontent.com
+subject_pattern: 'repo:trackd(@17672644)?/[^:]+:.*'
+claim_pattern:
+  repository_owner_id: '17672644'
+  repository_id: '852769999|870272299|870932406|1091743183|1149034994|1392955090|1424616027|1432180416|1463860878'
+  event_name: 'release'
+  job_workflow_ref: 'trackd/web/\.github/workflows/notify-release-notes-oidc\.yml@refs/heads/main'
+permissions:
+  actions: write

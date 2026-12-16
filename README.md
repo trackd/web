@@ -173,9 +173,28 @@ are in `tools/templates/`. Recording uses read-only credentials; persistence wri
 only after validation. The reviewed recorder ZIP contains runtime modules and licenses,
 not private Rewind source.
 
-Release notes and Notes are rendered at build time. Release notifications and a
-30-minute comparison refresh notes without re-recording examples. Visitors need no
-GitHub token; failed refreshes leave the last deployed website available.
+Release notes refresh separately from the documentation build. **Refresh release
+notes** checks GitHub every 30 minutes. When notes change, it restores the deployed
+site and updates release pages, module lists, Notes, feeds and the sitemap. It does
+not build Astro, the designer, or recordings. Unchanged notes skip deployment.
+Visitors need no GitHub token. A failed refresh leaves the published site in place.
+
+The deployed site carries its release templates and module list, so a refresh uses
+the same documentation version. Pages artifacts are retained for 90 days; an exact
+Actions cache is reused between runs. Publish a full site once after changing the
+refresh format or adding a module. Use the workflow's **force** option to exercise
+the release-only deployment path without editing a release.
+
+Optional notifications without a stored token are prepared in
+`tools/templates/notify-web-release-notes-oidc.yml`. They use the shared notifier
+and the Octo STS GitHub App. This is inactive until the App is installed on
+`trackd/web` and `tools/templates/release-notes.sts.yaml` is copied to
+`.github/chainguard/release-notes.sts.yaml`. The policy accepts release events from
+only the nine monitored repository IDs through the shared notifier. The App asks
+for broader installation permissions; the policy issues short-lived Actions-write
+tokens. GitHub cannot restrict that permission to one workflow. The notifier keeps
+the token internal and dispatches only **Refresh release notes**. Scheduled refresh
+works without the App, source workflow changes, or extra secrets.
 
 ### Preview the fullscreen browser designer
 
