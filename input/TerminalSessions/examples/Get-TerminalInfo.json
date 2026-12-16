@@ -1,26 +1,32 @@
 {
+  "setupScriptPath": "SampleFarm.pre.ps1",
+  "inputPaths": [
+    "fixtures/SampleFarm.ps1"
+  ],
+  "columns": 150,
+  "rows": 24,
+  "typingIntervalMilliseconds": 25,
   "steps": [
     {
-      "timeoutSeconds": 60,
-      "title": "Inspect activity for the current session",
-      "command": "$sessionInfo = Get-TerminalSession | Where-Object SessionId -EQ ([Diagnostics.Process]::GetCurrentProcess().SessionId)\n$details = $sessionInfo | Get-TerminalInfo\n$details",
-      "holdMilliseconds": 9000
+      "title": "Read connection details for a sample farm",
+      "command": "$farmInfo",
+      "holdMilliseconds": 4500,
+      "timeoutSeconds": 30
     },
     {
-      "holdMilliseconds": 5000,
-      "command": "$details.IncomingBytes",
-      "title": "Inspect traffic counters as native members",
-      "timeoutSeconds": 90
+      "title": "Compare traffic per user",
+      "command": "$farmInfo | Sort-Object OutgoingBytes -Descending | Select-Object UserName, IncomingBytes, OutgoingBytes",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 30
     }
   ],
-  "rows": 36,
-  "columns": 180,
-  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "Read session activity",
-    "useCase": "Read information and a traffic counter for the current Windows session.",
-    "whatToNotice": "The example prints the native session information object, then IncomingBytes. A local console may report no remote-client traffic.",
+    "title": "Read session connection times and traffic",
+    "useCase": "Check when sessions connected, disconnected and last had input, and how much traffic each one has moved.",
+    "whatToNotice": "Sample data: fictional RDS01/RDS02 sessions as real WTSInfo objects. Times are DateTime values and the byte counters are numbers, so they sort and select like any other property.",
+    "followAlongCode": "Get-TerminalSession -ComputerName RDS01, RDS02 -OnlineOnly | Get-TerminalInfo",
     "id": "Get-TerminalInfo.showcase",
-    "dataSource": "local-session"
+    "dataSource": "synthetic",
+    "label": "Sample farm"
   }
 }

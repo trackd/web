@@ -1,20 +1,53 @@
 {
+  "setupScriptPath": "SampleFarm.pre.ps1",
+  "inputPaths": [
+    "fixtures/SampleFarm.ps1"
+  ],
+  "columns": 110,
+  "rows": 32,
+  "typingIntervalMilliseconds": 25,
   "steps": [
     {
-      "timeoutSeconds": 60,
-      "title": "Inspect Windows session states",
+      "title": "List the sessions on this machine",
       "command": "Get-TerminalSession",
-      "holdMilliseconds": 9000
+      "holdMilliseconds": 3000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Query the same sessions through a remoting session",
+      "command": [
+        "$s = New-PSSession -UseWindowsPowerShell",
+        "Get-TerminalSession -Session $s"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Read a two-server sample farm",
+      "command": "$farm",
+      "holdMilliseconds": 4500,
+      "timeoutSeconds": 30
+    },
+    {
+      "title": "Find sessions left disconnected for more than a day",
+      "command": "$farm | Where-Object { $_.State -eq 'Disconnected' -and $_.IdleTime -gt '1.00:00' } | Sort-Object IdleTime -Descending",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 30
+    },
+    {
+      "title": "Show every property of one session",
+      "command": "$farm[0] | Format-List",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 30
     }
   ],
-  "rows": 36,
-  "columns": 100,
-  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "List Windows sessions",
-    "useCase": "List active and disconnected Windows sessions.",
-    "whatToNotice": "The module displays native session objects with their registered formatting. The recording shows the Windows CI runner sessions; querying them does not change any sessions.",
+    "title": "List sessions and find stale ones",
+    "useCase": "List Windows sessions locally or through remoting, then filter and sort them by state and idle time.",
+    "whatToNotice": "The first two steps are the recording machine's real sessions, queried directly and through a Windows PowerShell remoting session. The rest is sample data: fictional RDS01/RDS02 sessions built as real SessionInfoExtra objects, so the module's own view colours State green or grey and IdleTime by seconds, minutes, hours or days. IdleTime stays a TimeSpan, so it filters and sorts as one.",
+    "followAlongCode": "Get-TerminalSession -ComputerName RDS01, RDS02 | Where-Object { $_.State -eq 'Disconnected' -and $_.IdleTime -gt '1.00:00' }",
     "id": "Get-TerminalSession.showcase",
-    "dataSource": "local-session"
+    "dataSource": "synthetic",
+    "label": "Local sessions · sample farm"
   }
 }

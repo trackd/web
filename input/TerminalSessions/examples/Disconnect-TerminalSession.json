@@ -1,21 +1,35 @@
 {
+  "setupScriptPath": "SampleFarm.pre.ps1",
+  "inputPaths": [
+    "fixtures/SampleFarm.ps1"
+  ],
+  "columns": 110,
+  "rows": 24,
+  "typingIntervalMilliseconds": 25,
   "steps": [
     {
-      "timeoutSeconds": 60,
-      "title": "Guard a disconnect when nothing is selected",
-      "command": "$selectedSession = $null\n    if ($selectedSession) {\n        Disconnect-TerminalSession -SessionInfo $selectedSession\n    }\n    else {\n        'No session selected. No disconnect was attempted.'\n    }",
-      "holdMilliseconds": 6500
+      "title": "Pick active sessions idle for more than an hour",
+      "command": [
+        "$idle = $farm | Where-Object { $_.State -eq 'Active' -and $_.IdleTime -gt '01:00' }",
+        "$idle"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 30
+    },
+    {
+      "title": "Preview disconnecting them",
+      "command": "$idle | Disconnect-TerminalSession -WhatIf",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 30
     }
   ],
-  "rows": 28,
-  "columns": 100,
-  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "Guard a disconnect when nothing is selected",
-    "useCase": "Keep an empty selection from becoming an unintended session-management action.",
-    "whatToNotice": "This is a guarded code example. The disconnect branch is deliberately not executed because this cmdlet has no WhatIf parameter.",
+    "title": "Preview disconnecting idle sessions",
+    "useCase": "Pipe active sessions that have been idle for more than an hour to Disconnect-TerminalSession and review the targets first.",
+    "whatToNotice": "Sample data: fictional RDS01/RDS02 sessions. Disconnect-TerminalSession supports -WhatIf, which names each target and sends no disconnect.",
+    "followAlongCode": "Get-TerminalSession -ComputerName RDS01, RDS02 | Where-Object { $_.State -eq 'Active' -and $_.IdleTime -gt '01:00' } | Disconnect-TerminalSession -WhatIf",
     "id": "Disconnect-TerminalSession.showcase",
-    "kind": "guarded-example",
-    "dataSource": "local-session"
+    "dataSource": "synthetic",
+    "label": "Sample farm · WhatIf"
   }
 }
