@@ -10,9 +10,10 @@ export async function GET() {
     title:site.title,description:site.description,
     modules:site.modules.map(({slug,name,repository})=>({slug,name,repository})),
     posts:site.posts.filter(post=>!post.draft).map(({slug,title,date,summary})=>({slug,title,date,summary})),
-    lists:[...site.modules,...site.snapshots].map(module=>({slug:module.slug,path:module.path.replace(/^\//,'')+'/releases/index.html'})),
+    lists:site.modules.map(module=>({slug:module.slug,path:module.path.replace(/^\//,'')+'/releases/index.html'})),
     releasePaths:records.map(({module,release})=>releasePagePath(module,release.tag).replace(/^\//,'')+'index.html'),
     signature:releaseCacheSignature(records),checkedAt:new Date().toISOString()
   };
   return new Response(JSON.stringify(manifest),{headers:{'Content-Type':'application/json'}});
 }
+

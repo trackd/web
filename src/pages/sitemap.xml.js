@@ -7,7 +7,8 @@ export async function GET({site: origin}) {
   const paths=['/','/notes/',...site.posts.filter(post=>!post.draft).map(post=>`/notes/${post.slug}/`)];
   if(process.env.FULLSCREEN_DESIGNER_DIST) paths.push('/fullscreen/designer/');
   for(const module of [...site.modules,...site.snapshots]) {
-    paths.push(`${module.path}/`,`${module.path}/releases/`);
+    paths.push(`/`);
+    if(module.isLatest)paths.push(`/${module.slug}/releases/`);
     for(const command of module.commands) paths.push(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`);
   }
   paths.push(...(await releasePages()).map(({module,release})=>releasePagePath(module,release.tag)));
@@ -15,3 +16,4 @@ export async function GET({site: origin}) {
   const urls=[...new Set(paths)].map(path=>`<url><loc>${escape(new URL(base+path,origin??site.url).href)}</loc></url>`).join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`,{headers:{'Content-Type':'application/xml'}});
 }
+

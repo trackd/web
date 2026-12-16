@@ -9,10 +9,11 @@ const {module}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const releases=(await releasePages()).filter(record=>record.module.slug===module.slug).map(record=>record.release);
 ---
-<SiteLayout title={`${module.name} releases`} module={module}>
+<SiteLayout title={`${module.name} releases`}>
   <div class="eyebrow">Module history</div>
-  <h1>Release notes</h1>
-  <p class="lead">Releases from {module.name}. The command reference documents v{module.version}.</p>
+  <h1>{module.name} releases</h1>
+  <p><a href={`${base}/${module.slug}/`}>← {module.name} documentation</a></p>
   <p><a class="button secondary" href={`${module.repository}/releases`}>Releases on GitHub</a> <a class="button secondary" href={`${module.repository}/releases.atom`}>Subscribe via Atom</a></p>
   <section aria-label={`${module.name} releases`} data-refresh-release-list set:html={releaseList(module,releases,base)}/>
 </SiteLayout>
+
