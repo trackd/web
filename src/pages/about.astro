@@ -62,9 +62,6 @@ const contributions = [
               <h3><a href={repository}>{name}</a></h3>
               <p>{description}</p>
             </div>
-            <a class="pr-link" href={`${repository}/pulls?q=is%3Apr+author%3Atrackd`} aria-label={`My pull requests for ${name}`}>
-              My PRs <span aria-hidden="true">↗</span>
-            </a>
           </li>
         ))}
       </ul>
@@ -101,21 +98,17 @@ const contributions = [
   .profiles h2 { margin: 8px 0 5px; font-size: 16px; }
   .profiles li { border-top: 1px solid var(--line); }
   .profiles a, .discord { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 2px; font-size: 14px; }
-  .profiles a > span, .pr-link { color: var(--accent); }
+  .profiles a > span { color: var(--accent); }
   .discord small { margin-left: 5px; color: var(--muted); font-size: 13px; }
   .discord button { min-height: 32px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--panel2); }
   .copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .contributions { border-top: 1px solid var(--line); padding-top: 27px; }
   .contributions h2 { margin: 0; }
-  .contributions li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .contributions li { padding: 14px 0; border-top: 1px solid var(--line); }
   .contributions h3 { margin: 0 0 3px; font-size: 16px; }
   .contributions li p { margin: 0; font-size: 14px; max-width: 72ch; }
-  .pr-link { flex: none; font-size: 14px; }
   @media (max-width: 720px) {
     .about-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 36px; }
     .profiles { width: min(100%, 300px); }
-  }
-  @media (max-width: 540px) {
-    .contributions li { flex-direction: column; align-items: start; gap: 6px; }
   }
 </style>
