@@ -58,7 +58,7 @@
         },
         {
           "timeoutSeconds": 24,
-          "text": "Local + remote branches",
+          "text": "Upstream:",
           "action": "WaitForText"
         },
         {
@@ -82,11 +82,6 @@
           "action": "SendText"
         },
         {
-          "timeoutSeconds": 24,
-          "text": "Worktrees · A open",
-          "action": "WaitForText"
-        },
-        {
           "action": "Delay",
           "milliseconds": 4700
         },
@@ -97,11 +92,6 @@
         {
           "text": "1",
           "action": "SendText"
-        },
-        {
-          "timeoutSeconds": 24,
-          "text": "local-notes.md",
-          "action": "WaitForText"
         },
         {
           "action": "Delay",
