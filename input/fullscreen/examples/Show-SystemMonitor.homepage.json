@@ -1,12 +1,12 @@
 {
   "columns": 110,
   "rows": 30,
-  "setupScriptPath": "Show-SystemMonitor.pre.ps1",
+  "setupScriptPath": "Show-SystemMonitor.homepage.pre.ps1",
   "steps": [
     {
-      "command": "ftop -View Dashboard -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
+      "command": "ftop",
       "timeoutSeconds": 90,
-      "postScriptPath": "Show-SystemMonitor.post.ps1",
+      "postScriptPath": "Show-SystemMonitor.homepage.post.ps1",
       "interactions": [
         {
           "action": "Marker",
@@ -87,9 +87,13 @@
   ],
   "documentation": {
     "title": "A short ftop tour: dashboard, processes, network and disks",
-    "useCase": "Live local data and SIXEL histories in a compact homepage preview.",
+    "useCase": "Run ftop to explore the dashboard, processes, network, and disks while a sample workload drives live CPU and disk activity.",
     "primary": false,
     "requiresSixel": true,
     "dataSource": "local-system"
-  }
+  },
+  "inputPaths": [
+    "Show-SystemMonitor.pre.ps1",
+    "Show-SystemMonitor.post.ps1"
+  ]
 }

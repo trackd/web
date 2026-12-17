@@ -26,31 +26,19 @@
         },
         {
           "action": "Marker",
-          "text": "Open a commit diff"
+          "text": "Read a commit diff in the split preview"
         },
         {
           "action": "Delay",
-          "milliseconds": 2000
+          "milliseconds": 4200
         },
         {
-          "action": "MouseMove",
-          "x": 27,
-          "y": 6,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 27,
-          "y": 6,
-          "button": "Left"
-        },
-        {
-          "action": "SendKey",
-          "key": "Enter"
+          "key": "Down",
+          "action": "SendKey"
         },
         {
           "action": "Delay",
-          "milliseconds": 3800
+          "milliseconds": 6000
         },
         {
           "action": "SendKey",
@@ -58,31 +46,24 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 1000
-        },
-        {
-          "action": "SendKey",
-          "key": "Escape"
+          "milliseconds": 3200
         },
         {
           "action": "Marker",
           "text": "Compare local and tracking branches"
         },
         {
-          "action": "MouseMove",
-          "x": 40,
-          "y": 1,
-          "durationMilliseconds": 450
+          "text": "4",
+          "action": "SendText"
         },
         {
-          "action": "MouseClick",
-          "x": 40,
-          "y": 1,
-          "button": "Left"
+          "timeoutSeconds": 24,
+          "text": "Upstream:",
+          "action": "WaitForText"
         },
         {
           "action": "Delay",
-          "milliseconds": 1500
+          "milliseconds": 3700
         },
         {
           "action": "SendKey",
@@ -90,47 +71,31 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 2200
+          "milliseconds": 4400
         },
         {
           "action": "Marker",
           "text": "See the checked-out worktree and its HEAD"
         },
         {
-          "action": "MouseMove",
-          "x": 65,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 65,
-          "y": 1,
-          "button": "Left"
+          "text": "6",
+          "action": "SendText"
         },
         {
           "action": "Delay",
-          "milliseconds": 2500
+          "milliseconds": 4700
         },
         {
           "action": "Marker",
           "text": "Check the working tree"
         },
         {
-          "action": "MouseMove",
-          "x": 6,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 6,
-          "y": 1,
-          "button": "Left"
+          "text": "1",
+          "action": "SendText"
         },
         {
           "action": "Delay",
-          "milliseconds": 1800
+          "milliseconds": 4000
         },
         {
           "action": "Marker",
@@ -147,7 +112,7 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 3200
+          "milliseconds": 5400
         },
         {
           "action": "Marker",
@@ -164,7 +129,7 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 2400
+          "milliseconds": 4600
         },
         {
           "action": "Marker",
@@ -181,7 +146,7 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 2500
+          "milliseconds": 4700
         },
         {
           "action": "SendText",
@@ -194,7 +159,7 @@
         },
         {
           "action": "Delay",
-          "milliseconds": 2900
+          "milliseconds": 5100
         },
         {
           "action": "Marker",
