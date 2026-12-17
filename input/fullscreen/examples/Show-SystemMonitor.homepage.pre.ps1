@@ -1,9 +1,7 @@
 . (Join-Path $PSScriptRoot 'Show-SystemMonitor.pre.ps1')
 
-# Keep the visible invocation on the real alias. These defaults shape only this recording.
+# Open on the dashboard for the homepage tour.
 $PSDefaultParameterValues['Show-SystemMonitor:View'] = 'Dashboard'
-$PSDefaultParameterValues['Show-SystemMonitor:GraphType'] = 'Line'
-$PSDefaultParameterValues['Show-SystemMonitor:ChartRenderer'] = 'Sixel'
 
 # Pulse real disk activity with a bounded scratch file that is deleted when closed.
 $homepageDiskJob = Start-ThreadJob -ScriptBlock {
