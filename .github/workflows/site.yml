@@ -110,9 +110,8 @@ jobs:
           $designerTests = '.sources/fullscreen/tests/designer'
           npm ci --prefix $designerTests --no-audit --no-fund
           $env:DESIGNER_BROWSER_EXE = (Get-Command google-chrome -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-          npm run test:web --prefix $designerTests
           $env:DESIGNER_BROWSER_HELPERS = (Resolve-Path "$designerTests/browser.mjs").Path
-          node --test tests/designer-viewport.mjs
+          node --test tests/designer-web.mjs tests/designer-viewport.mjs
       - name: Upload review artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

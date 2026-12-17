@@ -1,0 +1,121 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const profiles = [
+  ['GitHub', 'https://github.com/trackd'],
+  ['PowerShell Gallery', 'https://www.powershellgallery.com/profiles/trackd'],
+  ['Bluesky', 'https://bsky.app/profile/trackd.x64.se'],
+  ['Sessionize', 'https://sessionize.com/andree-renneus/'],
+  ['LinkedIn', 'https://www.linkedin.com/in/andree-renneus-bb011538'],
+  ['Microsoft MVP', 'https://mvp.microsoft.com/en-US/MVP/profile/2a0a9f88-51f1-4466-bd0c-37e5d6803a2f'],
+];
+
+const contributions = [
+  {
+    name: 'PwshSpectreConsole',
+    repository: 'https://github.com/ShaunLawrie/PwshSpectreConsole',
+    description: 'My work includes adding JSON formatting, improving table output and color completion, and reworking how the module displays Sixel images.',
+  },
+  {
+    name: 'Contour',
+    repository: 'https://github.com/contour-terminal/contour',
+    description: 'My work includes Sixel rendering and font fallback fixes, Windows and macOS support, SSH profiles, and tab bar styling.',
+  },
+];
+---
+
+<SiteLayout title="About" description="About Andree Renneus, a cloud and datacenter consultant and open-source PowerShell contributor.">
+  <div class="about">
+    <div class="about-intro">
+      <section aria-labelledby="about-name">
+        <p class="eyebrow">About</p>
+        <h1 id="about-name">Andree Renneus</h1>
+        <p class="lead">I’m Andree, or trackd online. I’m based in southern Sweden and work as a cloud and datacenter consultant at Atea. A lot of my work involves automating infrastructure with PowerShell, and I also build tools in C#.</p>
+        <p>Outside work, I build open-source PowerShell modules and terminal tools. Recent projects include displaying images across different terminals, adding syntax highlighting to console output, and building fullscreen PowerShell apps.</p>
+        <p>I’m a Microsoft MVP and speak at PowerShell events. This site is where I keep the docs, examples, and recordings for the tools I work on. The recordings include the setup and commands so you can run the examples yourself.</p>
+      </section>
+      <aside class="profiles" aria-labelledby="find-me">
+        <h2 id="find-me">Find me</h2>
+        <ul>
+          {profiles.slice(0, 3).map(([name, url]) => (
+            <li><a href={url}>{name}<span aria-hidden="true">↗</span></a></li>
+          ))}
+          <li class="discord">
+            <span>Discord <small id="discord-handle">trackd</small></span>
+            <button type="button" id="copy-discord" aria-label="Copy Discord handle" hidden>Copy</button>
+            <span class="copy-status" role="status"></span>
+          </li>
+          {profiles.slice(3).map(([name, url]) => (
+            <li><a href={url}>{name}<span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <section class="contributions" aria-labelledby="contributions-heading">
+      <h2 id="contributions-heading">Open-source contributions</h2>
+      <p>A few examples from projects I contribute to.</p>
+      <ul>
+        {contributions.map(({name, repository, description}) => (
+          <li>
+            <div>
+              <h3><a href={repository}>{name}</a></h3>
+              <p>{description}</p>
+            </div>
+            <a class="pr-link" href={`${repository}/pulls?q=is%3Apr+author%3Atrackd`} aria-label={`My pull requests for ${name}`}>
+              My PRs <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-discord');
+  const handle = document.querySelector('#discord-handle');
+  const status = document.querySelector('.copy-status');
+  if (copyButton && handle && status && navigator.clipboard) {
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(handle.textContent ?? '');
+        copyButton.textContent = 'Copied';
+        status.textContent = 'Discord handle copied.';
+      } catch {
+        copyButton.textContent = 'Copy';
+        status.textContent = 'Could not copy the Discord handle.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .about { max-width: 1040px; margin-inline: auto; }
+  .about-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(32px, 8vw, 100px); padding: 76px 0 42px; }
+  h1 { font-size: clamp(38px, 5vw, 63px); line-height: 1.05; letter-spacing: -.05em; }
+  p { color: var(--muted); max-width: 57ch; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .profiles { align-self: start; padding: 6px 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
+  .profiles h2 { margin: 8px 0 5px; font-size: 16px; }
+  .profiles li { border-top: 1px solid var(--line); }
+  .profiles a, .discord { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 2px; font-size: 14px; }
+  .profiles a > span, .pr-link { color: var(--accent); }
+  .discord small { margin-left: 5px; color: var(--muted); font-size: 13px; }
+  .discord button { min-height: 32px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--panel2); }
+  .copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .contributions { border-top: 1px solid var(--line); padding-top: 27px; }
+  .contributions h2 { margin: 0; }
+  .contributions li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .contributions h3 { margin: 0 0 3px; font-size: 16px; }
+  .contributions li p { margin: 0; font-size: 14px; max-width: 72ch; }
+  .pr-link { flex: none; font-size: 14px; }
+  @media (max-width: 720px) {
+    .about-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 36px; }
+    .profiles { width: min(100%, 300px); }
+  }
+  @media (max-width: 540px) {
+    .contributions li { flex-direction: column; align-items: start; gap: 6px; }
+  }
+</style>
