@@ -33,16 +33,8 @@
           "milliseconds": 4200
         },
         {
-          "action": "MouseMove",
-          "x": 27,
-          "y": 6,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 27,
-          "y": 6,
-          "button": "Left"
+          "key": "Down",
+          "action": "SendKey"
         },
         {
           "action": "SendKey",
@@ -69,16 +61,8 @@
           "text": "Compare local and tracking branches"
         },
         {
-          "action": "MouseMove",
-          "x": 40,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 40,
-          "y": 1,
-          "button": "Left"
+          "text": "4",
+          "action": "SendText"
         },
         {
           "action": "Delay",
@@ -97,16 +81,8 @@
           "text": "See the checked-out worktree and its HEAD"
         },
         {
-          "action": "MouseMove",
-          "x": 65,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 65,
-          "y": 1,
-          "button": "Left"
+          "text": "6",
+          "action": "SendText"
         },
         {
           "action": "Delay",
@@ -117,16 +93,8 @@
           "text": "Check the working tree"
         },
         {
-          "action": "MouseMove",
-          "x": 6,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 6,
-          "y": 1,
-          "button": "Left"
+          "text": "1",
+          "action": "SendText"
         },
         {
           "action": "Delay",

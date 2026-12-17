@@ -32,16 +32,8 @@
           "text": "Read a pull request and its review status"
         },
         {
-          "action": "MouseMove",
-          "x": 29,
-          "y": 6,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 29,
-          "y": 6,
-          "button": "Left"
+          "key": "Down",
+          "action": "SendKey"
         },
         {
           "action": "Delay",
@@ -56,16 +48,8 @@
           "text": "Compare issues with recent workflow runs"
         },
         {
-          "action": "MouseMove",
-          "x": 6,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 6,
-          "y": 1,
-          "button": "Left"
+          "text": "1",
+          "action": "SendText"
         },
         {
           "timeoutSeconds": 35,
@@ -85,16 +69,8 @@
           "milliseconds": 3500
         },
         {
-          "action": "MouseMove",
-          "x": 34,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 34,
-          "y": 1,
-          "button": "Left"
+          "text": "3",
+          "action": "SendText"
         },
         {
           "timeoutSeconds": 35,
@@ -155,16 +131,8 @@
           "text": "Find the workflow behind the runs"
         },
         {
-          "action": "MouseMove",
-          "x": 44,
-          "y": 1,
-          "durationMilliseconds": 450
-        },
-        {
-          "action": "MouseClick",
-          "x": 44,
-          "y": 1,
-          "button": "Left"
+          "text": "4",
+          "action": "SendText"
         },
         {
           "timeoutSeconds": 35,
