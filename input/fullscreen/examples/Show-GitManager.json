@@ -26,7 +26,7 @@
         },
         {
           "action": "Marker",
-          "text": "Open a commit diff"
+          "text": "Read a commit diff in the split preview"
         },
         {
           "action": "Delay",
@@ -35,10 +35,6 @@
         {
           "key": "Down",
           "action": "SendKey"
-        },
-        {
-          "action": "SendKey",
-          "key": "Enter"
         },
         {
           "action": "Delay",
@@ -51,10 +47,6 @@
         {
           "action": "Delay",
           "milliseconds": 3200
-        },
-        {
-          "action": "SendKey",
-          "key": "Escape"
         },
         {
           "action": "Marker",
