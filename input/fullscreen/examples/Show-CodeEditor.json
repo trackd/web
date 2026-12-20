@@ -1,0 +1,107 @@
+{
+  "setupScriptPath": "Show-CodeEditor.pre.ps1",
+  "teardownScriptPath": "Show-CodeEditor.post.ps1",
+  "columns": 144,
+  "rows": 36,
+  "typingIntervalMilliseconds": 30,
+  "steps": [
+    {
+      "command": "Show-CodeEditor -Path ./Get-DeploymentReport.ps1, ./README.md -Workspace . -Theme 'Dark Modern'",
+      "holdMilliseconds": 0,
+      "timeoutSeconds": 90,
+      "interactions": [
+        { "action": "Marker", "text": "Preparation start" },
+        { "action": "WaitForText", "text": "WORKSPACE", "timeoutSeconds": 25 },
+        { "action": "WaitForText", "text": "Get-DeploymentReport.ps1", "timeoutSeconds": 25 },
+        { "action": "Marker", "text": "Preparation end" },
+        { "action": "Marker", "text": "Work with the deployment script and README in one terminal" },
+        { "action": "Delay", "milliseconds": 2400 },
+        { "action": "Marker", "text": "Find a project file without leaving the editor" },
+        { "action": "SendKey", "key": "Ctrl+P" },
+        { "action": "WaitForText", "text": "Quick Open", "timeoutSeconds": 15 },
+        { "action": "SendText", "text": "deployments.json" },
+        { "action": "WaitForText", "text": "deployments.json", "timeoutSeconds": 15 },
+        { "action": "Delay", "milliseconds": 1400 },
+        { "action": "SendKey", "key": "Enter" },
+        { "action": "WaitForText", "text": "JSON", "timeoutSeconds": 15 },
+        { "action": "Marker", "text": "Inspect the deployment inventory with JSON highlighting" },
+        { "action": "Delay", "milliseconds": 2600 },
+        { "action": "MouseMove", "x": 125, "y": 36, "durationMilliseconds": 600 },
+        { "action": "MouseClick", "x": 125, "y": 36, "button": "Left" },
+        { "action": "WaitForText", "text": "Save with encoding", "timeoutSeconds": 15 },
+        { "action": "Marker", "text": "Encoding and other file settings are available from the status bar" },
+        { "action": "Delay", "milliseconds": 2000 },
+        { "action": "MouseMove", "x": 68, "y": 21, "durationMilliseconds": 350 },
+        { "action": "MouseClick", "x": 68, "y": 21, "button": "Left" },
+        { "action": "MouseMove", "x": 65, "y": 2, "durationMilliseconds": 450 },
+        { "action": "MouseClick", "x": 65, "y": 2, "button": "Left" },
+        { "action": "WaitForText", "text": "Markdown", "timeoutSeconds": 15 },
+        { "action": "SendKey", "key": "F8" },
+        { "action": "WaitForText", "text": "Markdown preview", "timeoutSeconds": 15 },
+        { "action": "Marker", "text": "Preview the deployment instructions while reading the source" },
+        { "action": "Delay", "milliseconds": 3700 },
+        { "action": "SendKey", "key": "F9" },
+        { "action": "Marker", "text": "Collapse the workspace when you need more space" },
+        { "action": "Delay", "milliseconds": 2600 },
+        { "action": "SendKey", "key": "F9" },
+        { "action": "WaitForText", "text": "WORKSPACE", "timeoutSeconds": 15 },
+        { "action": "SendKey", "key": "F8" },
+        { "action": "MouseMove", "x": 42, "y": 2, "durationMilliseconds": 400 },
+        { "action": "MouseClick", "x": 42, "y": 2, "button": "Left" },
+        { "action": "WaitForText", "text": "PowerShell", "timeoutSeconds": 15 },
+        { "action": "Marker", "text": "Return to the PowerShell script" },
+        { "action": "Delay", "milliseconds": 2200 },
+        { "action": "SendKey", "key": "Ctrl+Q" }
+      ]
+    },
+    {
+      "command": [
+        "$result = Show-CodeEditor -Path ./Get-DeploymentReport.ps1 -Vim -PassThru",
+        "$result.Text"
+      ],
+      "postScriptPath": "Show-CodeEditor.vim.verify.ps1",
+      "holdMilliseconds": 1000,
+      "timeoutSeconds": 75,
+      "interactions": [
+        { "action": "WaitForText", "text": "NORMAL", "timeoutSeconds": 20 },
+        { "action": "Marker", "text": "Opt into Vim bindings and navigate to the end of the script" },
+        { "action": "SendText", "text": "G" },
+        { "action": "Delay", "milliseconds": 1100 },
+        { "action": "SendText", "text": "o" },
+        { "action": "WaitForText", "text": "INSERT", "timeoutSeconds": 15 },
+        { "action": "SendText", "text": "# Review the rollout before release." },
+        { "action": "Delay", "milliseconds": 900 },
+        { "action": "SendKey", "key": "Escape" },
+        { "action": "WaitForText", "text": "NORMAL", "timeoutSeconds": 15 },
+        { "action": "Marker", "text": "Return the edited script without saving it" },
+        { "action": "Delay", "milliseconds": 2600 },
+        { "action": "MouseMove", "x": 4, "y": 1, "durationMilliseconds": 400 },
+        { "action": "MouseClick", "x": 4, "y": 1, "button": "Left" },
+        { "action": "WaitForText", "text": "Return buffers", "timeoutSeconds": 15 },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "Delay", "milliseconds": 500 },
+        { "action": "SendKey", "key": "Enter" },
+        { "action": "Delay", "milliseconds": 1100 },
+        { "action": "Marker", "text": "Showcase end" }
+      ]
+    }
+  ],
+  "inputPaths": [
+    "fixtures/CodeEditor/Get-DeploymentReport.ps1",
+    "fixtures/CodeEditor/DeploymentTools.psm1",
+    "fixtures/CodeEditor/README.md",
+    "fixtures/CodeEditor/config/deployments.json"
+  ],
+  "documentation": {
+    "title": "A PowerShell editor that fits the terminal",
+    "useCase": "Open a deployment project, navigate multiple files, preview its Markdown documentation and edit with optional Vim bindings.",
+    "whatToNotice": "Quick Open, the collapsible workspace, tabs, per-file highlighting and Markdown preview let you move around a project. PassThru returns the edited text without writing the file.",
+    "links": [
+      { "label": "Try the deployment report sample", "url": "https://github.com/trackd/fullscreen/tree/main/examples/CodeEditor" }
+    ]
+  }
+}
