@@ -37,7 +37,7 @@
           "text": "Open the repo deployment workbench in the designer"
         },
         {
-          "y": 23,
+          "y": 24,
           "name": "Move pointer to target",
           "durationMilliseconds": 200,
           "x": 136,
@@ -46,7 +46,7 @@
         {
           "action": "MouseDown",
           "x": 136,
-          "y": 23,
+          "y": 24,
           "button": "Left",
           "name": "Press Button in control palette"
         },
@@ -106,10 +106,6 @@
           "text": "Inspect the placed control in Properties"
         },
         {
-          "key": "F3",
-          "action": "SendKey"
-        },
-        {
           "action": "Delay",
           "milliseconds": 4100
         },
@@ -117,12 +113,12 @@
           "y": 1,
           "name": "Move pointer to target",
           "durationMilliseconds": 200,
-          "x": 138,
+          "x": 135,
           "action": "MouseMove"
         },
         {
           "action": "MouseClick",
-          "x": 138,
+          "x": 135,
           "y": 1,
           "button": "Left",
           "name": "Click Save in toolbar"
