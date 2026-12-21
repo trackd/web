@@ -69,14 +69,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: trackd/fullscreen
-          ref: 77826aafaa56b5ace060362c206618ab8d9bf2a9
+          ref: 79218eaa5b8181a89766dc1ab0d500ba1df4f828 # fullscreen v0.6.0
           path: .sources/fullscreen
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
-          dotnet-version: |
-            10.0.x
-            11.0.x
+          dotnet-version: '11.0.x'
       - name: Build fullscreen designer
         shell: pwsh -NoProfile -File {0}
         run: |
@@ -111,7 +109,7 @@ jobs:
           $env:DESIGNER_SITE_ROOT = (Resolve-Path ./output/site).Path
           $designerTests = '.sources/fullscreen/tests/designer'
           npm ci --prefix $designerTests --no-audit --no-fund
-          $env:DESIGNER_BROWSER_EXE = (Get-Command google-chrome -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+          npx --prefix $designerTests playwright-core install chromium
           $env:DESIGNER_BROWSER_HELPERS = (Resolve-Path "$designerTests/browser.mjs").Path
           node --test tests/designer-web.mjs tests/designer-viewport.mjs tests/code-highlighting.mjs
       - name: Upload review artifact

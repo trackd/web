@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
+import { reportDesignerErrors } from './designer-diagnostics.mjs';
 
 
 test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 }, async t => {
@@ -11,6 +12,7 @@ test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 
     const { openBrowser, readFrame, readFramePixels, serve } = await import(pathToFileURL(helpers));
     const origin = await serve(t, site);
     const page = await openBrowser(t, origin);
+    reportDesignerErrors(page,origin);
     await page.goto(origin);
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Modules', 'Designer', 'Notes', 'About']);
