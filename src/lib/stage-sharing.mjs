@@ -2,6 +2,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import sharp from 'sharp';
 import {primaryRecordings,recordingPath,sharingUrls} from './sharing.mjs';
+import {stagePreviewExperiment} from './stage-preview-experiment.mjs';
 function escapeXml(text){return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
 export function embedPayload(site,module,recording) {
   const urls=sharingUrls(site,module,recording);
@@ -10,6 +11,7 @@ export function embedPayload(site,module,recording) {
 export async function stageSharing(directory,catalog) {
   const publicRoot=join(directory,'.generated/public');
   mkdirSync(publicRoot,{recursive:true});
+  await stagePreviewExperiment(publicRoot);
   const logo=join(directory,'content/brand/logo.png');
   const iconImages=await Promise.all([16,32].map(size=>sharp(logo).resize(size,size).png().toBuffer()));
   const iconHeader=Buffer.alloc(6+16*iconImages.length);
