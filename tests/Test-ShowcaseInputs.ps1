@@ -34,11 +34,7 @@ if ($RecorderRoot) {
 $modules = 0
 $examples = 0
 $pending = 0
-$newPlaybooks = @()
-if ($env:RECORDING_BASE_COMMIT) {
-    $newPlaybooks = @(git -C $siteRoot diff --name-only --diff-filter=A $env:RECORDING_BASE_COMMIT HEAD -- input/)
-    if ($LASTEXITCODE -ne 0) { throw 'Could not identify new recording sources in the pull request.' }
-}
+$sourcePreview = $env:DOCS_SOURCE_PREVIEW -eq 'true'
 $sharedRoot = Join-Path $siteRoot input/shared-presentation
 $theme = Get-Content (Join-Path $sharedRoot theme.json) -Raw | ConvertFrom-Json
 if ($theme.palette.Count -ne 256 -or $theme.palette[0] -cne '#3B4252' -or $theme.palette[16] -cne '#000000' -or $theme.palette[255] -cne '#eeeeee') {
@@ -71,12 +67,16 @@ try {
             throw 'Showcases must reference the one shared dependency and recording profile.'
         }
         $published = Get-Content (Join-Path $siteRoot "$($registration.documentationPath)/rewind-docs.json") -Raw | ConvertFrom-Json
+        foreach ($recording in $published.recordings) {
+            if ($recording.id -cnotin $catalog.examples.id) {
+                throw "A published recording URL was removed: $identity/$($recording.id)"
+            }
+        }
         $baseline = if ($BaselinePath) { Get-Content (Join-Path $BaselinePath "$($identity)/rewind.docs.json") -Raw | ConvertFrom-Json }
         foreach ($example in $catalog.examples) {
             if ($example.id -cnotin $published.recordings.id) {
-                $relativePlaybook = "input/$identity/examples/$($example.playbook)"
-                if ($relativePlaybook -cnotin $newPlaybooks) {
-                    throw "A recording URL changed: $($identity)/$($example.id)"
+                if (-not $sourcePreview) {
+                    throw "Recording has not been captured: $identity/$($example.id)"
                 }
                 $pending++
                 Write-Output "Pending capture for new recording: $($identity)/$($example.id)"

@@ -80,7 +80,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed.' }
       - name: Test portable content inputs
         env:
-          RECORDING_BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+          DOCS_SOURCE_PREVIEW: ${{ github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.publish) }}
         shell: pwsh -NoProfile -File {0}
         run: |
           npm audit --audit-level=moderate
