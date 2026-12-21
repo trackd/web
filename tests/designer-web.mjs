@@ -43,6 +43,8 @@ test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 
     assert.equal(await workspace.locator('html').evaluate(root => getComputedStyle(root).backgroundColor),
         await page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor));
     await workspace.getByRole('button', { name: 'Copy PowerShell' }).click();
+    await workspace.getByText('PowerShell copied.', { exact: true }).waitFor();
+    await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes('Invoke-Tui'), undefined, {timeout: 5000});
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /Invoke-Tui/);
     await workspace.getByRole('button', { name: 'Templates', exact: true }).click();
     const library = workspace.getByRole('dialog', { name: 'Templates' });
