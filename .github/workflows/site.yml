@@ -46,6 +46,8 @@ jobs:
           npm ci --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed.' }
       - name: Test portable content inputs
+        env:
+          RECORDING_BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
         shell: pwsh -NoProfile -File {0}
         run: |
           npm audit --audit-level=moderate

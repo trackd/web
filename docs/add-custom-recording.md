@@ -19,4 +19,4 @@ Use the locked version. Select one command if the current version already has a 
 
 Check `results/coverage.json`, then [build and open the command page](refresh-and-verify.md#build-and-check-the-site). Play through the final action. Check the visible invocation, the actions described in the prose, and the source and download links. Verify graphics or status-line playback in a browser when your example uses them.
 
-Submit the playbook and fixtures. A brand new recording ID can fail the source PR published-coverage check until captured on `main`. Include the local or staging run and hand off that sequencing to the maintainer. A staging branch **Record module** run produces preview evidence without publishing.
+Submit the playbook and fixtures. Pull request checks report newly added playbooks as pending captures and continue to validate existing published recording IDs. Include the local or staging run and hand off that sequencing to the maintainer. A staging branch **Record module** run produces preview evidence without publishing.

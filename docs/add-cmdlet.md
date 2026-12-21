@@ -35,4 +35,4 @@ Preview the first version that exports the command with a whole-module run.
 
 Read `results/coverage.json` in the printed run directory. Confirm the export count and primary recording count agree. [Build the site](refresh-and-verify.md#build-and-check-the-site) and open the new command page. Check its synopsis, syntax, parameter types, recording, and example source.
 
-Submit the playbook and fixtures as source changes. The PR can report missing published coverage until the new package exists on `main`. Include capture evidence and have the maintainer coordinate the source merge and the [whole-module release run](bump-module-version.md).
+Submit the playbook and fixtures as source changes. Pull request checks recognize newly added primary playbooks while continuing to require published coverage for existing recordings. Include capture evidence and coordinate the source merge and the [whole-module release run](bump-module-version.md).

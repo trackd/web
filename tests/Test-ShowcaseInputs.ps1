@@ -33,6 +33,12 @@ if ($RecorderRoot) {
 }
 $modules = 0
 $examples = 0
+$pending = 0
+$newPlaybooks = @()
+if ($env:RECORDING_BASE_COMMIT) {
+    $newPlaybooks = @(git -C $siteRoot diff --name-only --diff-filter=A $env:RECORDING_BASE_COMMIT HEAD -- input/)
+    if ($LASTEXITCODE -ne 0) { throw 'Could not identify new recording sources in the pull request.' }
+}
 $sharedRoot = Join-Path $siteRoot input/shared-presentation
 $theme = Get-Content (Join-Path $sharedRoot theme.json) -Raw | ConvertFrom-Json
 if ($theme.palette.Count -ne 256 -or $theme.palette[0] -cne '#3B4252' -or $theme.palette[16] -cne '#000000' -or $theme.palette[255] -cne '#eeeeee') {
@@ -68,7 +74,12 @@ try {
         $baseline = if ($BaselinePath) { Get-Content (Join-Path $BaselinePath "$($identity)/rewind.docs.json") -Raw | ConvertFrom-Json }
         foreach ($example in $catalog.examples) {
             if ($example.id -cnotin $published.recordings.id) {
-                throw "A recording URL changed: $($identity)/$($example.id)"
+                $relativePlaybook = "input/$identity/examples/$($example.playbook)"
+                if ($relativePlaybook -cnotin $newPlaybooks) {
+                    throw "A recording URL changed: $($identity)/$($example.id)"
+                }
+                $pending++
+                Write-Output "Pending capture for new recording: $($identity)/$($example.id)"
             }
             $bookPath = Join-Path $directory.FullName $example.playbook
             $book = Get-Content $bookPath -Raw | ConvertFrom-Json
@@ -108,7 +119,7 @@ try {
     if ($PSStyle.Formatting.TableHeader -cne ($PSStyle.Foreground.Cyan + $PSStyle.Bold) -or (Get-PSReadLineOption).KeywordColor -cne "`e[38;2;197;134;192m") {
         throw 'PowerShell and PSReadLine presentation preferences changed.'
     }
-    Write-Output "PASS $modules modules, $examples stable recording IDs, one shared presentation dependency, palette and syntax."
+    Write-Output "PASS $modules modules, $($examples - $pending) stable recording IDs, $pending new recording inputs, one shared presentation dependency, palette and syntax."
 }
 finally {
     if (Test-Path -LiteralPath $temporaryRoot) {
