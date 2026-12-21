@@ -13,12 +13,45 @@ on:
         default: false
 permissions:
   contents: read
+env:
+  FULLSCREEN_DESIGNER_REF: 79218eaa5b8181a89766dc1ab0d500ba1df4f828 # fullscreen v0.6.0
 concurrency:
   # Publishing must not cancel the push/PR checks for the same commit.
   group: docs-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'repository_dispatch') && 'publish' || 'check' }}
   cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'repository_dispatch') }}
 jobs:
+  designer:
+    runs-on: windows-latest
+    steps:
+      - name: Check out fullscreen designer source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: trackd/fullscreen
+          ref: ${{ env.FULLSCREEN_DESIGNER_REF }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+      - name: Build fullscreen designer
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          dotnet publish src/fullscreen.Designer.Web -c Release
+          $designerAssets = 'src/fullscreen.Designer.Web/bin/Release/net10.0-netwasm/publish/wwwroot'
+          foreach ($script in Get-ChildItem -LiteralPath $designerAssets -Filter '*.mjs' -File -Recurse) {
+            node --check $script.FullName
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fullscreen-designer
+          path: src/fullscreen.Designer.Web/bin/Release/net10.0-netwasm/publish/wwwroot
+          if-no-files-found: error
   build:
+    needs: designer
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -65,23 +98,21 @@ jobs:
           ./tests/Test-ReleasePersistence.ps1
           ./tests/Test-ShowcaseInputs.ps1
           ./tests/Test-RecordingPersistence.ps1
-      - name: Check out fullscreen designer source
+      - name: Check out fullscreen designer browser test helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: trackd/fullscreen
-          ref: 79218eaa5b8181a89766dc1ab0d500ba1df4f828 # fullscreen v0.6.0
+          ref: ${{ env.FULLSCREEN_DESIGNER_REF }}
           path: .sources/fullscreen
           persist-credentials: false
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          dotnet-version: '11.0.x'
-      - name: Build fullscreen designer
+          name: fullscreen-designer
+          path: .local/fullscreen-designer
+      - name: Select fullscreen designer assets
         shell: pwsh -NoProfile -File {0}
         run: |
-          $designerOutput = Join-Path $env:RUNNER_TEMP 'fullscreen-designer'
-          dotnet publish .sources/fullscreen/src/fullscreen.Designer.Web -c Release -o $designerOutput
-          if ($LASTEXITCODE -ne 0) { throw 'fullscreen Designer build failed.' }
-          $designerAssets = Join-Path $designerOutput 'wwwroot'
+          $designerAssets = (Resolve-Path .local/fullscreen-designer).Path
           "FULLSCREEN_DESIGNER_DIST=$designerAssets" >> $env:GITHUB_ENV
       - name: Build Astro static site
         env:
