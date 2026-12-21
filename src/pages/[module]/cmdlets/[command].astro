@@ -1,4 +1,5 @@
 ---
+import CodeBlock from "../../../components/CodeBlock.astro";
 import {site} from '../../../lib/catalog.mjs';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Recording from '../../../components/Recording.astro';
@@ -21,8 +22,8 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
   {primary?<Recording recording={primary} module={module} primary/>:<p>No recording yet. See the help examples below.</p>}
   {additional.map(recording=><Recording recording={recording} module={module}/>)}
   <h2 id="description">About this command</h2><HelpText text={help.description}/>
-  <h2>Help examples</h2>{help.examples?.map(example=><><h3>{example.title}</h3><pre><code>{example.code}</code></pre><HelpText text={example.remarks}/></>)}
-  <h2 id="syntax">Syntax</h2><pre><code>{help.syntax}</code></pre>
+  <h2>Help examples</h2>{help.examples?.map(example=><><h3>{example.title}</h3><CodeBlock code={example.code}/><HelpText text={example.remarks}/></>)}
+  <h2 id="syntax">Syntax</h2><CodeBlock code={help.syntax}/>
   <h2 id="parameters">Parameters</h2>{help.parameters?.map(parameter=><section class="param" id={`parameter-${parameter.name}`}><h3>-{parameter.name}</h3><div class="meta">{parameter.type?.trim()&&<span>{parameter.type}</span>}<span>Required: {parameter.required}</span><span>Pipeline: {parameter.pipeline}</span></div><HelpText text={parameter.description}/></section>)}
   <h2>More commands</h2><a class="button secondary" href={`${base}${module.path}/`}>All {module.name} commands</a>
 </SiteLayout>

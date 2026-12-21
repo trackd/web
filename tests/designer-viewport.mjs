@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { reportDesignerErrors } from './designer-diagnostics.mjs';
 
 test('wide designer presets fit the web workspace on large monitors', { timeout: 60000 }, async t => {
   const site = process.env.DESIGNER_SITE_ROOT;
@@ -10,6 +11,7 @@ test('wide designer presets fit the web workspace on large monitors', { timeout:
   const { openBrowser, serve } = await import(pathToFileURL(resolve(helpers)));
   const origin = await serve(t, site);
   const page = await openBrowser(t, origin);
+  reportDesignerErrors(page,origin);
   await page.setViewportSize({ width: 2560, height: 1440 });
   await page.goto(origin + '/fullscreen/designer/');
   const designer = page.frameLocator('iframe[title="fullscreen Designer workspace" i]');

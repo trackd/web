@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
+import { reportDesignerErrors } from './designer-diagnostics.mjs';
 
 
 test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 }, async t => {
@@ -11,6 +12,7 @@ test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 
     const { openBrowser, readFrame, readFramePixels, serve } = await import(pathToFileURL(helpers));
     const origin = await serve(t, site);
     const page = await openBrowser(t, origin);
+    reportDesignerErrors(page,origin);
     await page.goto(origin);
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Modules', 'Designer', 'Notes', 'About']);
@@ -41,6 +43,8 @@ test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 
     assert.equal(await workspace.locator('html').evaluate(root => getComputedStyle(root).backgroundColor),
         await page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor));
     await workspace.getByRole('button', { name: 'Copy PowerShell' }).click();
+    await workspace.getByText('PowerShell copied.', { exact: true }).waitFor();
+    await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes('Invoke-Tui'), undefined, {timeout: 5000});
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /Invoke-Tui/);
     await workspace.getByRole('button', { name: 'Templates', exact: true }).click();
     const library = workspace.getByRole('dialog', { name: 'Templates' });

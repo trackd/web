@@ -26,7 +26,7 @@ export default defineConfig({
         const designer=process.env.FULLSCREEN_DESIGNER_DIST;
         if(designer) {
           const published=resolve(designer);
-          if(!existsSync(join(published,'index.html'))||!existsSync(join(published,'_framework','blazor.webassembly.js'))) {
+          if(!['index.html','app.mjs','browser/Designer.wasm'].every(file=>existsSync(join(published,file)))) {
             throw new Error('FULLSCREEN_DESIGNER_DIST must point to the published fullscreen Designer wwwroot.');
           }
           const target='./.generated/public/fullscreen/designer';
