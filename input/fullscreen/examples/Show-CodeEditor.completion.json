@@ -1,0 +1,103 @@
+{
+  "setupScriptPath": "Show-CodeEditor.pre.ps1",
+  "teardownScriptPath": "Show-CodeEditor.post.ps1",
+  "columns": 110,
+  "rows": 28,
+  "typingIntervalMilliseconds": 35,
+  "steps": [
+    {
+      "command": [
+        "$result = Show-CodeEditor -InputObject 'Get-ChildItem -Li' -Language powershell -Line 1 -Column 18 -PassThru",
+        "$result.Text"
+      ],
+      "postScriptPath": "Show-CodeEditor.native.verify.ps1",
+      "holdMilliseconds": 1000,
+      "timeoutSeconds": 75,
+      "interactions": [
+        { "action": "Marker", "text": "Preparation start" },
+        { "action": "WaitForText", "text": "Get-ChildItem -Li", "timeoutSeconds": 25 },
+        { "action": "SendKey", "key": "Tab" },
+        { "action": "WaitForText", "text": "LiteralPath", "timeoutSeconds": 25 },
+        { "action": "Marker", "text": "Preparation end" },
+        { "action": "Marker", "text": "Complete a native PowerShell parameter and inspect its type" },
+        { "action": "WaitForText", "text": "[string[]] LiteralPath", "timeoutSeconds": 15 },
+        { "action": "Delay", "milliseconds": 2800 },
+        { "action": "SendKey", "key": "Tab" },
+        { "action": "Delay", "milliseconds": 2500 },
+        { "action": "MouseMove", "x": 4, "y": 1, "durationMilliseconds": 400 },
+        { "action": "MouseClick", "x": 4, "y": 1, "button": "Left" },
+        { "action": "WaitForText", "text": "Return buffers", "timeoutSeconds": 15 },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "Delay", "milliseconds": 500 },
+        { "action": "SendKey", "key": "Enter" }
+      ]
+    },
+    {
+      "command": [
+        "Import-Module ./DeploymentTools.psm1",
+        "$result = Show-CodeEditor -InputObject 'Get-DeploymentReport -Service ' -Language powershell -Line 1 -Column 31 -PassThru",
+        "$result.Text"
+      ],
+      "postScriptPath": "Show-CodeEditor.custom.verify.ps1",
+      "holdMilliseconds": 1600,
+      "timeoutSeconds": 90,
+      "interactions": [
+        { "action": "WaitForText", "text": "Ln 1, Col 31", "timeoutSeconds": 25 },
+        { "action": "MouseMove", "x": 11, "y": 1, "durationMilliseconds": 400 },
+        { "action": "MouseClick", "x": 11, "y": 1, "button": "Left" },
+        { "action": "WaitForText", "text": "PowerShell completion", "timeoutSeconds": 15 },
+        { "action": "SendKey", "key": "Enter" },
+        { "action": "WaitForText", "text": "Public API gateway", "timeoutSeconds": 25 },
+        { "action": "Marker", "text": "The editor discovers the session's custom service completer" },
+        { "action": "Delay", "milliseconds": 2800 },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "WaitForText", "text": "invoices", "timeoutSeconds": 15 },
+        { "action": "Delay", "milliseconds": 2200 },
+        { "action": "SendKey", "key": "PageDown" },
+        { "action": "WaitForText", "text": "search index", "timeoutSeconds": 15 },
+        { "action": "Marker", "text": "Scroll through the rest of the service catalog" },
+        { "action": "Delay", "milliseconds": 2400 },
+        { "action": "SendKey", "key": "End" },
+        { "action": "WaitForText", "text": "job processing", "timeoutSeconds": 15 },
+        { "action": "SendKey", "key": "Up" },
+        { "action": "WaitForText", "text": "tracking", "timeoutSeconds": 15 },
+        { "action": "Marker", "text": "Insert the chosen service and return the command to PowerShell" },
+        { "action": "Delay", "milliseconds": 2500 },
+        { "action": "SendKey", "key": "Tab" },
+        { "action": "Delay", "milliseconds": 2000 },
+        { "action": "MouseMove", "x": 4, "y": 1, "durationMilliseconds": 400 },
+        { "action": "MouseClick", "x": 4, "y": 1, "button": "Left" },
+        { "action": "WaitForText", "text": "Return buffers", "timeoutSeconds": 15 },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "SendKey", "key": "Down" },
+        { "action": "Delay", "milliseconds": 500 },
+        { "action": "SendKey", "key": "Enter" },
+        { "action": "Delay", "milliseconds": 1500 },
+        { "action": "Marker", "text": "Showcase end" }
+      ]
+    }
+  ],
+  "inputPaths": [
+    "fixtures/CodeEditor/Get-DeploymentReport.ps1",
+    "fixtures/CodeEditor/DeploymentTools.psm1",
+    "fixtures/CodeEditor/README.md",
+    "fixtures/CodeEditor/config/deployments.json"
+  ],
+  "documentation": {
+    "title": "PowerShell IntelliSense in the terminal",
+    "useCase": "Complete a native cmdlet parameter, then browse the service names provided by a custom argument completer in an imported PowerShell module.",
+    "whatToNotice": "Suggestions show types and descriptions. The compact list scrolls through all ten services, and Tab inserts the selected value. Return buffers sends the edited command back to PowerShell.",
+    "primary": false,
+    "links": [
+      { "label": "Deployment tools sample module", "url": "https://github.com/trackd/fullscreen/blob/main/examples/CodeEditor/DeploymentTools.psm1" }
+    ],
+    "verification": { "endingIncludes": [ "Get-DeploymentReport -Service Shipping" ] }
+  }
+}
