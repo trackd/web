@@ -6,6 +6,7 @@ const loadedLanguages=new Set(highlighter.getLoadedLanguages());
 
 export function codeLanguage(value) {
   const name=String(value??'').toLowerCase();
+  if(name==='html-basic')return 'html';
   if(name==='shell-session')return 'shellsession';
   return loadedLanguages.has(name)?name:'text';
 }

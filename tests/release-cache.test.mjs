@@ -41,3 +41,13 @@ test('GitHub highlighted blocks are re-rendered with both themes and unsafe code
   assert.doesNotMatch(html,/<script>|pl-c1/);
   assert.match(html,/example (?:&amp;|&#x26;) text/i);
 });
+
+test('release code preserves decoded HTML entities and highlights the GitHub HTML fence scope',()=>{
+  const html=cachedReleaseHtml({html:'<div class="highlight highlight-text-html-basic"><pre>&LT;div class=&quot;notice&quot;&gt;&copy; &amp;copy; &#x1F680;&lt;/div&gt;</pre></div>'});
+  assert.match(html,/&(?:lt;|#x3C;)\/?/i);
+  assert.match(html,/©/);
+  assert.match(html,/🚀/);
+  assert.match(html,/&(?:amp;|#x26;)copy;/i);
+  assert.match(html,/--shiki-light:[^;]+;--shiki-dark:[^";]+">div/);
+  assert.doesNotMatch(html,/<div class="notice">|&amp;LT;/);
+});

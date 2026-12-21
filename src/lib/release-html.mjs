@@ -1,16 +1,9 @@
 import {parse, ELEMENT_NODE, TEXT_NODE, DOCUMENT_NODE} from 'ultrahtml';
+import {decodeHTML,decodeHTMLAttribute} from 'entities';
 import {allowed,blocked,releaseContentUrl} from './release-policy.mjs';
 import {highlightCode} from './code-highlight.mjs';
 
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function decode(value) {
-  const named={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",colon:':',Tab:'\t',NewLine:'\n',nbsp:'\u00a0'};
-  return String(value).replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|colon|Tab|NewLine|nbsp);/gi,(whole,entity)=>{
-    if(entity[0]!=='#')return named[entity]??whole;
-    const number=entity[1].toLowerCase()==='x'?Number.parseInt(entity.slice(2),16):Number.parseInt(entity.slice(1),10);
-    return number>0&&number<=0x10ffff?String.fromCodePoint(number):'\ufffd';
-  });
-}
 function text(value) {
   // Keep encoded characters as text; literal angle brackets must never become markup.
   return String(value).replace(/&(?!(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]+);)/gi,'&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -22,7 +15,7 @@ export function cachedReleaseHtml(release) {
     return classes.match(/(?:^|\s)(?:language-|highlight-(?:source|text)-)([\w+-]+)/)?.[1];
   }
   function codeText(node) {
-    if(node.type===TEXT_NODE)return decode(node.value);
+    if(node.type===TEXT_NODE)return decodeHTML(node.value);
     if(node.type!==ELEMENT_NODE||blocked.has(node.name.toLowerCase()))return '';
     if(node.name.toLowerCase()==='br')return '\n';
     return node.children.map(codeText).join('');
@@ -40,7 +33,7 @@ export function cachedReleaseHtml(release) {
     }
     const children=()=>node.children.map(child=>render(child,inheritedLanguage)).join('');
     if(!allowed.has(tag))return children();
-    const original=Object.fromEntries(Object.entries(node.attributes).map(([key,value])=>[key.toLowerCase(),decode(value)]));
+    const original=Object.fromEntries(Object.entries(node.attributes).map(([key,value])=>[key.toLowerCase(),decodeHTMLAttribute(value)]));
     const attributes={};
     if(tag==='a') {
       const href=releaseContentUrl(original.href||'',release.url);
