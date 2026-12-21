@@ -69,12 +69,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: trackd/fullscreen
-          ref: a45d8832d20a154939c7fcf1e3b71dc1b78d2fea
+          ref: 77826aafaa56b5ace060362c206618ab8d9bf2a9
           path: .sources/fullscreen
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            10.0.x
+            11.0.x
       - name: Build fullscreen designer
         shell: pwsh -NoProfile -File {0}
         run: |
@@ -93,7 +95,7 @@ jobs:
       - name: Validate pages and recordings
         shell: pwsh -NoProfile -File {0}
         run: |
-          foreach ($designerFile in 'index.html', 'app.html', 'designer-logo.png', '_framework/blazor.webassembly.js') {
+          foreach ($designerFile in 'index.html', 'app.html', 'designer-logo.png', 'app.mjs', 'browser/Designer.wasm') {
             if (-not (Test-Path -LiteralPath "./output/site/fullscreen/designer/$designerFile" -PathType Leaf)) {
               throw "The built site is missing fullscreen Designer file '$designerFile'."
             }
@@ -111,7 +113,7 @@ jobs:
           npm ci --prefix $designerTests --no-audit --no-fund
           $env:DESIGNER_BROWSER_EXE = (Get-Command google-chrome -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
           $env:DESIGNER_BROWSER_HELPERS = (Resolve-Path "$designerTests/browser.mjs").Path
-          node --test tests/designer-web.mjs tests/designer-viewport.mjs
+          node --test tests/designer-web.mjs tests/designer-viewport.mjs tests/code-highlighting.mjs
       - name: Upload review artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
