@@ -15,14 +15,8 @@ const description=recording.description??`Watch this ${module.name} v${module.ve
 <meta property="og:title" content={title}/>
 <meta property="og:description" content={description}/>
 <meta property="og:url" content={urls.page}/>
-{animated&&<>
-  <meta property="og:image" content={urls.gif}/>
-  <meta property="og:image:type" content="image/gif"/>
-  <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-  <meta property="og:image:alt" content={`${title} · terminal recording`}/>
-</>}
-<meta property="og:image" content={urls.poster}/>
-<meta property="og:image:type" content="image/png"/>
+<meta property="og:image" content={animated ? urls.gif : urls.poster}/>
+<meta property="og:image:type" content={animated ? 'image/gif' : 'image/png'}/>
 <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content={`${title} · terminal recording`}/>
 <meta name="twitter:image" content={urls.poster}/>

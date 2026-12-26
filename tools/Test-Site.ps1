@@ -51,11 +51,14 @@ foreach ($module in $config.modules) {
             if (-not $html.Contains($commandPath + $suffix)) { throw "Command preview resource missing: $name/$suffix" }
         }
         $previewPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'preview.gif')
-        $gifPosition = $html.IndexOf($commandPath + 'preview.gif', [StringComparison]::Ordinal)
-        $posterPosition = $html.IndexOf($commandPath + 'poster.png', [StringComparison]::Ordinal)
-        if ((Test-Path -LiteralPath $previewPath) -ne ($gifPosition -ge 0) -or
-            ($gifPosition -ge 0 -and $gifPosition -gt $posterPosition) -or
-            -not $html.Contains('name="twitter:image"') -or -not $html.Contains($commandPath + 'poster.png')) {
+        $format = if (Test-Path -LiteralPath $previewPath -PathType Leaf) { 'gif' } else { 'png' }
+        $image = if ($format -ceq 'gif') { 'preview.gif' } else { 'poster.png' }
+        $openGraphImages = [regex]::Matches($html, '<meta property="og:image" content="([^"]+)">')
+        $twitterImage = [regex]::Match($html, '<meta name="twitter:image" content="([^"]+)">')
+        if ($openGraphImages.Count -ne 1 -or
+            -not $openGraphImages[0].Groups[1].Value.EndsWith($commandPath + $image, [StringComparison]::Ordinal) -or
+            -not $html.Contains("property=`"og:image:type`" content=`"image/$format`"") -or
+            -not $twitterImage.Groups[1].Value.EndsWith($commandPath + 'poster.png', [StringComparison]::Ordinal)) {
             throw "Incorrect social preview metadata: $name"
         }
         $embedPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'embed/index.html')

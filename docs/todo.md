@@ -4,7 +4,7 @@
 
 - [x] Generate previews from each command's primary recording. The page and the card use the same source. Keep the existing PNG title card when GIF export fails.
 - [x] Support a per-recording marker or timestamp. Show-SystemMonitor uses the populated dashboard after preparation. Verified the first frame at card size.
-- [x] Use the GIF first in Open Graph, with the PNG from the same first frame as the second image and as `twitter:image`.
+- [x] Publish one Open Graph image per cmdlet to avoid duplicate previews in Discord. Use the GIF when available and the PNG otherwise. Use the PNG for `twitter:image` and oEmbed.
 - [ ] Compare published links in Discord, Signal, Teams, Bluesky and LinkedIn. The original GIF experiment animated in Discord and showed only frame one in Signal and Bluesky.
 - [ ] Check the Designer recording's opaque terminal sequence. Its card is available and the page uses the original player until GIF export can render it completely.
 
