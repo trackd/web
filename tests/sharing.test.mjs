@@ -1,4 +1,9 @@
 import {test} from 'node:test';
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import sharp from 'sharp';
+import {makePreview,previewFrames} from '../src/lib/recording-previews.mjs';
 import assert from 'node:assert/strict';
 import {primaryRecordings,recordingPath,recordingSharePath,sharingUrls} from '../src/lib/sharing.mjs';
 import {embedPayload} from '../src/lib/stage-sharing.mjs';
@@ -12,6 +17,7 @@ test('NormalCommandPageOwnsItsRecordingPreviewAndEmbed',()=>{
   assert.equal(urls.page,'https://example.test/nested/docs/Alpha/versions/1.0/cmdlets/show-alpha/');
   assert.equal(urls.embed,urls.page+'embed/');
   assert.equal(urls.poster,urls.page+'poster.png');
+  assert.equal(urls.gif,urls.page+'preview.gif');
   const payload=embedPayload(site,module,recording);
   assert.equal(payload.type,'rich');assert.equal(payload.thumbnail_url,urls.poster);assert.ok(payload.html.includes(urls.embed));
 });
@@ -35,4 +41,26 @@ test('EveryLatestAndPinnedCommandSharesItsFirstRecordingWithoutDuplicateExampleP
       assert.equal(embedPayload(site,module,command.primary).title,`${module.name}: ${command.primary.title}`);
     }
   }
+});
+
+
+test('Preview selection honors a timestamp and derives the PNG from the first GIF frame',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'rewind-card-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const source=join(root,'source.gif');
+  const pixels=Buffer.from([255,0,0,0,0,0,0,255,0,0,0,0,0,0,255,0,0,0]);
+  await sharp(pixels,{raw:{width:2,height:3,channels:3,pageHeight:1}})
+    .gif({delay:[100,2000,1000]}).toFile(source);
+  assert.deepEqual(previewFrames([100,2000,1000]),[1,2]);
+  assert.deepEqual(previewFrames([500,2000,1000],0),[0,1,2]);
+  assert.deepEqual(previewFrames([100,7000]),[1,0]);
+  await makePreview(source,root,0.1);
+  const gif=join(root,'preview.gif');
+  const {pages,loop,width,height}=await sharp(readFileSync(gif)).metadata();
+  assert.deepEqual([pages,loop,width,height],[2,0,1200,630]);
+  const first=await sharp(readFileSync(gif),{page:0}).removeAlpha().raw().toBuffer();
+  const poster=await sharp(readFileSync(join(root,'poster.png'))).removeAlpha().raw().toBuffer();
+  assert.ok(first.equals(poster));
+  const middle=3*(315*width+300);
+  assert.deepEqual([...first.subarray(middle,middle+3)],[0,255,0]);
 });

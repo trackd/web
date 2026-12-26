@@ -17,5 +17,5 @@ export function sharingUrls(site,module,recording) {
   const origin=process.env.DOCS_SITE_URL??site.url??'https://x64.se';
   const base=(process.env.DOCS_BASE_PATH??site.basePath??'').replace(/\/$/,'');
   const page=new URL(base+recordingPath(module,recording)+'/',origin).href;
-  return {page,embed:page+'embed/',poster:page+'poster.png',oembed:page+'oembed.json'};
+  return {page,embed:page+'embed/',gif:page+'preview.gif',poster:page+'poster.png',oembed:page+'oembed.json'};
 }

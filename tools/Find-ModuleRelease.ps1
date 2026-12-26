@@ -25,6 +25,26 @@ function ConvertTo-ComparableVersion {
     [version]::new($Version.Major, $Version.Minor, [Math]::Max(0, $Version.Build), [Math]::Max(0, $Version.Revision))
 }
 
+function Get-ReleasePage {
+    param([string]$RepositoryPath, [int]$Page)
+
+    $address = "https://api.github.com/repos/$RepositoryPath/releases?per_page=100&page=$Page"
+    try {
+        Invoke-RestMethod -Uri $address -Headers $githubHeaders -TimeoutSec 15
+    }
+    catch [Microsoft.PowerShell.Commands.HttpResponseException] {
+        $response = $_.Exception.Response
+        if ([int]$response.StatusCode -ne 429) { throw }
+        $retry = $response.Headers.RetryAfter
+        $delay = if ($retry.Delta) { $retry.Delta.TotalSeconds }
+        elseif ($retry.Date) { ($retry.Date - [DateTimeOffset]::UtcNow).TotalSeconds }
+        else { 1 }
+        if ($delay -gt 10) { throw }
+        Start-Sleep -Seconds ([Math]::Max(0, $delay))
+        Invoke-RestMethod -Uri $address -Headers $githubHeaders -TimeoutSec 15
+    }
+}
+
 $modules = (& (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot).modules |
     Where-Object version
 $githubHeaders = @{ Accept = 'application/vnd.github+json' }
@@ -40,7 +60,7 @@ $candidates = foreach ($module in $modules) {
     $oldestVersion = ConvertTo-ComparableVersion ((Split-Path $oldestPath -Leaf) -split '-', 2)[0]
     try {
         $tags = for ($page = 1; ; $page++) {
-            $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repositoryPath/releases?per_page=100&page=$page" -Headers $githubHeaders -TimeoutSec 15
+            $releases = Get-ReleasePage -RepositoryPath $repositoryPath -Page $page
             $releases | Where-Object { $_.published_at -and -not $_.draft -and -not $_.prerelease } | ForEach-Object { $_.tag_name }
             if ($releases.Count -lt 100) { break }
         }

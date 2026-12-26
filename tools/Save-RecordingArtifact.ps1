@@ -47,6 +47,12 @@ if ($env:GITHUB_ACTIONS -cne 'true' -and -not $WhatIfPreference) {
 }
 $repositoryRoot = (Resolve-Path -LiteralPath $RepositoryPath).Path
 $artifactRoot = (Resolve-Path -LiteralPath $ArtifactPath).Path
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $repositoryRoot
+if ($ModuleName) {
+    $selected = @($config.modules | Where-Object { $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName })
+    if ($selected.Count -ne 1) { throw 'Choose one registered module.' }
+    $ModuleName = $selected[0].documentationId ?? $selected[0].slug
+}
 function Test-IndependentModuleChange {
     param([string]$Path)
     if ($Path -match '^output/modules/([^/]+)/' -or $Path -match '^input/([^/]+)/module\.lock\.json$') {
@@ -104,7 +110,6 @@ foreach ($item in Get-ChildItem -LiteralPath $artifactRoot -Force) {
         throw "Unexpected recording artifact resource: $($item.Name)"
     }
 }
-$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $repositoryRoot
 $copies = [Collections.Generic.List[object]]::new()
 $obsolete = [Collections.Generic.List[string]]::new()
 $selectedModules = @($config.modules | Where-Object { -not $ModuleName -or $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName })
@@ -226,11 +231,13 @@ for ($attempt = 1; $attempt -le 5; $attempt++) {
     if (-not $ModuleName -or $attempt -eq 5) {
         throw 'Recording commit was not pushed. Retain the review artifact and rerun from the current branch head.'
     }
+    Start-Sleep -Milliseconds (250 * $attempt)
     & git -C $repositoryRoot fetch --no-tags origin $Branch
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not inspect a concurrent recording commit.'
     }
     $nextHead = & git -C $repositoryRoot rev-parse FETCH_HEAD
+    if ($nextHead -eq $remoteHead) { continue }
     $changedPaths = & git -C $repositoryRoot diff --name-only $remoteHead $nextHead
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not compare concurrent recording changes.'

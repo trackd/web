@@ -50,6 +50,14 @@ foreach ($module in $config.modules) {
         foreach ($suffix in @('', 'poster.png', 'oembed.json')) {
             if (-not $html.Contains($commandPath + $suffix)) { throw "Command preview resource missing: $name/$suffix" }
         }
+        $previewPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'preview.gif')
+        $gifPosition = $html.IndexOf($commandPath + 'preview.gif', [StringComparison]::Ordinal)
+        $posterPosition = $html.IndexOf($commandPath + 'poster.png', [StringComparison]::Ordinal)
+        if ((Test-Path -LiteralPath $previewPath) -ne ($gifPosition -ge 0) -or
+            ($gifPosition -ge 0 -and $gifPosition -gt $posterPosition) -or
+            -not $html.Contains('name="twitter:image"') -or -not $html.Contains($commandPath + 'poster.png')) {
+            throw "Incorrect social preview metadata: $name"
+        }
         $embedPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'embed/index.html')
         $oembed = Get-Content -LiteralPath (Join-Path $siteRoot ($commandPath.TrimStart('/') + 'oembed.json')) -Raw | ConvertFrom-Json
         if (-not (Test-Path -LiteralPath $embedPath) -or -not $oembed.html.Contains($commandPath + 'embed/')) {

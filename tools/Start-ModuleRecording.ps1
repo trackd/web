@@ -70,6 +70,26 @@ if ($Module -eq 'all' -and $BeforeCommit -and $BeforeCommit -notmatch '^0+$') {
     if ($shared.Count -eq 0) {
         $changed = @($paths | ForEach-Object { ($_ -split '/')[1] } | Sort-Object -Unique)
         $modules = @($modules | Where-Object { $_ -in $changed })
+        # A single existing primary playbook can use the command refresh
+        # path. New examples, shared files and multi-command edits need the
+        # entire module so that new associations and dependencies are included.
+        if ($paths.Count -eq 1 -and $modules.Count -eq 1 -and -not $CommandName -and
+            $paths[0] -cmatch '^input/[^/]+/examples/([A-Za-z]+-[A-Za-z0-9]+)\.json$') {
+            $candidate = $Matches[1]
+            $registration = $config.modules | Where-Object { ($_.documentationId ?? $_.slug) -ieq $modules[0] }
+            $indexPath = Join-Path $siteRoot "$($registration.documentationPath)/rewind-docs.json"
+            if ((Test-Path -LiteralPath $indexPath) -and (Test-Path -LiteralPath (Join-Path $siteRoot $paths[0]))) {
+                $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json
+                $primary = $index.commands | Where-Object name -CEQ $candidate
+                $example = $index.recordings | Where-Object id -CEQ $primary.primary
+                $book = Get-Content -LiteralPath (Join-Path $siteRoot $paths[0]) -Raw | ConvertFrom-Json
+                if ($example.playbook -ceq "$candidate.json" -and $book.documentation -and
+                    ($book.documentation.id ?? $candidate) -ceq $example.id -and
+                    $book.documentation.primary -ne $false -and -not $book.commands) {
+                    $CommandName = $candidate
+                }
+            }
+        }
     }
 }
 if ($modules.Count -eq 0) {

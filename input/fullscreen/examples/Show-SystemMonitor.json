@@ -178,7 +178,7 @@
           "action": "SendText"
         }
       ],
-      "command": "Show-SystemMonitor -View Dashboard -Filter pwsh -Column Name,Id,Cpu,Memory,Threads -NetworkColumn Interface,Receive,Send,Link -SampleInterval 1000 -GraphType Line -ChartRenderer Sixel",
+      "command": "Show-SystemMonitor -View Dashboard",
       "timeoutSeconds": 280,
       "postScriptPath": "Show-SystemMonitor.post.ps1"
     }
@@ -191,6 +191,9 @@
     "useCase": "Browse Dashboard, Processes, Services, Network, GPU, Disks and Users on the CI runner.",
     "id": "Show-SystemMonitor.showcase",
     "dataSource": "local-system",
+    "preview": {
+      "marker": "Dashboard: populated CPU, memory, disk and network histories"
+    },
     "verification": {
       "activeImageCount": 1,
       "imageTimes": [

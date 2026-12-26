@@ -30,6 +30,7 @@ try {
         @{ Path = 'input/Demo/module.json'; Text = '{"description":"New prose","package":"Demo","slug":"Demo"}'; Expected = $false }
         @{ Path = 'input/Demo/module.json'; Text = '{"slug":"Demo","package":"Other"}'; Expected = $true }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"documentation":{"id":"demo","title":"New title","links":["https://example.com"]},"steps":[{"command":"Get-Demo"}]}'; Expected = $false }
+        @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Demo"}],"documentation":{"id":"demo","preview":{"timeSeconds":2}}}'; Expected = $false }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Other"}],"documentation":{"id":"demo"}}'; Expected = $true }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Demo"}],"documentation":{"id":"new-id"}}'; Expected = $true }
         @{ Path = 'input/Demo/examples/Get-Demo.json'; Text = '{"steps":[{"command":"Get-Demo"}],"documentation":{"id":"demo","primary":false}}'; Expected = $true }

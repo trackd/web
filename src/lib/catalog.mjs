@@ -85,13 +85,17 @@ export function loadCatalog(directory) {
     function recording(id,command) {
       const entry=byId.get(id);
       if(!entry)throw Error('Unknown recording association: '+id);
-      const meta=typeof entry.metadata==='string'?readIndexed(entry.metadata):{...entry.metadata};
+      const meta=normalized?{...entry.metadata}:typeof entry.metadata==='string'?readIndexed(entry.metadata):{...entry.metadata};
       if(normalized) {
         meta.sha256=indexed.get('recordings/'+meta.cast);
         meta.player=meta.cast.endsWith('.rewind.zst')?'addon':'official';
         if(meta.player==='addon')meta.bundle=meta.cast;
+        else delete meta.bundle;
         meta.imageCount??=0;
         meta.kind??='cmdlet';
+        meta.dataSource??='unspecified';
+        meta.presentationFeatures??=[];
+        meta.captureCast??=entry.id+'.cast';
       }
       if(!['official','addon'].includes(meta.player))throw Error('Unknown recording player');
       for(const path of [meta.cast,meta.bundle].filter(Boolean))if(!indexed.has('recordings/'+path))throw Error('Missing recording resource: '+path);

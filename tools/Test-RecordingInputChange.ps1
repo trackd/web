@@ -46,7 +46,7 @@ try {
         }
         $documentation = $document['documentation']
         if ($documentation -is [System.Text.Json.Nodes.JsonObject]) {
-            foreach ($name in 'title', 'useCase', 'whatToNotice', 'links', 'dataSource') {
+            foreach ($name in 'title', 'useCase', 'whatToNotice', 'links', 'dataSource', 'preview') {
                 $null = $documentation.Remove($name)
             }
         }

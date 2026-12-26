@@ -19,6 +19,22 @@ gh workflow run record-module.yml --repo trackd/web --ref main -f module=fullscr
 
 Use a branch ref in place of `main` for a review run. The review artifact retains the site preview and recording evidence. A failed refresh leaves the live site on its last successful deployment. For local failures, inspect the run directory and use a fresh `-RunPath` when retrying.
 
+## Choose the link preview
+
+The site uses the recording selected by `commands[].primary`. In the playbook's
+`documentation` object, set `preview` to `{"marker":"Dashboard: populated CPU, memory, disk and network histories"}`
+or `{"timeSeconds":5}`. Use one selector. A marker must match exactly once.
+Without an override the build uses the last `Rewind: Poster` marker, then
+the first sustained frame or the longest hold. Editing only `preview` needs
+a site build. Recording a new `Poster` action requires a fresh capture.
+
+The build runs the pinned Rewind module under PowerShell 7.6 or later. It
+creates a short looping `preview.gif` and decodes its first frame into
+`poster.png`. A recording with a single useful frame gets a still card.
+The full playback GIF retains markers and timing. It is offered alongside
+the original when export completes without fidelity errors. The generated
+cards and playback files stay outside the indexed recording package.
+
 ## Build and check the site
 
 Use the Node version from [`.node-version`](../.node-version). A build reads saved packages. Capture first if you need to verify newly recorded behavior.

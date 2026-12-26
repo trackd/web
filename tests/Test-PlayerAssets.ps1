@@ -85,7 +85,8 @@ try {
         $testLock.addon.version = $manifest.version
         $testLock.addon.sha256 = (Get-FileHash $archiveInput).Hash.ToLowerInvariant()
         $testLock.addon.manifestSha256 = (Get-FileHash $manifestPath).Hash.ToLowerInvariant()
-        $testLock.addon.url = 'https://player-test.invalid/addon.zip'
+        $testLock.addon.PSObject.Properties.Remove('path')
+        $testLock.addon | Add-Member -NotePropertyName url -NotePropertyValue 'https://player-test.invalid/addon.zip' -Force
         $sources.Clear()
         $requests.Clear()
         foreach ($asset in $testLock.official) {

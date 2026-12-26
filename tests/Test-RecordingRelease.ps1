@@ -19,6 +19,10 @@ $siteRoot = Split-Path $PSScriptRoot -Parent
 $testRoot = Join-Path $siteRoot ('.local/release-test-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory((Join-Path $testRoot content))
 & (Join-Path $PSScriptRoot Set-TestRegistration.ps1) -Root $testRoot -Module @(@{ slug = 'demo'; documentationId = 'Demo'; package = 'Demo'; version = '1.0.0' })
+$bySlug = (& (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1) -SiteRoot $testRoot -Module demo).modules
+if ($bySlug.Count -ne 1 -or $bySlug[0].documentationId -cne 'Demo') {
+    throw 'The public slug did not resolve the registered documentation identity.'
+}
 $packageRoot = Join-Path $testRoot package
 [void][IO.Directory]::CreateDirectory($packageRoot)
 $releaseState = @{ Fixture = (Join-Path $testRoot package.zip); Downloads = 0 }

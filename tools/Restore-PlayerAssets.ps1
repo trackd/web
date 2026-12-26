@@ -92,7 +92,15 @@ try {
         Invoke-WebRequest -Uri $asset.url -OutFile $destination
     }
     $archivePath = Join-Path $staging 'addon.zip'
-    Invoke-WebRequest -Uri $lock.addon.url -OutFile $archivePath
+    if ($lock.addon.path) {
+        if ($lock.addon.path -cne "tools/recording/rewind-addon-$($lock.addon.version).zip") {
+            throw 'Unexpected local addon archive path.'
+        }
+        Copy-Item -LiteralPath (Join-Path $ContentRoot $lock.addon.path) -Destination $archivePath
+    }
+    else {
+        Invoke-WebRequest -Uri $lock.addon.url -OutFile $archivePath
+    }
     if ((Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash -ine $lock.addon.sha256) {
         throw 'Addon release archive checksum mismatch.'
     }
