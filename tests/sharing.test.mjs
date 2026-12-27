@@ -19,6 +19,7 @@ test('NormalCommandPageOwnsItsRecordingPreviewAndEmbed',()=>{
   assert.equal(urls.poster,urls.page+'poster.png');
   assert.equal(urls.gif,urls.page+'preview.gif');
   const payload=embedPayload(site,module,recording);
+  assert.equal(embedPayload(site,module,recording,true).thumbnail_url,urls.gif);
   assert.equal(payload.type,'rich');assert.equal(payload.thumbnail_url,urls.poster);assert.ok(payload.html.includes(urls.embed));
 });
 test('PreviewUsesTheFirstCuratedRecordingAndAdditionalLinksStayOnTheCommand',()=>{

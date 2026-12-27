@@ -82,6 +82,7 @@ export async function makePreview(source,destination,position) {
   await animation.gif({loop:0,delay:frames.map((_,i)=>i===0?1500:500),effort:3}).toFile(gif);
   // Decode the actual first frame so even palette reduction is identical.
   await sharp(readFileSync(gif),{page:0}).png().toFile(join(destination,'poster.png'));
+  return (await sharp(gif).metadata()).pages>1;
 }
 
 export function previewPath(directory,module,recording) {
@@ -127,8 +128,9 @@ export async function stageRecordingPreviews(directory,catalog) {
       }
       const card=join(run,job.key);
       mkdirSync(card);
+      let animated;
       try {
-        await makePreview(job.destination,card,result.position);
+        animated=await makePreview(job.destination,card,result.position);
       } catch(error) {
         console.warn('Using static preview for '+recording.id+': '+error.message);
         continue;
@@ -138,7 +140,8 @@ export async function stageRecordingPreviews(directory,catalog) {
       for(const target of job.targets){
         const page=previewPath(directory,target.module,target.recording);
         mkdirSync(page,{recursive:true});
-        for(const name of ['preview.gif','poster.png'])copyFileSync(join(card,name),join(page,name));
+        copyFileSync(join(card,'poster.png'),join(page,'poster.png'));
+        if(animated)copyFileSync(join(card,'preview.gif'),join(page,'preview.gif'));
         if(complete){
           const path=join(publicRoot,playbackGif(target.module,target.recording).slice(1));
           mkdirSync(dirname(path),{recursive:true});
