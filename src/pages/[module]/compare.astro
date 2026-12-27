@@ -20,10 +20,88 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
   }))}</section>)}</div>
 </SiteLayout>
 <script>
-const command=document.querySelector<HTMLSelectElement>('[data-compare-command]');
-function update(){document.querySelectorAll('[data-compare-side]').forEach(side=>{const version=side.querySelector<HTMLSelectElement>('[data-compare-version]')?.value;side.querySelectorAll<HTMLElement>('.compare-help').forEach(panel=>{panel.hidden=panel.dataset.version!==version||panel.dataset.command!==command?.value;});});}
-command?.addEventListener('change',update);
-document.querySelectorAll('[data-compare-version]').forEach(select=>select.addEventListener('change',update));
+const command=document.querySelector<HTMLSelectElement>('[data-compare-command]')!;
+const columns=Array.from(document.querySelectorAll<HTMLElement>('[data-compare-side]'));
+const versions=columns.map(column=>column.querySelector<HTMLSelectElement>('[data-compare-version]')!);
+const targetIndex=document.getElementById('compare-targets');
+const targets: [string,string,number,string[]][] = JSON.parse(targetIndex?.textContent || '[]');
+const panels=columns.map(column=>new Map(Array.from(column.querySelectorAll<HTMLElement>('.compare-help'),
+  panel=>[panel.dataset.command+'/'+panel.dataset.version,panel])));
+const requests=new Map<string,Promise<Record<string,string>[]>>();
+let selection=0;
+
+function load(name:string) {
+  if(!requests.has(name)) {
+    const url=encodeURIComponent(name.toLowerCase())+'.json';
+    requests.set(name,fetch(url).then(response=>{
+      if(!response.ok)throw Error('Could not load comparison');
+      return response.json();
+    }).catch(error=>{requests.delete(name);throw error;}));
+  }
+  return requests.get(name)!;
+}
+
+async function update(fragment?:string) {
+  const current=++selection;
+  const name=command.value;
+  const keys=versions.map(version=>name+'/'+version.value);
+  try {
+    if(keys.some((key,i)=>!panels[i].has(key))) {
+      const fragments=await load(name);
+      if(current!==selection)return;
+      for(const [i,column] of columns.entries()) {
+        for(const [version,markup] of Object.entries(fragments[i])) {
+          const template=document.createElement('template');
+          template.innerHTML=markup;
+          const panel=template.content.firstElementChild as HTMLElement;
+          panel.hidden=true;
+          panels[i].set(name+'/'+version,panel);
+        }
+      }
+    }
+    for(const [i,column] of columns.entries()) {
+      const panel=panels[i].get(keys[i])!;
+      for(const existing of column.querySelectorAll('.compare-help,.compare-error'))existing.remove();
+      panel.hidden=false;
+      column.append(panel);
+    }
+    if(fragment)document.getElementById(fragment)?.scrollIntoView();
+  } catch {
+    if(current!==selection)return;
+    for(const column of columns) {
+      for(const existing of column.querySelectorAll('.compare-help,.compare-error'))existing.remove();
+      const error=document.createElement('p');
+      error.className='compare-error';
+      error.setAttribute('role','alert');
+      error.textContent='Could not load this comparison. Change the selection or reload to try again.';
+      column.append(error);
+    }
+  }
+}
+
+function revealFragment() {
+  let id;
+  try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+  if(!id)return;
+  const target=targets.find(([, , ,ids])=>ids.includes(id));
+  if(target) {
+    const [name,version,side]=target;
+    command.value=name;
+    versions[side].value=version;
+    update(id);
+    return;
+  }
+  const panel=document.getElementById(id)?.closest<HTMLElement>('.compare-help');
+  if(panel) {
+    command.value=panel.dataset.command!;
+    versions[columns.findIndex(column=>column.contains(panel))].value=panel.dataset.version!;
+    update(id);
+  }
+}
+command.addEventListener('change',()=>update());
+versions.forEach(select=>select.addEventListener('change',()=>update()));
+window.addEventListener('hashchange',revealFragment);
+revealFragment();
 </script>
 <style>
 select{display:block;width:100%;margin:8px 0 24px;padding:10px 12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px}.help-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.help-comparison>section{min-width:0}.compare-help{border-top:1px solid var(--line);padding-top:16px}.compare-help a{color:var(--accent)}@media(max-width:1000px){.help-comparison{grid-template-columns:1fr}}

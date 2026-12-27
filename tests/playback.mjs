@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import test from 'node:test';
+
+test('Playback waits for visibility or an explicit action and retains keyboard controls', {timeout:60000}, async t=>{
+  const {openBrowser,serve}=await import(pathToFileURL(process.env.DESIGNER_BROWSER_HELPERS));
+  const origin=await serve(t,process.env.DESIGNER_SITE_ROOT);
+  const page=await openBrowser(t,origin);
+  const requests=[];
+  page.on('request',request=>requests.push(new URL(request.url()).pathname));
+  await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+  const resources=()=>requests.filter(path=>/\/assets\/(?:fonts|player)\/|\/recordings\//.test(path));
+  await page.setViewportSize({width:320,height:550});
+  await page.goto(origin+'/fullscreen/cmdlets/out-chart/',{waitUntil:'networkidle'});
+  assert.deepEqual(resources(),[]);
+  const root=page.locator('[data-recording-id]').first();
+  await root.scrollIntoViewIfNeeded();
+  await root.locator('.ap-playback-button[aria-label="Pause"]').waitFor({timeout:15000});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+
+  await page.setViewportSize({width:1440,height:980});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  requests.length=0;
+  await page.goto(origin+'/',{waitUntil:'networkidle'});
+  assert.deepEqual(resources(),[]);
+  assert.ok(requests.includes('/fullscreen/cmdlets/show-systemmonitor/player.webp'));
+  assert.ok(!requests.some(path=>path.endsWith('.gif')));
+  const play=root.getByRole('button',{name:'Play recording'});
+  assert.ok(await play.isVisible());
+  assert.equal(await play.textContent(),'');
+  requests.length=0;
+  await page.goto(origin+'/DnsResolver/cmdlets/resolve-dnsrecord/',{waitUntil:'networkidle'});
+  assert.deepEqual(resources(),[]);
+  await root.locator('.load-recording').focus();
+  await page.keyboard.press('Enter');
+  const pause=root.locator('.ap-playback-button[aria-label="Pause"]');
+  await pause.waitFor({timeout:15000});
+  await page.waitForFunction(()=>document.activeElement?.classList.contains('ap-playback-button'),null,{timeout:5000});
+  assert.ok(!resources().some(path=>path.endsWith('.gif')));
+  await root.getByRole('button',{name:'Switch to GIF'}).click();
+  await root.locator('.rewind-source:not([aria-label="Switch to GIF"])').waitFor({timeout:15000});
+  assert.ok(resources().some(path=>path.endsWith('.gif')));
+  await root.locator('.rewind-source').click();
+  await root.getByRole('button',{name:'Switch to GIF'}).waitFor({timeout:15000});
+});

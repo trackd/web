@@ -88,7 +88,7 @@ foreach ($module in $config.modules) {
             if ($meta.player -eq 'addon') { $needsAddon = $true }
             if ($meta.kind -eq 'seeded-ui-replay' -and -not $html.Contains('deterministic UI frames')) { throw 'Unlabeled seeded preview.' }
         }
-        if ($needsAddon -ne ($html -match '<div\b[^>]*\sdata-rewind-addon(?:\s|=|>)')) { throw "Wrong page player assignment: $name" }
+        if ($needsAddon -ne ($html -match '<div\b[^>]*\s(?:data-rewind-addon(?:\s|=|>)|data-deferred-player="addon")')) { throw "Wrong page player assignment: $name" }
         $checks.Add(@{name="ReferenceAndPackage_$($module.slug)_$name";passed=$true})
     }
     foreach ($example in $package.recordings) {

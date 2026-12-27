@@ -1,5 +1,6 @@
 import {test} from 'node:test';
-import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {cachedPreview,previewKey,savePreview} from '../src/lib/preview-cache.mjs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import sharp from 'sharp';
@@ -64,4 +65,24 @@ test('Preview selection honors a timestamp and derives the PNG from the first GI
   assert.ok(first.equals(poster));
   const middle=3*(315*width+300);
   assert.deepEqual([...first.subarray(middle,middle+3)],[0,255,0]);
+});
+
+test('Preview reuse checks selection, renderer and every published file',t=>{
+  const root=mkdtempSync(join(tmpdir(),'rewind-preview-cache-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const cache=join(root,'cache');
+  const key=previewKey('renderer','recording',{marker:'Poster'});
+  const preview={directory:root,animated:true,complete:true};
+  for(const name of ['poster.png','preview.gif','playback.gif'])writeFileSync(join(root,name),name);
+  savePreview(cache,key,preview);
+  assert.equal(cachedPreview(cache,key).complete,true);
+  assert.equal(cachedPreview(cache,previewKey('renderer','recording',{marker:'Other'})),undefined);
+  assert.equal(cachedPreview(cache,previewKey('new renderer','recording',{marker:'Poster'})),undefined);
+  assert.equal(cachedPreview(cache,previewKey('renderer','new recording',{marker:'Poster'})),undefined);
+  writeFileSync(join(cache,key,'playback.gif'),'damaged');
+  assert.equal(cachedPreview(cache,key),undefined);
+  savePreview(cache,key,{...preview,complete:false});
+  assert.equal(cachedPreview(cache,key).complete,false);
+  rmSync(join(cache,key,'poster.png'));
+  assert.equal(cachedPreview(cache,key),undefined);
 });

@@ -35,6 +35,13 @@ The full playback GIF retains markers and timing. It is offered alongside
 the original when export completes without fidelity errors. The generated
 cards and playback files stay outside the indexed recording package.
 
+Local builds reuse verified previews from `.local/recording-preview-cache`.
+The website workflow restores this directory and saves updated entries on
+main. Changing the recording, poster selection, font, recorder or renderer
+regenerates the affected previews. Missing or damaged files are rebuilt.
+The build log reports cache hits and exports. Remove this cache directory
+to force a full preview export.
+
 ## Build and check the site
 
 Use the Node version from [`.node-version`](../.node-version). A build reads saved packages. Capture first if you need to verify newly recorded behavior.

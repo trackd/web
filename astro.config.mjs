@@ -6,6 +6,7 @@ import {stageAssets, site} from './src/lib/catalog.mjs';
 import {stageSharing} from './src/lib/stage-sharing.mjs';
 import {restorePlayerAssets,loadPlayerPackage} from './src/lib/player-assets.mjs';
 import {prepareReleaseRefresh} from './src/lib/release-refresh.mjs';
+import {stageComparisons} from './src/lib/compare-pages.mjs';
 
 restorePlayerAssets();
 const player=await loadPlayerPackage();
@@ -47,7 +48,11 @@ export default defineConfig({
         }
         await stageSharing(process.cwd(),site);
       },
-      'astro:build:done':({dir})=>prepareReleaseRefresh(fileURLToPath(dir))
+      'astro:build:done':({dir})=>{
+        const output=fileURLToPath(dir);
+        stageComparisons(output,site.modules);
+        prepareReleaseRefresh(output);
+      }
     }
   }]
 });

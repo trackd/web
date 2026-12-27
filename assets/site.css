@@ -43,13 +43,55 @@ header nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;
 .release-link{color:var(--accent);font-weight:600}
 
 /* Shiki tokens are rendered once and follow the existing site theme. */
-pre.shiki{background:var(--shiki-dark-bg);color:var(--shiki-dark);white-space:pre;overflow-x:auto;overflow-wrap:normal}
-pre.shiki span{color:var(--shiki-dark);font-style:var(--shiki-dark-font-style,normal);font-weight:var(--shiki-dark-font-weight,normal);text-decoration:var(--shiki-dark-text-decoration,none)}
-html[data-theme=light] pre.shiki{background:var(--shiki-light-bg);color:var(--shiki-light)}
-html[data-theme=light] pre.shiki span{color:var(--shiki-light);font-style:var(--shiki-light-font-style,normal);font-weight:var(--shiki-light-font-weight,normal);text-decoration:var(--shiki-light-text-decoration,none)}
+pre.shiki{background:var(--s-d-bg,var(--shiki-dark-bg));color:var(--s-d,var(--shiki-dark));white-space:pre;overflow-x:auto;overflow-wrap:normal}
+pre.shiki span{color:var(--s-d,var(--shiki-dark));font-style:var(--s-d-font-style,var(--shiki-dark-font-style,normal));font-weight:var(--s-d-font-weight,var(--shiki-dark-font-weight,normal));text-decoration:var(--s-d-text-decoration,var(--shiki-dark-text-decoration,none))}
+html[data-theme=light] pre.shiki{background:var(--s-l-bg,var(--shiki-light-bg));color:var(--s-l,var(--shiki-light))}
+html[data-theme=light] pre.shiki span{color:var(--s-l,var(--shiki-light));font-style:var(--s-l-font-style,var(--shiki-light-font-style,normal));font-weight:var(--s-l-font-weight,var(--shiki-light-font-weight,normal));text-decoration:var(--s-l-text-decoration,var(--shiki-light-text-decoration,none))}
 
 /* The paired player creates a nested host for the terminal. */
 .recording .recording { padding: 0; }
+.recording-slot { container-type: inline-size; }
+.recording-slot > [data-recording-id] {
+  min-height: calc((100cqw - 16px) * var(--recording-ratio, .65) + 50px);
+}
+.recording-slot > [data-poster]:not(:has(.ap-playback-button)) {
+  background: #0c1118 var(--recording-poster,none) center / contain no-repeat;
+  background-origin: content-box;
+}
+.recording-slot > [data-deferred-player] {
+  display: grid;
+  place-items: center;
+  background: #1f1f1f;
+}
+.recording-slot > [data-deferred-player] > :not(.load-recording) { display: none; }
+.load-recording {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 16cqw, 88px);
+  aspect-ratio: 1;
+  padding: 0;
+  color: white;
+  background: #101820e6;
+  border: 2px solid #ffffffd9;
+  border-radius: 50%;
+  box-shadow: 0 3px 16px #0009;
+}
+.load-recording::before {
+  content: "";
+  width: 36%;
+  height: 44%;
+  margin-left: 7%;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.load-recording:hover, .load-recording:focus-visible { background: #253243; }
+.load-recording:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+/* The example owns one disclosure across source switches. */
+.recorded-example [data-rewind-details] { display: none; }
+.example .recording-details > summary { padding: 0; color: var(--accent); }
+.recording-details { overflow-wrap: anywhere; }
+.recording-details[open] { flex-basis: 100%; }
 
 /* JetBrains Mono 2.304. The site supplies the text face and Rewind supplies its icon fallback. */
 @font-face {

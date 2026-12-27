@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-import {createHash} from 'node:crypto';
+import {cachedPreview,fileHash,previewFingerprint,previewKey,savePreview} from './preview-cache.mjs';
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {dirname,join} from 'node:path';
 import sharp from 'sharp';
@@ -93,9 +93,25 @@ export function playbackGif(module,recording) {
   return module.assetPath+'/recordings/'+recording.meta.cast+'.gif';
 }
 
+function publishPreview(directory,job,preview) {
+  for(const target of job.targets){
+    const page=previewPath(directory,target.module,target.recording);
+    mkdirSync(page,{recursive:true});
+    copyFileSync(join(preview.directory,'poster.png'),join(page,'poster.png'));
+    if(preview.animated)copyFileSync(join(preview.directory,'preview.gif'),join(page,'preview.gif'));
+    if(preview.complete){
+      const path=join(directory,'.generated/public',playbackGif(target.module,target.recording).slice(1));
+      mkdirSync(dirname(path),{recursive:true});
+      copyFileSync(join(preview.directory,'playback.gif'),path);
+    }
+  }
+}
+
 export async function stageRecordingPreviews(directory,catalog) {
-  const publicRoot=join(directory,'.generated/public');
   const temporary=join(directory,'.local');
+  const cache=join(temporary,'recording-preview-cache');
+  const font=catalog.terminal?.gifFontPath&&join(directory,catalog.terminal.gifFontPath);
+  const fingerprint=previewFingerprint(directory,font);
   mkdirSync(temporary,{recursive:true});
   const run=mkdtempSync(join(temporary,'recording-previews-'));
   const jobs=new Map();
@@ -103,32 +119,44 @@ export async function stageRecordingPreviews(directory,catalog) {
     for(const module of [...catalog.modules,...catalog.snapshots]){
       for(const recording of primaryRecordings(module)){
         const preview=recording.information?.preview;
-        const key=createHash('sha256').update(JSON.stringify([recording.meta.sha256,preview])).digest('hex');
+        const {sha256,cast}=recording.meta;
+        const source=join(module.packageRoot,'recordings',cast);
+        if(fileHash(source)!==sha256.toLowerCase())throw Error('Recording integrity failed: '+cast);
+        const key=previewKey(fingerprint,sha256,preview);
         if(!jobs.has(key)){
-          jobs.set(key,{key,preview,sha256:recording.meta.sha256,
-            source:join(module.packageRoot,'recordings',recording.meta.cast),
-            destination:join(run,key+'.gif'),targets:[]});
+          const card=join(run,key);
+          mkdirSync(card);
+          jobs.set(key,{key,preview,sha256,source,destination:join(card,'playback.gif'),targets:[]});
         }
         jobs.get(key).targets.push({module,recording});
       }
     }
-    const plan=[...jobs.values()].map(({targets,...item})=>item);
+    const plan=[];
+    for(const job of jobs.values()){
+      const cached=cachedPreview(cache,job.key);
+      if(cached)publishPreview(directory,job,cached);
+      else {
+        const {targets,...item}=job;
+        plan.push(item);
+      }
+    }
+    console.log(`Recording previews: ${jobs.size-plan.length} cached, ${plan.length} to export.`);
+    if(!plan.length)return;
     const processResult=spawnSync(process.platform==='win32'?'pwsh.exe':'pwsh',[
       '-NoProfile','-NonInteractive','-File',join(directory,'tools/Export-RecordingPreviews.ps1'),
-      ...(catalog.terminal?.gifFontPath?['-GifFontPath',join(directory,catalog.terminal.gifFontPath)]:[])
+      ...(font?['-GifFontPath',font]:[])
     ],{input:JSON.stringify(plan),encoding:'utf8',maxBuffer:8*1024*1024});
     if(processResult.error)throw processResult.error;
     if(processResult.status!==0)throw Error('Preview export failed: '+processResult.stderr);
     const results=JSON.parse(processResult.stdout);
     for(const result of results){
       const job=jobs.get(result.key);
-      const {module,recording}=job.targets[0];
+      const {recording}=job.targets[0];
       if(result.error){
         console.warn('Using static preview for '+recording.id+': '+result.error);
         continue;
       }
-      const card=join(run,job.key);
-      mkdirSync(card);
+      const card=dirname(job.destination);
       let animated;
       try {
         animated=await makePreview(job.destination,card,result.position);
@@ -138,17 +166,9 @@ export async function stageRecordingPreviews(directory,catalog) {
       }
       const complete=!result.warnings.some(warning=>/budget exceeded|incomplete-frame|Unsupported\/malformed/.test(warning));
       if(!complete)console.warn('Keeping the original player for '+recording.id+' because GIF export reported incomplete frames.');
-      for(const target of job.targets){
-        const page=previewPath(directory,target.module,target.recording);
-        mkdirSync(page,{recursive:true});
-        copyFileSync(join(card,'poster.png'),join(page,'poster.png'));
-        if(animated)copyFileSync(join(card,'preview.gif'),join(page,'preview.gif'));
-        if(complete){
-          const path=join(publicRoot,playbackGif(target.module,target.recording).slice(1));
-          mkdirSync(dirname(path),{recursive:true});
-          copyFileSync(job.destination,path);
-        }
-      }
+      const preview={directory:card,animated,complete};
+      publishPreview(directory,job,preview);
+      savePreview(cache,job.key,preview);
     }
   } finally {
     rmSync(run,{recursive:true,force:true,maxRetries:4});

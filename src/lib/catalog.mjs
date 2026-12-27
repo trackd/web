@@ -125,7 +125,10 @@ export function loadCatalog(directory) {
         return indexed.has(path)?readIndexed(path):null;
       };
       const information=authoredInformation??book.documentation??(documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):capturedInformation());
-      return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,metadataPath:'recordings/'+meta.cast+'.playback.json',detailsMetadataPath:typeof entry.metadata==='string'?entry.metadata:'rewind-docs.json'};
+      const mediaPath='recordings/'+meta.cast;
+      return {...entry,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,
+        metadataPath:mediaPath+'.playback.json',
+        detailsMetadataPath:typeof entry.metadata==='string'?entry.metadata:mediaPath+'.details.json'};
     }
     const commands=index.commands.map(command=>{
       const help=normalized?{...command.help,name:command.name}:readIndexed(command.help),primary=command.primary?recording(command.primary,command.name):null;
@@ -162,10 +165,23 @@ export function stageAssets(directory=root,catalog=loadCatalog(directory),player
       const destination=within(publicRoot,file.path);
       mkdirSync(dirname(destination),{recursive:true});cpSync(within(module.packageRoot,file.path),destination);
     }
+    const recordings=new Map();
     for(const command of module.commands)for(const recording of [command.primary,...command.additional].filter(Boolean)) {
-      const {cast,sha256}=recording.meta;
-      const manifest={cast,sha256};
-      writeFileSync(within(publicRoot,recording.metadataPath),JSON.stringify(manifest));
+      const existing=recordings.get(recording.id);
+      if(existing)existing.commands.push(command.help.name);
+      else recordings.set(recording.id,{recording,commands:[command.help.name]});
+    }
+    for(const {recording,commands} of recordings.values()) {
+      const {cast,sha256,player,kind,dataSource,duration,captureSha256,imageCount,presentationFeatures}=recording.meta;
+      writeFileSync(within(publicRoot,recording.metadataPath),JSON.stringify({cast,sha256}));
+      // Older packages already supply a per-recording provenance file.
+      if(typeof recording.metadata==='string')continue;
+      const details={
+        id:recording.id, module:module.packageIndex.id, version:module.version, commands,
+        title:recording.title, duration, kind, dataSource, imageCount, presentationFeatures,
+        media:{cast,sha256,player}, captureSha256, playbook:recording.playbook, inputs:recording.inputs
+      };
+      writeFileSync(within(publicRoot,recording.detailsMetadataPath),JSON.stringify(details,null,2)+'\n',{flag:'wx'});
     }
   }
   writeFileSync(join(target,'.nojekyll'),'');

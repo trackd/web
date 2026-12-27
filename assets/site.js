@@ -11,8 +11,7 @@ function revealHeadingTarget(){
   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
   if(!id)return;
   const target=document.getElementById(id);if(!target)return;
-  const panel=target.closest('.compare-help');
-  if(panel){const command=document.querySelector('[data-compare-command]'),version=panel.closest('[data-compare-side]')?.querySelector('[data-compare-version]');if(command&&version){command.value=panel.dataset.command;version.value=panel.dataset.version;command.dispatchEvent(new Event('change'));}}
+  if(target.closest('.compare-help'))return;
   for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
   requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
