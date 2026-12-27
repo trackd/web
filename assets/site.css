@@ -21,6 +21,12 @@ body{font-size:16px}header{background:var(--header);gap:30px}.theme-toggle{borde
 
 header nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
 @media(max-width:420px) {
+  .param .meta span,
+  .param h3,
+  main h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   header { gap:6px; padding-inline:10px; }
   header nav { gap:8px; font-size:13px; }
 }
