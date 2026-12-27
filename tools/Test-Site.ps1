@@ -47,10 +47,12 @@ foreach ($module in $config.modules) {
         $page = Join-Path $siteRoot "$($module.slug)/cmdlets/$($name.ToLowerInvariant())/index.html"
         $html = Get-Content $page -Raw
         $commandPath = "/$($module.slug)/cmdlets/$($name.ToLowerInvariant())/"
-        foreach ($suffix in @('', 'poster.png', 'oembed.json')) {
+        foreach ($suffix in @('', 'oembed.json')) {
             if (-not $html.Contains($commandPath + $suffix)) { throw "Command preview resource missing: $name/$suffix" }
         }
         $previewPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'preview.gif')
+        $posterPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'poster.png')
+        if (-not (Test-Path -LiteralPath $posterPath -PathType Leaf)) { throw "Missing poster for $name" }
         $format = if (Test-Path -LiteralPath $previewPath -PathType Leaf) { 'gif' } else { 'png' }
         $image = if ($format -ceq 'gif') { 'preview.gif' } else { 'poster.png' }
         $openGraphImages = [regex]::Matches($html, '<meta property="og:image" content="([^"]+)">')
@@ -58,11 +60,12 @@ foreach ($module in $config.modules) {
         if ($openGraphImages.Count -ne 1 -or
             -not $openGraphImages[0].Groups[1].Value.EndsWith($commandPath + $image, [StringComparison]::Ordinal) -or
             -not $html.Contains("property=`"og:image:type`" content=`"image/$format`"") -or
-            -not $twitterImage.Groups[1].Value.EndsWith($commandPath + 'poster.png', [StringComparison]::Ordinal)) {
+            $twitterImage.Groups[1].Value -cne $openGraphImages[0].Groups[1].Value) {
             throw "Incorrect social preview metadata: $name"
         }
         $embedPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'embed/index.html')
         $oembed = Get-Content -LiteralPath (Join-Path $siteRoot ($commandPath.TrimStart('/') + 'oembed.json')) -Raw | ConvertFrom-Json
+        if ($oembed.thumbnail_url -cne $openGraphImages[0].Groups[1].Value) { throw "Incorrect oEmbed thumbnail for $name" }
         if (-not (Test-Path -LiteralPath $embedPath) -or -not $oembed.html.Contains($commandPath + 'embed/')) {
             throw "Interactive embed missing: $name"
         }
