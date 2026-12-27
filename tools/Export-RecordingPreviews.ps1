@@ -4,6 +4,8 @@ Exports the primary recordings for website previews with the pinned Rewind modul
 .DESCRIPTION
 Reads a JSON array from standard input. Each item supplies source, sha256,
 destination and optional preview settings. Returns one result per recording.
+.PARAMETER GifFontPath
+Local bitmap font for the GIF previews. Defaults to the Rewind bitmap.
 .EXAMPLE
 Get-Content ./preview-plan.json -Raw | pwsh -NoProfile -File ./tools/Export-RecordingPreviews.ps1
 .OUTPUTS
@@ -12,7 +14,11 @@ JSON with the GIF path, poster position, warnings or a per-recording error.
 The originals remain in the documentation package. Input events are opt-in.
 #>
 [CmdletBinding()]
-param()
+param(
+    [Parameter()]
+    [ValidateNotNullOrEmpty()]
+    [string]$GifFontPath
+)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -27,6 +33,9 @@ if (-not (Test-Path -LiteralPath $cache)) {
 }
 $env:PSModulePath = $cache + [IO.Path]::PathSeparator + $env:PSModulePath
 Import-Module (Join-Path $cache Rewind/Rewind.psd1) -ErrorAction Stop
+if ($GifFontPath) {
+    $GifFontPath = (Resolve-Path -LiteralPath $GifFontPath).Path
+}
 $plan = [Console]::In.ReadToEnd() | ConvertFrom-Json
 $results = foreach ($item in $plan) {
     try {
@@ -48,6 +57,9 @@ $results = foreach ($item in $plan) {
             if ($poster) { $position = $poster.TimeSeconds }
         }
         $export = @{ Path = $item.source; Destination = $item.destination; Format = 'Gif' }
+        if ($GifFontPath) {
+            $export.GifFontPath = $GifFontPath
+        }
         if ($null -ne $position) {
             $export.PosterTimeSeconds = [Math]::Min([double]$position, [Math]::Max(0, $timeline.DurationSeconds - 0.02))
         }

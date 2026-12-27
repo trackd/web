@@ -114,7 +114,8 @@ export async function stageRecordingPreviews(directory,catalog) {
     }
     const plan=[...jobs.values()].map(({targets,...item})=>item);
     const processResult=spawnSync(process.platform==='win32'?'pwsh.exe':'pwsh',[
-      '-NoProfile','-NonInteractive','-File',join(directory,'tools/Export-RecordingPreviews.ps1')
+      '-NoProfile','-NonInteractive','-File',join(directory,'tools/Export-RecordingPreviews.ps1'),
+      ...(catalog.terminal?.gifFontPath?['-GifFontPath',join(directory,catalog.terminal.gifFontPath)]:[])
     ],{input:JSON.stringify(plan),encoding:'utf8',maxBuffer:8*1024*1024});
     if(processResult.error)throw processResult.error;
     if(processResult.status!==0)throw Error('Preview export failed: '+processResult.stderr);

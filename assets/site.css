@@ -41,3 +41,20 @@ pre.shiki{background:var(--shiki-dark-bg);color:var(--shiki-dark);white-space:pr
 pre.shiki span{color:var(--shiki-dark);font-style:var(--shiki-dark-font-style,normal);font-weight:var(--shiki-dark-font-weight,normal);text-decoration:var(--shiki-dark-text-decoration,none)}
 html[data-theme=light] pre.shiki{background:var(--shiki-light-bg);color:var(--shiki-light)}
 html[data-theme=light] pre.shiki span{color:var(--shiki-light);font-style:var(--shiki-light-font-style,normal);font-weight:var(--shiki-light-font-weight,normal);text-decoration:var(--shiki-light-text-decoration,none)}
+
+/* The paired player creates a nested host for the terminal. */
+.recording .recording { padding: 0; }
+
+/* JetBrains Mono 2.304. The site supplies the text face and Rewind supplies its icon fallback. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}

@@ -1,13 +1,26 @@
 ---
 import {loadPlayerPackage} from '../lib/player-assets.mjs';
+import {site} from '../lib/catalog.mjs';
 const {loadFreshPlayer,officialVersion}=await loadPlayerPackage();
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=path=>base+path;
 const entry=href('/assets/player/addon/rewind-addon.min.js');
 const style=href('/assets/player/addon/rewind-addon.min.css');
 const config={worker:href('/player-cache-worker.js'),scope:href('/'),entry,style,files:[entry,style]};
+const terminal=site.terminal;
+const fontOptions=terminal?.fontFamily?{
+  terminalFontFamily:JSON.stringify(terminal.fontFamily)+', monospace, "Symbols Nerd Font Mono"',
+  terminalLineHeight:terminal.lineHeight
+}:null;
+const typography=fontOptions?`const fontOptions=${JSON.stringify(fontOptions).replaceAll('<','\\u003c')};
+for(const root of document.querySelectorAll('[data-rewind-addon],[data-official-player]')){
+  const options={...fontOptions,...JSON.parse(root.dataset.playerOptions??'{}')};
+  root.dataset.playerOptions=JSON.stringify(options);
+  root.style.setProperty('--rewind-term-font-family',options.terminalFontFamily);
+}
+if(document.fonts)await document.fonts.load('16px '+fontOptions.terminalFontFamily).catch(()=>{});`:'';
 const autoplay=`for(const root of document.querySelectorAll('[data-autoplay]')){if(root.hasAttribute('data-rewind-addon'))root.addEventListener('rewind-ready',event=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)event.detail.player.play().catch(error=>console.error('Recording autoplay failed',error));},{once:true});else root.setAttribute('data-preview','');}`;
-const bootstrap=`${autoplay}(${loadFreshPlayer.toString()})(${JSON.stringify(config).replaceAll('<','\\u003c')}).catch(error=>{for(const root of document.querySelectorAll('[data-metadata]'))root.textContent=error.message;});`;
+const bootstrap=`${typography}${autoplay}(${loadFreshPlayer.toString()})(${JSON.stringify(config).replaceAll('<','\\u003c')}).catch(error=>{for(const root of document.querySelectorAll('[data-metadata]'))root.textContent=error.message;});`;
 ---
 <link rel="stylesheet" href={href(`/assets/player/${officialVersion}/asciinema-player.css`)}/>
 <script is:inline defer src={href(`/assets/player/${officialVersion}/asciinema-player.min.js`)}></script>
