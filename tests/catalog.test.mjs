@@ -137,8 +137,9 @@ test('Version 3 derives media, source and player from the indexed recording',t=>
   const index={format:'rewind-docs',version:3,id:'OtherTools',module:{module:'OtherTools',version:'1.0'},
     files:[{path:file,role:'media',sha256:digest('example')}],sources:{[hash]:source},
     commands:[{name:'Get-OtherTools',help:{synopsis:'Example'},examples:['sample'],primary:'sample'}],
-    recordings:[{id:'sample',playbook:'demo.json',inputs:{'demo.json':hash},commands:['unrelated'],
-      metadata:{cast:'demo.cast.zst',bundle:'unknown.zst',player:'addon',sha256:'ignored'}}]};
+    recordings:[{id:'sample',playbook:'demo.json',inputs:{'demo.json':hash},commands:['unrelated'],sourceState:'legacy-current',
+      metadata:{cast:'demo.cast.zst',bundle:'unknown.zst',player:'addon',sha256:'ignored',sourceCode:'Unrelated extension',
+        moduleVersion:'9.0',exitCode:1,outputFiles:[],vendor:{display:'wide'}}}]};
   write(base+'/rewind-docs.json',index);
   const recording=loadCatalog(root).modules[1].commands[0].primary;
   assert.equal(recording.source,'Get-OtherTools');
@@ -149,10 +150,18 @@ test('Version 3 derives media, source and player from the indexed recording',t=>
   assert.equal(recording.meta.dataSource,'unspecified');
   assert.deepEqual(recording.meta.presentationFeatures,[]);
   assert.equal(recording.meta.captureCast,'sample.cast');
+  assert.deepEqual(recording.commands,['Get-OtherTools']);
+  assert.equal(recording.sourceState,'captured');
+  assert.equal(recording.meta.moduleVersion,'1.0');
+  assert.equal(recording.meta.exitCode,0);
+  assert.deepEqual(recording.meta.outputFiles,[{path:'demo.cast.zst',sha256:digest('example')}]);
+  assert.deepEqual(recording.meta.vendor,{display:'wide'});
   assert.equal(recording.detailsMetadataPath,'recordings/demo.cast.zst.details.json');
   index.commands.push({name:'Get-Also',help:{synopsis:'Another command'},examples:['sample'],primary:'sample'});
   write(base+'/rewind-docs.json',index);
-  stageAssets(root);
+  const updated=loadCatalog(root);
+  assert.deepEqual(updated.modules[1].commands[0].primary.commands,['Get-OtherTools','Get-Also']);
+  stageAssets(root,updated);
   const publicRoot=join(root,'.generated/public/documentation/OtherTools');
   const read=path=>JSON.parse(readFileSync(join(publicRoot,path),'utf8'));
   const details=read(recording.detailsMetadataPath);
@@ -162,6 +171,57 @@ test('Version 3 derives media, source and player from the indexed recording',t=>
   assert.equal(details.sources,undefined);
   assert.equal(details.recordings,undefined);
   assert.deepEqual(read(recording.metadataPath),{cast:'demo.cast.zst',sha256:digest('example')});
+  assert.equal(recording.playbackManifest,readFileSync(join(publicRoot,recording.metadataPath),'utf8'));
   assert.deepEqual(read('rewind-docs.json'),index);
   assert.deepEqual(read('versions/1.0/'+recording.detailsMetadataPath),details);
+});
+
+test('V3 source selection and canonical paths match Rewind',t=>{
+  const {root,write}=fixture(t);
+  const base='output/modules/OtherTools/1.0';
+  const book=JSON.stringify({module:'OtherTools',steps:[{scriptPath:'../scripts/demo.ps1'}]});
+  const script='Get-OtherTools -Name Example';
+  const digest=value=>createHash('sha256').update(value).digest('hex');
+  const media='recordings/demo.cast.zst';
+  write(base+'/'+media,'example');
+  const index={format:'rewind-docs',version:3,id:'OtherTools',module:{module:'OtherTools',version:'1.0'},
+    files:[{path:media,role:'media',bytes:7,sha256:digest('example')}],
+    sources:{[digest(book)]:book,[digest(script)]:script},
+    commands:[{name:'Get-OtherTools',help:{},examples:['sample'],primary:'sample'}],
+    recordings:[{id:'sample',playbook:'books/demo.json',inputs:{'books/demo.json':digest(book),'scripts/demo.ps1':digest(script)},
+      metadata:{cast:'demo.cast.zst',captureSha256:digest('raw'),fingerprint:digest('capture')}}]};
+  write(base+'/rewind-docs.json',index);
+  const source=()=>loadCatalog(root).modules[1].commands[0].primary.source;
+  assert.equal(source(),script);
+  const recording=index.recordings[0];
+  const setBook=value=>{
+    const json=JSON.stringify(value);
+    index.sources[digest(json)]=json;
+    recording.inputs[recording.playbook]=digest(json);
+    write(base+'/rewind-docs.json',index);
+  };
+  setBook({module:'OtherTools',steps:[{command:'First'},{scriptPath:'..\\scripts\\demo.ps1'},{command:['Last','Line']}]});
+  assert.equal(source(),'First\n\n'+script+'\n\nLast\nLine');
+  setBook({scriptPath:'../scripts/demo.ps1',steps:[{action:'SendText',command:'Vendor extension'}]});
+  assert.equal(source(),script);
+  setBook({scriptPath:'../scripts/DEMO.ps1'});
+  assert.equal(source(),script);
+  for(const path of ['books/../other.ps1','scripts/DEMO.ps1','scripts/demo.ps1/child','scripts\\other.ps1',
+    'D:seed.txt','seed.txt.','seed.txt ','device/NUL.txt','COM1/data.txt','LPT².log']){
+    recording.inputs[path]=digest(script);
+    write(base+'/rewind-docs.json',index);
+    assert.throws(source,/package path/i);
+    delete recording.inputs[path];
+  }
+  recording.metadata.captureCast='NUL.cast';
+  write(base+'/rewind-docs.json',index);
+  assert.throws(source,/package path/i);
+  delete recording.metadata.captureCast;
+  recording.id='CON';
+  write(base+'/rewind-docs.json',index);
+  assert.throws(source,/package path/i);
+  recording.id='sample';
+  index.files[0].path='recordings/./demo.cast.zst';
+  write(base+'/rewind-docs.json',index);
+  assert.throws(source,/package path/i);
 });

@@ -20,13 +20,13 @@ body{font-size:16px}header{background:var(--header);gap:30px}.theme-toggle{borde
 .home-recording .recorded-example,.home-recording .example{margin:0;border:0;padding:0}.home-recording .recording{margin:0}.home-recording>p{margin:0}.home-recording [data-health]{padding:0 12px}.home-recording .ap-wrapper{max-width:100%}
 
 header nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.param .meta span,
+.param h3,
+main h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 @media(max-width:420px) {
-  .param .meta span,
-  .param h3,
-  main h1 {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
   header { gap:6px; padding-inline:10px; }
   header nav { gap:8px; font-size:13px; }
 }

@@ -2,6 +2,8 @@
 param([Parameter(Mandatory)][string]$Path)
 $ErrorActionPreference = 'Stop'
 $siteRoot = (Resolve-Path $Path).Path
+$playerLock = Join-Path (Split-Path $PSScriptRoot -Parent) 'player-assets.lock.json'
+$assetRevision = (Get-FileHash -LiteralPath $playerLock).Hash.ToLowerInvariant()
 $config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1)
 $prefix = (Get-Content (Join-Path $siteRoot build.json) -Raw | ConvertFrom-Json).basePath
 $checks = [Collections.Generic.List[object]]::new()
@@ -30,12 +32,12 @@ foreach ($module in $config.modules) {
         $primary = $package.recordings | Where-Object id -EQ $command.primary
         if ($primary.playbook -cne "$name.json") { throw "Dedicated playbook missing: $($module.slug)/$name" }
         if ($package.version -eq 3) {
-            $source = $package.sources.PSObject.Properties[$primary.inputs.PSObject.Properties[$primary.playbook].Value].Value
+            $source = $package.sources[$primary.inputs[$primary.playbook]]
             $book = $source | ConvertFrom-Json
             $information = $book.documentation
             if (-not $information) {
-                $reference = $primary.inputs.PSObject.Properties["$name.example.json"].Value
-                $information = $package.sources.PSObject.Properties[$reference].Value | ConvertFrom-Json
+                $reference = $primary.inputs["$name.example.json"]
+                $information = $package.sources[$reference] | ConvertFrom-Json
             }
         }
         else {
@@ -89,6 +91,9 @@ foreach ($module in $config.modules) {
             if ($meta.kind -eq 'seeded-ui-replay' -and -not $html.Contains('deterministic UI frames')) { throw 'Unlabeled seeded preview.' }
         }
         if ($needsAddon -ne ($html -match '<div\b[^>]*\s(?:data-rewind-addon(?:\s|=|>)|data-deferred-player="addon")')) { throw "Wrong page player assignment: $name" }
+        foreach ($asset in 'rewind-addon.min.js', 'rewind-addon.min.css') {
+            if (-not $html.Contains("${asset}?v=$assetRevision")) { throw "Wrong player asset revision for $name" }
+        }
         $checks.Add(@{name="ReferenceAndPackage_$($module.slug)_$name";passed=$true})
     }
     foreach ($example in $package.recordings) {

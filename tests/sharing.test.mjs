@@ -33,10 +33,22 @@ test('PreviewUsesTheFirstCuratedRecordingAndAdditionalLinksStayOnTheCommand',()=
   assert.equal(recordingSharePath(module,additional),'/Alpha/cmdlets/show-alpha/#recording-detail');
   assert.throws(()=>recordingPath(module,{id:'unknown'}),/no command page/);
 });
+test('A shared recording links to its position on the selected command page',()=>{
+  const primary={id:'shared',command:'Show-Alpha'};
+  const additional={id:'shared',command:'Show-Beta'};
+  const module={path:'/Alpha',commands:[
+    {help:{name:'Show-Alpha'},primary,additional:[]},
+    {help:{name:'Show-Beta'},primary:null,additional:[additional]}
+  ]};
+  assert.deepEqual(primaryRecordings(module),[primary]);
+  assert.equal(recordingSharePath(module,primary),'/Alpha/cmdlets/show-alpha/');
+  assert.equal(recordingSharePath(module,additional),'/Alpha/cmdlets/show-beta/#recording-shared');
+});
 test('EveryLatestAndPinnedCommandSharesItsFirstRecordingWithoutDuplicateExamplePages',()=>{
   for(const module of [...site.modules,...site.snapshots]){
     assert.deepEqual(primaryRecordings(module),module.commands.map(command=>command.primary).filter(Boolean));
     for(const command of module.commands){
+      if(!command.primary)continue;
       const urls=sharingUrls(site,module,command.primary);
       assert.equal(new URL(urls.page).pathname,`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`);
       assert.ok(!urls.page.includes('/examples/'));

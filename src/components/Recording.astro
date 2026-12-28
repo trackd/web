@@ -30,7 +30,11 @@ const player={
   'data-verification':JSON.stringify(recording.checks),
   'data-recording-id':recording.id,
   'data-media-base':records+'/',
-  'data-metadata':base+module.assetPath+'/'+recording.metadataPath,
+  // The pinned player accepts a URL. Inline the same manifest it verifies
+  // so starting playback only requests the media from the server.
+  'data-metadata':module.packageIndex.version===3
+    ? 'data:application/json,'+encodeURIComponent(recording.playbackManifest)
+    : base+module.assetPath+'/'+recording.metadataPath,
   'data-bundle':addon?records+'/'+meta.bundle:undefined,
   'data-cast':addon?undefined:records+'/'+meta.cast
 };
@@ -53,7 +57,7 @@ const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame rep
   {!embed&&<div class="caption">
     <a href={`${base}${recordingSharePath(module,recording)}`}>Link to this example</a>
     <span>{kind}</span>
-    <span class="recording-downloads">Download (<a href={`${records}/${meta.cast}`} download>{meta.cast.includes('.rewind')?'Rewind':'Asciicast'}</a>{gif&&<> / <a href={gif} download>GIF</a></>})</span>
+    <span class="recording-downloads">Download (<a href={`${records}/${meta.cast}`} download>{meta.cast.endsWith('.rewind.zst')?'Rewind':'Asciicast'}</a>{gif&&<> / <a href={gif} download>GIF</a></>})</span>
     <details class="recording-details">
       <summary>Recording details</summary>
       <div>{module.name} v{module.version} · {recording.command}{Number.isFinite(meta.duration)&&<> · {meta.duration.toFixed(2)} s</>}</div>
