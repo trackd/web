@@ -14,7 +14,7 @@ function fixture(t) {
   const write=(path,data)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),data);};
   const initial=[{module,release:release('v1')}];
   const site={url:'https://example.test',basePath:'/nested',title:'trackd',description:'Docs',modules:[module],snapshots:[{...module,path:'/Alpha/versions/0.9',version:'0.9'}],posts:[{slug:'example',title:'An example',date:'2026-12-15',summary:'A note'}]};
-  const shell='<!doctype html><html><head><title>Release</title><meta name="description" content="old"><meta property="og:title" content="old"><meta property="og:description" content="old"><meta property="og:url" content="old"><link rel="canonical" href="old"></head><body><header>Brand</header><article data-refresh-release></article><footer>Footer</footer></body></html>';
+  const shell='<!doctype html><html><head><title>Release</title><meta name="description" content="old"><meta property="og:title" content="old"><meta property="og:description" content="old"><meta property="og:url" content="old"><link rel="canonical" href="old"></head><body><header>Brand</header><main><article data-refresh-release></article></main><footer>Footer</footer></body></html>';
   write('release-template/index.html',shell);
   write('Alpha/releases/v1/index.html','Old page');
   for(const path of ['Alpha/releases/index.html'])write(path,'<html><section data-refresh-release-list>Old list</section></html>');
@@ -63,5 +63,13 @@ test('invalid sources and escaping tags cannot change the site',t=>{
   assert.throws(()=>refreshReleaseSite(f.root,[{module:{...module,repository:'https://github.com/other/Alpha'},release:release('v2')}]),/source/);
   assert.throws(()=>refreshReleaseSite(f.root,[{module,release:release('../escape')}]),/tag path/);
   assert.deepEqual(siteHashes(f.root),before);
+});
+test('release refresh updates the site search index',t=>{
+  const f=fixture(t);
+  f.write('search-index.json','[]');
+  refreshReleaseSite(f.root,[{module,release:release('v2','Distinctive release change')}]);
+  const entries=JSON.parse(f.read('search-index.json'));
+  assert.ok(entries.some(entry=>entry.url==='/nested/Alpha/releases/v2/'&&entry.body.includes('Distinctive release change')));
+  assert.ok(!entries.some(entry=>entry.url==='/nested/Alpha/releases/v1/'));
 });
 
