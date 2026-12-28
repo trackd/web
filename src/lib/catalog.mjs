@@ -10,6 +10,14 @@ export function within(base,path) {
 }
 const json=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));
 const files=directory=>existsSync(directory)?readdirSync(directory).filter(name=>name.endsWith('.json')).sort():[];
+// Authored playbooks accept case variants. Package index fields are exact.
+function authoredField(value,key) {
+  if(!value||typeof value!=='object')return;
+  if(Object.hasOwn(value,key))return value[key];
+  const lower=key.toLowerCase();
+  const match=Object.keys(value).find(name=>name.toLowerCase()===lower);
+  return match===undefined?undefined:value[match];
+}
 function validatePackagePaths(paths) {
   const files=new Set(),directories=new Set();
   for(const path of paths){
@@ -146,18 +154,23 @@ export function loadCatalog(directory) {
       };
       let source=normalized?undefined:meta.sourceCode;
       if(normalized&&entry.code)source=capturedSource(entry.code);
-      if(source==null&&book.steps?.length&&(!book.scriptPath||book.module||book.documentation)){
-        source=book.steps.map(step=>{
-          if(step.scriptPath)return readSource(step.scriptPath);
-          return Array.isArray(step.command)?step.command.join('\n'):step.command??'';
+      const scriptPath=authoredField(book,'scriptPath'),steps=authoredField(book,'steps');
+      const documentation=authoredField(book,'documentation');
+      if(source==null&&steps?.length&&(!scriptPath||authoredField(book,'module')||documentation)){
+        source=steps.map(step=>{
+          const path=authoredField(step,'scriptPath');
+          if(path)return readSource(path);
+          const command=authoredField(step,'command');
+          return Array.isArray(command)?command.join('\n'):command??'';
         }).join('\n\n');
       }
-      source??=book.scriptPath?readSource(book.scriptPath):'';
-      const hooks=(normalized?(entry.hooks??[]).map(hook=>({name:hook.name,source:capturedSource(hook.source)})):meta.sourceHooks)??['setupScriptPath','teardownScriptPath'].filter(key=>book[key]).map(key=>({name:book[key],source:readSource(book[key])}));
+      source??=scriptPath?readSource(scriptPath):'';
+      const hooks=(normalized?(entry.hooks??[]).map(hook=>({name:hook.name,source:capturedSource(hook.source)})):meta.sourceHooks)
+        ??['setupScriptPath','teardownScriptPath'].map(key=>authoredField(book,key)).filter(Boolean).map(name=>({name,source:readSource(name)}));
       const informationName=command+'.example.json';
       const authoredInformationPath=join(directory,module.inputPath,'examples',informationName);
       const authoredBookPath=within(directory,module.inputPath+'/examples/'+entry.playbook);
-      const authoredInformation=documentationPath===module.documentationPath&&existsSync(authoredBookPath)?json(authoredBookPath).documentation:null;
+      const authoredInformation=documentationPath===module.documentationPath&&existsSync(authoredBookPath)?authoredField(json(authoredBookPath),'documentation'):null;
       const capturedInformation=()=>{
         if(normalized) {
           const hash=entry.inputs[informationName];
@@ -166,7 +179,7 @@ export function loadCatalog(directory) {
         const path=entry.sharedInputs?.find(input=>input.path===informationName)?.resource??entry.sourceRoot+'/'+informationName;
         return indexed.has(path)?readIndexed(path):null;
       };
-      const information=authoredInformation??book.documentation??(documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):capturedInformation());
+      const information=authoredInformation??documentation??(documentationPath===module.documentationPath&&existsSync(authoredInformationPath)?json(authoredInformationPath):capturedInformation());
       const mediaPath='recordings/'+meta.cast;
       const sourceState=normalized?(entry.legacy===true?'legacy-current':'captured'):entry.sourceState;
       return {...entry,commands:associations.get(id),sourceState,title:information?.title??entry.title,meta,source,hooks,information,command,playbookName:entry.playbook,packageBase:true,

@@ -206,6 +206,12 @@ test('V3 source selection and canonical paths match Rewind',t=>{
   assert.equal(source(),script);
   setBook({scriptPath:'../scripts/DEMO.ps1'});
   assert.equal(source(),script);
+  setBook({ScriptPath:'../scripts/demo.ps1',steps:[{command:'Fallback'}]});
+  assert.equal(source(),script);
+  setBook({Module:'OtherTools',Steps:[{Command:'First'},{ScriptPath:'../scripts/demo.ps1'},{COMMAND:['Last','Line']}]});
+  assert.equal(source(),'First\n\n'+script+'\n\nLast\nLine');
+  setBook({ScriptPath:'../scripts/missing.ps1',scriptPath:'../scripts/demo.ps1'});
+  assert.equal(source(),script);
   for(const path of ['books/../other.ps1','scripts/DEMO.ps1','scripts/demo.ps1/child','scripts\\other.ps1',
     'D:seed.txt','seed.txt.','seed.txt ','device/NUL.txt','COM1/data.txt','LPT².log']){
     recording.inputs[path]=digest(script);
