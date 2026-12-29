@@ -1,14 +1,113 @@
 ---
 import {loadPlayerPackage} from '../lib/player-assets.mjs';
-const {loadFreshPlayer,officialVersion}=await loadPlayerPackage();
+import {site} from '../lib/catalog.mjs';
+const {loadFreshPlayer,officialVersion,assetRevision}=await loadPlayerPackage();
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=path=>base+path;
-const entry=href('/assets/player/addon/rewind-addon.min.js');
-const style=href('/assets/player/addon/rewind-addon.min.css');
+// A returning tab can reuse JS and CSS from memory before the worker sees a request.
+const entry=href('/assets/player/addon/rewind-addon.min.js')+'?v='+assetRevision;
+const style=href('/assets/player/addon/rewind-addon.min.css')+'?v='+assetRevision;
 const config={worker:href('/player-cache-worker.js'),scope:href('/'),entry,style,files:[entry,style]};
-const autoplay=`for(const root of document.querySelectorAll('[data-autoplay]')){if(root.hasAttribute('data-rewind-addon'))root.addEventListener('rewind-ready',event=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)event.detail.player.play().catch(error=>console.error('Recording autoplay failed',error));},{once:true});else root.setAttribute('data-preview','');}`;
-const bootstrap=`${autoplay}(${loadFreshPlayer.toString()})(${JSON.stringify(config).replaceAll('<','\\u003c')}).catch(error=>{for(const root of document.querySelectorAll('[data-metadata]'))root.textContent=error.message;});`;
+const terminal=site.terminal;
+const fontOptions=terminal?.fontFamily?{
+  terminalFontFamily:JSON.stringify(terminal.fontFamily)+', monospace, "Symbols Nerd Font Mono"',
+  terminalLineHeight:terminal.lineHeight
+}:null;
+const typography=fontOptions?`const fontOptions=${JSON.stringify(fontOptions).replaceAll('<','\\u003c')};
+for(const root of roots){
+  const options={...fontOptions,...JSON.parse(root.dataset.playerOptions??'{}')};
+  root.dataset.playerOptions=JSON.stringify(options);
+  root.style.setProperty('--rewind-term-font-family',options.terminalFontFamily);
+}
+if(document.fonts)await document.fonts.load('16px '+fontOptions.terminalFontFamily).catch(()=>{});`:'';
+const fidelity=`document.addEventListener('rewind-ready',event=>{
+  const details=event.target.closest('.recorded-example')?.querySelector('.recording-details');
+  if(!details)return;
+  details.querySelector('[data-rewind-fidelity]')?.remove();
+  const notes=event.target.querySelector('[data-rewind-fidelity]');
+  if(notes)details.append(notes);
+});`;
+const bootstrap=`
+const config=${JSON.stringify(config).replaceAll('<','\\u003c')};
+const roots=document.querySelectorAll('[data-deferred-player]');
+const lifetime=new AbortController();
+const manual=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;
+let assets;
+function loadAssets(){
+  const official=new Promise((resolve,reject)=>{
+    const sheet=document.createElement('link');
+    sheet.rel='stylesheet';
+    sheet.href=${JSON.stringify(href(`/assets/player/${officialVersion}/asciinema-player.css`))};
+    const script=document.createElement('script');
+    script.src=${JSON.stringify(href(`/assets/player/${officialVersion}/asciinema-player.min.js`))};
+    let remaining=2;
+    sheet.onload=script.onload=()=>{if(--remaining===0)resolve();};
+    script.onerror=sheet.onerror=()=>reject(Error('Could not load the terminal player.'));
+    document.head.append(sheet,script);
+  });
+  return Promise.all([official,prepareFont()]).then(()=> (${loadFreshPlayer.toString()})(config));
+}
+async function prepareFont(){
+  ${typography}
+}
+${fidelity}
+function showPoster(root){
+  if(root.dataset.poster&&!root.querySelector('.ap-playback-button')){
+    root.style.setProperty('--recording-poster','url('+JSON.stringify(root.dataset.poster)+')');
+  }
+}
+const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    if(manual)showPoster(entry.target);
+    else mount(entry.target,false);
+    observer.unobserve(entry.target);
+  }
+}):null;
+window.addEventListener('pagehide',event=>{
+  if(!event.persisted){observer?.disconnect();lifetime.abort();}
+});
+async function mount(root,requested){
+  if(!root.hasAttribute('data-deferred-player')||lifetime.signal.aborted)return;
+  observer?.unobserve(root);
+  const button=root.querySelector('.load-recording');
+  const focused=document.activeElement===button;
+  const primary=root.hasAttribute('data-autoplay');
+  const autoStart=requested||primary&&!manual;
+  const addon=root.dataset.deferredPlayer==='addon';
+  // Avoid a second download on fast connections. A slow start gets a still.
+  if(!manual&&root.dataset.poster)setTimeout(()=>showPoster(root),250);
+  root.removeAttribute('data-deferred-player');
+  button.remove();
+  // The packaged bootstrap discovers primary players once. Later examples
+  // use the same initialized module without scanning the page again.
+  const discover=primary&&!assets&&!requested;
+  if(discover)root.setAttribute(addon?'data-rewind-addon':'data-official-player','');
+  if(autoStart&&addon)root.addEventListener('rewind-ready',event=>{
+    event.detail.player.play().catch(error=>console.error('Recording autoplay failed',error));
+  },{once:true});
+  if(autoStart&&!addon){
+    root.setAttribute('data-preview','');
+    if(requested)root.dataset.playerOptions=JSON.stringify({...JSON.parse(root.dataset.playerOptions??'{}'),autoplay:true});
+  }
+  try{
+    assets??=loadAssets();
+    await assets;
+    if(lifetime.signal.aborted)return;
+    if(!discover){
+      const {createAddon}=await import(config.entry);
+      await createAddon(root,{signal:lifetime.signal});
+    }
+    if(focused&&document.activeElement===document.body)root.querySelector('.ap-playback-button')?.focus({preventScroll:true});
+  }catch(error){
+    if(!lifetime.signal.aborted)root.textContent='Could not load recording: '+error.message;
+  }
+}
+for(const root of roots){
+  root.querySelector('.load-recording').addEventListener('click',()=>mount(root,true),{once:true});
+  if(observer)observer.observe(root);
+  else if(manual)showPoster(root);
+  else mount(root,false);
+}`;
 ---
-<link rel="stylesheet" href={href(`/assets/player/${officialVersion}/asciinema-player.css`)}/>
-<script is:inline defer src={href(`/assets/player/${officialVersion}/asciinema-player.min.js`)}></script>
 <script is:inline type="module" set:html={bootstrap}></script>

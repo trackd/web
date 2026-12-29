@@ -1,10 +1,43 @@
 ---
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {playbackGif} from '../lib/recording-previews.mjs';
+import {recordingGrid} from '../lib/recording-grid.mjs';
+import {site} from '../lib/catalog.mjs';
 import CodeBlock from "./CodeBlock.astro";
-import {recordingSharePath,recordingAnchor} from '../lib/sharing.mjs';
+import {recordingPath,recordingSharePath,recordingAnchor} from '../lib/sharing.mjs';
 const {recording,module,primary=false,embed=false,showHeading=true,preview=false,startAt=0}=Astro.props;
 const {meta,source,playbookName,hooks,information}=recording;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const records=`${base}${module.assetPath}/recordings`;
+const gifPath=playbackGif(module,recording);
+const gif=existsSync(join(process.cwd(),'.generated/public',gifPath.slice(1)))?base+gifPath:undefined;
+// The homepage uses a shorter cut of the same command's showcase.
+const still=primary||embed?recordingPath(module,recording)+'/player.webp':undefined;
+const poster=still&&existsSync(join(process.cwd(),'.generated/public',still.slice(1)))?base+still:undefined;
+const addon=meta.player==='addon';
+const grid=await recordingGrid(module,meta);
+// The terminal uses JetBrains Mono (0.6 em per column), a 1.4 em
+// line height and padding on both edges. Reserve space before playback.
+const ratio=grid ? (grid.rows+14/12)*(site.terminal?.lineHeight??1.4)/((grid.columns+2.5)*0.6) : undefined;
+const player={
+  'data-deferred-player':meta.player,
+  'data-poster':poster,
+  'data-gif':gif,
+  'data-autoplay':primary||embed||undefined,
+  'data-preview':preview||undefined,
+  'data-start-at':preview?startAt:undefined,
+  'data-verification':JSON.stringify(recording.checks),
+  'data-recording-id':recording.id,
+  'data-media-base':records+'/',
+  // The pinned player accepts a URL. Inline the same manifest it verifies
+  // so starting playback only requests the media from the server.
+  'data-metadata':module.packageIndex.version===3
+    ? 'data:application/json,'+encodeURIComponent(recording.playbackManifest)
+    : base+module.assetPath+'/'+recording.metadataPath,
+  'data-bundle':addon?records+'/'+meta.bundle:undefined,
+  'data-cast':addon?undefined:records+'/'+meta.cast
+};
 const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame replay · fictional data':meta.kind==='guarded-example'?'Guarded code example · protected operation not sent':meta.dataSource==='public-github-readonly'?'Read-only public GitHub data':meta.dataSource==='local-repository'?'Read-only local repository':'Recorded example');
 ---
 <section class="recorded-example" id={embed||!showHeading?recordingAnchor(recording):undefined}>
@@ -15,9 +48,23 @@ const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame rep
 {meta.kind==='seeded-ui-replay'&&<p class="notice">This preview uses deterministic UI frames with sample data. It does not run the cmdlet or connect to a service.</p>}
 <div class="example">
   {!embed&&<details><summary>{recording.sourceState==='legacy-current'?'Example source · saved separately from the recording':'Commands and setup'}</summary><CodeBlock code={source}/></details>}
-  {meta.player==='addon'?<div data-rewind-addon data-autoplay={primary||embed||undefined} data-preview={preview||undefined} data-start-at={preview?startAt:undefined} data-verification={JSON.stringify(recording.checks)} data-recording-id={recording.id} data-media-base={`${records}/`} data-metadata={`${base}${module.assetPath}/${recording.metadataPath}`} data-bundle={`${records}/${meta.bundle}`}><div class="recording" data-player-host></div><p data-health></p><p data-shell-details></p></div>:<div class="recording" data-official-player data-autoplay={primary||embed||undefined} data-preview={preview||undefined} data-start-at={preview?startAt:undefined} data-verification={JSON.stringify(recording.checks)} data-recording-id={recording.id} data-media-base={`${records}/`} data-metadata={`${base}${module.assetPath}/${recording.metadataPath}`} data-cast={`${records}/${meta.cast}`}></div>}
-  {!embed&&<div class="caption"><a href={`${base}${recordingSharePath(module,recording)}`}>Link to this example</a><span>{kind}</span><a href={`${records}/${meta.cast}`} download>Download recording</a><a href={`${base}${module.assetPath}/${recording.detailsMetadataPath}`}>Recording details</a><a href={`${base}${recordingSharePath(module,recording)}`}>Example source</a></div>}
+  <div class="recording-slot" style={ratio?{'--recording-ratio':ratio}:undefined}>
+    <div {...player} class:list={{recording:!addon}}>
+      <button type="button" class="load-recording" aria-label="Play recording"></button>
+      {addon&&<><div class="recording" data-player-host></div><p data-health></p><p data-shell-details></p></>}
+    </div>
+  </div>
+  {!embed&&<div class="caption">
+    <a href={`${base}${recordingSharePath(module,recording)}`}>Link to this example</a>
+    <span>{kind}</span>
+    <span class="recording-downloads">Download (<a href={`${records}/${meta.cast}`} download>{meta.cast.endsWith('.rewind.zst')?'Rewind':'Asciicast'}</a>{gif&&<> / <a href={gif} download>GIF</a></>})</span>
+    <details class="recording-details">
+      <summary>Recording details</summary>
+      <div>{module.name} v{module.version} · {recording.command}{Number.isFinite(meta.duration)&&<> · {meta.duration.toFixed(2)} s</>}</div>
+      <a href={`${base}${module.assetPath}/${recording.detailsMetadataPath}`}>View recording JSON</a>
+    </details>
+    <a href={`${base}${recordingSharePath(module,recording)}`}>Example source</a>
+  </div>}
 </div>
 {primary&&!embed&&hooks.map(hook=><details><summary>{hook.name} · setup and cleanup</summary><CodeBlock code={hook.source}/></details>)}
 </section>
-

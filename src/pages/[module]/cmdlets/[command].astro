@@ -7,19 +7,21 @@ import HelpText from '../../../components/HelpText.astro';
 import DesignerMarketplaceLink from '../../../components/DesignerMarketplaceLink.astro';
 export function getStaticPaths(){return site.modules.flatMap(module=>module.commands.map(command=>({params:{module:module.slug,command:command.help.name.toLowerCase()},props:{module,command}})));}
 const {module,command}=Astro.props;
-const {help,primary,additional,hasAddon}=command;
+const {help,primary,additional}=command;
+const hasRecording=Boolean(primary||additional.length);
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
-<SiteLayout title={help.name} module={module} current={help.name} hasAddon={hasAddon} shareRecording={primary} description={help.synopsis||primary?.description} sections={[['overview','Overview'],['examples','Recorded examples'],['description','About this command'],['syntax','Syntax'],['parameters','Parameters']]}>
+<SiteLayout title={help.name} module={module} current={help.name} hasRecording={hasRecording} shareRecording={primary} description={help.synopsis||primary?.description} sections={[['overview','Overview'],['examples','Recorded examples'],['description','About this command'],['syntax','Syntax'],['parameters','Parameters']]}>
   <div class="crumb"><a href={`${base}/`}>Modules</a> / <a href={`${base}${module.path}/`}>{module.name}</a> / <a href={`${base}${module.path}/#examples`}>Command reference</a></div>
   <h1 id="overview">{help.name}</h1><HelpText text={help.synopsis} lead/>
-  <div class="meta">{help.aliases?.length>0&&<span>Aliases: {help.aliases.join(', ')}</span>}{primary&&<span>Recorded example available</span>}</div>
+  <div class="meta">{help.aliases?.length>0&&<span>Aliases: {help.aliases.join(', ')}</span>}{hasRecording&&<span>Recorded example available</span>}</div>
   {module.slug==='fullscreen'&&help.name==='Show-TuiDesigner'&&process.env.FULLSCREEN_DESIGNER_DIST&&
     <p><a class="button secondary" href={base+'/fullscreen/designer/'}>Open browser designer</a></p>}
   {module.slug==='fullscreen'&&help.name==='Show-TuiDesigner'&&
     <p><DesignerMarketplaceLink /></p>}
   <h2 id="examples">Recorded examples</h2>
-  {primary?<Recording recording={primary} module={module} primary/>:<p>No recording yet. See the help examples below.</p>}
+  {primary&&<Recording recording={primary} module={module} primary/>}
+  {!hasRecording&&<p>No recording yet. See the help examples below.</p>}
   {additional.map(recording=><Recording recording={recording} module={module}/>)}
   <h2 id="description">About this command</h2><HelpText text={help.description}/>
   <h2>Help examples</h2>{help.examples?.map(example=><><h3>{example.title}</h3><CodeBlock code={example.code}/><HelpText text={example.remarks}/></>)}

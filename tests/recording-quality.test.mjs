@@ -21,9 +21,8 @@ test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
   const monitor=json(resolve(root,'input/fullscreen/examples/Show-SystemMonitor.json'));
   const tabs=monitor.steps[0].interactions.filter(action=>action.action==='SendText').map(action=>action.text);
   for(const tab of ['1','2','3','4','5','6','7'])assert.ok(tabs.includes(tab),`The monitor tour must include tab ${tab}`);
-  assert.match(monitor.steps[0].command,/-View Dashboard/);
-  assert.match(monitor.steps[0].command,/-ChartRenderer Sixel/);
-  assert.match(monitor.steps[0].command,/-SampleInterval 1000/);
+  assert.equal(monitor.steps[0].command,'Show-SystemMonitor -View Dashboard');
+  assert.ok(monitor.steps[0].interactions.some(action=>action.action==='Marker'&&action.text===monitor.documentation.preview.marker));
   assert.ok(monitor.steps[0].interactions.filter(action=>action.action==='Delay').reduce((total,action)=>total+action.milliseconds,0)>=40000);
   assert.notEqual(monitor.documentation.kind,'seeded-ui-replay');
 });

@@ -11,10 +11,13 @@ export function codeLanguage(value) {
   return loadedLanguages.has(name)?name:'text';
 }
 
-export function highlightCode(value,language='powershell') {
+// Release refreshes can run against an older published stylesheet.
+export function highlightCode(value,language='powershell',{compact=false}={}) {
   return highlighter.codeToHtml(String(value??''),{
     lang:codeLanguage(language),
-    themes:{light:'github-light',dark:'github-dark'},
+    themes:compact?{l:'github-light',d:'github-dark'}:{light:'github-light',dark:'github-dark'},
+    cssVariablePrefix:compact?'--s-':'--shiki-',
+    mergeSameStyleTokens:true,
     defaultColor:false
   });
 }

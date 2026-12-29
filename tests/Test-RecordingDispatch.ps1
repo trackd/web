@@ -15,6 +15,7 @@ $config = & (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1)
 $expected = @($config.modules | ForEach-Object { $_.documentationId ?? $_.slug })
 $requests = [Collections.Generic.List[string]]::new()
 $releaseRequests = [Collections.Generic.List[string]]::new()
+$selectedCommands = [Collections.Generic.List[string]]::new()
 $galleryVersions = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
 [void]$galleryVersions.Add('TextMate 9.0.1')
 [void]$galleryVersions.Add('Sixel 9.0.0')
@@ -31,6 +32,7 @@ function Find-PSResource {
         [pscustomobject]@{ Version = [version]$exactVersion }
     }
 }
+$throttle = @{ Attempts = 0; Limit = 1 }
 $changedPaths = @()
 function git {
     $global:LASTEXITCODE = 0
@@ -48,6 +50,14 @@ function Invoke-RestMethod {
         [Alias('Body')]$RequestBody
     )
     if ($RequestUri -match '^https://api.github.com/repos/trackd/([A-Za-z0-9_-]+)/releases\?per_page=100&page=1$') {
+        if ($Matches[1] -eq 'TextMate') {
+            $throttle.Attempts++
+            if ($throttle.Attempts -le $throttle.Limit) {
+                $response = [Net.Http.HttpResponseMessage]::new([Net.HttpStatusCode]::TooManyRequests)
+                $response.Headers.RetryAfter = [Net.Http.Headers.RetryConditionHeaderValue]::new([TimeSpan]::FromMilliseconds(10))
+                throw [Microsoft.PowerShell.Commands.HttpResponseException]::new('Throttled', $response)
+            }
+        }
         $tags = switch ($Matches[1]) {
             'TextMate' { 'v9.0.1'; 'v9.0.0' }
             'Sixel' { 'v9.0.0' }
@@ -75,6 +85,7 @@ function Invoke-RestMethod {
     }
     $requestInputs = ($RequestBody | ConvertFrom-Json).inputs
     $requests.Add($requestInputs.module)
+    if ($requestInputs.command) { $selectedCommands.Add($requestInputs.command) }
     if ($requestInputs.version) {
         $releaseRequests.Add("$($requestInputs.module) $($requestInputs.version)")
     }
@@ -106,6 +117,13 @@ try {
         }
     }
     $requests.Clear()
+    $selectedCommands.Clear()
+    $changedPaths = @('input/fullscreen/examples/Show-SystemMonitor.json')
+    $null = & $dispatcher -Module all -BeforeCommit ('a' * 40)
+    if ($selectedCommands.Count -ne 1 -or $selectedCommands[0] -cne 'Show-SystemMonitor') {
+        throw 'A single existing primary playbook should refresh its command only.'
+    }
+    $requests.Clear()
     $null = & $dispatcher -Module all
     if ((($expected | Sort-Object) -join ',') -cne (($requests | Sort-Object) -join ',')) {
         throw 'Manual refresh no longer dispatches all modules.'
@@ -121,6 +139,7 @@ try {
     if ($releaseRequests.Count -ne 1 -or $releaseRequests[0] -cne 'TextMate 9.0.1' -or $requests.Count -ne 1) {
         throw 'Release polling must use exact available GitHub releases and skip active recording runs.'
     }
+    if ($throttle.Attempts -ne 2) { throw 'A short Retry-After should cause one retry.' }
     # Gallery catches up between checks. A failed earlier run must not suppress a retry.
     [void]$galleryVersions.Add('TextMate 9.0.0')
     $recordingRuns += @{ display_title = 'Record TextMate @ 9.0.1'; status = 'completed'; id = 101 }

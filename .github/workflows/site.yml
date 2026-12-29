@@ -116,6 +116,13 @@ jobs:
         run: |
           $designerAssets = (Resolve-Path .local/fullscreen-designer).Path
           "FULLSCREEN_DESIGNER_DIST=$designerAssets" >> $env:GITHUB_ENV
+      - name: Restore recording previews
+        id: preview-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .local/recording-preview-cache
+          key: previews-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('output/modules/**/rewind-docs.json', 'input/**', 'site.json', 'tools/recording/fonts/**', 'tools/Export-RecordingPreviews.ps1', 'src/lib/recording-previews.mjs', 'src/lib/preview-cache.mjs', 'package-lock.json') }}
+          restore-keys: previews-${{ runner.os }}-${{ runner.arch }}-
       - name: Build Astro static site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -144,7 +151,13 @@ jobs:
           npm ci --prefix $designerTests --no-audit --no-fund
           npx --prefix $designerTests playwright-core install chromium
           $env:DESIGNER_BROWSER_HELPERS = (Resolve-Path "$designerTests/browser.mjs").Path
-          node --test tests/designer-web.mjs tests/designer-viewport.mjs tests/code-highlighting.mjs
+          node --test tests/designer-web.mjs tests/designer-viewport.mjs tests/code-highlighting.mjs tests/playback.mjs
+      - name: Save verified recording previews
+        if: github.ref == 'refs/heads/main' && steps.preview-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .local/recording-preview-cache
+          key: ${{ steps.preview-cache.outputs.cache-primary-key }}
       - name: Upload review artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

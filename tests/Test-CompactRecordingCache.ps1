@@ -25,8 +25,27 @@ try {
         $cache = Join-Path $temporary $module
         Import-RewindDocumentation -Path $package -Destination $cache
         $index = & (Join-Path $root tools/Read-DocumentationPackage.ps1) -Path $package
+        $extended = Join-Path $temporary ($module + '-extended')
+        [void][IO.Directory]::CreateDirectory($extended)
+        $packageText = Get-Content -LiteralPath (Join-Path $package rewind-docs.json) -Raw
+        $probe = $packageText | ConvertFrom-Json -AsHashtable -DateKind String -Depth 100
+        $probe.recordings[0].metadata['CAST'] = @{ vendor = 'future' }
+        $probe | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath (Join-Path $extended rewind-docs.json)
+        $withExtension = & (Join-Path $root tools/Read-DocumentationPackage.ps1) -Path $extended
+        if ($withExtension.recordings[0].metadata.cast -cne $index.recordings[0].metadata.cast) {
+            throw 'An optional field changed the indexed media.'
+        }
         foreach ($recording in $index.recordings) {
             $published = $recording.metadata
+            $expectedCommands = @($index.commands | Where-Object { $_.examples -ccontains $recording.id } | ForEach-Object -MemberName name)
+            if (($recording.commands -join '|') -cne ($expectedCommands -join '|')) { throw 'Incorrect command associations.' }
+            $expectedState = if ($recording.legacy -eq $true) { 'legacy-current' } else { 'captured' }
+            if ($recording.sourceState -cne $expectedState -or $published.moduleVersion -cne $index.module.version -or $published.exitCode -ne 0) {
+                throw 'Incorrect expanded recording defaults.'
+            }
+            if ($published.outputFiles.Count -ne 1 -or $published.outputFiles[0].path -cne $published.cast -or $published.outputFiles[0].sha256 -cne $published.sha256) {
+                throw 'The published view must contain only the indexed media.'
+            }
             $meta = Get-Content (Join-Path $cache ([IO.Path]::ChangeExtension($published.captureCast, '.json'))) -Raw | ConvertFrom-Json
             if ($meta.cast -cne $published.captureCast -or $meta.sha256 -cne $published.captureSha256) { throw 'Restored cache changed capture identity.' }
             foreach ($file in $meta.outputFiles) {

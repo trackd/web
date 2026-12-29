@@ -22,10 +22,16 @@ param([string]$SiteRoot = (Split-Path $PSScriptRoot -Parent), [Alias('Module')][
 $ErrorActionPreference = 'Stop'
 $config = Get-Content -LiteralPath (Join-Path $SiteRoot site.json) -Raw | ConvertFrom-Json
 $modules = foreach ($directory in Get-ChildItem -LiteralPath (Join-Path $SiteRoot input) -Directory | Sort-Object Name) {
-    if ($ModuleName -and $directory.Name -ine $ModuleName) { continue }
     $definition = Join-Path $directory.FullName module.json
     if (-not (Test-Path -LiteralPath $definition)) { continue }
-    $module = Get-Content -LiteralPath $definition -Raw | ConvertFrom-Json
+    try {
+        $module = Get-Content -LiteralPath $definition -Raw | ConvertFrom-Json
+    }
+    catch {
+        if ($ModuleName -and $directory.Name -ine $ModuleName) { continue }
+        throw
+    }
+    if ($ModuleName -and $directory.Name -ine $ModuleName -and $module.slug -ine $ModuleName) { continue }
     $identity = $module.documentationId ?? $module.slug
     if ($identity -cne $directory.Name -or $identity -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$' -or $module.slug -notmatch '^[A-Za-z0-9][A-Za-z0-9_-]*$') {
         throw "Module registration identity must match its input directory: $identity / $($directory.Name)."

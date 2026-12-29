@@ -2,6 +2,8 @@
 param([Parameter(Mandatory)][string]$Path)
 $ErrorActionPreference = 'Stop'
 $siteRoot = (Resolve-Path $Path).Path
+$playerLock = Join-Path (Split-Path $PSScriptRoot -Parent) 'player-assets.lock.json'
+$assetRevision = (Get-FileHash -LiteralPath $playerLock).Hash.ToLowerInvariant()
 $config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1)
 $prefix = (Get-Content (Join-Path $siteRoot build.json) -Raw | ConvertFrom-Json).basePath
 $checks = [Collections.Generic.List[object]]::new()
@@ -30,12 +32,12 @@ foreach ($module in $config.modules) {
         $primary = $package.recordings | Where-Object id -EQ $command.primary
         if ($primary.playbook -cne "$name.json") { throw "Dedicated playbook missing: $($module.slug)/$name" }
         if ($package.version -eq 3) {
-            $source = $package.sources.PSObject.Properties[$primary.inputs.PSObject.Properties[$primary.playbook].Value].Value
+            $source = $package.sources[$primary.inputs[$primary.playbook]]
             $book = $source | ConvertFrom-Json
             $information = $book.documentation
             if (-not $information) {
-                $reference = $primary.inputs.PSObject.Properties["$name.example.json"].Value
-                $information = $package.sources.PSObject.Properties[$reference].Value | ConvertFrom-Json
+                $reference = $primary.inputs["$name.example.json"]
+                $information = $package.sources[$reference] | ConvertFrom-Json
             }
         }
         else {
@@ -47,11 +49,25 @@ foreach ($module in $config.modules) {
         $page = Join-Path $siteRoot "$($module.slug)/cmdlets/$($name.ToLowerInvariant())/index.html"
         $html = Get-Content $page -Raw
         $commandPath = "/$($module.slug)/cmdlets/$($name.ToLowerInvariant())/"
-        foreach ($suffix in @('', 'poster.png', 'oembed.json')) {
+        foreach ($suffix in @('', 'oembed.json')) {
             if (-not $html.Contains($commandPath + $suffix)) { throw "Command preview resource missing: $name/$suffix" }
+        }
+        $previewPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'preview.gif')
+        $posterPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'poster.png')
+        if (-not (Test-Path -LiteralPath $posterPath -PathType Leaf)) { throw "Missing poster for $name" }
+        $format = if (Test-Path -LiteralPath $previewPath -PathType Leaf) { 'gif' } else { 'png' }
+        $image = if ($format -ceq 'gif') { 'preview.gif' } else { 'poster.png' }
+        $openGraphImages = [regex]::Matches($html, '<meta property="og:image" content="([^"]+)">')
+        $twitterImage = [regex]::Match($html, '<meta name="twitter:image" content="([^"]+)">')
+        if ($openGraphImages.Count -ne 1 -or
+            -not $openGraphImages[0].Groups[1].Value.EndsWith($commandPath + $image, [StringComparison]::Ordinal) -or
+            -not $html.Contains("property=`"og:image:type`" content=`"image/$format`"") -or
+            $twitterImage.Groups[1].Value -cne $openGraphImages[0].Groups[1].Value) {
+            throw "Incorrect social preview metadata: $name"
         }
         $embedPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'embed/index.html')
         $oembed = Get-Content -LiteralPath (Join-Path $siteRoot ($commandPath.TrimStart('/') + 'oembed.json')) -Raw | ConvertFrom-Json
+        if ($oembed.thumbnail_url -cne $openGraphImages[0].Groups[1].Value) { throw "Incorrect oEmbed thumbnail for $name" }
         if (-not (Test-Path -LiteralPath $embedPath) -or -not $oembed.html.Contains($commandPath + 'embed/')) {
             throw "Interactive embed missing: $name"
         }
@@ -74,7 +90,10 @@ foreach ($module in $config.modules) {
             if ($meta.player -eq 'addon') { $needsAddon = $true }
             if ($meta.kind -eq 'seeded-ui-replay' -and -not $html.Contains('deterministic UI frames')) { throw 'Unlabeled seeded preview.' }
         }
-        if ($needsAddon -ne ($html -match '<div\b[^>]*\sdata-rewind-addon(?:\s|=|>)')) { throw "Wrong page player assignment: $name" }
+        if ($needsAddon -ne ($html -match '<div\b[^>]*\s(?:data-rewind-addon(?:\s|=|>)|data-deferred-player="addon")')) { throw "Wrong page player assignment: $name" }
+        foreach ($asset in 'rewind-addon.min.js', 'rewind-addon.min.css') {
+            if (-not $html.Contains("${asset}?v=$assetRevision")) { throw "Wrong player asset revision for $name" }
+        }
         $checks.Add(@{name="ReferenceAndPackage_$($module.slug)_$name";passed=$true})
     }
     foreach ($example in $package.recordings) {

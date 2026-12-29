@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {zstdDecompressSync} from 'node:zlib';
 import {site} from '../src/lib/catalog.mjs';
+import {recordingGrid} from '../src/lib/recording-grid.mjs';
 
 test('normalized module output has one JSON owner and no public debug inventories',()=>{
   for(const module of site.modules) {
@@ -37,7 +38,7 @@ test('captured dependencies share one resource per logical path and exact versio
   }
 });
 
-test('every published example has one compressed recording with unchanged cast bytes and timing',()=>{
+test('every published example has one compressed recording with unchanged cast bytes and timing',async()=>{
   for(const module of site.modules) {
     const index=module.packageIndex;
     assert.equal(index.version,3);
@@ -63,6 +64,9 @@ test('every published example has one compressed recording with unchanged cast b
       assert.equal(createHash('sha256').update(cast).digest('hex'),meta.captureSha256);
       const [header,...events]=cast.toString('utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
       assert.ok([2,3].includes(header.version));
+      assert.deepEqual(await recordingGrid(module,meta),{
+        columns:header.term?.cols??header.width, rows:header.term?.rows??header.height
+      });
       let elapsed=0;
       for(const event of events) {
         assert.ok(event[0]>=0);
