@@ -28,16 +28,24 @@ Without an override the build uses the last `Rewind: Poster` marker, then
 the first sustained frame or the longest hold. Editing only `preview` needs
 a site build. Recording a new `Poster` action requires a fresh capture.
 
-The build runs the pinned Rewind module under PowerShell 7.6 or later. It
-creates a short looping `preview.gif` and decodes its first frame into
-`poster.png`. A recording with a single useful frame gets a still card.
-The full playback GIF retains markers and timing. It is offered alongside
-the original when export completes without fidelity errors. The generated
-cards and playback files stay outside the indexed recording package.
+The build runs the preview exporter pinned by `previewRecorder` in
+`input/runtime.lock.json` under PowerShell 7.6 or later. The separate
+`recorder` entry supplies the source captures. The preview exporter uses
+JetBrains Mono, Symbols Nerd Font Mono and Noto Color Emoji from the [build assets](../tools/recording/fonts/README.md).
+The GIF and WebP exports use the initial measured grid. Unmeasured and
+headless recordings use 10×20 pixels per cell. The build generates short
+looping previews and a still poster. Each cmdlet page shares one image.
+Open Graph, X and oEmbed use the same WebP preview, falling back to GIF
+when WebP is unavailable or to the poster for a still. Example links use
+the same cmdlet URL with a recording fragment and share its preview.
+The original recording loads first. Switching to animation loads WebP on
+browsers with WebP frame decoding and GIF elsewhere. Both downloads retain
+timing and markers. The site only offers complete playback exports. The
+generated files stay outside the indexed recording package.
 
 Local builds reuse verified previews from `.local/recording-preview-cache`.
 The website workflow restores this directory and saves updated entries on
-main. Changing the recording, poster selection, font, recorder or renderer
+main. Changing the recording, poster selection, font order, emoji artwork, exporter or renderer
 regenerates the affected previews. Missing or damaged files are rebuilt.
 The build log reports cache hits and exports. Remove this cache directory
 to force a full preview export.

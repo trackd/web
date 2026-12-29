@@ -27,10 +27,11 @@ $expectedAddonFiles = @('rewind-addon.min.js', 'rewind-addon.min.css', 'THIRD-PA
 function Get-AddonEntry {
     param($Package)
     $fonts = @($Package.files | Where-Object path -Like 'fonts/*')
+    $license = @($Package.files | Where-Object path -CEQ 'LICENSE')
     $separate = $Package.fontDelivery -ceq 'separate'
     if ($Package.name -ne '@trackd/rewind-addon' -or $Package.version -ne $lock.addon.version -or
         $Package.officialPlayerVersion -ne $lock.officialPlayerVersion -or
-        $Package.files.Count -ne $expectedAddonFiles.Count + $fonts.Count -or
+        $Package.files.Count -ne $expectedAddonFiles.Count + $fonts.Count + $license.Count -or
         @($Package.files.path | Sort-Object -Unique).Count -ne $Package.files.Count -or
         @($expectedAddonFiles | Where-Object { $_ -cnotin $Package.files.path }).Count -ne 0 -or
         ($separate -and $fonts.Count -eq 0) -or (-not $separate -and $fonts.Count -ne 0) -or
@@ -38,7 +39,7 @@ function Get-AddonEntry {
         throw 'Addon package identity mismatch.'
     }
     foreach ($file in $Package.files) {
-        if ($file.path -cnotin $expectedAddonFiles -and $file.path -cnotmatch '^fonts/[A-Za-z0-9_-]+\.(?:ttf|woff2)$') {
+        if ($file.path -cne 'LICENSE' -and $file.path -cnotin $expectedAddonFiles -and $file.path -cnotmatch '^fonts/[A-Za-z0-9_-]+\.(?:ttf|woff2)$') {
             throw 'Unexpected addon asset path.'
         }
     }

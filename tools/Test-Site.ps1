@@ -53,16 +53,20 @@ foreach ($module in $config.modules) {
             if (-not $html.Contains($commandPath + $suffix)) { throw "Command preview resource missing: $name/$suffix" }
         }
         $previewPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'preview.gif')
+        $webpPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'preview.webp')
         $posterPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'poster.png')
         if (-not (Test-Path -LiteralPath $posterPath -PathType Leaf)) { throw "Missing poster for $name" }
-        $format = if (Test-Path -LiteralPath $previewPath -PathType Leaf) { 'gif' } else { 'png' }
-        $image = if ($format -ceq 'gif') { 'preview.gif' } else { 'poster.png' }
+        $hasGif = Test-Path -LiteralPath $previewPath -PathType Leaf
+        $hasWebP = Test-Path -LiteralPath $webpPath -PathType Leaf
+        if ($hasGif -and $hasWebP) { throw "Duplicate animated previews: $name" }
+        $format = if ($hasWebP) { 'webp' } elseif ($hasGif) { 'gif' } else { 'png' }
+        $image = if ($format -ceq 'png') { 'poster.png' } else { "preview.$format" }
         $openGraphImages = [regex]::Matches($html, '<meta property="og:image" content="([^"]+)">')
-        $twitterImage = [regex]::Match($html, '<meta name="twitter:image" content="([^"]+)">')
-        if ($openGraphImages.Count -ne 1 -or
+        $twitterImages = [regex]::Matches($html, '<meta name="twitter:image" content="([^"]+)">')
+        if ($openGraphImages.Count -ne 1 -or $twitterImages.Count -ne 1 -or
             -not $openGraphImages[0].Groups[1].Value.EndsWith($commandPath + $image, [StringComparison]::Ordinal) -or
             -not $html.Contains("property=`"og:image:type`" content=`"image/$format`"") -or
-            $twitterImage.Groups[1].Value -cne $openGraphImages[0].Groups[1].Value) {
+            $twitterImages[0].Groups[1].Value -cne $openGraphImages[0].Groups[1].Value) {
             throw "Incorrect social preview metadata: $name"
         }
         $embedPath = Join-Path $siteRoot ($commandPath.TrimStart('/') + 'embed/index.html')

@@ -1,7 +1,7 @@
 ---
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {playbackGif} from '../lib/recording-previews.mjs';
+import {playbackPath} from '../lib/recording-previews.mjs';
 import {recordingGrid} from '../lib/recording-grid.mjs';
 import {site} from '../lib/catalog.mjs';
 import CodeBlock from "./CodeBlock.astro";
@@ -10,11 +10,16 @@ const {recording,module,primary=false,embed=false,showHeading=true,preview=false
 const {meta,source,playbookName,hooks,information}=recording;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const records=`${base}${module.assetPath}/recordings`;
-const gifPath=playbackGif(module,recording);
+const webpPath=playbackPath(module,recording,'webp');
+const webp=existsSync(join(process.cwd(),'.generated/public',webpPath.slice(1)))?base+webpPath:undefined;
+const gifPath=playbackPath(module,recording);
 const gif=existsSync(join(process.cwd(),'.generated/public',gifPath.slice(1)))?base+gifPath:undefined;
 // The homepage uses a shorter cut of the same command's showcase.
 const still=primary||embed?recordingPath(module,recording)+'/player.webp':undefined;
 const poster=still&&existsSync(join(process.cwd(),'.generated/public',still.slice(1)))?base+still:undefined;
+const card=recordingPath(module,recording)+'/preview.webp';
+const cardPath=join(process.cwd(),'.generated/public',card.slice(1));
+const animatedPoster=preview&&existsSync(cardPath)?base+card:undefined;
 const addon=meta.player==='addon';
 const grid=await recordingGrid(module,meta);
 // The terminal uses JetBrains Mono (0.6 em per column), a 1.4 em
@@ -23,6 +28,8 @@ const ratio=grid ? (grid.rows+14/12)*(site.terminal?.lineHeight??1.4)/((grid.col
 const player={
   'data-deferred-player':meta.player,
   'data-poster':poster,
+  'data-animated-poster':animatedPoster,
+  'data-webp':webp,
   'data-gif':gif,
   'data-autoplay':primary||embed||undefined,
   'data-preview':preview||undefined,
@@ -57,7 +64,7 @@ const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame rep
   {!embed&&<div class="caption">
     <a href={`${base}${recordingSharePath(module,recording)}`}>Link to this example</a>
     <span>{kind}</span>
-    <span class="recording-downloads">Download (<a href={`${records}/${meta.cast}`} download>{meta.cast.endsWith('.rewind.zst')?'Rewind':'Asciicast'}</a>{gif&&<> / <a href={gif} download>GIF</a></>})</span>
+    <span class="recording-downloads">Download (<a href={`${records}/${meta.cast}`} download>{meta.cast.endsWith('.rewind.zst')?'Rewind':'Asciicast'}</a>{webp&&<> / <a href={webp} download>WebP</a></>}{gif&&<> / <a href={gif} download>GIF</a></>})</span>
     <details class="recording-details">
       <summary>Recording details</summary>
       <div>{module.name} v{module.version} · {recording.command}{Number.isFinite(meta.duration)&&<> · {meta.duration.toFixed(2)} s</>}</div>

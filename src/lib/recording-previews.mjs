@@ -61,7 +61,7 @@ function viewport(frames,columns,rows) {
 export async function makePreview(source,destination,position) {
   const bytes=readFileSync(source);
   const {delay,pages,width:columns,height:rows}=await sharp(bytes).metadata();
-  if(!pages||delay?.length!==pages)throw Error('Missing GIF frame timing');
+  if(!pages||delay?.length!==pages)throw Error('Missing animation frame timing');
   const indices=previewFrames(delay,position);
   const samples=[];
   for(const page of indices){
@@ -77,20 +77,27 @@ export async function makePreview(source,destination,position) {
     frames.push(await sharp(pixels,{raw:{width:columns,height:rows,channels:3}})
       .extract(crop).resize(width,height,{fit:'contain',background}).raw().toBuffer());
   }
-  const gif=join(destination,'preview.gif');
+  const poster=join(destination,'poster.png');
+  if(frames.length===1){
+    await sharp(frames[0],{raw:{width,height,channels:3}}).png().toFile(poster);
+    return false;
+  }
   const animation=sharp(Buffer.concat(frames),{raw:{width,height:frames.length*height,channels:3,pageHeight:height}});
-  await animation.gif({loop:0,delay:frames.map((_,i)=>i===0?1500:500),effort:3}).toFile(gif);
-  // Decode the actual first frame so even palette reduction is identical.
-  await sharp(readFileSync(gif),{page:0}).png().toFile(join(destination,'poster.png'));
-  return (await sharp(gif).metadata()).pages>1;
+  const timing=frames.map((_,i)=>i===0?1500:500);
+  const webp=source.endsWith('.webp');
+  const card=join(destination,webp?'preview.webp':'preview.gif');
+  if(webp)await animation.webp({delay:timing,loop:0,lossless:true,effort:3}).toFile(card);
+  else await animation.gif({delay:timing,loop:0,effort:3}).toFile(card);
+  await sharp(readFileSync(card),{page:0}).png().toFile(poster);
+  return true;
 }
 
 export function previewPath(directory,module,recording) {
   return join(directory,'.generated/public',recordingPath(module,recording).slice(1));
 }
 
-export function playbackGif(module,recording) {
-  return module.assetPath+'/recordings/'+recording.meta.cast+'.gif';
+export function playbackPath(module,recording,format='gif') {
+  return module.assetPath+'/recordings/'+recording.meta.cast+'.'+format;
 }
 
 function publishPreview(directory,job,preview) {
@@ -98,11 +105,15 @@ function publishPreview(directory,job,preview) {
     const page=previewPath(directory,target.module,target.recording);
     mkdirSync(page,{recursive:true});
     copyFileSync(join(preview.directory,'poster.png'),join(page,'poster.png'));
-    if(preview.animated)copyFileSync(join(preview.directory,'preview.gif'),join(page,'preview.gif'));
+    if(preview.animated){
+      const name=preview.webp?'preview.webp':'preview.gif';
+      copyFileSync(join(preview.directory,name),join(page,name));
+    }
     if(preview.complete){
-      const path=join(directory,'.generated/public',playbackGif(target.module,target.recording).slice(1));
+      const path=join(directory,'.generated/public',playbackPath(target.module,target.recording).slice(1));
       mkdirSync(dirname(path),{recursive:true});
       copyFileSync(join(preview.directory,'playback.gif'),path);
+      if(preview.webp)copyFileSync(join(preview.directory,'playback.webp'),join(directory,'.generated/public',playbackPath(target.module,target.recording,'webp').slice(1)));
     }
   }
 }
@@ -110,8 +121,9 @@ function publishPreview(directory,job,preview) {
 export async function stageRecordingPreviews(directory,catalog) {
   const temporary=join(directory,'.local');
   const cache=join(temporary,'recording-preview-cache');
-  const font=catalog.terminal?.gifFontPath&&join(directory,catalog.terminal.gifFontPath);
-  const fingerprint=previewFingerprint(directory,font);
+  const fonts=[catalog.terminal?.gifFontPath??[]].flat().map(path=>join(directory,path));
+  const emoji=catalog.terminal?.gifEmojiPath&&join(directory,catalog.terminal.gifEmojiPath);
+  const fingerprint=previewFingerprint(directory,fonts,emoji);
   mkdirSync(temporary,{recursive:true});
   const run=mkdtempSync(join(temporary,'recording-previews-'));
   const jobs=new Map();
@@ -126,7 +138,7 @@ export async function stageRecordingPreviews(directory,catalog) {
         if(!jobs.has(key)){
           const card=join(run,key);
           mkdirSync(card);
-          jobs.set(key,{key,preview,sha256,source,destination:join(card,'playback.gif'),targets:[]});
+          jobs.set(key,{key,preview,sha256,source,destination:join(card,'playback.gif'),webpDestination:join(card,'playback.webp'),targets:[]});
         }
         jobs.get(key).targets.push({module,recording});
       }
@@ -143,9 +155,8 @@ export async function stageRecordingPreviews(directory,catalog) {
     console.log(`Recording previews: ${jobs.size-plan.length} cached, ${plan.length} to export.`);
     if(!plan.length)return;
     const processResult=spawnSync(process.platform==='win32'?'pwsh.exe':'pwsh',[
-      '-NoProfile','-NonInteractive','-File',join(directory,'tools/Export-RecordingPreviews.ps1'),
-      ...(font?['-GifFontPath',font]:[])
-    ],{input:JSON.stringify(plan),encoding:'utf8',maxBuffer:8*1024*1024});
+      '-NoProfile','-NonInteractive','-File',join(directory,'tools/Export-RecordingPreviews.ps1')
+    ],{input:JSON.stringify({fonts,emoji,plan}),encoding:'utf8',maxBuffer:8*1024*1024});
     if(processResult.error)throw processResult.error;
     if(processResult.status!==0)throw Error('Preview export failed: '+processResult.stderr);
     const results=JSON.parse(processResult.stdout);
@@ -157,16 +168,18 @@ export async function stageRecordingPreviews(directory,catalog) {
         continue;
       }
       const card=dirname(job.destination);
+      const incomplete=warning=>/budget exceeded|incomplete-frame|Unsupported\/malformed/.test(warning);
+      const complete=!result.warnings.some(incomplete);
+      const webp=complete&&result.webp&&!result.webpWarnings.some(incomplete);
       let animated;
       try {
-        animated=await makePreview(job.destination,card,result.position);
+        animated=await makePreview(webp?job.webpDestination:job.destination,card,result.position);
       } catch(error) {
         console.warn('Using static preview for '+recording.id+': '+error.message);
         continue;
       }
-      const complete=!result.warnings.some(warning=>/budget exceeded|incomplete-frame|Unsupported\/malformed/.test(warning));
-      if(!complete)console.warn('Keeping the original player for '+recording.id+' because GIF export reported incomplete frames.');
-      const preview={directory:card,animated,complete};
+      if(!complete)console.warn('Keeping the original player for '+recording.id+' because animation export reported incomplete frames.');
+      const preview={directory:card,animated,complete,webp};
       publishPreview(directory,job,preview);
       savePreview(cache,job.key,preview);
     }

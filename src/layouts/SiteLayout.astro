@@ -63,7 +63,7 @@ const versionHref=(version)=>{
       </>:site.modules.map(item=><a href={href(`/${item.slug}/`)}>{item.name}</a>)}
       </details>
     </aside>}
-    <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/>{!workspace&&<footer class="footer">{site.title} · PowerShell modules by trackd.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Link to this version</a><br/></>}Example scripts are included with the recordings.<br/>Modules and bundled dependencies retain their respective licenses.</footer>}</main>
+    <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/>{!workspace&&<footer class="footer">{site.title} · PowerShell modules by trackd.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Link to this version</a><br/></>}Example scripts are included with the recordings.<br/>Modules and bundled dependencies retain their respective licenses.{module&&<><br/>GIF emoji use <a href="https://github.com/googlefonts/noto-emoji">Noto Color Emoji</a>.</>}</footer>}</main>
     {module&&sections.length>0&&<aside class="toc"><strong>On this page</strong>{sections.map(([id,label])=><a href={`#${id}`}>{label}</a>)}</aside>}
   </div>
 </body>

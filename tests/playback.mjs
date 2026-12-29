@@ -49,11 +49,13 @@ test('Playback waits for visibility or an explicit action and retains keyboard c
   assert.equal(typography.font,typography.family);
   await page.waitForFunction(()=>document.activeElement?.classList.contains('ap-playback-button'),null,{timeout:5000});
   assert.ok(!resources().some(path=>path.endsWith('.gif')));
-  await root.getByRole('button',{name:'Switch to GIF'}).click();
-  await root.locator('.rewind-source:not([aria-label="Switch to GIF"])').waitFor({timeout:15000});
-  assert.ok(resources().some(path=>path.endsWith('.gif')));
+  assert.ok(!resources().some(path=>path.endsWith('.webp')));
+  await root.getByRole('button',{name:'Switch to WebP'}).click();
+  await root.locator('.rewind-source:not([aria-label="Switch to WebP"])').waitFor({timeout:15000});
+  assert.ok(resources().some(path=>path.endsWith('.webp')));
+  assert.ok(!resources().some(path=>path.endsWith('.gif')));
   await root.locator('.rewind-source').click();
-  await root.getByRole('button',{name:'Switch to GIF'}).waitFor({timeout:15000});
+  await root.getByRole('button',{name:'Switch to WebP'}).waitFor({timeout:15000});
   assert.deepEqual(manifests(),[]);
 });
 
@@ -65,9 +67,10 @@ test('A stale page cannot play media that differs from its embedded hash', {time
   for(const path of ['/DnsResolver/cmdlets/resolve-dnsrecord/','/fullscreen/cmdlets/out-chart/']){
     await page.goto(origin+path,{waitUntil:'networkidle'});
     const root=page.locator('[data-recording-id]').first();
-    // Isolate the cast path from the separate GIF fallback.
+    // Isolate the cast path from the animation fallbacks.
     await root.evaluate(element=>{
       delete element.dataset.gif;
+      delete element.dataset.webp;
       const manifest=JSON.parse(decodeURIComponent(element.dataset.metadata.split(',')[1]));
       manifest.sha256='0'.repeat(64);
       element.dataset.metadata='data:application/json,'+encodeURIComponent(JSON.stringify(manifest));

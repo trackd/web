@@ -2,13 +2,13 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import sharp from 'sharp';
-import {primaryRecordings,recordingPath,sharingUrls} from './sharing.mjs';
+import {primaryRecordings,recordingPath,sharingImage,sharingUrls} from './sharing.mjs';
 import {stageRecordingPreviews} from './recording-previews.mjs';
 import {stagePreviewExperiment} from './stage-preview-experiment.mjs';
 function escapeXml(text){return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
-export function embedPayload(site,module,recording,animated=false) {
+export function embedPayload(site,module,recording,directory) {
   const urls=sharingUrls(site,module,recording);
-  return {version:'1.0',type:'rich',provider_name:site.title,provider_url:new URL('/',urls.page).href,title:`${module.name}: ${recording.title??recording.id}`,width:960,height:600,thumbnail_url:animated ? urls.gif : urls.poster,thumbnail_width:1200,thumbnail_height:630,html:`<iframe src="${urls.embed}" title="${escapeXml(module.name)} terminal recording" width="960" height="600" loading="lazy" allowfullscreen></iframe>`};
+  return {version:'1.0',type:'rich',provider_name:site.title,provider_url:new URL('/',urls.page).href,title:`${module.name}: ${recording.title??recording.id}`,width:960,height:600,thumbnail_url:directory?sharingImage(urls,directory).url:urls.poster,thumbnail_width:1200,thumbnail_height:630,html:`<iframe src="${urls.embed}" title="${escapeXml(module.name)} terminal recording" width="960" height="600" loading="lazy" allowfullscreen></iframe>`};
 }
 export async function stageSharing(directory,catalog) {
   const publicRoot=join(directory,'.generated/public');
@@ -35,8 +35,7 @@ export async function stageSharing(directory,catalog) {
   for(const module of [...catalog.modules,...catalog.snapshots])for(const recording of primaryRecordings(module)){
     const target=join(directory,'.generated/public',recordingPath(module,recording).slice(1));
     mkdirSync(target,{recursive:true});
-    const animated=existsSync(join(target,'preview.gif'));
-    writeFileSync(join(target,'oembed.json'),JSON.stringify(embedPayload(catalog,module,recording,animated)));
+    writeFileSync(join(target,'oembed.json'),JSON.stringify(embedPayload(catalog,module,recording,target)));
     const poster=join(target,'poster.png');
     if(existsSync(poster)){
       // The current and versioned pages often share the same first frame.

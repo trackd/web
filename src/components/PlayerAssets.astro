@@ -53,7 +53,7 @@ async function prepareFont(){
 ${fidelity}
 function showPoster(root){
   if(root.dataset.poster&&!root.querySelector('.ap-playback-button')){
-    root.style.setProperty('--recording-poster','url('+JSON.stringify(root.dataset.poster)+')');
+    root.style.setProperty('--recording-poster','url('+JSON.stringify(!manual&&root.dataset.animatedPoster||root.dataset.poster)+')');
   }
 }
 const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{

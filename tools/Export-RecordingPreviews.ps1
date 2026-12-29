@@ -5,11 +5,13 @@ Exports the primary recordings for website previews with the pinned Rewind modul
 Reads a JSON array from standard input. Each item supplies source, sha256,
 destination and optional preview settings. Returns one result per recording.
 .PARAMETER GifFontPath
-Local bitmap font for the GIF previews. Defaults to the Rewind bitmap.
+Ordered bitmap fonts for animated previews. The first font containing a glyph wins.
+.PARAMETER GifEmojiPath
+Local directory or ZIP containing emoji PNGs.
 .EXAMPLE
 Get-Content ./preview-plan.json -Raw | pwsh -NoProfile -File ./tools/Export-RecordingPreviews.ps1
 .OUTPUTS
-JSON with the GIF path, poster position, warnings or a per-recording error.
+JSON with the animation paths, poster position, warnings or a per-recording error.
 .NOTES
 The originals remain in the documentation package. Input events are opt-in.
 #>
@@ -17,12 +19,17 @@ The originals remain in the documentation package. Input events are opt-in.
 param(
     [Parameter()]
     [ValidateNotNullOrEmpty()]
-    [string]$GifFontPath
+    [string[]]$GifFontPath,
+
+    [Parameter()]
+    [ValidateNotNullOrEmpty()]
+    [string]$GifEmojiPath
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$lock = (Get-Content -LiteralPath (Join-Path $root input/runtime.lock.json) -Raw | ConvertFrom-Json).recorder
+$lock = (Get-Content -LiteralPath (Join-Path $root input/runtime.lock.json) -Raw | ConvertFrom-Json)
+$lock = $lock.previewRecorder ?? $lock.recorder
 $archive = Join-Path $root $lock.path
 if ((Get-FileHash -LiteralPath $archive).Hash -ine $lock.sha256) {
     throw 'Recorder integrity failed.'
@@ -62,10 +69,21 @@ finally {
 }
 $env:PSModulePath = $cache + [IO.Path]::PathSeparator + $env:PSModulePath
 Import-Module (Join-Path $cache Rewind/Rewind.psd1) -ErrorAction Stop
-if ($GifFontPath) {
-    $GifFontPath = (Resolve-Path -LiteralPath $GifFontPath).Path
+$request = [Console]::In.ReadToEnd() | ConvertFrom-Json -NoEnumerate
+if ($request -is [array]) {
+    $plan = $request
 }
-$plan = [Console]::In.ReadToEnd() | ConvertFrom-Json
+else {
+    $plan = $request.plan
+    $GifFontPath = $request.fonts
+    $GifEmojiPath = $request.emoji
+}
+if ($GifFontPath) {
+    $GifFontPath = @((Resolve-Path -LiteralPath $GifFontPath).Path)
+}
+if ($GifEmojiPath) {
+    $GifEmojiPath = (Resolve-Path -LiteralPath $GifEmojiPath).Path
+}
 $results = foreach ($item in $plan) {
     try {
         if ((Get-FileHash -LiteralPath $item.source).Hash -ine $item.sha256) {
@@ -89,14 +107,30 @@ $results = foreach ($item in $plan) {
         if ($GifFontPath) {
             $export.GifFontPath = $GifFontPath
         }
+        if ($GifEmojiPath) {
+            $export.GifEmojiPath = $GifEmojiPath
+        }
         if ($null -ne $position) {
             $export.PosterTimeSeconds = [Math]::Min([double]$position, [Math]::Max(0, $timeline.DurationSeconds - 0.02))
         }
         $warnings = @()
         Export-TerminalRecording @export -WarningVariable warnings -WarningAction SilentlyContinue
+        $webpWarnings = @()
+        if ($item.webpDestination) {
+            $export.Format = 'WebP'
+            $export.Destination = $item.webpDestination
+            try {
+                Export-TerminalRecording @export -WarningVariable webpWarnings -WarningAction SilentlyContinue
+            }
+            catch {
+                $webpWarnings = @($_.Exception.Message)
+            }
+        }
         [pscustomobject]@{
             key = $item.key
             position = $position
+            webp = [bool]($item.webpDestination -and (Test-Path -LiteralPath $item.webpDestination -PathType Leaf))
+            webpWarnings = @($webpWarnings | ForEach-Object { $_.ToString() })
             warnings = @($warnings | ForEach-Object { $_.ToString() })
         }
     }
