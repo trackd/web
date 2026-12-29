@@ -7,6 +7,7 @@ import {releasePagePath} from './releases-api.mjs';
 import {cachedReleaseHtml} from './release-html.mjs';
 import {releaseCacheSignature} from './release-data.mjs';
 import {releaseArticle,releaseList,noteCards,notesFeed,escape} from './release-render.mjs';
+import {writeSearchIndex} from './site-search.mjs';
 
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
 function within(root,path) {
@@ -85,6 +86,7 @@ export function refreshReleaseSite(root,records,{force=false}={}) {
   for(const file of ['notes/feed.xml','blog/feed.xml'])if(existsSync(within(root,file)))write(root,file,feed);
   const urls=[...new Set([...fixedSitemap,...records.map(({module,release})=>new URL(base+releasePagePath(module,release.tag),origin).href)])];
   write(root,'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url=>`<url><loc>${escape(url)}</loc></url>`).join('')}</urlset>`);
+  if(existsSync(within(root,'search-index.json')))writeSearchIndex(root,base);
   write(root,'release-refresh.json',JSON.stringify({...manifest,releasePaths,signature,checkedAt:new Date().toISOString()}));
   return {changed:true,signature,releases:records.length};
 }

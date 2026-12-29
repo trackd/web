@@ -16,6 +16,7 @@ export async function stageSharing(directory,catalog) {
   await stagePreviewExperiment(publicRoot);
   await stageRecordingPreviews(directory,catalog);
   const logo=join(directory,'content/brand/logo.png');
+  await sharp(logo).resize(320,320).webp({quality:90}).toFile(join(publicRoot,'mascot.webp'));
   const iconImages=await Promise.all([16,32].map(size=>sharp(logo).resize(size,size).png().toBuffer()));
   const iconHeader=Buffer.alloc(6+16*iconImages.length);
   iconHeader.writeUInt16LE(1,2);iconHeader.writeUInt16LE(iconImages.length,4);

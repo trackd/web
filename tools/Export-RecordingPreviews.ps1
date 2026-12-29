@@ -31,6 +31,35 @@ $cache = Join-Path $root ".local/recorder/$($lock.sha256)"
 if (-not (Test-Path -LiteralPath $cache)) {
     [IO.Compression.ZipFile]::ExtractToDirectory($archive, $cache)
 }
+# Verify the extracted runtime before importing anything from the cache.
+# A matching archive hash alone cannot detect an old or replaced DLL.
+$package = [IO.Compression.ZipFile]::OpenRead($archive)
+try {
+    $expected = @($package.Entries | Where-Object Name)
+    $files = @(Get-ChildItem -LiteralPath $cache -File -Recurse -Force)
+    if ($files.Count -ne $expected.Count) {
+        throw 'Cached recorder file count differs from the locked archive.'
+    }
+    foreach ($entry in $expected) {
+        $path = Join-Path $cache $entry.FullName
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            throw "Cached recorder is missing $($entry.FullName)."
+        }
+        $stream = $entry.Open()
+        try {
+            $expectedHash = (Get-FileHash -InputStream $stream).Hash
+        }
+        finally {
+            $stream.Dispose()
+        }
+        if ((Get-FileHash -LiteralPath $path).Hash -cne $expectedHash) {
+            throw "Cached recorder integrity failed for $($entry.FullName)."
+        }
+    }
+}
+finally {
+    $package.Dispose()
+}
 $env:PSModulePath = $cache + [IO.Path]::PathSeparator + $env:PSModulePath
 Import-Module (Join-Path $cache Rewind/Rewind.psd1) -ErrorAction Stop
 if ($GifFontPath) {

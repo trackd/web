@@ -7,6 +7,7 @@ import {stageSharing} from './src/lib/stage-sharing.mjs';
 import {restorePlayerAssets,loadPlayerPackage} from './src/lib/player-assets.mjs';
 import {prepareReleaseRefresh} from './src/lib/release-refresh.mjs';
 import {stageComparisons} from './src/lib/compare-pages.mjs';
+import {writeSearchIndex} from './src/lib/site-search.mjs';
 
 restorePlayerAssets();
 const player=await loadPlayerPackage();
@@ -52,6 +53,7 @@ export default defineConfig({
         const output=fileURLToPath(dir);
         stageComparisons(output,site.modules);
         prepareReleaseRefresh(output);
+        writeSearchIndex(output,base);
       }
     }
   }]

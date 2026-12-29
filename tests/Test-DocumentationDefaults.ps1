@@ -120,7 +120,7 @@ foreach ($beforeRecording in $index.recordings) {
     if ($afterRecording.Count -ne 1) {
         throw 'A command refresh dropped an existing recording.'
     }
-    if ($beforeRecording.id -like 'Get-DemoStatus.*' -and ($beforeRecording.metadata.runId -cne $afterRecording[0].metadata.runId -or $beforeRecording.sha256 -cne $afterRecording[0].sha256)) {
+    if ($beforeRecording.id -like 'Get-DemoStatus.*' -and ($beforeRecording.metadata.runId -cne $afterRecording[0].metadata.runId -or $beforeRecording.metadata.sha256 -cne $afterRecording[0].metadata.sha256)) {
         throw 'A command refresh changed an unselected recording.'
     }
     if ($beforeRecording.id -like 'Get-DemoItem.*' -and $beforeRecording.metadata.runId -ceq $afterRecording[0].metadata.runId) {

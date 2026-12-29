@@ -74,7 +74,7 @@ if ($Module -eq 'all' -and $BeforeCommit -and $BeforeCommit -notmatch '^0+$') {
         # path. New examples, shared files and multi-command edits need the
         # entire module so that new associations and dependencies are included.
         if ($paths.Count -eq 1 -and $modules.Count -eq 1 -and -not $CommandName -and
-            $paths[0] -cmatch '^input/[^/]+/examples/([A-Za-z]+-[A-Za-z0-9]+)\.json$') {
+            $paths[0] -cmatch '^input/[^/]+/examples/([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)?)\.json$') {
             $candidate = $Matches[1]
             $registration = $config.modules | Where-Object { ($_.documentationId ?? $_.slug) -ieq $modules[0] }
             $indexPath = Join-Path $siteRoot "$($registration.documentationPath)/rewind-docs.json"

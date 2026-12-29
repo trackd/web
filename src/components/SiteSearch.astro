@@ -1,0 +1,13 @@
+---
+const {base}=Astro.props;
+---
+<details class="site-search" data-site-search data-index-url={`${base}/search-index.json`}>
+  <summary aria-label="Search the site" title="Search the site"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></summary>
+  <div class="site-search-panel">
+    <label for="site-search-input">Search the site</label>
+    <input id="site-search-input" type="search" autocomplete="off" placeholder="Search docs, commands and notes…"/>
+    <p class="site-search-status" role="status" aria-live="polite">Type to search.</p>
+    <img class="site-search-empty-mascot" src={`${base}/mascot.webp`} width="64" height="64" alt="" hidden/>
+    <ul class="site-search-results"></ul>
+  </div>
+</details>
