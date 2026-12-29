@@ -55,13 +55,48 @@ test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 
 
     await page.setViewportSize({ width: 320, height: 820 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
-    await nav.getByRole('link', { name: 'About', exact: true }).click();
-    assert.equal(await nav.getByRole('link', { name: 'About', exact: true }).getAttribute('aria-current'), 'page');
+    await page.locator('[data-mobile-navigation] > summary').click();
+    const mobileNav = page.getByRole('navigation', { name: 'Mobile navigation' });
+    await mobileNav.getByRole('link', { name: 'About', exact: true }).click();
     await page.getByRole('heading', { name: 'Andree Renneus', exact: true }).waitFor();
+    await page.locator('[data-mobile-navigation] > summary').click();
+    assert.equal(await mobileNav.getByRole('link', { name: 'About', exact: true }).getAttribute('aria-current'), 'page');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 
     for (const route of ['/fullscreen/', '/fullscreen/cmdlets/show-tuidesigner/']) {
         await page.goto(origin + route);
         assert.equal(await page.getByRole('link', { name: 'Open browser designer', exact: true }).getAttribute('href'), '/fullscreen/designer/');
     }
+});
+
+test('mobile module navigation expands without trapping page scrolling', { timeout: 60000 }, async t => {
+    const { openBrowser, serve } = await import(pathToFileURL(process.env.DESIGNER_BROWSER_HELPERS));
+    const origin = await serve(t, process.env.DESIGNER_SITE_ROOT);
+    const page = await openBrowser(t, origin);
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.goto(origin + '/TextMate/');
+
+    const navigation = page.locator('[data-module-navigation]');
+    const summary = navigation.locator('summary');
+    assert.equal(await navigation.evaluate(element => element.open), false);
+    await page.getByRole('heading', { name: 'TextMate', exact: true }).waitFor();
+    await summary.click();
+    assert.equal(await navigation.evaluate(element => element.open), true);
+    assert.equal(await navigation.locator('[data-version-select]').isVisible(), true);
+    const filter = navigation.getByRole('textbox', { name: 'Filter TextMate commands' });
+    await filter.fill('Out-Page');
+    assert.equal(await navigation.getByRole('link', { name: 'Out-Page', exact: true }).isVisible(), true);
+    assert.equal(await navigation.getByRole('link', { name: 'Format-TextMate', exact: true }).isVisible(), false);
+    await filter.fill('');
+    const commands = navigation.locator('.commands');
+    assert.equal(await commands.evaluate(element => getComputedStyle(element).overflowY), 'visible');
+    await commands.hover();
+    await page.mouse.wheel(0, 500);
+    await page.waitForFunction(() => window.scrollY > 0);
+    assert.equal(await commands.evaluate(element => element.scrollTop), 0);
+
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.waitForFunction(() => document.querySelector('[data-module-navigation]').open);
+    assert.equal(await summary.isVisible(), false);
+    assert.equal(await navigation.getByRole('link', { name: 'Out-Page', exact: true }).isVisible(), true);
 });

@@ -8,6 +8,12 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=(path)=>base+path;
 const designerPath=href('/fullscreen/designer/');
 const aboutPath=href('/about/');
+const navigation=[
+  {label:'Projects',path:href('/')},
+  ...(process.env.FULLSCREEN_DESIGNER_DIST?[{label:'Designer',path:designerPath,current:Astro.url.pathname===designerPath}]:[]),
+  {label:'Notes',path:href('/notes/')},
+  {label:'About',path:aboutPath,current:Astro.url.pathname===aboutPath}
+];
 const versionHref=(version)=>{
   let suffix='';
   if(current&&version.commands.includes(current.toLowerCase()))suffix=`/cmdlets/${current.toLowerCase()}`;
@@ -39,10 +45,12 @@ const versionHref=(version)=>{
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class:list={{'has-designer':Boolean(process.env.FULLSCREEN_DESIGNER_DIST)}}><a class="brand" href={href('/')}><img src={href('/mascot.webp')} alt="" width="36" height="36"/>{site.title}</a><nav aria-label="Main navigation"><a href={href('/')}>Projects</a>{process.env.FULLSCREEN_DESIGNER_DIST&&<a href={designerPath} aria-current={Astro.url.pathname===designerPath?'page':undefined}>Designer</a>}<a href={href('/notes/')}>Notes</a><a href={aboutPath} aria-current={Astro.url.pathname===aboutPath?'page':undefined}>About</a></nav><span class="spacer"></span><SiteSearch base={base}/><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><a class="source" href="https://github.com/trackd">GitHub</a></header>
+  <header class:list={{'has-designer':Boolean(process.env.FULLSCREEN_DESIGNER_DIST)}}><a class="brand" href={href('/')}><img src={href('/mascot.webp')} alt="" width="36" height="36"/>{site.title}</a><nav class="site-navigation" aria-label="Main navigation">{navigation.map(item=><a href={item.path} aria-current={item.current?'page':undefined}>{item.label}</a>)}</nav><span class="spacer"></span><SiteSearch base={base}/><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><details class="mobile-navigation" data-mobile-navigation><summary aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Mobile navigation">{navigation.map(item=><a href={item.path} aria-current={item.current?'page':undefined}>{item.label}</a>)}<a href="https://github.com/trackd">GitHub</a></nav></details><a class="source" href="https://github.com/trackd">GitHub</a></header>
   <div class:list={['frame',{'landing-frame':!module,'workspace-frame':workspace}]}>
     {module&&
     <aside class="sidebar">
+      <details class="module-navigation" data-module-navigation open>
+      <summary>{module.name} documentation</summary>
       <a class="module-label" href={href(`${module.path}/`)}>{module.name}</a>
       <label class="version-label" for="module-version">Documentation version</label>
       <div class="version-control"><select id="module-version" data-version-select aria-label={`${module.name} documentation version`}>{module.versions.map(version=><option value={versionHref(version)} selected={version.version===module.version}>v{version.version}{version.version===module.latestVersion?' (latest)':''}</option>)}</select></div>
@@ -53,6 +61,7 @@ const versionHref=(version)=>{
         <div class="commands">{module.commands.map(command=><a data-command-link class:list={{active:current===command.help.name}} aria-current={current===command.help.name?'page':undefined} href={href(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`)}>{command.help.name}</a>)}</div>
         <p data-search-empty hidden>No matching commands.</p>
       </>:site.modules.map(item=><a href={href(`/${item.slug}/`)}>{item.name}</a>)}
+      </details>
     </aside>}
     <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/>{!workspace&&<footer class="footer">{site.title} · PowerShell modules by trackd.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Link to this version</a><br/></>}Example scripts are included with the recordings.<br/>Modules and bundled dependencies retain their respective licenses.</footer>}</main>
     {module&&sections.length>0&&<aside class="toc"><strong>On this page</strong>{sections.map(([id,label])=><a href={`#${id}`}>{label}</a>)}</aside>}

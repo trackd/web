@@ -8,6 +8,18 @@ function updateThemeButton(){const light=document.documentElement.dataset.theme=
 updateThemeButton();
 themeButton?.addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';explicitTheme=true;try{localStorage.setItem('trackd-theme',document.documentElement.dataset.theme);}catch{}updateThemeButton();});
 systemTheme.addEventListener('change',event=>{if(!explicitTheme){document.documentElement.dataset.theme=event.matches?'light':'dark';updateThemeButton();}});
+const moduleNavigation=document.querySelector('[data-module-navigation]');
+if(moduleNavigation){
+  const narrow=matchMedia('(max-width: 760px)');
+  const updateModuleNavigation=()=>{moduleNavigation.open=!narrow.matches;};
+  updateModuleNavigation();
+  narrow.addEventListener('change',updateModuleNavigation);
+}
+const mobileNavigation=document.querySelector('[data-mobile-navigation]');
+if(mobileNavigation){
+  document.addEventListener('click',event=>{if(mobileNavigation.open&&!mobileNavigation.contains(event.target))mobileNavigation.open=false;});
+  mobileNavigation.addEventListener('keydown',event=>{if(event.key==='Escape'){mobileNavigation.open=false;mobileNavigation.querySelector('summary').focus();}});
+}
 document.querySelector('[data-version-select]')?.addEventListener('change',event=>{window.location.assign(event.target.value);});
 function revealHeadingTarget(){
   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
