@@ -88,6 +88,12 @@ try {
         $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
     }
     Import-Module Rewind.Docs -ErrorAction Stop
+    # The frozen recorder predates the short cmdlet names.
+    if (-not (Get-Command Rewind.Docs\Invoke-RewindDocs -ErrorAction Ignore)) {
+        Set-Alias -Name Invoke-RewindDocs -Value Rewind.Docs\Invoke-RewindDocumentation -Scope Local
+        Set-Alias -Name Export-RewindHelp -Value Rewind.Docs\Export-RewindModuleHelp -Scope Local
+        Set-Alias -Name Import-RewindPackage -Value Rewind.Docs\Import-RewindDocumentation -Scope Local
+    }
     function Resolve-ArtifactPath([string]$Path, [switch]$Contained) {
         $full = [IO.Path]::GetFullPath($Path, $artifactDirectory)
         if (-not $Contained) { return $full }
@@ -105,7 +111,7 @@ try {
         $moduleOutput = Join-Path $outputDirectory $entry.slug
         $helpPath = Join-Path $moduleOutput help
         $packagePath = Join-Path $moduleOutput package
-        Export-RewindModuleHelp -ModulePath $moduleFile -Destination $helpPath
+        Export-RewindHelp -ModulePath $moduleFile -Destination $helpPath
         $commands = (Get-Content -LiteralPath (Join-Path $helpPath source.json) -Raw | ConvertFrom-Json).commands
         if ($CommandName -and $CommandName -cnotin $commands) {
             throw "Command is not exported by the module: $CommandName"
@@ -138,7 +144,7 @@ try {
         }
         $cache = $RecordingPath ? (Join-Path $RecordingPath $entry.slug) : (Join-Path $moduleOutput recordings)
         if ($SeedPackagePath) {
-            Import-RewindDocumentation -Path $SeedPackagePath -Destination $cache
+            Import-RewindPackage -Path $SeedPackagePath -Destination $cache
         }
         $recording = @{
             ManifestPath = $catalog
@@ -156,7 +162,7 @@ try {
             $recording.Only = $CommandName
             $recording.Force = $true
         }
-        Invoke-RewindDocumentation @recording
+        Invoke-RewindDocs @recording
         $package = Get-Content -LiteralPath (Join-Path $packagePath rewind-docs.json) -Raw | ConvertFrom-Json
         if ($package.id -cne $entry.slug) {
             throw "Catalog identity mismatch: $($entry.slug)"

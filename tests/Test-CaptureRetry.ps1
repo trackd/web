@@ -25,7 +25,7 @@ if ($parseErrors) {
 }
 $call = $ast.Find({
     param($node)
-    $node -is [Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'Invoke-RewindDocumentation'
+    $node -is [Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'Invoke-RewindDocs'
 }, $true)
 if ($null -eq $call) {
     throw 'Capture call not found.'
@@ -39,7 +39,7 @@ while ($parent) {
 }
 $retry = [scriptblock]::Create("param(`$captureParameters)`n" + $call.Extent.Text)
 $captureParameters = @{}
-function Invoke-RewindDocumentation {
+function Invoke-RewindDocs {
     # Isolated capture stub; it is never imported into the production recorder.
     $script:retryCalls++
     switch ($script:retryCase) {

@@ -69,6 +69,11 @@ finally {
 }
 $env:PSModulePath = $cache + [IO.Path]::PathSeparator + $env:PSModulePath
 Import-Module (Join-Path $cache Rewind/Rewind.psd1) -ErrorAction Stop
+# The frozen preview recorder predates the short cmdlet names.
+if (-not (Get-Command Rewind\Get-Recording -ErrorAction Ignore)) {
+    Set-Alias -Name Get-Recording -Value Rewind\Get-TerminalRecording -Scope Local
+    Set-Alias -Name Export-Recording -Value Rewind\Export-TerminalRecording -Scope Local
+}
 $request = [Console]::In.ReadToEnd() | ConvertFrom-Json -NoEnumerate
 if ($request -is [array]) {
     $plan = $request
@@ -89,7 +94,7 @@ $results = foreach ($item in $plan) {
         if ((Get-FileHash -LiteralPath $item.source).Hash -ine $item.sha256) {
             throw 'Recording integrity failed.'
         }
-        $timeline = Get-TerminalRecording -Path $item.source -AsTimeline
+        $timeline = Get-Recording -Path $item.source -AsTimeline
         $selection = $item.preview
         $position = $selection.timeSeconds
         if ($selection.marker) {
@@ -114,13 +119,13 @@ $results = foreach ($item in $plan) {
             $export.PosterTimeSeconds = [Math]::Min([double]$position, [Math]::Max(0, $timeline.DurationSeconds - 0.02))
         }
         $warnings = @()
-        Export-TerminalRecording @export -WarningVariable warnings -WarningAction SilentlyContinue
+        Export-Recording @export -WarningVariable warnings -WarningAction SilentlyContinue
         $webpWarnings = @()
         if ($item.webpDestination) {
             $export.Format = 'WebP'
             $export.Destination = $item.webpDestination
             try {
-                Export-TerminalRecording @export -WarningVariable webpWarnings -WarningAction SilentlyContinue
+                Export-Recording @export -WarningVariable webpWarnings -WarningAction SilentlyContinue
             }
             catch {
                 $webpWarnings = @($_.Exception.Message)

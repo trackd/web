@@ -19,11 +19,14 @@ try {
     if (-not (Test-Path -LiteralPath $recorder)) { [IO.Compression.ZipFile]::ExtractToDirectory($recorderZip, $recorder) }
     $env:PSModulePath = $recorder + [IO.Path]::PathSeparator + $env:PSModulePath
     Import-Module Rewind.Docs -ErrorAction Stop
+    if (-not (Get-Command Rewind.Docs\Import-RewindPackage -ErrorAction Ignore)) {
+        Set-Alias -Name Import-RewindPackage -Value Rewind.Docs\Import-RewindDocumentation -Scope Local
+    }
     foreach ($module in @('TerminalSessions', 'Sixel', 'fullscreen')) {
         $registration = (& (Join-Path $root tools/Get-SiteConfiguration.ps1) -Module $module).modules[0]
         $package = Join-Path $root $registration.documentationPath
         $cache = Join-Path $temporary $module
-        Import-RewindDocumentation -Path $package -Destination $cache
+        Import-RewindPackage -Path $package -Destination $cache
         $index = & (Join-Path $root tools/Read-DocumentationPackage.ps1) -Path $package
         $extended = Join-Path $temporary ($module + '-extended')
         [void][IO.Directory]::CreateDirectory($extended)

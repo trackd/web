@@ -90,7 +90,7 @@ if (@($discovery.examples | Where-Object state -EQ Authored).Count -ne 1) {
     throw 'Numbered override was not selected.'
 }
 $castPath = Join-Path $testRoot cache/docs-demo/Get-DemoItem.2.cast
-$events = Get-TerminalRecording -Path $castPath -AsEvent
+$events = Get-Recording -Path $castPath -AsEvent
 if (($events.Data -join '') -notmatch 'Demo: Fixture value') {
     throw 'Fixture setup did not run in the recorded session.'
 }
@@ -102,7 +102,7 @@ if ($plain.player -ne 'official' -or $status.player -ne 'addon' -or $status.imag
 if (-not (Test-Path (Join-Path $testRoot "cache/docs-demo/$($status.bundle)"))) {
     throw 'Recorder-owned direct bundle was not prepared.'
 }
-if (-not (Test-RewindDocumentation -Path (Join-Path $testRoot output/docs-demo/package) -RequireComplete)) {
+if (-not (Test-RewindPackage -Path (Join-Path $testRoot output/docs-demo/package) -RequireComplete)) {
     throw 'The site did not export a complete package.'
 }
 if (Test-Path -LiteralPath (Join-Path $testRoot output/docs-demo/authored)) {
@@ -127,7 +127,7 @@ foreach ($beforeRecording in $index.recordings) {
         throw 'The selected command was not recorded again.'
     }
 }
-if (-not (Test-RewindDocumentation -Path $refreshed.PackagePath -RequireComplete)) {
+if (-not (Test-RewindPackage -Path $refreshed.PackagePath -RequireComplete)) {
     throw 'Partial refresh did not retain a complete package.'
 }
 $plan.modules[0] | Add-Member -NotePropertyName manifestPath -NotePropertyValue $refreshed.CatalogPath
@@ -152,5 +152,5 @@ $authoredPlan = & (Join-Path $siteRoot tools/Get-RecordingPlan.ps1) -Module docs
 if (-not $authoredPlan.modules[0].authoredCatalog -or $authoredPlan.modules[0].manifestPath) { throw 'Self-contained playbooks should prepare their catalog automatically.' }
 $authoredPlan | ConvertTo-Json -Depth 10 | Set-Content $planPath
 $authored = & (Join-Path $siteRoot tools/Invoke-SiteDocumentation.ps1) -PlanPath $planPath -ArtifactRoot (Join-Path $testRoot modules) -RecorderRoot $RecorderRoot -Destination (Join-Path $testRoot authored-output)
-if ($authored.Recordings -ne 2 -or -not (Test-RewindDocumentation -Path $authored.PackagePath -RequireComplete)) { throw 'The normalized authoring route did not capture both commands.' }
+if ($authored.Recordings -ne 2 -or -not (Test-RewindPackage -Path $authored.PackagePath -RequireComplete)) { throw 'The normalized authoring route did not capture both commands.' }
 Write-Output "PASS registration, help discovery, numbered override, normalized authoring, fixtures and validated capture: $testRoot"
