@@ -10,7 +10,9 @@ test('Playback waits for visibility or an explicit action and retains keyboard c
   page.on('request',request=>requests.push(new URL(request.url()).pathname));
   await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
   const manifests=()=>requests.filter(path=>path.endsWith('.playback.json')||path.endsWith('rewind-docs.json'));
-  const resources=()=>requests.filter(path=>/\/assets\/(?:fonts|player)\/|\/recordings\//.test(path));
+  // The site uses these text fonts itself; other fonts and player assets stay deferred.
+  const siteFonts=new Set(['/assets/fonts/JetBrainsMono-Regular.woff2','/assets/fonts/JetBrainsMono-Bold.woff2']);
+  const resources=()=>requests.filter(path=>!siteFonts.has(path)&&/\/assets\/(?:fonts|player)\/|\/recordings\//.test(path));
   await page.setViewportSize({width:320,height:550});
   await page.goto(origin+'/fullscreen/cmdlets/out-chart/',{waitUntil:'networkidle'});
   assert.deepEqual(resources(),[]);
