@@ -7,17 +7,10 @@
   },
   "recorder": {
     "path": "tools/recording/Rewind.zip",
-    "description": "Rewind and Rewind.Docs modules with runtime dependencies, documentation schemas and licenses. No source or debug symbols.",
-    "sha256": "11cc7066193697658dd0c4dca0eb842f0e25133167ce7ef9896cd125b331f5b0",
+    "description": "Rewind and Rewind.Docs for recording and preview generation, including the bundled demo.",
+    "sha256": "ef58237563308399eab3407ea28f18c0c7d2eeac78bbe0a4d8c56934b958c53f",
     "origin": "https://github.com/trackd/Rewind",
-    "sourceRevision": "cc99817a16091688d69d07b6c6ec0eceb4bf5003"
-  },
-  "previewRecorder": {
-    "path": "tools/recording/Rewind-Preview.zip",
-    "sha256": "80d324dffa3170087952b328f33779e7678bf42dd667487752c093354c016a06",
-    "origin": "https://github.com/trackd/Rewind",
-    "sourceRevision": "2fd2892b43cf475aa4c733c45470e307a756c200",
-    "description": "Rewind build for GIF and WebP previews. The recording runtime is pinned separately."
+    "sourceRevision": "9d28408e18ae20a7cd06559b92eb4ab54690b6ec"
   },
   "linuxRuntime": {
     "version": "7.7.1",

@@ -28,9 +28,9 @@ Without an override the build uses the last `Rewind: Poster` marker, then
 the first sustained frame or the longest hold. Editing only `preview` needs
 a site build. Recording a new `Poster` action requires a fresh capture.
 
-The build runs the preview exporter pinned by `previewRecorder` in
-`input/runtime.lock.json` under PowerShell 7.6 or later. The separate
-`recorder` entry supplies the source captures. The preview exporter uses
+The build uses the `recorder` in `input/runtime.lock.json` for both
+source captures and preview exports under PowerShell 7.6 or later.
+The preview exporter uses
 JetBrains Mono, Symbols Nerd Font Mono and Noto Color Emoji from the [build assets](../tools/recording/fonts/README.md).
 The GIF and WebP exports use the initial measured grid. Unmeasured and
 headless recordings use 10×20 pixels per cell. The build generates short
