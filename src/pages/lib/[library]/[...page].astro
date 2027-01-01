@@ -8,6 +8,7 @@ import {libraries,library as read,routes} from '../../../lib/library.mjs';
 export function getStaticPaths(){
   return libraries().flatMap(it=>[
     ['overview',undefined],
+    ...(it.moduleRedirects??[]).map(name=>['module',routes.guide(name)]),
     ...it.pages.map(page=>['guide',routes.guide(page.slug),{page}]),
     ...it.types.length?[['tasks','reference'],['namespaces','reference/namespaces'],['packages','reference/packages']]:[],
     ...it.types.map(type=>['type',routes.type(type.slug),{type}]),
@@ -17,6 +18,7 @@ const files=import.meta.glob('/content/*/**/*.md',{eager:true});
 const images=import.meta.glob('/content/*/images/*.{svg,png}',{eager:true,query:'?url',import:'default'});
 const {view,page,type}=Astro.props;
 const library=read(Astro.params.library);
+if(view==='module')return Astro.redirect(import.meta.env.BASE_URL.replace(/\/$/,'')+'/'+library.module+'/');
 const folder=`/content/${library.slug}`;
 ---
 {view==='overview'&&<LibraryOverview library={library} image={images[`${folder}/${library.example.image}`]}/>}

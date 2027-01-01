@@ -19,6 +19,7 @@ A library has an overview, a guide and an API reference, in the frame that the m
    | `guides` | The groups of the menu. Every page of the guide is in one |
    | `source` | Where the guide and the script are in the library's repository |
    | `module` | The slug of its PowerShell module on this site, if it has one |
+   | `moduleRedirects` | Former guide slugs that lead to the module home. Leave them out of `guides` and keep the redirects when the upstream files are retired. |
    | `editorBuild` | The variable that has the folder of a live editor, if it has one at `/lib/<name>/editor/` |
 
 3. Copy the content, and look at it.

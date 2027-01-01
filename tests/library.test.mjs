@@ -11,6 +11,15 @@ test('Diagramma keeps the module root and groups its .NET packages under lib',()
   assert.equal(packagePath(config.slug,'Diagramma.Blazor'),'/lib/diagramma/reference/packages/#diagramma.blazor');
 });
 
+test('PowerShell guides link directly to the module and leave the library index',{skip:!library('diagramma')},()=>{
+  const item=library('diagramma');
+  for(const name of ['powershell','powershell-library']){
+    assert.ok(item.moduleRedirects.includes(name));
+    assert.ok(!libraryPages(item).some(page=>page.path===guidePath(item.slug,name)));
+    assert.equal(siteHtml(`<a href="${name}.md#old-heading">Module</a>`,item.slug,'/docs'),'<a href="/docs/Diagramma/">Module</a>');
+  }
+});
+
 for(const it of libraries()) {
   const {slug}=it;
   if(it.source.versionProject)test(`${slug}: the install command uses the version from the source build`,()=>{

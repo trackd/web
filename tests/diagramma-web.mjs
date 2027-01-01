@@ -32,6 +32,11 @@ test('Diagramma guide, API and live editor open from the site', {timeout:60000},
   await page.locator('main a[href="/lib/diagramma/"]').first().click();
   const build=await (await page.request.get(origin+'/build.json')).json();
   if(build.modules.includes('Diagramma')){
+    for(const name of ['powershell','powershell-library']){
+      await page.goto(origin+'/lib/diagramma/'+name+'/');
+      await page.waitForURL(origin+'/Diagramma/');
+    }
+    await page.goto(origin+'/lib/diagramma/');
     await page.locator('.sidebar a[href="/Diagramma/"]').click();
     await page.locator('a[href="/Diagramma/cmdlets/show-diagram/"]').first().click();
     assert.equal(new URL(page.url()).pathname,'/Diagramma/cmdlets/show-diagram/');

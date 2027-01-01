@@ -8,6 +8,7 @@
   "requires": ".NET 10",
   "license": "MIT",
   "module": "Diagramma",
+  "moduleRedirects": ["powershell", "powershell-library"],
   "editorBuild": "DIAGRAMMA_EDITOR_DIST",
   "source": { "guide": "docs/guide", "reference": "tools/reference/MakeReference.cs", "versionProject": "src/Diagramma/Diagramma.csproj" },
   "example": {
@@ -30,6 +31,6 @@
     { "title": "Drawings", "pages": ["diagram-types", "options", "themes", "output-formats", "compare", "limits-and-security"] },
     { "title": "Gallery", "pages": ["gallery", "gallery-steps", "gallery-software", "gallery-plans", "gallery-charts"] },
     { "title": "In your app", "pages": ["markdown", "blazor", "aspnet-core", "entity-framework", "editor"] },
-    { "title": "Tools", "pages": ["command-line", "vscode", "powershell", "powershell-library"] }
+    { "title": "Tools", "pages": ["command-line", "vscode"] }
   ]
 }

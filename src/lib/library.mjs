@@ -21,7 +21,9 @@ export function library(slug) {
   if(data.source.reference&&!existsSync(`${folder}/reference/index.md`))throw new Error(`Missing API reference for ${slug}. Run tools/sync-library.mjs again.`);
   const listed=[...readFileSync(`${folder}/index.md`,'utf8').matchAll(/^- \[([^\]]+)\]\(([\w-]+)\.md\): (.+)$/gm)].map(([,title,page,summary])=>({slug:page,title,summary:sentence(plainText(summary))}));
   const files=readdirSync(folder).filter(file=>file.endsWith('.md')&&file!=='index.md').map(file=>file.slice(0,-3));
-  const named=data.guides.flatMap(group=>group.pages);
+  const redirects=data.moduleRedirects??[];
+  if(redirects.length&&!data.module)throw new Error(`${config} needs a module for its redirects.`);
+  const named=data.guides.flatMap(group=>group.pages).concat(redirects.filter(name=>files.includes(name)||listed.some(page=>page.slug===name)));
   const index=listed.map(page=>page.slug);
   const wrong=[...new Set([...files,...named,...index])].filter(file=>
     !files.includes(file)||named.filter(name=>name===file).length!==1||index.filter(name=>name===file).length!==1);
@@ -106,8 +108,12 @@ export function siteHtml(html,slug,base,{inReference=false}={}) {
       const block=highlightCode(decodeHTML(code).replace(/\n$/,''),language??'shellscript',{compact:true});
       return language==='text'?`<div class="text-drawing">${block}</div>`:block;
     })
-    .replace(/href="(reference\/|\.\.\/)?([\w-]+)\.md(#[^"]*)?"/g,(_,folder,page,hash='')=>
-      `href="${base}${(folder?folder==='reference/':inReference)?referencePath(slug,page):guidePath(slug,page)}${hash}"`)
+    .replace(/href="(reference\/|\.\.\/)?([\w-]+)\.md(#[^"]*)?"/g,(_,folder,page,hash='')=>{
+      if(folder?folder==='reference/':inReference)return `href="${base}${referencePath(slug,page)}${hash}"`;
+      const item=library(slug);
+      if(item?.moduleRedirects?.includes(page))return `href="${base}/${item.module}/"`;
+      return `href="${base}${guidePath(slug,page)}${hash}"`;
+    })
     .replace(/<table>/g,'<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g,'</table></div>');
 }
 
