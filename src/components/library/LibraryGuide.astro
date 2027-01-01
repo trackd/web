@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {libraryPath,guidePath,siteHtml,withoutTitle} from '../../lib/library.mjs';
+// A page of a library's guide, from its Markdown file.
+const {library,page,file}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const html=withoutTitle(siteHtml(await file.compiledContent(),library.slug,base));
+const sections=file.getHeadings().filter(heading=>heading.depth===2).map(heading=>[heading.slug,heading.text]);
+const at=library.pages.findIndex(item=>item.slug===page.slug),before=library.pages[at-1],next=library.pages[at+1];
+---
+<SiteLayout title={`${page.title} · ${library.name}`} library={library} description={page.summary} sections={sections.length>1?sections:[]} headingLinks>
+  <div class="crumb"><a href={`${base}/lib/`}>Libraries</a> / <a href={base+libraryPath(library.slug)}>{library.name}</a> / {page.group}</div>
+  <h1>{page.title}</h1>
+  <div class="library-prose"><Fragment set:html={html}/></div>
+  <nav class="library-next" aria-label="The guide's pages in order">{before&&<a href={base+guidePath(library.slug,before.slug)}><small>Before</small>{before.title}</a>}{next&&<a class="is-next" href={base+guidePath(library.slug,next.slug)}><small>Next</small>{next.title}</a>}</nav>
+</SiteLayout>

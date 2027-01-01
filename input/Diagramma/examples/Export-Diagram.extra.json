@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "title": "Write an SVG and a PNG",
+      "command": [
+        "Import-Diagram -Path ./orders.mmd | Export-Diagram -Path ./orders.svg",
+        "Import-Diagram -Path ./orders.mmd | Export-Diagram -Path ./orders.png -Scale 2",
+        "Get-ChildItem -Filter orders.* | Select-Object -Property Name, Length"
+      ],
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Write every diagram of a Markdown file",
+      "postScriptPath": "Export-Diagram.verify.ps1",
+      "command": "Import-Diagram -Path ./shop.md | Export-Diagram -Path ./pictures/ -Force -PassThru | Select-Object -Property Name, Length",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 30,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Write diagrams to files",
+    "useCase": "Make the pictures for a document or a web page.",
+    "whatToNotice": "The ending of the name says what is written. A folder gets one file for each diagram.",
+    "id": "Export-Diagram.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

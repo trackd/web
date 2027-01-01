@@ -59,6 +59,7 @@ function Invoke-RestMethod {
             }
         }
         $tags = switch ($Matches[1]) {
+            'Diagramma' { 'v0.0.9'; 'v0.1.0' }
             'TextMate' { 'v9.0.1'; 'v9.0.0' }
             'Sixel' { 'v9.0.0' }
         }
@@ -148,6 +149,14 @@ try {
     & (Join-Path $siteRoot tools/Find-ModuleRelease.ps1) | Out-Null
     if ($releaseRequests.Count -ne 1 -or $releaseRequests[0] -cne 'TextMate 9.0.0') {
         throw 'A previously unavailable GitHub release was not retried.'
+    }
+    if (!(Test-Path -LiteralPath (Join-Path $siteRoot input/Diagramma/module.lock.json))) {
+        [void]$galleryVersions.Add('Diagramma 0.0.9')
+        [void]$galleryVersions.Add('Diagramma 0.1.0')
+        $releaseRequests.Clear()
+        & (Join-Path $siteRoot tools/Find-ModuleRelease.ps1) | Out-Null
+        $selected = @($releaseRequests | Where-Object { $_ -like 'Diagramma *' })
+        if ($selected.Count -ne 1 -or $selected[0] -cne 'Diagramma 0.1.0') { throw 'First release discovery failed.' }
     }
     $publisher = Join-Path $siteRoot tools/Publish-RecordedDocumentation.ps1
     $requests.Clear()

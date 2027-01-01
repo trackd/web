@@ -38,6 +38,9 @@ foreach ($page in Get-ChildItem -LiteralPath $buildRoot -Recurse -Filter *.html 
     $documents[$page.FullName] = [IO.File]::ReadAllText($page.FullName)
 }
 $linksChecked = 0
+# The API sidebar links to every type on every page. Resolve each local
+# path once, but check each link's fragment against the target document.
+$resolvedFiles = [Collections.Generic.Dictionary[string, string]]::new([StringComparer]::Ordinal)
 foreach ($entry in $documents.GetEnumerator()) {
     $relative = [IO.Path]::GetRelativePath($buildRoot, $entry.Key).Replace('\', '/')
     $html = $entry.Value
@@ -91,12 +94,14 @@ foreach ($entry in $documents.GetEnumerator()) {
             $failures.Add(@{ page = $relative; issue = "Escaping local target: $value" })
             continue
         }
-        if (Test-Path -LiteralPath $target -PathType Container) {
-            $target = Join-Path $target index.html
+        if (-not $resolvedFiles.ContainsKey($target)) {
+            $file = if ([IO.Directory]::Exists($target)) { [IO.Path]::Combine($target, 'index.html') } else { $target }
+            $resolvedFiles[$target] = if ([IO.File]::Exists($file)) { $file } else { '' }
         }
+        $target = $resolvedFiles[$target]
         $pageLinks++
         $linksChecked++
-        if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
+        if (-not $target) {
             $failures.Add(@{ page = $relative; issue = "Missing local target: $value" })
             continue
         }

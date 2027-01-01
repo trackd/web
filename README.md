@@ -60,6 +60,14 @@ included in integrity checks and must not be deleted independently of the index.
 The Azure DevOps example is explicitly a saved-screen preview; the other fullscreen
 showcases execute their cmdlets.
 
+## Diagramma documentation
+
+The hourly release check follows `trackd/Diagramma` from version `0.1.0`.
+The standard module workflow records the cmdlets and reads their Gallery help.
+The library workflow verifies all six NuGet packages against the release commit,
+generates the C# reference from compiler XML, and builds the Mermaid editor.
+See [library documentation and local preview](docs/add-library.md).
+
 ## Optional release notifications
 
 A source release can notify the site after its Gallery publication:
@@ -86,7 +94,7 @@ Optional notifications without a stored token are prepared in
 and the Octo STS GitHub App. This is inactive until the App is installed on
 `trackd/web` and `tools/templates/release-notes.sts.yaml` is copied to
 `.github/chainguard/release-notes.sts.yaml`. The policy accepts release events from
-only the nine monitored repository IDs through the shared notifier. The App asks
+only the ten monitored repository IDs through the shared notifier. The App asks
 for broader installation permissions; the policy issues short-lived Actions-write
 tokens. GitHub cannot restrict that permission to one workflow. The notifier keeps
 the token internal and dispatches only **Refresh release notes**. Scheduled refresh

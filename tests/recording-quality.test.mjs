@@ -5,18 +5,28 @@ import {resolve} from 'node:path';
 import {site,root} from '../src/lib/catalog.mjs';
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
 
+function checkPrimary(folder,name){
+  const book=json(resolve(folder,name+'.json'));
+  const code=book.steps.map(step=>[].concat(step.command??[]).join('\n')).join('\n');
+  assert.doesNotMatch(code,/\b(?:Select-Object|ConvertTo-Json|Format-Table|Format-List)\b/,name+' must retain native output');
+  assert.doesNotMatch(code,/-Minimal\b/i,name+' must retain full navigation');
+}
+
+test('Diagramma showcases are ready before the first Gallery capture',()=>{
+  const input=resolve(root,'input/Diagramma');
+  const registration=json(resolve(input,'module.json'));
+  assert.equal(registration.firstVersion,'0.1.0');
+  assert.equal(new Set(registration.showcaseCommands).size,12);
+  for(const name of registration.showcaseCommands)checkPrimary(resolve(input,'examples'),name);
+});
+
 test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{
   for(const module of site.modules){
     const folder=resolve(root,'input',module.documentationId??module.slug,'examples');
     const books=readdirSync(folder).filter(name=>name.endsWith('.json')).map(name=>({name,book:json(resolve(folder,name))})).filter(entry=>entry.book.documentation);
     const names=module.commands.map(command=>command.help.name);
     for(const command of module.commands)assert.ok(books.some(({name,book})=>(book.documentation.id??name.slice(0,-5))===command.primary?.id),'Publish one primary per command');
-    for(const name of names){
-      const book=json(resolve(folder,name+'.json'));
-      const code=book.steps.map(step=>[].concat(step.command??[]).join('\n')).join('\n');
-      assert.doesNotMatch(code,/\b(?:Select-Object|ConvertTo-Json|Format-Table|Format-List)\b/,name+' must retain native output');
-      assert.doesNotMatch(code,/-Minimal\b/i,name+' must retain full navigation');
-    }
+    for(const name of names)checkPrimary(folder,name);
   }
   const monitor=json(resolve(root,'input/fullscreen/examples/Show-SystemMonitor.json'));
   const tabs=monitor.steps[0].interactions.filter(action=>action.action==='SendText').map(action=>action.text);

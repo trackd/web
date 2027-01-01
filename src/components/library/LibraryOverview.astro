@@ -1,0 +1,25 @@
+---
+import CodeBlock from '../CodeBlock.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {editorPath,libraryPath,guidePath,referencePath} from '../../lib/library.mjs';
+// The first page of a library, in the order of a module's: what it is, how to get it, an example, and where to go on.
+const {library}=Astro.props;
+const {slug,example}=library;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+
+---
+<SiteLayout title={library.name+' · .NET'} library={library} description={library.description} sections={[['overview','Overview'],['install','Install'],['start','Example'],['packages','Packages'],['guide','Guide'],...(library.types.length?[['reference','API reference']]:[])]}>
+  <section class="hero module-hero" id="overview"><div class="eyebrow"><a href={`${base}/lib/`}>Libraries</a> / <a href={base+libraryPath(slug)}>{library.name}</a></div><h1>{library.name}</h1><p class="lead">{library.description}</p><div class="actions"><a class="button" href={base+guidePath(slug,example.next)}>Get started</a>{library.hasEditor&&<a class="button secondary" href={base+editorPath(slug)}>Open live editor</a>}{library.types.length>0&&<a class="button secondary" href={base+referencePath(slug)}>API reference</a>}<a href={library.repository}>Source on GitHub</a></div></section>
+  {library.status&&<p class="notice">{library.status}</p>}
+  <p>{library.packages.length} packages · {library.types.length} public types · {library.requires} · {library.license} license</p>
+  <h2 id="install">Install</h2><p>From nuget.org, into your project.</p>
+  <CodeBlock code={library.install}/>
+  <h2 id="start">C# example</h2><p>{example.description}</p>
+  <div class="library-example"><CodeBlock code={example.code} lang="csharp"/><img class="paper" src={Astro.props.image} alt={example.alt}/></div>
+  <a class="button secondary" href={base+guidePath(slug,example.next)}>Your first diagram, step by step</a>
+  <h2 id="packages">Packages</h2><p>Choose a package to open its guide. {library.types.length>0&&<a href={base+referencePath(slug,'packages')}>Browse the API by package</a>}</p>
+  <div class="cards library-packages">{library.packages.map(item=><a class="card" href={base+guidePath(slug,item.page)}><h3>{item.name}</h3><p>{item.text}</p></a>)}</div>
+  <h2 id="guide">Guide</h2>
+  {library.guides.map(group=><><h3>{group.title}</h3><div class="cards">{group.pages.map(page=><a class="card" href={base+guidePath(slug,page.slug)}><h4>{page.title}</h4><p>{page.summary}</p></a>)}</div></>)}
+  {library.types.length>0&&<><h2 id="reference">API reference</h2><div class="cards">{library.tasks.map(task=><a class="card" href={`${base}${referencePath(slug)}#${task.id}`}><span class="number">{task.types.length} types</span><h3>{task.title}</h3><p set:html={task.about.replace(/`([^`]+)`/g,(_,code)=>`<code>${code.replaceAll('<','&lt;')}</code>`)}/></a>)}</div></>}
+</SiteLayout>

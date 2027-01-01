@@ -1,0 +1,25 @@
+---
+import LibraryGuide from '../../../components/library/LibraryGuide.astro';
+import LibraryOverview from '../../../components/library/LibraryOverview.astro';
+import LibraryReference from '../../../components/library/LibraryReference.astro';
+import LibraryType from '../../../components/library/LibraryType.astro';
+import {libraries,library as read,routes} from '../../../lib/library.mjs';
+// All the pages of every library in content/libraries.
+export function getStaticPaths(){
+  return libraries().flatMap(it=>[
+    ['overview',undefined],
+    ...it.pages.map(page=>['guide',routes.guide(page.slug),{page}]),
+    ...it.types.length?[['tasks','reference'],['namespaces','reference/namespaces'],['packages','reference/packages']]:[],
+    ...it.types.map(type=>['type',routes.type(type.slug),{type}]),
+  ].map(([view,page,props])=>({params:{library:it.slug,page},props:{view,...props}})));
+}
+const files=import.meta.glob('/content/*/**/*.md',{eager:true});
+const images=import.meta.glob('/content/*/images/*.{svg,png}',{eager:true,query:'?url',import:'default'});
+const {view,page,type}=Astro.props;
+const library=read(Astro.params.library);
+const folder=`/content/${library.slug}`;
+---
+{view==='overview'&&<LibraryOverview library={library} image={images[`${folder}/${library.example.image}`]}/>}
+{view==='guide'&&<LibraryGuide library={library} page={page} file={files[`${folder}/${page.slug}.md`]}/>}
+{['tasks','namespaces','packages'].includes(view)&&<LibraryReference library={library} view={view}/>}
+{view==='type'&&<LibraryType library={library} type={type} file={files[`${folder}/reference/${type.slug}.md`]}/>}

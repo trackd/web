@@ -45,6 +45,20 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
           dotnet-version: '10.0.405'
+      - name: Install the CLI for the Diagramma comparison
+        if: inputs.module == 'Diagramma' && (!inputs.command || inputs.command == 'Compare-Diagram')
+        shell: pwsh -NoProfile -File {0}
+        env:
+          DOCS_VERSION: ${{ inputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = $env:DOCS_VERSION
+          if (!$version) { $version = (./tools/Get-SiteConfiguration.ps1 -Module Diagramma).modules[0].version }
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'A stable Diagramma release is required.' }
+          $toolDirectory = Join-Path $env:RUNNER_TEMP diagramma-cli
+          dotnet tool install Diagramma.Cli --version $version --tool-path $toolDirectory
+          if ($LASTEXITCODE -ne 0) { throw 'Diagramma CLI installation failed.' }
+          $toolDirectory >> $env:GITHUB_PATH
       - name: Record and validate module packages
         shell: pwsh -NoProfile -File {0}
         env:

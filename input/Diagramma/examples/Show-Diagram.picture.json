@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "title": "Draw a picture",
+      "command": "Import-Diagram -Path ./orders.mmd | Show-Diagram -As Sixel",
+      "holdMilliseconds": 6000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Use the dark theme",
+      "command": "Clear-Host\nImport-Diagram -Path ./orders.mmd | Show-Diagram -As Sixel -Theme Dark",
+      "holdMilliseconds": 6000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 30,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Draw a diagram as a picture in the terminal",
+    "useCase": "Show a real picture of a diagram in a terminal with sixel images.",
+    "whatToNotice": "The picture is made by the module itself. No browser and no other program runs.",
+    "id": "Show-Diagram.picture",
+    "primary": false,
+    "dataSource": "synthetic"
+  }
+}

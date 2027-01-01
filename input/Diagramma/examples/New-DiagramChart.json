@@ -1,0 +1,41 @@
+{
+  "steps": [
+    {
+      "title": "Read the distance markers",
+      "command": [
+        "$race = Import-Csv ./race.csv",
+        "$race"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Check the standings after three laps",
+      "command": "$race[0..2] | New-DiagramChart -Kind Bar -X Lap -Y Comet,Nova -Title 'Lap 3' | Show-Diagram -As Sixel -Width 680",
+      "holdMilliseconds": 5500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Reveal the finish",
+      "command": [
+        "Clear-Host",
+        "$race | New-DiagramChart -Kind Line -X Lap -Y Comet,Nova -Title 'Moon rally' | Show-Diagram -As Sixel -Width 680"
+      ],
+      "holdMilliseconds": 5500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/race.csv"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Watch Nova overtake Comet",
+    "useCase": "Plot two rovers racing across the moon.",
+    "whatToNotice": "Nova starts behind and takes the lead on lap three. Follow the crossing lines.",
+    "id": "New-DiagramChart.moon",
+    "dataSource": "synthetic"
+  }
+}

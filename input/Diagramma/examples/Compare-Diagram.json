@@ -1,0 +1,45 @@
+{
+  "steps": [
+    {
+      "title": "Read the original map",
+      "command": [
+        "$before = Import-Diagram ./route.mmd",
+        "$before | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Find the change",
+      "command": [
+        "$after = Import-Diagram ./rescue.mmd",
+        "Compare-Diagram $before $after"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Highlight the shortcut",
+      "command": [
+        "Clear-Host",
+        "Compare-Diagram $before $after -AsDiagram | Show-Diagram -As Sixel -Width 720"
+      ],
+      "holdMilliseconds": 5500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/route.mmd",
+    "mission/rescue.mmd"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Spot the secret shortcut",
+    "useCase": "Review a pilot’s last-minute change to the route.",
+    "whatToNotice": "Only one edge changed. Look for the jetpack link between the ridge and the lander.",
+    "id": "Compare-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

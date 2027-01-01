@@ -1,0 +1,37 @@
+{
+  "steps": [
+    {
+      "title": "Draw Mermaid text",
+      "command": "'flowchart LR; Cart --> Paid; Paid --> Sent' | Show-Diagram -As Text",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw a file",
+      "command": "Import-Diagram -Path ./orders.mmd | Show-Diagram -As Text",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw with plain characters",
+      "command": "Import-Diagram -Path ./orders.mmd | Show-Diagram -As Text -Charset Ascii",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 30,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Draw a diagram as text",
+    "useCase": "See a Mermaid diagram without leaving the terminal.",
+    "whatToNotice": "The same text is drawn with line characters, and then with characters that every terminal has.",
+    "id": "Show-Diagram.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

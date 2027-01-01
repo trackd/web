@@ -35,6 +35,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     outputs:
       changed: ${{ steps.releases.outputs.changed }}
+      diagramma: ${{ steps.library.outputs.version }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,6 +65,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh -NoProfile -File {0}
         run: ./tools/Restore-PublishedSite.ps1 -Destination output/site -BaselinePath output/baseline.json
+      - name: Read the deployed Diagramma version
+        id: library
+        if: (vars.DIAGRAMMA_REF == '' || vars.DIAGRAMMA_REF == 'latest') && github.event.action != 'module-release'
+        shell: pwsh -NoProfile -File {0}
+        run: |
+          $path = 'output/site/lib/diagramma/release.json'
+          if (Test-Path -LiteralPath $path) {
+              $release = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+              "version=$([version]$release.version)" >> $env:GITHUB_OUTPUT
+          }
       - name: Restore locked rendering dependencies
         shell: pwsh -NoProfile -File {0}
         run: |
@@ -103,6 +114,30 @@ jobs:
         with:
           path: output/site
           key: published-pages-${{ github.run_id }}
+  diagramma:
+    needs: refresh
+    if: github.event.action != 'module-release' && (vars.DIAGRAMMA_REF == '' || vars.DIAGRAMMA_REF == 'latest')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Rebuild documentation for a new Diagramma release
+        shell: pwsh -NoProfile -File {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_VERSION: ${{ needs.refresh.outputs.diagramma }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = ./tools/Get-DiagrammaRelease.ps1 -Reference latest -CurrentVersion $env:CURRENT_VERSION
+          if ($release) {
+              Write-Output "Requesting documentation for Diagramma $($release.Version) at $($release.Commit)"
+              gh workflow run site.yml --ref main -f publish=true
+              if ($LASTEXITCODE) { throw 'Could not request the documentation build.' }
+          }
   deploy:
     needs: refresh
     if: needs.refresh.outputs.changed == 'true'

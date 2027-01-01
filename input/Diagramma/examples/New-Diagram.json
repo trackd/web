@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "title": "Decode the clues",
+      "command": [
+        "$clues = 'Name,Next', 'Dock,Cave', 'Cave,Vault', 'Cave,Trap' | ConvertFrom-Csv",
+        "$clues"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw the fork in the cave",
+      "command": "$clues | New-Diagram -Type Flowchart -To Next -Direction LeftToRight | Show-Diagram -As Text",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Open the vault",
+      "command": [
+        "$loot = [pscustomobject]@{ Vault = @{ Gems = 'Moonstone'; Gear = 'Jetpack' } }",
+        "$loot | New-Diagram -Type TreeView | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Plot a lunar treasure hunt",
+    "useCase": "Draw a route from a list of clues and inspect the contents of the vault.",
+    "whatToNotice": "Each row adds a path. A nested object becomes a tree of prizes.",
+    "id": "New-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

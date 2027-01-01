@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "title": "List the boxes",
+      "command": "Import-Diagram -Path ./orders.mmd | Get-DiagramElement",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "List the links from one box",
+      "command": "Import-Diagram -Path ./orders.mmd | Get-DiagramElement -Link -From paid",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 30,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "List what is in a diagram",
+    "useCase": "Find the names to use with Edit-Diagram, or count the parts.",
+    "whatToNotice": "The output is made of objects, so it can be sorted and filtered.",
+    "id": "Get-DiagramElement.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "steps": [
+    {
+      "title": "List the changes",
+      "command": "diagramma compare old.mmd new.mmd",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw the changes",
+      "command": "diagramma compare old.mmd new.mmd -e txt",
+      "holdMilliseconds": 6000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 30,
+  "columns": 120,
+  "inputPaths": [
+    "fixtures/old.mmd",
+    "fixtures/new.mmd",
+    "fixtures.setup.ps1"
+  ],
+  "setupScriptPath": "compare.setup.ps1",
+  "documentation": {
+    "title": "Compare two versions of a diagram",
+    "useCase": "See what a change to a diagram means before you accept it.",
+    "whatToNotice": "diagramma compare lists each change with its line, and then draws the new version with the changes marked. It is the .NET tool Diagramma.Cli.",
+    "id": "Compare-Diagram.cli",
+    "primary": false,
+    "dataSource": "synthetic"
+  }
+}

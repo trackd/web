@@ -1,0 +1,39 @@
+---
+import {site} from '../../lib/catalog.mjs';
+import {editorPath,libraryPath,guidePath,referencePath} from '../../lib/library.mjs';
+// The sidebar of a library, in the frame that a module's has. `current` is the address of the page.
+const {library,current}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const {slug}=library;
+const module=site.modules.find(item=>item.slug===library.module);
+const at=path=>current===path?'page':undefined;
+// "Gallery: charts" is "Charts" in the group Gallery.
+const short=(title,group)=>title.startsWith(`${group}: `)?title.slice(group.length+2).replace(/^./,letter=>letter.toUpperCase()):title;
+---
+<details class="module-navigation" data-module-navigation open>
+  <summary>{library.name} documentation</summary>
+  <a class="module-label" href={base+libraryPath(slug)}>{library.name}</a>
+  <p class="library-version">v{library.version} · .NET library</p>
+  <a href={base+libraryPath(slug)} aria-current={at(libraryPath(slug))}>Overview</a>
+  {library.hasEditor&&<a href={base+editorPath(slug)}>Live editor</a>}
+  {module&&<a href={`${base}/${module.slug}/`}>PowerShell module</a>}
+  <h3>Guide</h3>
+  <div class="library-groups">
+    {library.guides.map(group=><details open={group.pages.some(page=>at(guidePath(slug,page.slug)))||(current===libraryPath(slug)&&group===library.guides[0])}><summary>{group.title}</summary><div class="commands">
+      {group.pages.map(page=><a class:list={{active:at(guidePath(slug,page.slug))}} aria-current={at(guidePath(slug,page.slug))} href={base+guidePath(slug,page.slug)}>{short(page.title,group.title)}</a>)}
+    </div></details>)}
+  </div>
+  {library.types.length>0&&<>
+    <h3>API reference · {library.types.length}</h3>
+    <a href={base+referencePath(slug)} aria-current={at(referencePath(slug))}>By task</a>
+    <a href={base+referencePath(slug,'packages')} aria-current={at(referencePath(slug,'packages'))}>By package</a>
+    <a href={base+referencePath(slug,'namespaces')} aria-current={at(referencePath(slug,'namespaces'))}>By namespace</a>
+    <input class="search" data-search aria-label={`Filter the types of ${library.name}`} placeholder="Filter types…"/>
+    <div class="library-groups">
+      {library.tasks.map(task=>{const isHere=task.types.some(type=>at(referencePath(slug,type.slug)));return <details data-command-group open={isHere} data-open={isHere?'':undefined}><summary>{task.title}</summary><div class="commands">
+        {task.types.map(type=><a data-command-link class:list={{active:at(referencePath(slug,type.slug))}} aria-current={at(referencePath(slug,type.slug))} href={base+referencePath(slug,type.slug)}>{type.title}</a>)}
+      </div></details>;})}
+    </div>
+    <p data-search-empty hidden>No matching types.</p>
+  </>}
+</details>

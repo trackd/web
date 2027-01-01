@@ -1,11 +1,13 @@
 import {site} from '../lib/catalog.mjs';
 import {releasePages} from '../lib/release-pages.mjs';
 import {releasePagePath} from '../lib/releases-api.mjs';
+import {libraryIndex} from '../lib/library.mjs';
 
 export async function GET({site: origin}) {
   const base=(process.env.DOCS_BASE_PATH??site.basePath??'').replace(/\/$/,'');
   const paths=['/','/about/','/notes/',...site.posts.filter(post=>!post.draft).map(post=>`/notes/${post.slug}/`)];
   if(process.env.FULLSCREEN_DESIGNER_DIST) paths.push('/fullscreen/designer/');
+  paths.push(...libraryIndex().map(page=>page.path));
   for(const module of [...site.modules,...site.snapshots]) {
     paths.push(`${module.path}/`);
     if(module.isLatest)paths.push(`/${module.slug}/releases/`);

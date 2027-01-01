@@ -15,7 +15,8 @@ test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 
     reportDesignerErrors(page,origin);
     await page.goto(origin);
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
-    assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Projects', 'Designer', 'Notes', 'About']);
+    const tools = process.env.DIAGRAMMA_EDITOR_DIST ? ['Designer', 'Editor'] : ['Designer'];
+    assert.deepEqual(await nav.getByRole('link').allTextContents(), ['Projects', ...tools, 'Notes', 'About']);
     await nav.getByRole('link', { name: 'Designer' }).click();
     assert.equal(await nav.getByRole('link', { name: 'Designer' }).getAttribute('aria-current'), 'page');
     await page.getByRole('heading', { name: 'fullscreen Designer', exact: true }).waitFor();

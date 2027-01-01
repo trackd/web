@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "title": "Check the long way home",
+      "command": [
+        "$map = Import-Diagram ./route.mmd",
+        "$map | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Add a jetpack shortcut",
+      "command": [
+        "$escape = $map | Edit-Diagram -Connect Ridge -To Lander -Label jetpack",
+        "$escape | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Mark the landing zone",
+      "command": [
+        "Clear-Host",
+        "$escape | Edit-Diagram -Element Lander -Fill '#56e39f' | Show-Diagram -As Sixel -Width 720"
+      ],
+      "holdMilliseconds": 5500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/route.mmd"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Jump the crater",
+    "useCase": "Get the crew home before the oxygen runs out.",
+    "whatToNotice": "The new jetpack link skips the crater. The original route stays intact.",
+    "id": "Edit-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

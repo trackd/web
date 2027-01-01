@@ -1,0 +1,45 @@
+{
+  "steps": [
+    {
+      "title": "Illustrate the log",
+      "command": [
+        "Get-Content ./log.md",
+        "Update-DiagramPicture ./log.md"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Divert around a rockslide",
+      "command": [
+        "(Get-Content ./log.md).Replace('Ridge', 'Tunnel') | Set-Content ./log.md",
+        "Update-DiagramPicture ./log.md -Check"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Redraw and inspect the detour",
+      "command": [
+        "Update-DiagramPicture ./log.md",
+        "Import-Diagram ./flight.svg | Show-Diagram -As Text",
+        "@(Update-DiagramPicture ./log.md -Check).Count"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/log.md"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Catch a stale flight plan",
+    "useCase": "Keep the mission log in sync when the route changes.",
+    "whatToNotice": "The check flags the old SVG. Regeneration puts the detour in the picture.",
+    "id": "Update-DiagramPicture.moon",
+    "dataSource": "synthetic"
+  }
+}

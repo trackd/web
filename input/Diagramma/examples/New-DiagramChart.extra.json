@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "title": "Draw bars",
+      "command": [
+        "$sales = [pscustomobject] @{ Month = 'Jan'; Sold = 12 }, [pscustomobject] @{ Month = 'Feb'; Sold = 19 }, [pscustomobject] @{ Month = 'Mar'; Sold = 27 }",
+        "$sales | New-DiagramChart -Kind Bar -X Month -Y Sold -Title Sales | Show-Diagram -As Sixel"
+      ],
+      "holdMilliseconds": 6000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Write it to a file",
+      "postScriptPath": "New-DiagramChart.verify.ps1",
+      "command": [
+        "Clear-Host",
+        "$sales | New-DiagramChart -Kind Bar -X Month -Y Sold -Title Sales | Export-Diagram -Path ./sales.svg -PassThru | Select-Object -Property Name, Length"
+      ],
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Draw a chart of your numbers",
+    "useCase": "See numbers as bars or lines, in the terminal or in a file.",
+    "whatToNotice": "A chart is a picture, so the terminal has to show images. Export-Diagram writes the same chart to a file.",
+    "id": "New-DiagramChart.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

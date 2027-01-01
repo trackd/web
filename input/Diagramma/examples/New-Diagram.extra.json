@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "title": "Draw which step needs which",
+      "command": [
+        "$steps = @(",
+        "    [pscustomobject] @{ Name = 'Build'; Needs = @() }",
+        "    [pscustomobject] @{ Name = 'Test'; Needs = 'Build' }",
+        "    [pscustomobject] @{ Name = 'Publish'; Needs = 'Test' }",
+        ")",
+        "$steps | New-Diagram -Type Flowchart -To Needs -Direction LeftToRight | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw a JSON text",
+      "command": "'{ \"shop\": \"Main street\", \"orders\": [ { \"id\": 1 }, { \"id\": 2 } ] }' | ConvertFrom-Json | New-Diagram -Type TreeView | Show-Diagram -As Text",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw the files of a folder",
+      "command": "Get-Item -Path . | New-Diagram | Show-Diagram -As Text",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Make diagrams of your own objects",
+    "useCase": "Turn what a command outputs into a diagram.",
+    "whatToNotice": "You write no Mermaid. The properties say what the boxes and lines are.",
+    "id": "New-Diagram.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

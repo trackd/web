@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 $plan = & (Join-Path $PSScriptRoot Get-RecordingPlan.ps1) -Module $Module -SiteRoot $SiteRoot
 $identity = $plan.modules[0].slug
 $lockPath = Join-Path $SiteRoot "input/$identity/module.lock.json"
-$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot -Module $identity
 $registration = $config.modules | Where-Object { $_.slug -ieq $Module -or $_.documentationId -ieq $Module }
 $lock = if (Test-Path -LiteralPath $lockPath) { Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json } else { [pscustomobject]@{ version = 1; packages = @() } }
 if ($lock.version -ne 1) {

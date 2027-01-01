@@ -2,6 +2,7 @@
 import {site} from '../lib/catalog.mjs';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Recording from '../components/Recording.astro';
+import {libraryPath,libraries} from '../lib/library.mjs';
 const previewModule=site.modules.find(module=>module.slug==='fullscreen');
 const previewCommand=previewModule.commands.find(command=>command.help.name==='Show-SystemMonitor');
 const previewRecording=[previewCommand.primary,...previewCommand.additional].find(recording=>recording?.id===previewModule.homepageRecording);
@@ -11,6 +12,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 <SiteLayout title={site.description} hasRecording sections={[['modules','Projects'],['news','News']]}>
   <section class="home-hero"><div><div class="eyebrow">trackd</div><h1 class="hero-title">PowerShell modules and .NET tools</h1><p class="lead">I'm Andree. I make PowerShell modules and .NET tools, including software that brings images and fullscreen apps to the terminal.</p><div class="actions"><a class="button" href="#modules">Browse projects</a><a href={`${base}/fullscreen/cmdlets/show-systemmonitor/`}>ftop example</a></div></div><div class="terminal-preview home-recording"><div class="terminal-title">fullscreen · ftop — a system monitor built with PowerShell</div><Recording recording={previewRecording} module={previewModule} embed preview showHeading={false}/><p><a href={`${base}/fullscreen/cmdlets/show-systemmonitor/`}>Watch the recording and see the example source</a></p></div></section>
   <div class="section-heading"><div><h2 id="modules">Projects</h2></div><p>Published on PowerShell Gallery.</p></div><div class="cards module-cards">{site.modules.map(module=><article class="card"><span class="number">v{module.version}</span><h3><a href={`${base}/${module.slug}/`}>{module.name}</a></h3><p>{module.description}</p>{module.install?<a class="install-line" href={`${base}/${module.slug}/`}>See setup instructions</a>:<code class="install-line">Install-PSResource {module.package??module.name}</code>}</article>)}</div>
+  {libraries().length>0&&<><div class="section-heading"><div><h2 id="libraries">.NET libraries</h2></div><p><a href={base+'/lib/'}>Browse NuGet packages</a></p></div><div class="cards module-cards">{libraries().map(library=><article class="card"><span class="number">v{library.version}</span><h3><a href={base+libraryPath(library.slug)}>{library.name}</a></h3><p>{library.tagline}</p><code class="install-line">{library.install}</code></article>)}</div></>}
   <section class="home-learning"><h2>About the examples</h2><p class="lead">Each recording includes the commands and setup used to make it. You can read the source, download the recording, or try the example yourself.</p><p class="scope">Examples use a mix of sample data and live queries. The notes explain which is which.</p></section>
   {site.posts.some(post=>!post.draft)&&<><h2 id="news">Notes</h2>{site.posts.filter(post=>!post.draft).map(post=><a class="card" style="display:block" href={`${base}/notes/${post.slug}/`}><span class="number">{post.date}</span><h3>{post.title}</h3><p>{post.summary}</p></a>)}</>}
 </SiteLayout>

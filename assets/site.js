@@ -32,7 +32,7 @@ function revealHeadingTarget(){
 window.addEventListener('hashchange',revealHeadingTarget);
 revealHeadingTarget();
 const filter=document.querySelector('[data-search]');
-filter?.addEventListener('input',()=>{let visible=0;for(const link of document.querySelectorAll('[data-command-link]')){link.hidden=!link.textContent.toLowerCase().includes(filter.value.toLowerCase());if(!link.hidden)visible++;}const empty=document.querySelector('[data-search-empty]');if(empty)empty.hidden=visible>0;});
+filter?.addEventListener('input',()=>{let visible=0;for(const link of document.querySelectorAll('[data-command-link]')){link.hidden=!link.textContent.toLowerCase().includes(filter.value.toLowerCase());if(!link.hidden)visible++;}for(const group of document.querySelectorAll('[data-command-group]')){const found=group.querySelector('[data-command-link]:not([hidden])');group.hidden=!found;group.open=filter.value?Boolean(found):'open' in group.dataset;}const empty=document.querySelector('[data-search-empty]');if(empty)empty.hidden=visible>0;});
 const siteSearch=document.querySelector('[data-site-search]');
 if(siteSearch){
   const input=siteSearch.querySelector('input');

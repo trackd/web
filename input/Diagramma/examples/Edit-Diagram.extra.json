@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "title": "Add a box and connect it",
+      "command": "Import-Diagram -Path ./orders.mmd | Edit-Diagram -Add 'Send the bill' -Id bill | Edit-Diagram -Connect ship -To bill | Show-Diagram -As Text",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "See the new text",
+      "command": "Import-Diagram -Path ./orders.mmd | Edit-Diagram -Element ship -Label 'Send it' | Convert-Diagram -To Mermaid",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 30,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Change a diagram with commands",
+    "useCase": "Add a box or a link from a script, and keep the rest as it was written.",
+    "whatToNotice": "The file does not change. Each command gives a new diagram.",
+    "id": "Edit-Diagram.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "title": "Find a missing illustration",
+      "command": [
+        "Get-Content ./page.md",
+        "Update-DiagramPicture -Path ./page.md -Check"
+      ],
+      "holdMilliseconds": 4000
+    },
+    {
+      "title": "Render the picture and check again",
+      "command": [
+        "Update-DiagramPicture -Path ./page.md",
+        "Get-Item ./flow.svg | Select-Object Name, Length",
+        "Update-DiagramPicture -Path ./page.md -Check | Measure-Object | Select-Object Count"
+      ],
+      "postScriptPath": "Update-DiagramPicture.verify.ps1",
+      "holdMilliseconds": 5000
+    }
+  ],
+  "rows": 30,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/page.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Keep Markdown illustrations up to date",
+    "useCase": "Regenerate an SVG when its Mermaid source changes.",
+    "whatToNotice": "The image link gives the destination. The final check reports zero stale pictures.",
+    "id": "Update-DiagramPicture.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

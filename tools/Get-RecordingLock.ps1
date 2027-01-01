@@ -34,6 +34,10 @@ else {
 $packages = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::OrdinalIgnoreCase)
 foreach ($directory in $directories) {
     $lockPath = if ($ModuleLockPath) { $ModuleLockPath } else { Join-Path $directory.FullName module.lock.json }
+    if ($Module -eq 'all' -and !(Test-Path -LiteralPath $lockPath) -and
+        (Get-Content -LiteralPath (Join-Path $directory.FullName module.json) -Raw | ConvertFrom-Json).firstVersion) {
+        continue
+    }
     $moduleLock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
     if ($moduleLock.version -ne 1) { throw 'Unsupported module input lock.' }
     foreach ($package in $moduleLock.packages) {

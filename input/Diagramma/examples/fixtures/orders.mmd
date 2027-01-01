@@ -1,0 +1,4 @@
+flowchart LR
+    cart[Cart] -->|check out| paid{Paid?}
+    paid -->|yes| ship[Ship]
+    paid -->|no| remind[Remind]

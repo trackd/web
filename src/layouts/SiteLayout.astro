@@ -3,14 +3,21 @@ import {site} from '../lib/catalog.mjs';
 import PlayerAssets from '../components/PlayerAssets.astro';
 import ShareMetadata from '../components/ShareMetadata.astro';
 import SiteSearch from '../components/SiteSearch.astro';
-const {title,module,current,sections=[],shareRecording,hasRecording=Boolean(shareRecording),description,headingLinks=false,workspace=false,noindex=false,canonicalPath}=Astro.props;
+import LibrarySidebar from '../components/library/LibrarySidebar.astro';
+import {editorPath,libraries,libraryPath} from '../lib/library.mjs';
+const {title,module,library,current,sections=[],shareRecording,hasRecording=Boolean(shareRecording),description,headingLinks=false,workspace=false,noindex=false,canonicalPath}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const href=(path)=>base+path;
+const availableLibraries=libraries();
+const relatedLibrary=module&&availableLibraries.find(item=>item.module===module.slug);
+const editor=availableLibraries.find(item=>item.slug==='diagramma'&&item.hasEditor);
+const editorUrl=editor&&href(editorPath(editor.slug));
 const designerPath=href('/fullscreen/designer/');
 const aboutPath=href('/about/');
 const navigation=[
   {label:'Projects',path:href('/')},
   ...(process.env.FULLSCREEN_DESIGNER_DIST?[{label:'Designer',path:designerPath,current:Astro.url.pathname===designerPath}]:[]),
+  ...(editorUrl?[{label:'Editor',path:editorUrl,current:Astro.url.pathname===editorUrl}]:[]),
   {label:'Notes',path:href('/notes/')},
   {label:'About',path:aboutPath,current:Astro.url.pathname===aboutPath}
 ];
@@ -46,7 +53,8 @@ const versionHref=(version)=>{
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class:list={{'has-designer':Boolean(process.env.FULLSCREEN_DESIGNER_DIST)}}><a class="brand" href={href('/')}><img src={href('/mascot.webp')} alt="" width="36" height="36"/>{site.title}</a><nav class="site-navigation" aria-label="Main navigation">{navigation.map(item=><a href={item.path} aria-current={item.current?'page':undefined}>{item.label}</a>)}</nav><span class="spacer"></span><SiteSearch base={base}/><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme"><svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><details class="mobile-navigation" data-mobile-navigation><summary aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Mobile navigation">{navigation.map(item=><a href={item.path} aria-current={item.current?'page':undefined}>{item.label}</a>)}<a href="https://github.com/trackd">GitHub</a></nav></details><a class="source" href="https://github.com/trackd">GitHub</a></header>
-  <div class:list={['frame',{'landing-frame':!module,'workspace-frame':workspace}]}>
+  <div class:list={['frame',{'landing-frame':!module&&!library,'workspace-frame':workspace}]}>
+    {library&&<aside class="sidebar"><LibrarySidebar library={library} current={Astro.url.pathname.slice(base.length)}/></aside>}
     {module&&
     <aside class="sidebar">
       <details class="module-navigation" data-module-navigation open>
@@ -56,6 +64,7 @@ const versionHref=(version)=>{
       <div class="version-control"><select id="module-version" data-version-select aria-label={`${module.name} documentation version`}>{module.versions.map(version=><option value={versionHref(version)} selected={version.version===module.version}>v{version.version}{version.version===module.latestVersion?' (latest)':''}</option>)}</select></div>
       {module?<>
         <a href={href(`${module.path}/`)}>Overview</a><a href={href(`/${module.slug}/releases/`)}>Release notes</a><a href={href(`/${module.slug}/compare/`)}>Compare help versions</a>
+        {relatedLibrary&&<a href={href(libraryPath(relatedLibrary.slug))}>.NET library and C# API</a>}
         <h3>Command reference · {module.commands.length}</h3>
         <input class="search" data-search aria-label={`Filter ${module.name} commands`} placeholder="Filter commands…"/>
         <div class="commands">{module.commands.map(command=><a data-command-link class:list={{active:current===command.help.name}} aria-current={current===command.help.name?'page':undefined} href={href(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`)}>{command.help.name}</a>)}</div>
@@ -63,8 +72,8 @@ const versionHref=(version)=>{
       </>:site.modules.map(item=><a href={href(`/${item.slug}/`)}>{item.name}</a>)}
       </details>
     </aside>}
-    <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/>{!workspace&&<footer class="footer">{site.title} · PowerShell modules by trackd.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Link to this version</a><br/></>}Example scripts are included with the recordings.<br/>Modules and bundled dependencies retain their respective licenses.{module&&<><br/>GIF emoji use <a href="https://github.com/googlefonts/noto-emoji">Noto Color Emoji</a>.</>}</footer>}</main>
-    {module&&sections.length>0&&<aside class="toc"><strong>On this page</strong>{sections.map(([id,label])=><a href={`#${id}`}>{label}</a>)}</aside>}
+    <main id="main" data-heading-links={current||headingLinks?'true':undefined}>{module&&!module.isLatest&&<p class="notice">You’re reading help for v{module.version}. <a href={href(`/${module.slug}/`)}>Open the latest documentation (v{module.latestVersion})</a>.</p>}<slot/>{!workspace&&<footer class="footer">{library?<>{site.title} · {library.name} v{library.version} · <a href={library.repository}>Source on GitHub</a> · {library.license} license</>:<>{site.title} · PowerShell modules by trackd.<br/>{module&&<><span>{module.name} v{module.version} · </span><a href={versionHref(module.versions.find(version=>version.version===module.version))}>Link to this version</a><br/></>}Example scripts are included with the recordings.<br/>Modules and bundled dependencies retain their respective licenses.{module&&<><br/>GIF emoji use <a href="https://github.com/googlefonts/noto-emoji">Noto Color Emoji</a>.</>}</>}</footer>}</main>
+    {(module||library)&&sections.length>0&&<aside class="toc"><strong>On this page</strong>{sections.map(([id,label,inside=[]])=><><a href={`#${id}`}>{label}</a>{inside.length>0&&<div class="toc-inside">{inside.map(([id,label])=><a href={`#${id}`}>{label}</a>)}</div>}</>)}</aside>}
   </div>
 </body>
 </html>

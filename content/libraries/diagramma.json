@@ -1,0 +1,35 @@
+{
+  "slug": "diagramma",
+  "name": "Diagramma",
+  "tagline": "Draws Mermaid diagrams as SVG, PNG, terminal images and text, without a browser.",
+  "description": "Mermaid diagrams as SVG, PNG, terminal images and text. In your own .NET program, without a browser, Node.js or a connection.",
+  "repository": "https://github.com/trackd/Diagramma",
+  "package": "Diagramma",
+  "requires": ".NET 10",
+  "license": "MIT",
+  "module": "Diagramma",
+  "editorBuild": "DIAGRAMMA_EDITOR_DIST",
+  "source": { "guide": "docs/guide", "reference": "tools/reference/MakeReference.cs", "versionProject": "src/Diagramma/Diagramma.csproj" },
+  "example": {
+    "description": "Text in, picture out.",
+    "code": "using Diagramma.Mermaid;\n\nstring svg = MermaidDiagram.ToSvg(\"\"\"\n    flowchart LR\n      Start --> ready{Ready?}\n      ready -->|yes| Go\n    \"\"\");",
+    "image": "images/first.svg",
+    "alt": "A flowchart: Start leads to the question Ready?, and yes leads to Go",
+    "next": "getting-started"
+  },
+  "packages": [
+    { "name": "Diagramma", "page": "getting-started", "text": "Reads, builds and draws diagrams and charts. It depends on nothing else." },
+    { "name": "Diagramma.Editor", "page": "editor", "text": "Reads and changes the text of a diagram, for editors and tools." },
+    { "name": "Diagramma.Markdig", "page": "markdown", "text": "Draws the diagrams of a Markdown text." },
+    { "name": "Diagramma.Blazor", "page": "blazor", "text": "The component <Diagram>, on the server and in WebAssembly." },
+    { "name": "Diagramma.EntityFrameworkCore", "page": "entity-framework", "text": "Draws the model of a DbContext." },
+    { "name": "Diagramma.Cli", "page": "command-line", "text": "Draws files, documents and projects from the command line." }
+  ],
+  "guides": [
+    { "title": "Start", "pages": ["getting-started", "csharp-api", "builders", "builder-examples", "charts", "troubleshooting"] },
+    { "title": "Drawings", "pages": ["diagram-types", "options", "themes", "output-formats", "compare", "limits-and-security"] },
+    { "title": "Gallery", "pages": ["gallery", "gallery-steps", "gallery-software", "gallery-plans", "gallery-charts"] },
+    { "title": "In your app", "pages": ["markdown", "blazor", "aspnet-core", "entity-framework", "editor"] },
+    { "title": "Tools", "pages": ["command-line", "vscode", "powershell", "powershell-library"] }
+  ]
+}

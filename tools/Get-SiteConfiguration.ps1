@@ -8,6 +8,8 @@ No global module list or manually maintained archive list is required.
 Website checkout containing site.json and input.
 .PARAMETER ModuleName
 Optional input identity to read independently, without loading other registrations.
+.PARAMETER IncludePending
+Include registrations waiting for their first Gallery release in discovery.
 .EXAMPLE
 ./tools/Get-SiteConfiguration.ps1
 .EXAMPLE
@@ -18,7 +20,7 @@ Site configuration with resolved module registrations and package paths.
 Reads metadata only. Module code is not imported or executed.
 #>
 [CmdletBinding()]
-param([string]$SiteRoot = (Split-Path $PSScriptRoot -Parent), [Alias('Module')][string]$ModuleName)
+param([string]$SiteRoot = (Split-Path $PSScriptRoot -Parent), [Alias('Module')][string]$ModuleName, [switch]$IncludePending)
 $ErrorActionPreference = 'Stop'
 $config = Get-Content -LiteralPath (Join-Path $SiteRoot site.json) -Raw | ConvertFrom-Json
 $modules = foreach ($directory in Get-ChildItem -LiteralPath (Join-Path $SiteRoot input) -Directory | Sort-Object Name) {
@@ -37,6 +39,10 @@ $modules = foreach ($directory in Get-ChildItem -LiteralPath (Join-Path $SiteRoo
         throw "Module registration identity must match its input directory: $identity / $($directory.Name)."
     }
     $lockPath = Join-Path $directory.FullName module.lock.json
+    if ($module.firstVersion -and !$ModuleName -and !$IncludePending.IsPresent -and
+        !(Test-Path -LiteralPath $lockPath) -and !(Test-Path -LiteralPath (Join-Path $SiteRoot "output/modules/$identity"))) {
+        continue
+    }
     $lock = if (Test-Path -LiteralPath $lockPath) { Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json }
     $package = @($lock.packages | Where-Object slug -IEQ $identity)
     if ($lock -and ($lock.version -ne 1 -or $package.Count -ne 1 -or $package[0].name -ine $module.package)) {

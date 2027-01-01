@@ -47,7 +47,7 @@ if ($env:GITHUB_ACTIONS -cne 'true' -and -not $WhatIfPreference) {
 }
 $repositoryRoot = (Resolve-Path -LiteralPath $RepositoryPath).Path
 $artifactRoot = (Resolve-Path -LiteralPath $ArtifactPath).Path
-$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $repositoryRoot
+$config = & (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $repositoryRoot -Module $ModuleName
 if ($ModuleName) {
     $selected = @($config.modules | Where-Object { $_.slug -ieq $ModuleName -or $_.documentationId -ieq $ModuleName })
     if ($selected.Count -ne 1) { throw 'Choose one registered module.' }
@@ -118,7 +118,12 @@ foreach ($module in $selectedModules) {
     $identity = $module.documentationId ?? $module.slug
     $lockRelative = "input/$identity/module.lock.json"
     $artifactLock = Join-Path $artifactRoot $lockRelative
-    $currentLock = Get-Content -LiteralPath (Join-Path $repositoryRoot $lockRelative) -Raw | ConvertFrom-Json -AsHashtable
+    $lockPath = Join-Path $repositoryRoot $lockRelative
+    $currentLock = if ($module.firstVersion -and $Version -and !(Test-Path -LiteralPath $lockPath)) {
+        if ([version]$Version -lt [version]$module.firstVersion) { throw 'Release precedes the first supported version.' }
+        @{ version = 1; packages = @() }
+    }
+    else { Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json -AsHashtable }
     $nextLock = if (Test-Path -LiteralPath $artifactLock) { Get-Content -LiteralPath $artifactLock -Raw | ConvertFrom-Json -AsHashtable } else { $currentLock }
     $selected = @($nextLock.packages | Where-Object slug -IEQ $identity)
     if ($nextLock.version -ne 1 -or $selected.Count -ne 1 -or $selected[0].name -ine $module.package -or $selected[0].sha256 -notmatch '^[a-f0-9]{64}$' -or $selected[0].url -cne "https://www.powershellgallery.com/api/v2/package/$($module.package)/$($selected[0].version)") {

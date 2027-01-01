@@ -20,11 +20,16 @@ export default defineConfig({
   base,
   outDir: process.env.DOCS_OUTPUT ?? './output/site',
   publicDir: './.generated/public',
+  // The guide's code is coloured by src/lib/code-highlight.mjs, like all other code.
+  markdown: {syntaxHighlight:false},
   integrations: [{
     name:'documentation-inputs',
     hooks:{
       'astro:config:setup':async()=>{
         stageAssets(process.cwd(),site,player);
+        if(existsSync('content/diagramma/release.json')){
+          cpSync('content/diagramma/release.json','./.generated/public/lib/diagramma/release.json');
+        }
         const designer=process.env.FULLSCREEN_DESIGNER_DIST;
         if(designer) {
           const published=resolve(designer);
@@ -45,6 +50,25 @@ export default defineConfig({
             '</head>'
           ].join('\n')));
           // Astro owns the public index. Keep the WASM bundle beside the embedded app.
+          for(const suffix of ['','.br','.gz']) rmSync(index+suffix,{force:true});
+        }
+        const editor=process.env.DIAGRAMMA_EDITOR_DIST;
+        if(editor) {
+          const published=resolve(editor);
+          if(!['index.html','app.mjs','element/browser/Editor.wasm'].every(file=>existsSync(join(published,file)))) {
+            throw new Error('DIAGRAMMA_EDITOR_DIST must point to the published wwwroot of the Diagramma editor.');
+          }
+          const target='./.generated/public/lib/diagramma/editor';
+          cpSync(published,target,{recursive:true});
+          const index=join(target,'index.html');
+          const canonical=new URL(base.replace(/\/$/,'')+'/lib/diagramma/editor/',origin).href;
+          const assets=base.replace(/\/$/,'')+'/assets';
+          writeFileSync(join(target,'app.html'),readFileSync(index,'utf8').replace('</head>',[
+            `  <link rel="canonical" href="${canonical}">`,
+            `  <script src="${assets}/designer-embed.js"></script>`,
+            '</head>'
+          ].join('\n')));
+          // Astro owns the public index, as with the fullscreen Designer.
           for(const suffix of ['','.br','.gz']) rmSync(index+suffix,{force:true});
         }
         await stageSharing(process.cwd(),site);

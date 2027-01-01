@@ -1,0 +1,41 @@
+{
+  "steps": [
+    {
+      "title": "Pack the route into a PNG",
+      "command": [
+        "Import-Diagram ./route.mmd | Export-Diagram ./capsule.png",
+        "Get-Item ./capsule.png"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Recover the source",
+      "command": [
+        "$map = Import-Diagram ./capsule.png",
+        "$map | Convert-Diagram -To Mermaid"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Divert the landing",
+      "command": "$map | Edit-Diagram -Element Lander -Label 'Rescue ship' | Show-Diagram -As Text",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/route.mmd"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Recover a map from a PNG",
+    "useCase": "Recover the flight plan when only the PNG exported by Diagramma survives.",
+    "whatToNotice": "Diagramma reads embedded Mermaid source. The recovered map can still be edited.",
+    "id": "Import-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

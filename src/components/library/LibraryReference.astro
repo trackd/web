@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {libraryPath,anchorOf,guidePath,referencePath} from '../../lib/library.mjs';
+const {library,view}=Astro.props;
+const byNamespace=view==='namespaces';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const code=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;');
+const namespaces=[...new Set(library.types.map(type=>type.namespace))].sort().map(namespace=>({title:namespace,id:anchorOf(namespace).replaceAll('.',''),types:library.types.filter(type=>type.namespace===namespace).sort((a,b)=>a.title.localeCompare(b.title))}));
+const groups=view==='packages'?library.packages.map(pkg=>({
+  title:pkg.name,id:anchorOf(pkg.name),about:pkg.text,page:pkg.page,
+  types:library.types.filter(type=>type.packageName===pkg.name).sort((a,b)=>a.title.localeCompare(b.title))
+})):byNamespace?namespaces:library.tasks;
+// Many namespaces of one parent are under it in the menu: their whole names don't fit there.
+const parent=group=>group.title.slice(0,group.title.lastIndexOf('.'));
+const isFamily=group=>byNamespace&&parent(group)!==library.name&&groups.filter(other=>parent(other)===parent(group)).length>5;
+const sections=[];
+for(const group of groups){
+  if(!isFamily(group))sections.push([group.id,group.title]);
+  else {
+    if(sections.at(-1)?.[1]!==parent(group))sections.push([group.id,parent(group)]);
+    const children=sections.at(-1)[2]??=[];
+    children.push([group.id,group.title.slice(parent(group).length+1)]);
+  }
+}
+const title={tasks:'API reference',namespaces:'Namespaces',packages:'NuGet packages'}[view];
+---
+<SiteLayout title={`${title} · ${library.name}`} library={library} description={`Every public type of the ${library.name} packages.`} sections={sections} headingLinks>
+  <div class="crumb"><a href={`${base}/lib/`}>Libraries</a> / <a href={base+libraryPath(library.slug)}>{library.name}</a>{view!=='tasks'&&<> / <a href={base+referencePath(library.slug)}>API reference</a></>}</div>
+  <h1>{title}</h1>
+  <p class="lead">{view==='packages'?'Find the guide and public types for each package.':byNamespace?`Browse ${library.types.length} public types by namespace.`:`Browse ${library.types.length} public types by task. Common starting points appear first.`}</p>
+  <div class="meta"><span>{library.packages.length} packages</span><span>{namespaces.length} namespaces</span></div>
+  <div class="library-prose">
+  {groups.map(group=><>
+    <h2 id={group.id}>{group.title}</h2>
+    {group.about&&<p set:html={code(group.about).replace(/`([^`]+)`/g,'<code>$1</code>')}/>}
+    {group.page&&<p><a href={base+guidePath(library.slug,group.page)}>Read the guide</a> · <a href={`https://www.nuget.org/packages/${group.title}/${library.version}`}>NuGet</a></p>}
+    {(view==='tasks'?[group.types.filter(type=>type.isStart),group.types.filter(type=>!type.isStart)]:[group.types]).map((types,isRest)=>types.length>0&&<details class:list={['library-types',{'is-plain':!isRest}]} open={!isRest||types.length===group.types.length}>
+      <summary>{group.types.length===types.length?`${types.length} types`:`${types.length} more types`}</summary>
+      <div class="table-scroll" tabindex="0"><table><thead><tr><th>Type</th><th>What it is</th></tr></thead><tbody>{types.map(type=><tr><td><a href={base+referencePath(library.slug,type.slug)}><code>{type.title}</code></a><small>{type.kind}{type.isExperimental&&', experimental'}</small></td><td>{type.summary}</td></tr>)}</tbody></table></div>
+    </details>)}
+  </>)}
+  </div>
+</SiteLayout>

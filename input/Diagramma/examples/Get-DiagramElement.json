@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "title": "Read the map",
+      "command": [
+        "$map = Import-Diagram ./rescue.mmd",
+        "$map | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Find the exits",
+      "command": "$map | Get-DiagramElement -Link -From Ridge",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Pick the direct flight",
+      "command": "$map | Get-DiagramElement -Link -From Ridge -To Lander",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/rescue.mmd"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Find every way off the ridge",
+    "useCase": "Turn a map into a list of escape routes.",
+    "whatToNotice": "Filtering outgoing links reveals which path lands directly at the ship.",
+    "id": "Get-DiagramElement.moon",
+    "dataSource": "synthetic"
+  }
+}

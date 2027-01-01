@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "title": "Receive a broken message",
+      "command": [
+        "$sos = 'flowchart LR; Pod[Help --> Moon'",
+        "$sos | Test-Diagram -Detailed"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Restore the missing bracket",
+      "command": [
+        "$fixed = $sos.Replace('Help', 'Help]')",
+        "$fixed | Test-Diagram"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Read the signal",
+      "command": "$fixed | Show-Diagram -As Text",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Repair a garbled SOS",
+    "useCase": "Find the character lost in transmission.",
+    "whatToNotice": "The diagnostic points to an open bracket. Once it closes, the SOS renders.",
+    "id": "Test-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

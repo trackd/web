@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {directoryPage,guidePath,libraries,libraryPath,referencePath} from '../../lib/library.mjs';
+
+export function getStaticPaths(){
+  const items=libraries();
+  return items.length?[{params:{directory:undefined},props:{items}}]:[];
+}
+const {items}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<SiteLayout title={directoryPage.title} description={directoryPage.summary}>
+  <div class="crumb"><a href={base+'/#libraries'}>Projects</a> / .NET</div>
+  <h1>{directoryPage.title}</h1>
+  {items.map(item=><section>
+    <h2><a href={base+libraryPath(item.slug)}>{item.name}</a></h2>
+    <p class="lead">{item.tagline}</p>
+    <div class="actions">
+      <a class="button" href={base+libraryPath(item.slug)}>Overview and guides</a>
+      {item.types.length>0&&<a href={base+referencePath(item.slug)}>C# API reference</a>}
+      <a href={item.repository}>Source on GitHub</a>
+    </div>
+    <div class="cards library-packages">
+      {item.packages.map(pkg=><a class="card" href={base+guidePath(item.slug,pkg.page)}>
+        <h3>{pkg.name}</h3><p>{pkg.text}</p>
+      </a>)}
+    </div>
+  </section>)}
+</SiteLayout>

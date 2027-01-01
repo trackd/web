@@ -57,3 +57,8 @@ test('only includes the Designer in the development index when available',()=>{
   assert.ok(!catalogSearchIndex(site).some(entry=>entry.url==='/fullscreen/designer/'));
   assert.ok(catalogSearchIndex(site,'/docs',{designer:true}).some(entry=>entry.url==='/docs/fullscreen/designer/'));
 });
+
+test('development index includes the Diagramma guide',()=>{
+  const entries=catalogSearchIndex({description:'Docs',modules:[],snapshots:[],posts:[]},'/docs',{pages:[{title:'Themes · Diagramma',path:'/lib/diagramma/themes/',body:'Colours'}]});
+  assert.deepEqual(entries.find(entry=>entry.url==='/docs/lib/diagramma/themes/'),{title:'Themes · Diagramma',url:'/docs/lib/diagramma/themes/',body:'Colours'});
+});

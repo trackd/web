@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "title": "Inspect the rover request",
+      "command": [
+        "Get-Command Start-DiagramServer",
+        "$signal = Get-Content ./signal.jsonl",
+        "($signal[-1] | ConvertFrom-Json).params.arguments"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Contact mission control",
+      "command": [
+        "$reply = ./contact.ps1 -Request $signal",
+        "$reply.result.content.text | Set-Content ./relay.svg",
+        "Get-Item ./relay.svg"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Read the returned route",
+      "command": "Import-Diagram ./relay.svg | Show-Diagram -As Text",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/signal.jsonl",
+    "mission/contact.ps1"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Beam a map back to Earth",
+    "useCase": "Send a real drawing request to a local MCP server.",
+    "whatToNotice": "The server returns SVG text over standard output. Save it and read the map back.",
+    "id": "Start-DiagramServer.moon",
+    "dataSource": "synthetic"
+  }
+}

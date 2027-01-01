@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,readdirSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {site} from '../src/lib/catalog.mjs';
 
 test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
@@ -12,7 +12,18 @@ test('OnlyVerifiedGalleryPackagesAppearInTheSiteAndRecordingPlan',()=>{
     assert.match(packageInput.sha256,/^[a-f0-9]{64}$/);
     assert.equal(packageInput.url,`https://www.powershellgallery.com/api/v2/package/${packageInput.name}/${packageInput.version}`);
   }
-  for(const entry of readdirSync(new URL('../input/',import.meta.url),{withFileTypes:true}).filter(entry=>entry.isDirectory()&&entry.name!=='shared-presentation'))assert.ok(site.modules.some(module=>(module.documentationId??module.slug)===entry.name),'Module inputs must have one registration');
+  for(const entry of readdirSync(new URL('../input/',import.meta.url),{withFileTypes:true})){
+    if(!entry.isDirectory()||entry.name==='shared-presentation')continue;
+    const folder=new URL('../input/'+entry.name+'/',import.meta.url);
+    const registration=JSON.parse(readFileSync(new URL('module.json',folder),'utf8'));
+    const listed=site.modules.filter(module=>(module.documentationId??module.slug)===entry.name);
+    if(registration.firstVersion&&!existsSync(new URL('module.lock.json',folder))){
+      assert.match(registration.firstVersion,/^\d+\.\d+\.\d+$/);
+      assert.equal(listed.length,0,'Unpublished modules must stay out of the public catalog');
+      continue;
+    }
+    assert.equal(listed.length,1,'Module inputs must have one registration');
+  }
 });
 
 test('fullscreen uses its published lowercase identity and routes',()=>{

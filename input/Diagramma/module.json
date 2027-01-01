@@ -1,0 +1,29 @@
+{
+  "slug": "Diagramma",
+  "name": "Diagramma",
+  "description": "Draw Mermaid diagrams in the terminal and in files, and make them from your data.",
+  "tagline": "Mermaid diagrams as text, pictures and files, without a browser.",
+  "repository": "https://github.com/trackd/Diagramma",
+  "firstVersion": "0.1.0",
+  "package": "Diagramma",
+  "quickStartCommand": "Show-Diagram",
+  "quickStart": "'flowchart LR; Rover --> Relay --> Earth' | Show-Diagram",
+  "quickStartDescription": "Draw a flowchart in the terminal",
+  "showcaseCommands": [
+    "Show-Diagram",
+    "Edit-Diagram",
+    "New-DiagramChart",
+    "New-Diagram",
+    "Compare-Diagram",
+    "Get-DiagramElement",
+    "Test-Diagram",
+    "Convert-Diagram",
+    "Export-Diagram",
+    "Import-Diagram",
+    "Update-DiagramPicture",
+    "Start-DiagramServer"
+  ],
+  "documentation": {
+    "enableSixel": true
+  }
+}

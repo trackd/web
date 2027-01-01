@@ -21,7 +21,7 @@ export function writeSearchIndex(root,base='') {
         if(!['assets','documentation','embed'].includes(entry.name))visit(path);
       } else if(entry.isFile()&&entry.name==='index.html') {
         const location=relative(root,directory).replaceAll('\\','/');
-        if(location==='fullscreen/designer'&&!existsSync(join(directory,'app.html')))continue;
+        if(['fullscreen/designer','lib/diagramma/editor'].includes(location)&&!existsSync(join(directory,'app.html')))continue;
         const doc=parse(readFileSync(path,'utf8'));
         const main=querySelector(doc,'main');
         if(!main)continue;
@@ -40,11 +40,12 @@ export function writeSearchIndex(root,base='') {
 }
 
 // Development mode has no generated output to crawl yet.
-export function catalogSearchIndex(site,base='',{designer=false}={}) {
+export function catalogSearchIndex(site,base='',{designer=false,pages=[]}={}) {
   const url=path=>base.replace(/\/$/,'')+path;
   const values=value=>typeof value==='string'?value:Array.isArray(value)?value.map(values).join(' '):value&&typeof value==='object'?Object.values(value).map(values).join(' '):'';
   const entries=[{title:'Home',url:url('/'),body:site.description},{title:'About',url:url('/about/'),body:'Andree Renneus trackd PowerShell C# open source'},{title:'Notes',url:url('/notes/'),body:'Notes and release notes'}];
   if(designer)entries.push({title:'fullscreen Designer',url:url('/fullscreen/designer/'),body:'Design and preview fullscreen terminal apps in your browser.'});
+  for(const page of pages)entries.push({title:page.title,url:url(page.path),body:page.body});
   for(const module of [...site.modules,...site.snapshots]) {
     entries.push({title:module.name,url:url(module.path+'/'),body:[module.description,module.tagline].filter(Boolean).join(' ')});
     for(const command of module.commands)entries.push({title:command.help.name,url:url(`${module.path}/cmdlets/${command.help.name.toLowerCase()}/`),body:[module.name,values(command.help)].filter(Boolean).join(' ')});

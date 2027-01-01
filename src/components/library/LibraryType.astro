@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {libraryPath,anchorOf,packagePath,referencePath,siteHtml,typeHtml} from '../../lib/library.mjs';
+// The page of a public type, in the parts of a command's page.
+const {library,type,file}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const {lead,declaration,rest}=typeHtml(siteHtml(await file.compiledContent(),library.slug,base,{inReference:true}));
+const sections=[['overview','Overview']];
+// The names of the members are in the menu under what they are.
+for(const {depth,slug,text} of file.getHeadings()){if(depth===2)sections.push([slug,text,[]]);else if(depth===3)sections.at(-1)[2]?.push([slug,text]);}
+const related=library.types.filter(other=>other.task===type.task&&other.isStart&&other!==type).slice(0,6);
+---
+<SiteLayout title={`${type.title} · ${library.name}`} library={library} description={type.summary} sections={sections} headingLinks>
+  <div class="crumb"><a href={`${base}/lib/`}>Libraries</a> / <a href={base+libraryPath(library.slug)}>{library.name}</a> / <a href={base+referencePath(library.slug)}>API reference</a> / <a href={`${base}${referencePath(library.slug)}#${anchorOf(type.task)}`}>{type.task}</a></div>
+  <h1 id="overview">{type.title}</h1>
+  <div class="lead library-lead"><Fragment set:html={lead}/></div>
+  <div class="meta"><span>{type.kind}</span><span>Package: <a href={base+packagePath(library.slug,type.packageName)}>{type.packageName}</a></span><span>Namespace: {type.namespace}</span>{type.isExperimental&&<span>Experimental</span>}</div>
+  {type.isExperimental&&<p class="notice">This type can change in any version. The compiler warns with DIAGRAMMA001 until you switch that off in your project.</p>}
+  <div class="library-prose"><Fragment set:html={declaration}/><Fragment set:html={rest}/></div>
+  {related.length>0&&<><h2>More in {type.task}</h2><div class="cards">{related.map(other=><a class="card" href={base+referencePath(library.slug,other.slug)}><span class="number">{other.kind}</span><h3>{other.title}</h3><p>{other.summary}</p></a>)}</div></>}
+</SiteLayout>

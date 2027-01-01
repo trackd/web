@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "title": "Inspect the flight plan",
+      "command": [
+        "$plan = Import-Diagram ./route.mmd",
+        "$plan | Convert-Diagram -To Mermaid"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Preview the route",
+      "command": "$plan | Convert-Diagram -To Text",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Generate a runnable C# file",
+      "command": "$plan | Convert-Diagram -To CSharp",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/route.mmd"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Turn a flight plan into C#",
+    "useCase": "Build the same route in a .NET program.",
+    "whatToNotice": "The generated C# includes the package reference and the call that writes the SVG.",
+    "id": "Convert-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

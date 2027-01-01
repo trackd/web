@@ -69,6 +69,7 @@ export function loadCatalog(directory) {
   }
   const snapshots=registrations.flatMap(module=>{
     const output='output/modules/'+(module.documentationId??module.slug);
+    if(module.firstVersion&&!existsSync(join(directory,module.inputPath,'module.lock.json'))&&!existsSync(join(directory,output)))return [];
     const paths=readdirSync(within(directory,output),{withFileTypes:true}).filter(entry=>entry.isDirectory()&&existsSync(join(directory,output,entry.name,'rewind-docs.json'))).map(entry=>output+'/'+entry.name);
     if(paths.length===0)throw Error('Generate a versioned Rewind.Docs package for '+module.slug);
     const latest=paths.map(path=>({path,version:json(join(directory,path,'rewind-docs.json')).module.version})).sort(newestFirst)[0].path;

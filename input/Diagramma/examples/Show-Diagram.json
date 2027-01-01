@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "title": "Intercept the signal",
+      "command": "Get-Content ./radio.mmd",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Trace the calls",
+      "command": "Import-Diagram ./radio.mmd | Show-Diagram -As Text",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Switch to night vision",
+      "command": [
+        "Clear-Host",
+        "Import-Diagram ./radio.mmd | Show-Diagram -As Sixel -Theme Dark -Width 650"
+      ],
+      "holdMilliseconds": 5500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/radio.mmd"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Pick up a distress call",
+    "useCase": "Follow the radio traffic between three spacecraft.",
+    "whatToNotice": "The dashed reply goes back to the rover. The same source draws both views.",
+    "id": "Show-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

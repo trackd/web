@@ -1,0 +1,40 @@
+{
+  "steps": [
+    {
+      "title": "List the diagrams",
+      "command": "Import-Diagram -Path ./shop.md | Select-Object -Property Type, Name, Line",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw them",
+      "command": "Import-Diagram -Path ./shop.md | Show-Diagram -As Text",
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Get the text back from a picture",
+      "command": [
+        "Import-Diagram -Path ./orders.mmd | Export-Diagram -Path ./orders.png",
+        "Import-Diagram -Path ./orders.png | Convert-Diagram -To Mermaid"
+      ],
+      "holdMilliseconds": 4000,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 40,
+  "columns": 100,
+  "inputPaths": [
+    "fixtures/orders.mmd",
+    "fixtures/shop.md"
+  ],
+  "setupScriptPath": "fixtures.setup.ps1",
+  "documentation": {
+    "title": "Read the diagrams of a Markdown file",
+    "useCase": "Work with the diagrams that are already in your documents.",
+    "whatToNotice": "Each mermaid block is a diagram of its own and knows its line. A picture that Diagramma drew can be read too.",
+    "id": "Import-Diagram.showcase",
+    "dataSource": "synthetic",
+    "primary": false
+  }
+}

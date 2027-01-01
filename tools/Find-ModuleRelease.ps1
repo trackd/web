@@ -45,8 +45,8 @@ function Get-ReleasePage {
     }
 }
 
-$modules = (& (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot).modules |
-    Where-Object version
+$modules = (& (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot -IncludePending).modules |
+    Where-Object { $_.version -or $_.firstVersion }
 $githubHeaders = @{ Accept = 'application/vnd.github+json' }
 if ($env:GH_TOKEN) { $githubHeaders.Authorization = "Bearer $env:GH_TOKEN" }
 $candidates = foreach ($module in $modules) {
@@ -57,7 +57,8 @@ $candidates = foreach ($module in $modules) {
     $repositoryPath = $Matches[1]
     $identity = $module.documentationId ?? $module.slug
     $oldestPath = (@($module.documentationPath) + $module.documentationVersions)[-1]
-    $oldestVersion = ConvertTo-ComparableVersion ((Split-Path $oldestPath -Leaf) -split '-', 2)[0]
+    $minimum = $module.firstVersion ?? ((Split-Path $oldestPath -Leaf) -split '-', 2)[0]
+    $oldestVersion = ConvertTo-ComparableVersion $minimum
     try {
         $tags = for ($page = 1; ; $page++) {
             $releases = Get-ReleasePage -RepositoryPath $repositoryPath -Page $page

@@ -23,7 +23,7 @@ param([string]$RecorderRoot, [string]$BaselinePath)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
 $temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ('showcase-inputs-' + [guid]::NewGuid().ToString('N'))
-$config = & (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1)
+$config = & (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1) -IncludePending
 if ($config.modules | Where-Object { $_.dependencies.Presentation -or $_.recordingProfilePath }) {
     throw 'Module registrations must inherit presentation settings rather than repeating them.'
 }
@@ -66,7 +66,9 @@ try {
         if ($plan.modules[0].dependencies.Presentation -cne '../input/shared-presentation' -or $plan.modules[0].recordingProfilePath -cne '../input/shared-presentation/recording-profile.json') {
             throw 'Showcases must reference the one shared dependency and recording profile.'
         }
-        $published = Get-Content (Join-Path $siteRoot "$($registration.documentationPath)/rewind-docs.json") -Raw | ConvertFrom-Json
+        $awaitingRelease = $registration.firstVersion -and !$registration.version -and !(Test-Path "$siteRoot/output/modules/$identity")
+        $published = if ($awaitingRelease) { @{ recordings = @() } }
+        else { Get-Content (Join-Path $siteRoot "$($registration.documentationPath)/rewind-docs.json") -Raw | ConvertFrom-Json }
         foreach ($recording in $published.recordings) {
             if ($recording.id -cnotin $catalog.examples.id) {
                 throw "A published recording URL was removed: $identity/$($recording.id)"
@@ -75,7 +77,7 @@ try {
         $baseline = if ($BaselinePath) { Get-Content (Join-Path $BaselinePath "$($identity)/rewind.docs.json") -Raw | ConvertFrom-Json }
         foreach ($example in $catalog.examples) {
             if ($example.id -cnotin $published.recordings.id) {
-                if (-not $sourcePreview) {
+                if (-not $sourcePreview -and !$awaitingRelease) {
                     throw "Recording has not been captured: $identity/$($example.id)"
                 }
                 $pending++

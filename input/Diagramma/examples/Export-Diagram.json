@@ -1,0 +1,42 @@
+{
+  "steps": [
+    {
+      "title": "Choose the postcard",
+      "command": [
+        "$card = Import-Diagram ./rescue.mmd",
+        "$card | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Save two editions",
+      "command": [
+        "$card | Export-Diagram ./crew.png",
+        "$card | Export-Diagram ./public.png -NoSource",
+        "Get-ChildItem *.png"
+      ],
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Unpack the crew copy",
+      "command": "Import-Diagram ./crew.png | Convert-Diagram -To Mermaid",
+      "holdMilliseconds": 3500,
+      "timeoutSeconds": 60
+    }
+  ],
+  "rows": 36,
+  "columns": 100,
+  "inputPaths": [
+    "mission/rescue.mmd"
+  ],
+  "setupScriptPath": "mission.setup.ps1",
+  "documentation": {
+    "title": "Send a postcard from the moon",
+    "useCase": "Make a picture for the crew and a smaller public copy.",
+    "whatToNotice": "The crew copy carries editable source. The public copy leaves it out.",
+    "id": "Export-Diagram.moon",
+    "dataSource": "synthetic"
+  }
+}

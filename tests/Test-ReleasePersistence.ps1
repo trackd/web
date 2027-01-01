@@ -39,6 +39,9 @@ try {
     Invoke-CheckedGit $checkout @('init', '--quiet', '--initial-branch=main') | Out-Null
     $config = @{ modules = @(@{ slug = 'demo'; documentationId = 'Demo'; documentationPath = 'output/modules/Demo/1.1.0'; package = 'Demo'; version = '1.0.0' }) }
     & (Join-Path $PSScriptRoot Set-TestRegistration.ps1) -Root $checkout -Module $config.modules
+    [void][IO.Directory]::CreateDirectory((Join-Path $checkout input/First))
+    @{ slug = 'First'; package = 'First'; firstVersion = '0.1.0' } |
+        ConvertTo-Json | Set-Content (Join-Path $checkout input/First/module.json)
     [void][IO.Directory]::CreateDirectory((Join-Path $checkout output/modules/Demo/1.0.0))
     'Original release recording' | Set-Content (Join-Path $checkout output/modules/Demo/1.0.0/content.txt)
     @{ format = 'rewind-docs'; version = 2; id = 'Demo'; module = @{ version = '1.0.0' }; files = @() } |
@@ -115,7 +118,23 @@ try {
         ($archiveLock -join "`n" | ConvertFrom-Json).packages[0].version -cne '1.1.0') {
         throw 'A missing archive was not published with the active lock preserved.'
     }
-    Write-Output 'PASS release persistence, archive backfill, archived replacement rejection and verified local push'
+    $initial = Join-Path $testRoot initial
+    [void][IO.Directory]::CreateDirectory((Join-Path $initial input/First))
+    [void][IO.Directory]::CreateDirectory((Join-Path $initial output/modules/First/0.1.0))
+    $firstPackage = @{
+        slug = 'First'; name = 'First'; version = '0.1.0'
+        url = 'https://www.powershellgallery.com/api/v2/package/First/0.1.0'; sha256 = ('b' * 64)
+    }
+    @{ version = 1; packages = @($firstPackage) } | ConvertTo-Json -Depth 5 |
+        Set-Content (Join-Path $initial input/First/module.lock.json)
+    @{ format = 'rewind-docs'; version = 3; id = 'First'; module = @{ version = '0.1.0' }; files = @() } |
+        ConvertTo-Json -Depth 5 | Set-Content (Join-Path $initial output/modules/First/0.1.0/rewind-docs.json)
+    $first = & $save -ArtifactPath $initial -RepositoryPath $checkout -ExpectedCommit $archive[-1].Commit -ModuleName First -Version '0.1.0'
+    $registered = (& (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1) -SiteRoot $checkout).modules | Where-Object slug -EQ First
+    if (!$first[-1].Changed -or $registered.version -ne '0.1.0' -or $registered.documentationPath -ne 'output/modules/First/0.1.0') {
+        throw 'First release did not activate its registration.'
+    }
+    Write-Output 'PASS first release, release persistence, archive backfill, archived replacement rejection and verified local push'
 }
 finally {
     $env:GITHUB_ACTIONS = $previousActions
