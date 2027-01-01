@@ -22,8 +22,7 @@
       "title": "Redraw and inspect the detour",
       "command": [
         "Update-DiagramPicture ./log.md",
-        "Import-Diagram ./flight.svg | Show-Diagram -As Text",
-        "@(Update-DiagramPicture ./log.md -Check).Count"
+        "Import-Diagram ./flight.svg | Show-Diagram -As Text"
       ],
       "holdMilliseconds": 3500,
       "timeoutSeconds": 60

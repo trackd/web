@@ -1,32 +1,42 @@
 {
   "steps": [
     {
-      "title": "Get the C#",
-      "command": "Import-Diagram -Path ./orders.mmd | Convert-Diagram -To CSharp",
-      "holdMilliseconds": 6000,
+      "title": "Inspect the decision tree",
+      "command": "Get-Content ./orders.mmd",
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Get the SVG in a variable",
+      "title": "Extract the rendered labels",
       "command": [
-        "$svg = Import-Diagram -Path ./orders.mmd | Convert-Diagram -To Svg -Theme Dark",
-        "$svg.Length"
+        "$source = Get-Content ./orders.mmd -Raw",
+        "[xml]$svg = $source | Convert-Diagram -To Svg",
+        "$svg.svg.GetElementsByTagName('text').InnerText"
       ],
-      "holdMilliseconds": 4000,
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Create a PNG attachment",
+      "command": [
+        "$png = $source | Convert-Diagram -To Png -Scale 2",
+        "$png.GetType().Name",
+        "\"$($png.Length) bytes\""
+      ],
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     }
   ],
   "rows": 30,
   "columns": 100,
   "inputPaths": [
-    "fixtures/orders.mmd",
-    "fixtures/shop.md"
+    "fixtures/orders.mmd"
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "Turn a diagram into C# or SVG",
-    "useCase": "Take a diagram on in a program or a script.",
-    "whatToNotice": "The C# builds the same diagram. The result is a string, or a byte array for a PNG.",
+    "title": "Prepare images for a report in memory",
+    "useCase": "Read labels from the SVG and get PNG bytes for an attachment.",
+    "whatToNotice": "PowerShell can query the SVG as XML. The PNG is a byte array ready to send to another application.",
     "id": "Convert-Diagram.showcase",
     "dataSource": "synthetic",
     "primary": false

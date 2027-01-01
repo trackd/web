@@ -1,42 +1,33 @@
 {
   "steps": [
     {
-      "title": "Draw which step needs which",
+      "title": "Count the orders by status",
       "command": [
-        "$steps = @(",
-        "    [pscustomobject] @{ Name = 'Build'; Needs = @() }",
-        "    [pscustomobject] @{ Name = 'Test'; Needs = 'Build' }",
-        "    [pscustomobject] @{ Name = 'Publish'; Needs = 'Test' }",
-        ")",
-        "$steps | New-Diagram -Type Flowchart -To Needs -Direction LeftToRight | Show-Diagram -As Text"
+        "$orders = 'open', 'paid', 'paid', 'shipped', 'paid', 'shipped'",
+        "$totals = $orders | Group-Object",
+        "$totals"
       ],
-      "holdMilliseconds": 4000,
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Draw a JSON text",
-      "command": "'{ \"shop\": \"Main street\", \"orders\": [ { \"id\": 1 }, { \"id\": 2 } ] }' | ConvertFrom-Json | New-Diagram -Type TreeView | Show-Diagram -As Text",
-      "holdMilliseconds": 4000,
-      "timeoutSeconds": 60
-    },
-    {
-      "title": "Draw the files of a folder",
-      "command": "Get-Item -Path . | New-Diagram | Show-Diagram -As Text",
-      "holdMilliseconds": 4000,
+      "title": "Plot the grouped counts",
+      "command": [
+        "$chart = $totals | New-Diagram -Type PieChart -Title Orders",
+        "$chart | Show-Diagram -As Sixel -Width 540"
+      ],
+      "holdMilliseconds": 6000,
       "timeoutSeconds": 60
     }
   ],
   "rows": 36,
   "columns": 100,
-  "inputPaths": [
-    "fixtures/orders.mmd",
-    "fixtures/shop.md"
-  ],
-  "setupScriptPath": "fixtures.setup.ps1",
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "Make diagrams of your own objects",
-    "useCase": "Turn what a command outputs into a diagram.",
-    "whatToNotice": "You write no Mermaid. The properties say what the boxes and lines are.",
+    "title": "Turn order statuses into a pie chart",
+    "useCase": "Summarize six orders without writing any Mermaid.",
+    "whatToNotice": "Group-Object supplies Name and Count. New-Diagram turns those groups into slices, with paid orders accounting for half the total.",
     "id": "New-Diagram.showcase",
     "dataSource": "synthetic",
     "primary": false

@@ -1,22 +1,29 @@
 {
   "steps": [
     {
-      "title": "Find a missing illustration",
-      "command": [
-        "Get-Content ./page.md",
-        "Update-DiagramPicture -Path ./page.md -Check"
-      ],
-      "holdMilliseconds": 4000
+      "title": "Read the image link and its source",
+      "command": "Get-Content ./page.md",
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 60
     },
     {
-      "title": "Render the picture and check again",
+      "title": "Preview the write without changing files",
       "command": [
-        "Update-DiagramPicture -Path ./page.md",
-        "Get-Item ./flow.svg | Select-Object Name, Length",
-        "Update-DiagramPicture -Path ./page.md -Check | Measure-Object | Select-Object Count"
+        "Update-DiagramPicture ./page.md -WhatIf",
+        "Update-DiagramPicture ./page.md -Check"
       ],
-      "postScriptPath": "Update-DiagramPicture.verify.ps1",
-      "holdMilliseconds": 5000
+      "holdMilliseconds": 5000,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Generate the SVG and verify it",
+      "command": [
+        "Update-DiagramPicture ./page.md",
+        "if (!(Update-DiagramPicture ./page.md -Check)) { 'All pictures are current' }"
+      ],
+      "holdMilliseconds": 4800,
+      "timeoutSeconds": 60,
+      "postScriptPath": "Update-DiagramPicture.verify.ps1"
     }
   ],
   "rows": 30,
@@ -26,9 +33,9 @@
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "Keep Markdown illustrations up to date",
-    "useCase": "Regenerate an SVG when its Mermaid source changes.",
-    "whatToNotice": "The image link gives the destination. The final check reports zero stale pictures.",
+    "title": "Preview missing illustrations before writing",
+    "useCase": "Check the destination of a missing Markdown illustration before generating it.",
+    "whatToNotice": "-WhatIf previews the write. -Check still reports Missing until the SVG is written. The final check returns no stale pictures.",
     "id": "Update-DiagramPicture.showcase",
     "dataSource": "synthetic",
     "primary": false

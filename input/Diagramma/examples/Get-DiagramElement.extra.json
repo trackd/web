@@ -1,29 +1,43 @@
 {
   "steps": [
     {
-      "title": "List the boxes",
-      "command": "Import-Diagram -Path ./orders.mmd | Get-DiagramElement",
-      "holdMilliseconds": 4000,
+      "title": "Find the decision ID",
+      "command": [
+        "$order = Import-Diagram ./orders.mmd",
+        "$order | Get-DiagramElement"
+      ],
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "List the links from one box",
-      "command": "Import-Diagram -Path ./orders.mmd | Get-DiagramElement -Link -From paid",
-      "holdMilliseconds": 4000,
+      "title": "Inspect the possible outcomes",
+      "command": [
+        "$paths = $order | Get-DiagramElement -Link -From paid",
+        "$paths"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Resolve the destination by ID",
+      "command": [
+        "$retry = $paths | Where-Object Label -eq 'no'",
+        "$order | Get-DiagramElement -Id $retry.To"
+      ],
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     }
   ],
   "rows": 30,
   "columns": 100,
   "inputPaths": [
-    "fixtures/orders.mmd",
-    "fixtures/shop.md"
+    "fixtures/orders.mmd"
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "List what is in a diagram",
-    "useCase": "Find the names to use with Edit-Diagram, or count the parts.",
-    "whatToNotice": "The output is made of objects, so it can be sorted and filtered.",
+    "title": "Find the decision behind a label",
+    "useCase": "Look up a checkout decision and follow the branch taken when payment fails.",
+    "whatToNotice": "The visible label is Paid? but the ID is paid. The link labelled no leads to the reminder step.",
     "id": "Get-DiagramElement.showcase",
     "dataSource": "synthetic",
     "primary": false

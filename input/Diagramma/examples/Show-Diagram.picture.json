@@ -1,29 +1,34 @@
 {
   "steps": [
     {
-      "title": "Draw a picture",
-      "command": "Import-Diagram -Path ./orders.mmd | Show-Diagram -As Sixel",
-      "holdMilliseconds": 6000,
+      "title": "Preview a compact image",
+      "command": [
+        "$order = Import-Diagram ./orders.mmd",
+        "$order | Show-Diagram -As Sixel -Width 420"
+      ],
+      "holdMilliseconds": 5000,
       "timeoutSeconds": 60
     },
     {
-      "title": "Use the dark theme",
-      "command": "Clear-Host\nImport-Diagram -Path ./orders.mmd | Show-Diagram -As Sixel -Theme Dark",
-      "holdMilliseconds": 6000,
+      "title": "Give the branches more room",
+      "command": [
+        "Clear-Host",
+        "$order | Show-Diagram -As Sixel -Width 780"
+      ],
+      "holdMilliseconds": 5000,
       "timeoutSeconds": 60
     }
   ],
   "rows": 30,
   "columns": 100,
   "inputPaths": [
-    "fixtures/orders.mmd",
-    "fixtures/shop.md"
+    "fixtures/orders.mmd"
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "Draw a diagram as a picture in the terminal",
-    "useCase": "Show a real picture of a diagram in a terminal with sixel images.",
-    "whatToNotice": "The picture is made by the module itself. No browser and no other program runs.",
+    "title": "Fit a decision tree to the terminal",
+    "useCase": "Preview the same checkout at two image widths in a Sixel terminal.",
+    "whatToNotice": "At 420 pixels the flow wraps to fit. At 780 pixels it spreads out horizontally. The payment decision and both outcomes stay the same.",
     "id": "Show-Diagram.picture",
     "primary": false,
     "dataSource": "synthetic"

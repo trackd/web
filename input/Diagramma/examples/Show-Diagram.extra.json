@@ -1,35 +1,29 @@
 {
   "steps": [
     {
-      "title": "Draw Mermaid text",
-      "command": "'flowchart LR; Cart --> Paid; Paid --> Sent' | Show-Diagram -As Text",
-      "holdMilliseconds": 4000,
+      "title": "Render a Mermaid string",
+      "command": [
+        "$flow = 'flowchart LR; Cart -->|pay| Paid --> Sent'",
+        "$flow | Show-Diagram -As Text"
+      ],
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Draw a file",
-      "command": "Import-Diagram -Path ./orders.mmd | Show-Diagram -As Text",
-      "holdMilliseconds": 4000,
-      "timeoutSeconds": 60
-    },
-    {
-      "title": "Draw with plain characters",
-      "command": "Import-Diagram -Path ./orders.mmd | Show-Diagram -As Text -Charset Ascii",
-      "holdMilliseconds": 4000,
+      "title": "Switch to ASCII",
+      "command": "$flow | Show-Diagram -As Text -Charset Ascii",
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     }
   ],
   "rows": 30,
   "columns": 100,
-  "inputPaths": [
-    "fixtures/orders.mmd",
-    "fixtures/shop.md"
-  ],
-  "setupScriptPath": "fixtures.setup.ps1",
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "Draw a diagram as text",
-    "useCase": "See a Mermaid diagram without leaving the terminal.",
-    "whatToNotice": "The same text is drawn with line characters, and then with characters that every terminal has.",
+    "title": "Draw the same flow in Unicode and ASCII",
+    "useCase": "Preview a checkout in a console with limited character support.",
+    "whatToNotice": "-Charset Ascii replaces box drawing characters and arrows with plain punctuation. The route and its labels stay the same.",
     "id": "Show-Diagram.showcase",
     "dataSource": "synthetic",
     "primary": false

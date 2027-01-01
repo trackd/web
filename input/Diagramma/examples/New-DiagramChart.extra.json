@@ -1,36 +1,44 @@
 {
   "steps": [
     {
-      "title": "Draw bars",
+      "title": "Inspect the sales rows",
       "command": [
-        "$sales = [pscustomobject] @{ Month = 'Jan'; Sold = 12 }, [pscustomobject] @{ Month = 'Feb'; Sold = 19 }, [pscustomobject] @{ Month = 'Mar'; Sold = 27 }",
-        "$sales | New-DiagramChart -Kind Bar -X Month -Y Sold -Title Sales | Show-Diagram -As Sixel"
+        "$sales = Import-Csv ./sales.csv",
+        "$sales"
       ],
-      "holdMilliseconds": 6000,
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Write it to a file",
-      "postScriptPath": "New-DiagramChart.verify.ps1",
+      "title": "Group the bars by store",
+      "command": [
+        "$chart = $sales | New-DiagramChart -Kind Bar -X Quarter -Y Sold -Group Store -Title Sales",
+        "$chart | Show-Diagram -As Sixel -Width 640"
+      ],
+      "holdMilliseconds": 6200,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Save the chart for a report",
       "command": [
         "Clear-Host",
-        "$sales | New-DiagramChart -Kind Bar -X Month -Y Sold -Title Sales | Export-Diagram -Path ./sales.svg -PassThru | Select-Object -Property Name, Length"
+        "$chart | Export-Diagram ./sales.svg -PassThru"
       ],
-      "holdMilliseconds": 4000,
-      "timeoutSeconds": 60
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 60,
+      "postScriptPath": "New-DiagramChart.verify.ps1"
     }
   ],
   "rows": 36,
   "columns": 100,
   "inputPaths": [
-    "fixtures/orders.mmd",
-    "fixtures/shop.md"
+    "fixtures/sales.csv"
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "Draw a chart of your numbers",
-    "useCase": "See numbers as bars or lines, in the terminal or in a file.",
-    "whatToNotice": "A chart is a picture, so the terminal has to show images. Export-Diagram writes the same chart to a file.",
+    "title": "Compare quarterly sales by store",
+    "useCase": "Plot two stores side by side from a single table of sales.",
+    "whatToNotice": "-Group creates a series for each store. The harbour shop overtakes the station in Q2. Reuse the chart object to export the same view.",
     "id": "New-DiagramChart.showcase",
     "dataSource": "synthetic",
     "primary": false

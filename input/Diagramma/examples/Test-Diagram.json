@@ -4,6 +4,7 @@
       "title": "Receive a broken message",
       "command": [
         "$sos = 'flowchart LR; Pod[Help --> Moon'",
+        "$sos | Test-Diagram",
         "$sos | Test-Diagram -Detailed"
       ],
       "holdMilliseconds": 3500,

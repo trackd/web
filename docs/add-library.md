@@ -104,20 +104,18 @@ GitHub releases and waits for each exact Gallery version. The first successful
 recording supplies the lock and documentation package together. Until then,
 the site omits the module from navigation and bulk recording runs.
 
-The recording workflow installs the matching CLI automatically. For a manual
-reproduction, use PowerShell 7.6 or newer and the same version for both packages.
+Use PowerShell 7.6 or newer for a manual recording. The playbooks use the Gallery module.
 
 ```powershell
 Find-PSResource -Name Diagramma -Version '[0.1.0]' -Repository PSGallery -ErrorAction Stop
-dotnet tool install Diagramma.Cli --version 0.1.0 --tool-path .local/diagramma-cli
-if ($LASTEXITCODE) { throw 'CLI installation failed.' }
-$env:PATH = (Resolve-Path .local/diagramma-cli).Path + [IO.Path]::PathSeparator + $env:PATH
 ./tools/Record-Module.ps1 -Module Diagramma -Version 0.1.0
 ```
 
 Check for 12 exports and 26 recordings. Each command has a three-scene lunar
 showcase with a `.moon` recording ID. The 14 additional examples include the
-CLI comparison and the shop demonstrations. Check the two rover charts,
+approval check and the shop demonstrations. Check the two rover charts,
 the jetpack shortcut, the radio exchange and the SVG returned by the local
 server. Review playback and the generated lock. The recording workflow owns
 the generated package and triggers a full site publication after saving it.
+
+Keep the published ID `Compare-Diagram.cli` for existing links. Its example uses Compare-Diagram. Put CLI examples in the command-line guide in the Diagramma repository.

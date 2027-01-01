@@ -1,28 +1,27 @@
 {
   "steps": [
     {
-      "title": "Choose the postcard",
-      "command": [
-        "$card = Import-Diagram ./rescue.mmd",
-        "$card | Show-Diagram -As Text"
-      ],
-      "holdMilliseconds": 3500,
+      "title": "Read the route to share",
+      "command": "Get-Content ./rescue.mmd",
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Save two editions",
+      "title": "Write two versions of the map",
       "command": [
-        "$card | Export-Diagram ./crew.png",
-        "$card | Export-Diagram ./public.png -NoSource",
-        "Get-ChildItem *.png"
+        "$map = Import-Diagram ./rescue.mmd",
+        "$map | Export-Diagram ./crew.svg -PassThru",
+        "$map | Export-Diagram ./public.svg -NoSource -PassThru"
       ],
-      "holdMilliseconds": 3500,
+      "holdMilliseconds": 5000,
       "timeoutSeconds": 60
     },
     {
-      "title": "Unpack the crew copy",
-      "command": "Import-Diagram ./crew.png | Convert-Diagram -To Mermaid",
-      "holdMilliseconds": 3500,
+      "title": "Check which file carries the source",
+      "command": [
+        "Get-ChildItem *.svg | Select-String '<source ' -List | ForEach-Object Filename"
+      ],
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     }
   ],
@@ -33,9 +32,9 @@
   ],
   "setupScriptPath": "mission.setup.ps1",
   "documentation": {
-    "title": "Send a postcard from the moon",
-    "useCase": "Make a picture for the crew and a smaller public copy.",
-    "whatToNotice": "The crew copy carries editable source. The public copy leaves it out.",
+    "title": "Share a flight plan without its source",
+    "useCase": "Export an editable SVG for the crew and a public copy without embedded Mermaid.",
+    "whatToNotice": "The crew SVG contains a source element. -NoSource omits that metadata from the public SVG. Visible labels remain in both.",
     "id": "Export-Diagram.moon",
     "dataSource": "synthetic"
   }

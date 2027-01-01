@@ -12,12 +12,21 @@ function checkPrimary(folder,name){
   assert.doesNotMatch(code,/-Minimal\b/i,name+' must retain full navigation');
 }
 
-test('Diagramma showcases are ready before the first Gallery capture',()=>{
+test('Diagramma recordings demonstrate the documented cmdlet without the standalone CLI',()=>{
   const input=resolve(root,'input/Diagramma');
   const registration=json(resolve(input,'module.json'));
   assert.equal(registration.firstVersion,'0.1.0');
   assert.equal(new Set(registration.showcaseCommands).size,12);
-  for(const name of registration.showcaseCommands)checkPrimary(resolve(input,'examples'),name);
+  const folder=resolve(input,'examples');
+  for(const name of registration.showcaseCommands)checkPrimary(folder,name);
+  for(const file of readdirSync(folder).filter(name=>name.endsWith('.json'))){
+    const book=json(resolve(folder,file));
+    const cmdlet=file.split('.')[0];
+    const code=book.steps.flatMap(step=>step.command).join('\n');
+    assert.ok(registration.showcaseCommands.includes(cmdlet),file);
+    assert.match(code,new RegExp('\\b'+cmdlet+'\\b','i'),file);
+    assert.doesNotMatch(code,/\bdiagramma(?:\.exe)?\s+|\bDiagramma\.Cli\b/i,file);
+  }
 });
 
 test('CuratedRecordingsKeepNativeOutputAndFullNavigation',()=>{

@@ -1,24 +1,24 @@
 {
   "steps": [
     {
-      "title": "Inspect the flight plan",
+      "title": "Read the Mermaid file",
       "command": [
-        "$plan = Import-Diagram ./route.mmd",
-        "$plan | Convert-Diagram -To Mermaid"
+        "$route = Get-Content ./route.mmd -Raw",
+        "$route"
       ],
-      "holdMilliseconds": 3500,
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Preview the route",
-      "command": "$plan | Convert-Diagram -To Text",
-      "holdMilliseconds": 3500,
+      "title": "Convert the source to terminal text",
+      "command": "$route | Convert-Diagram -To Text",
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Generate a runnable C# file",
-      "command": "$plan | Convert-Diagram -To CSharp",
-      "holdMilliseconds": 3500,
+      "title": "Generate a C# program",
+      "command": "$route | Convert-Diagram -To CSharp",
+      "holdMilliseconds": 6500,
       "timeoutSeconds": 60
     }
   ],
@@ -30,8 +30,8 @@
   "setupScriptPath": "mission.setup.ps1",
   "documentation": {
     "title": "Turn a flight plan into C#",
-    "useCase": "Build the same route in a .NET program.",
-    "whatToNotice": "The generated C# includes the package reference and the call that writes the SVG.",
+    "useCase": "Start with a Mermaid file and generate code that recreates the route.",
+    "whatToNotice": "Text returns a printable map. CSharp generates a runnable .NET file with the same four stops in a fluent Path call.",
     "id": "Convert-Diagram.moon",
     "dataSource": "synthetic"
   }

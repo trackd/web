@@ -1,21 +1,27 @@
 {
   "steps": [
     {
-      "title": "Write an SVG and a PNG",
+      "title": "Write a vector and a scaled bitmap",
       "command": [
-        "Import-Diagram -Path ./orders.mmd | Export-Diagram -Path ./orders.svg",
-        "Import-Diagram -Path ./orders.mmd | Export-Diagram -Path ./orders.png -Scale 2",
-        "Get-ChildItem -Filter orders.* | Select-Object -Property Name, Length"
+        "$order = Import-Diagram ./orders.mmd",
+        "$order | Export-Diagram ./orders.svg -PassThru",
+        "$order | Export-Diagram ./orders.png -Scale 2 -PassThru"
       ],
-      "holdMilliseconds": 4000,
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "Write every diagram of a Markdown file",
-      "postScriptPath": "Export-Diagram.verify.ps1",
-      "command": "Import-Diagram -Path ./shop.md | Export-Diagram -Path ./pictures/ -Force -PassThru | Select-Object -Property Name, Length",
-      "holdMilliseconds": 4000,
+      "title": "Locate the two diagrams",
+      "command": "Get-Content ./shop.md",
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
+    },
+    {
+      "title": "Export both in one pipeline",
+      "command": "Import-Diagram ./shop.md | Export-Diagram ./pictures/ -Force -PassThru",
+      "holdMilliseconds": 5200,
+      "timeoutSeconds": 60,
+      "postScriptPath": "Export-Diagram.verify.ps1"
     }
   ],
   "rows": 30,
@@ -26,9 +32,9 @@
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "Write diagrams to files",
-    "useCase": "Make the pictures for a document or a web page.",
-    "whatToNotice": "The ending of the name says what is written. A folder gets one file for each diagram.",
+    "title": "Export a whole Markdown document",
+    "useCase": "Create two formats of one diagram, then export every Mermaid block in a document.",
+    "whatToNotice": "The filename selects the format. A destination folder lets Export-Diagram assign separate files to the two Markdown diagrams.",
     "id": "Export-Diagram.showcase",
     "dataSource": "synthetic",
     "primary": false

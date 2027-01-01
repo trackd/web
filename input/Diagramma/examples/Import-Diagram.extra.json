@@ -1,38 +1,40 @@
 {
   "steps": [
     {
-      "title": "List the diagrams",
-      "command": "Import-Diagram -Path ./shop.md | Select-Object -Property Type, Name, Line",
-      "holdMilliseconds": 4000,
+      "title": "Inspect the Markdown",
+      "command": "Get-Content ./shop.md",
+      "holdMilliseconds": 5000,
       "timeoutSeconds": 60
     },
     {
-      "title": "Draw them",
-      "command": "Import-Diagram -Path ./shop.md | Show-Diagram -As Text",
-      "holdMilliseconds": 4000,
-      "timeoutSeconds": 60
-    },
-    {
-      "title": "Get the text back from a picture",
+      "title": "Locate both blocks",
       "command": [
-        "Import-Diagram -Path ./orders.mmd | Export-Diagram -Path ./orders.png",
-        "Import-Diagram -Path ./orders.png | Convert-Diagram -To Mermaid"
+        "$blocks = Import-Diagram ./shop.md",
+        "$blocks"
       ],
-      "holdMilliseconds": 4000,
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Read just the sequence diagram",
+      "command": [
+        "$bank = $blocks | Where-Object Type -eq Sequence",
+        "$bank.Source"
+      ],
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     }
   ],
   "rows": 40,
   "columns": 100,
   "inputPaths": [
-    "fixtures/orders.mmd",
     "fixtures/shop.md"
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "Read the diagrams of a Markdown file",
-    "useCase": "Work with the diagrams that are already in your documents.",
-    "whatToNotice": "Each mermaid block is a diagram of its own and knows its line. A picture that Diagramma drew can be read too.",
+    "title": "Extract diagrams from Markdown",
+    "useCase": "Find the bank conversation in a document that also contains a flowchart.",
+    "whatToNotice": "Import-Diagram returns one object per Mermaid block with its type and starting line. Filter by Type to retrieve just the sequence source.",
     "id": "Import-Diagram.showcase",
     "dataSource": "synthetic",
     "primary": false

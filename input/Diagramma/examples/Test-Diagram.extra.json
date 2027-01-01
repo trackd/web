@@ -1,35 +1,36 @@
 {
   "steps": [
     {
-      "title": "Test a file",
-      "command": "Import-Diagram -Path ./orders.mmd | Test-Diagram",
-      "holdMilliseconds": 4000,
+      "title": "Compare normal and strict validation",
+      "command": [
+        "$source = 'Flowchart LR; Cart --> Paid'",
+        "$source | Test-Diagram",
+        "$source | Test-Diagram -Strict"
+      ],
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     },
     {
-      "title": "See what is wrong",
-      "command": "'flowchart LR; A[Start --> B' | Test-Diagram -Detailed",
-      "holdMilliseconds": 4000,
+      "title": "Find the reason",
+      "command": "$source | Test-Diagram -Strict -Detailed",
+      "holdMilliseconds": 5800,
       "timeoutSeconds": 60
     },
     {
-      "title": "Count warnings too",
-      "command": "Test-Diagram -Path ./shop.md -Detailed | Measure-Object | Select-Object -Property Count",
-      "holdMilliseconds": 4000,
+      "title": "Verify the portable header",
+      "command": "'flowchart LR; Cart --> Paid' | Test-Diagram -Strict",
+      "holdMilliseconds": 4200,
       "timeoutSeconds": 60
     }
   ],
   "rows": 30,
   "columns": 100,
-  "inputPaths": [
-    "fixtures/orders.mmd",
-    "fixtures/shop.md"
-  ],
-  "setupScriptPath": "fixtures.setup.ps1",
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
   "documentation": {
-    "title": "Find the mistakes in a diagram",
-    "useCase": "Check the diagrams of a project in a build.",
-    "whatToNotice": "Without -Detailed the answer is true or false. With it, each mistake has its line and column.",
+    "title": "Catch diagrams that other renderers reject",
+    "useCase": "Check whether a diagram that draws locally will also work in Mermaid 13.",
+    "whatToNotice": "The capital F triggers a compatibility warning. -Strict turns it into a failed check. Lowercasing the header resolves it.",
     "id": "Test-Diagram.showcase",
     "dataSource": "synthetic",
     "primary": false

@@ -1,14 +1,29 @@
 {
   "steps": [
     {
-      "title": "List changes to the order flow",
-      "command": "Compare-Diagram (Get-Item ./old.mmd) (Get-Item ./new.mmd)",
-      "holdMilliseconds": 4000
+      "title": "Read both revisions",
+      "command": [
+        "Get-Content ./old.mmd",
+        "Get-Content ./new.mmd"
+      ],
+      "holdMilliseconds": 4200,
+      "timeoutSeconds": 60
     },
     {
-      "title": "Draw the differences",
-      "command": "Compare-Diagram (Get-Item ./old.mmd) (Get-Item ./new.mmd) -AsDiagram | Show-Diagram -As Text",
-      "holdMilliseconds": 6000
+      "title": "Compare the files",
+      "command": [
+        "$old = Get-Item ./old.mmd",
+        "$new = Get-Item ./new.mmd",
+        "Compare-Diagram $old $new"
+      ],
+      "holdMilliseconds": 5200,
+      "timeoutSeconds": 60
+    },
+    {
+      "title": "Draw the change",
+      "command": "Compare-Diagram $old $new -AsDiagram | Show-Diagram -As Text",
+      "holdMilliseconds": 5600,
+      "timeoutSeconds": 60
     }
   ],
   "rows": 30,
@@ -19,9 +34,9 @@
   ],
   "setupScriptPath": "fixtures.setup.ps1",
   "documentation": {
-    "title": "Review a change to an order flow",
-    "useCase": "Compare two Mermaid files before merging a change.",
-    "whatToNotice": "The same comparison can return objects for a script or a diagram you can draw.",
+    "title": "Review a packing change before merging",
+    "useCase": "Check how two revisions of the order flow differ.",
+    "whatToNotice": "The payment step has a new label. The new Packed step replaces the direct link to Sent. Use -AsDiagram to see the revised route.",
     "id": "Compare-Diagram.showcase",
     "dataSource": "synthetic",
     "primary": false

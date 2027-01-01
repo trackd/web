@@ -2,14 +2,17 @@
   "steps": [
     {
       "title": "Inspect a short MCP conversation",
-      "command": "Get-Content ./session.jsonl | ConvertFrom-Json | Select-Object id, method",
+      "command": [
+        "$session = Get-Content ./session.jsonl",
+        "($session | ConvertFrom-Json).method"
+      ],
       "holdMilliseconds": 3000
     },
     {
       "title": "Ask the server which tools it offers",
       "command": [
-        "$replies = Get-Content ./session.jsonl | pwsh -NoProfile -NonInteractive -Command Start-DiagramServer | ConvertFrom-Json",
-        "$replies.result.tools | Select-Object name, title"
+        "$replies = $session | pwsh -NoProfile -NonInteractive -Command Start-DiagramServer | ConvertFrom-Json",
+        "$replies.result.tools.name"
       ],
       "postScriptPath": "Start-DiagramServer.verify.ps1",
       "holdMilliseconds": 5000
@@ -24,7 +27,7 @@
   "documentation": {
     "title": "List the tools an MCP client can use",
     "useCase": "Check the local server before connecting an assistant.",
-    "whatToNotice": "The server reads requests from standard input and exits when the file ends.",
+    "whatToNotice": "The tools/list request returns check_diagram, draw_diagram and diagram_types. The server exits when the input stream closes.",
     "id": "Start-DiagramServer.showcase",
     "dataSource": "synthetic",
     "primary": false
