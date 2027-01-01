@@ -19,6 +19,16 @@ Uses a local synthetic module; no downloads or publication.
 param([Parameter(Mandatory)][string]$RecorderRoot)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
+$schema = Get-Content -LiteralPath (Join-Path $RecorderRoot Rewind.Docs/schemas/docs/package-v3.schema.json) -Raw | ConvertFrom-Json
+$fields = $schema.properties.recordings.items.properties.metadata.properties
+$defaults = Get-Content -LiteralPath (Join-Path $siteRoot tools/recording-defaults-v3.json) -Raw | ConvertFrom-Json
+foreach ($field in $fields.PSObject.Properties) {
+    if ($field.Value.PSObject.Properties['default'] -and
+        (ConvertTo-Json -InputObject $field.Value.default -Compress) -cne (ConvertTo-Json -InputObject $defaults.($field.Name) -Compress)) {
+        throw "Website default differs from the Rewind schema for $($field.Name)."
+    }
+}
+
 $testRoot = Join-Path $siteRoot ('.local/defaults-' + [guid]::NewGuid().ToString('N'))
 $moduleRoot = Join-Path $testRoot modules/docs-demo
 $authorRoot = Join-Path $testRoot input/docs-demo/examples
@@ -96,10 +106,10 @@ if (($events.Data -join '') -notmatch 'Demo: Fixture value') {
 }
 $plain = Get-Content (Join-Path $testRoot cache/docs-demo/Get-DemoItem.2.json) -Raw | ConvertFrom-Json
 $status = Get-Content (Join-Path $testRoot cache/docs-demo/Get-DemoStatus.1.json) -Raw | ConvertFrom-Json
-if ($plain.player -ne 'official' -or $status.player -ne 'addon' -or $status.imageCount -ne 0 -or -not $status.bundle) {
+if ($plain.player -ne 'addon' -or -not $plain.bundle -or $status.player -ne 'addon' -or $status.imageCount -ne 0 -or -not $status.bundle) {
     throw 'Recorder-owned player selection was not retained.'
 }
-if (-not (Test-Path (Join-Path $testRoot "cache/docs-demo/$($status.bundle)"))) {
+if (-not (Test-Path (Join-Path $testRoot "cache/docs-demo/$($plain.bundle)")) -or -not (Test-Path (Join-Path $testRoot "cache/docs-demo/$($status.bundle)"))) {
     throw 'Recorder-owned direct bundle was not prepared.'
 }
 if (-not (Test-RewindPackage -Path (Join-Path $testRoot output/docs-demo/package) -RequireComplete)) {
