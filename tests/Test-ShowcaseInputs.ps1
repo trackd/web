@@ -3,9 +3,9 @@
 Checks the portable inputs used by the module showcases.
 .DESCRIPTION
 Validates catalog identities, published recording URLs, explicit presentation
-fixtures and PowerShell syntax. Optionally compiles authored examples with Rewind.Docs.
+fixtures and PowerShell syntax. Optionally compiles authored examples with Rewind.
 .PARAMETER RecorderRoot
-Directory holding built Rewind and Rewind.Docs modules, for compilation checks.
+Directory holding built Rewind module, for compilation checks.
 No recordings are started.
 .PARAMETER BaselinePath
 Optional pre-migration catalogs for checking preserved commands and interactions.
@@ -29,7 +29,7 @@ if ($config.modules | Where-Object { $_.dependencies.Presentation -or $_.recordi
 }
 if ($RecorderRoot) {
     $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
-    Import-Module Rewind.Docs -ErrorAction Stop
+    Import-Module Rewind -ErrorAction Stop
 }
 $modules = 0
 $examples = 0

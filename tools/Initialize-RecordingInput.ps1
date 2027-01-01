@@ -130,7 +130,7 @@ $recorderPath = Join-Path $siteRoot $lock.recorder.path
 if ((Get-FileHash -LiteralPath $recorderPath).Hash -ine $lock.recorder.sha256) {
     throw 'Recorder integrity failed.'
 }
-# The recorder archive holds the Rewind and Rewind.Docs module folders.
+# The recorder archive holds the Rewind module folder.
 [IO.Compression.ZipFile]::ExtractToDirectory($recorderPath, (Join-Path $destinationPath recorder))
 $bundleInputs = Join-Path $destinationPath input
 [void][IO.Directory]::CreateDirectory($bundleInputs)

@@ -18,7 +18,7 @@ param([Parameter(Mandatory)][string]$Path)
 $ErrorActionPreference = 'Stop'
 $index = Get-Content -LiteralPath (Join-Path $Path rewind-docs.json) -Raw | ConvertFrom-Json -AsHashtable -DateKind String -Depth 100
 if ($index.format -ne 'rewind-docs' -or $index.version -ne 3 -or $index.captureStatus -cnotin @('Complete', 'Incomplete')) {
-    throw 'Unsupported documentation package. Expected Rewind.Docs v3.'
+    throw 'Unsupported documentation package. Expected Rewind v3.'
 }
 $defaults = Get-Content -LiteralPath (Join-Path $PSScriptRoot recording-defaults-v3.json) -Raw | ConvertFrom-Json
 $files = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)

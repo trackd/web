@@ -75,7 +75,7 @@ if ($CommandName) {
     if ($RecordingPath) {
         throw 'Command refresh restores its cache from the committed package; do not supply RecordingPath.'
     }
-    # Rewind.Docs restores the committed package as the cache; only the command is recorded again.
+    # Rewind restores the committed package as the cache; only the command is recorded again.
     $RecordingPath = Join-Path (Split-Path $outputDirectory -Parent) ('command-cache-' + [guid]::NewGuid().ToString('N'))
     $registration = (& (Join-Path $PSScriptRoot Get-SiteConfiguration.ps1) -SiteRoot $SiteRoot -Module $Module).modules[0]
     $seedIndex = Get-Content -LiteralPath (Join-Path $SiteRoot "$($registration.documentationPath)/rewind-docs.json") -Raw | ConvertFrom-Json

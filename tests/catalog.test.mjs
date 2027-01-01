@@ -124,7 +124,7 @@ test('RejectMislabeledVersionsAndTamperedArchives',t=>{
   index.module.version='1.1';write('output/modules/Alpha/1.1/rewind-docs.json',index);
   for(const version of [1,2]){
     write('output/modules/Alpha/1.1/rewind-docs.json',{...index,version});
-    assert.throws(()=>loadCatalog(root),/Unsupported Rewind.Docs package/);
+    assert.throws(()=>loadCatalog(root),/Unsupported Rewind package/);
   }
 });
 

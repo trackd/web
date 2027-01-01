@@ -71,12 +71,12 @@ export function loadCatalog(directory) {
     const output='output/modules/'+(module.documentationId??module.slug);
     if(module.firstVersion&&!existsSync(join(directory,module.inputPath,'module.lock.json'))&&!existsSync(join(directory,output)))return [];
     const paths=readdirSync(within(directory,output),{withFileTypes:true}).filter(entry=>entry.isDirectory()&&existsSync(join(directory,output,entry.name,'rewind-docs.json'))).map(entry=>output+'/'+entry.name);
-    if(paths.length===0)throw Error('Generate a versioned Rewind.Docs package for '+module.slug);
+    if(paths.length===0)throw Error('Generate a versioned Rewind package for '+module.slug);
     const latest=paths.map(path=>({path,version:json(join(directory,path,'rewind-docs.json')).module.version})).sort(newestFirst)[0].path;
     module.documentationPath=latest;
     const loaded=paths.map(documentationPath=>{
     const packageRoot=within(directory,documentationPath),index=json(join(packageRoot,'rewind-docs.json'));
-    if(index.format!=='rewind-docs'||index.version!==3||!['Complete','Incomplete'].includes(index.captureStatus))throw Error('Unsupported Rewind.Docs package');
+    if(index.format!=='rewind-docs'||index.version!==3||!['Complete','Incomplete'].includes(index.captureStatus))throw Error('Unsupported Rewind package');
     versionParts(index.module.version);
     if(index.module.version!==documentationPath.split('/').at(-1))throw Error('Package version differs from its output directory');
     if(index.id!==(module.documentationId??module.slug))throw Error('Documentation package module identity mismatch');

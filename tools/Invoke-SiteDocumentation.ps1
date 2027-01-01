@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Records and packages every module in a site recording plan with Rewind.Docs.
+Records and packages every module in a site recording plan with Rewind.
 .DESCRIPTION
 For each module: export its help, use the curated catalog (or discover help
 examples), record into a reusable cache and export a validated portable package.
@@ -11,8 +11,8 @@ examplesPath. Relative paths resolve against the plan's directory.
 .PARAMETER ArtifactRoot
 Root containing the exact demonstrated module artifacts and dependencies.
 .PARAMETER RecorderRoot
-Optional directory holding the pinned Rewind and Rewind.Docs module folders;
-otherwise both are imported from PSModulePath.
+Optional directory holding the pinned Rewind module folder;
+otherwise Rewind is imported from PSModulePath.
 .PARAMETER Destination
 New output directory containing packages and coverage.json.
 .PARAMETER Module
@@ -32,7 +32,7 @@ Re-run with a new destination to retain the previous review outputs.
 .OUTPUTS
 Coverage objects for each completed module.
 .NOTES
-Requires PowerShell 7.6+ with Rewind and Rewind.Docs importable. Run in a
+Requires PowerShell 7.6+ with Rewind importable. Run in a
 profileless process on a supported recorder OS.
 #>
 [CmdletBinding()]
@@ -84,10 +84,9 @@ foreach ($entry in $entries) {
 $previousModulePath = $env:PSModulePath
 try {
     if ($RecorderRoot) {
-        # Rewind.Docs requires Rewind; both come from the same pinned recorder.
         $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
     }
-    Import-Module Rewind.Docs -ErrorAction Stop
+    Import-Module Rewind -ErrorAction Stop
     function Resolve-ArtifactPath([string]$Path, [switch]$Contained) {
         $full = [IO.Path]::GetFullPath($Path, $artifactDirectory)
         if (-not $Contained) { return $full }

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the pinned Rewind.Docs restores published packages as recording caches
+Checks that the pinned Rewind restores published packages as recording caches
 for single-command refreshes.
 .EXAMPLE
 pwsh -NoProfile -File ./tests/Test-CompactRecordingCache.ps1
@@ -18,7 +18,7 @@ try {
     $recorder = Join-Path $root ".local/recorder/$((Get-FileHash $recorderZip).Hash)"
     if (-not (Test-Path -LiteralPath $recorder)) { [IO.Compression.ZipFile]::ExtractToDirectory($recorderZip, $recorder) }
     $env:PSModulePath = $recorder + [IO.Path]::PathSeparator + $env:PSModulePath
-    Import-Module Rewind.Docs -ErrorAction Stop
+    Import-Module Rewind -ErrorAction Stop
     foreach ($module in @('TerminalSessions', 'Sixel', 'fullscreen')) {
         $registration = (& (Join-Path $root tools/Get-SiteConfiguration.ps1) -Module $module).modules[0]
         $package = Join-Path $root $registration.documentationPath

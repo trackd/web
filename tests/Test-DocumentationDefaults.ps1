@@ -3,9 +3,9 @@
 Checks convention-based module registration and real documentation capture.
 .DESCRIPTION
 Exercises a module with help defaults, a numbered override and an external
-fixture script through the production site controller and built Rewind.Docs module.
+fixture script through the production site controller and built Rewind module.
 .PARAMETER RecorderRoot
-Directory holding the built Rewind and Rewind.Docs modules to test.
+Directory holding the built Rewind module to test.
 .EXAMPLE
 ./tests/Test-DocumentationDefaults.ps1 -RecorderRoot ../Rewind/output
 .EXAMPLE
@@ -19,7 +19,7 @@ Uses a local synthetic module; no downloads or publication.
 param([Parameter(Mandatory)][string]$RecorderRoot)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
-$schema = Get-Content -LiteralPath (Join-Path $RecorderRoot Rewind.Docs/schemas/docs/package-v3.schema.json) -Raw | ConvertFrom-Json
+$schema = Get-Content -LiteralPath (Join-Path $RecorderRoot Rewind/schemas/docs/package-v3.schema.json) -Raw | ConvertFrom-Json
 $fields = $schema.properties.recordings.items.properties.metadata.properties
 $defaults = Get-Content -LiteralPath (Join-Path $siteRoot tools/recording-defaults-v3.json) -Raw | ConvertFrom-Json
 foreach ($field in $fields.PSObject.Properties) {
