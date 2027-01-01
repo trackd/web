@@ -19,9 +19,6 @@ try {
     if (-not (Test-Path -LiteralPath $recorder)) { [IO.Compression.ZipFile]::ExtractToDirectory($recorderZip, $recorder) }
     $env:PSModulePath = $recorder + [IO.Path]::PathSeparator + $env:PSModulePath
     Import-Module Rewind.Docs -ErrorAction Stop
-    if (-not (Get-Command Rewind.Docs\Import-RewindPackage -ErrorAction Ignore)) {
-        Set-Alias -Name Import-RewindPackage -Value Rewind.Docs\Import-RewindDocumentation -Scope Local
-    }
     foreach ($module in @('TerminalSessions', 'Sixel', 'fullscreen')) {
         $registration = (& (Join-Path $root tools/Get-SiteConfiguration.ps1) -Module $module).modules[0]
         $package = Join-Path $root $registration.documentationPath
@@ -42,8 +39,7 @@ try {
             $published = $recording.metadata
             $expectedCommands = @($index.commands | Where-Object { $_.examples -ccontains $recording.id } | ForEach-Object -MemberName name)
             if (($recording.commands -join '|') -cne ($expectedCommands -join '|')) { throw 'Incorrect command associations.' }
-            $expectedState = if ($recording.legacy -eq $true) { 'legacy-current' } else { 'captured' }
-            if ($recording.sourceState -cne $expectedState -or $published.moduleVersion -cne $index.module.version -or $published.exitCode -ne 0) {
+            if ($published.moduleVersion -cne $index.module.version -or $published.exitCode -ne 0) {
                 throw 'Incorrect expanded recording defaults.'
             }
             if ($published.outputFiles.Count -ne 1 -or $published.outputFiles[0].path -cne $published.cast -or $published.outputFiles[0].sha256 -cne $published.sha256) {

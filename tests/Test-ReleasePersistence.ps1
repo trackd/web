@@ -44,7 +44,7 @@ try {
         ConvertTo-Json | Set-Content (Join-Path $checkout input/First/module.json)
     [void][IO.Directory]::CreateDirectory((Join-Path $checkout output/modules/Demo/1.0.0))
     'Original release recording' | Set-Content (Join-Path $checkout output/modules/Demo/1.0.0/content.txt)
-    @{ format = 'rewind-docs'; version = 2; id = 'Demo'; module = @{ version = '1.0.0' }; files = @() } |
+    @{ format = 'rewind-docs'; version = 3; captureStatus = 'Complete'; id = 'Demo'; module = @{ version = '1.0.0' }; files = @() } |
         ConvertTo-Json -Depth 10 | Set-Content (Join-Path $checkout output/modules/Demo/1.0.0/rewind-docs.json)
     $lock = Get-Content (Join-Path $checkout input/Demo/module.lock.json) -Raw | ConvertFrom-Json -AsHashtable
     @{ version = 1; runtime = @{ version = 'unchanged' } } | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $checkout input/runtime.lock.json)
@@ -58,7 +58,7 @@ try {
 
     $content = Join-Path $artifact output/modules/Demo/1.1.0/content.txt
     'Release recording' | Set-Content $content
-    @{ format = 'rewind-docs'; version = 1; id = 'Demo'; module = @{ version = '1.1.0' }; files = @(@{ path = 'content.txt'; sha256 = (Get-FileHash $content).Hash.ToLowerInvariant() }) } |
+    @{ format = 'rewind-docs'; version = 3; captureStatus = 'Complete'; id = 'Demo'; module = @{ version = '1.1.0' }; files = @(@{ path = 'content.txt'; sha256 = (Get-FileHash $content).Hash.ToLowerInvariant() }) } |
         ConvertTo-Json -Depth 10 | Set-Content (Join-Path $artifact output/modules/Demo/1.1.0/rewind-docs.json)
     $lock.packages[0] = @{ slug = 'Demo'; name = 'Demo'; version = '1.1.0'; url = 'https://www.powershellgallery.com/api/v2/package/Demo/1.1.0'; sha256 = ('a' * 64) }
     @{ version = 1; runtime = @{ version = 'tampered' } } | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $artifact input/runtime.lock.json)
@@ -108,7 +108,7 @@ try {
     if (-not $rejectedArchive -or (Invoke-CheckedGit $checkout @('status', '--porcelain'))) { throw 'Archived version replacement was accepted or modified source.' }
     $missingArchive = Join-Path $artifact output/modules/Demo/1.0.5
     [void][IO.Directory]::CreateDirectory($missingArchive)
-    @{ format = 'rewind-docs'; version = 2; id = 'Demo'; module = @{ version = '1.0.5' }; files = @() } |
+    @{ format = 'rewind-docs'; version = 3; captureStatus = 'Complete'; id = 'Demo'; module = @{ version = '1.0.5' }; files = @() } |
         ConvertTo-Json -Depth 10 | Set-Content (Join-Path $missingArchive rewind-docs.json)
     Copy-Item -LiteralPath (Join-Path $checkout input/Demo/module.lock.json) -Destination (Join-Path $artifact input/Demo/module.lock.json) -Force
     $archive = & $save -ArtifactPath $artifact -RepositoryPath $checkout -ExpectedCommit $result[-1].Commit -ModuleName Demo -Version '1.0.5'
@@ -127,7 +127,7 @@ try {
     }
     @{ version = 1; packages = @($firstPackage) } | ConvertTo-Json -Depth 5 |
         Set-Content (Join-Path $initial input/First/module.lock.json)
-    @{ format = 'rewind-docs'; version = 3; id = 'First'; module = @{ version = '0.1.0' }; files = @() } |
+    @{ format = 'rewind-docs'; version = 3; captureStatus = 'Complete'; id = 'First'; module = @{ version = '0.1.0' }; files = @() } |
         ConvertTo-Json -Depth 5 | Set-Content (Join-Path $initial output/modules/First/0.1.0/rewind-docs.json)
     $first = & $save -ArtifactPath $initial -RepositoryPath $checkout -ExpectedCommit $archive[-1].Commit -ModuleName First -Version '0.1.0'
     $registered = (& (Join-Path $siteRoot tools/Get-SiteConfiguration.ps1) -SiteRoot $checkout).modules | Where-Object slug -EQ First

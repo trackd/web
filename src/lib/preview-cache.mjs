@@ -8,7 +8,7 @@ export const fileHash=path=>digest(readFileSync(path));
 
 export function previewFingerprint(directory,fonts=[],emoji) {
   const lock=JSON.parse(readFileSync(join(directory,'input/runtime.lock.json'),'utf8'));
-  const recorder=lock.previewRecorder??lock.recorder;
+  const recorder=lock.recorder;
   const archive=fileHash(join(directory,recorder.path));
   if(archive!==recorder.sha256.toLowerCase())throw Error('Recorder integrity failed.');
   const exporter=fileHash(join(directory,'tools/Export-RecordingPreviews.ps1'));

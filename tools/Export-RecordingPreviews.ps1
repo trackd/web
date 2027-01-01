@@ -29,7 +29,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $lock = (Get-Content -LiteralPath (Join-Path $root input/runtime.lock.json) -Raw | ConvertFrom-Json)
-$lock = $lock.previewRecorder ?? $lock.recorder
+$lock = $lock.recorder
 $archive = Join-Path $root $lock.path
 if ((Get-FileHash -LiteralPath $archive).Hash -ine $lock.sha256) {
     throw 'Recorder integrity failed.'
@@ -69,11 +69,6 @@ finally {
 }
 $env:PSModulePath = $cache + [IO.Path]::PathSeparator + $env:PSModulePath
 Import-Module (Join-Path $cache Rewind/Rewind.psd1) -ErrorAction Stop
-# The frozen preview recorder predates the short cmdlet names.
-if (-not (Get-Command Rewind\Get-Recording -ErrorAction Ignore)) {
-    Set-Alias -Name Get-Recording -Value Rewind\Get-TerminalRecording -Scope Local
-    Set-Alias -Name Export-Recording -Value Rewind\Export-TerminalRecording -Scope Local
-}
 $request = [Console]::In.ReadToEnd() | ConvertFrom-Json -NoEnumerate
 if ($request -is [array]) {
     $plan = $request

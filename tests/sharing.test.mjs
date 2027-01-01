@@ -132,7 +132,7 @@ test('Preview fingerprints include ordered fallback fonts and color emoji',t=>{
   mkdirSync(join(root,'tools'));
   const archive=join(root,'preview.zip');
   writeFileSync(archive,'preview');
-  writeFileSync(join(root,'input/runtime.lock.json'),JSON.stringify({previewRecorder:{path:'preview.zip',sha256:fileHash(archive)}}));
+  writeFileSync(join(root,'input/runtime.lock.json'),JSON.stringify({recorder:{path:'preview.zip',sha256:fileHash(archive)}}));
   writeFileSync(join(root,'tools/Export-RecordingPreviews.ps1'),'exporter');
   const fonts=[join(root,'text.bin'),join(root,'icons.bin')];
   const emoji=join(root,'emoji.zip');

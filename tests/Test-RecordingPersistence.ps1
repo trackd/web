@@ -80,7 +80,7 @@ try {
 
     $content = Join-Path $artifact output/modules/Alpha/1.0/content.txt
     [IO.File]::WriteAllText($content, "after`r`n")
-    $index = @{ format = 'rewind-docs'; version = 2; id = 'Alpha'; module = @{ version = '1.0' }; files = @(@{ path = 'content.txt'; sha256 = (Get-FileHash -LiteralPath $content).Hash.ToLowerInvariant() }) }
+    $index = @{ format = 'rewind-docs'; version = 3; captureStatus = 'Complete'; id = 'Alpha'; module = @{ version = '1.0' }; files = @(@{ path = 'content.txt'; sha256 = (Get-FileHash -LiteralPath $content).Hash.ToLowerInvariant() }) }
     $indexPath = Join-Path $artifact output/modules/Alpha/1.0/rewind-docs.json
 
     $goodHash = $index.files[0].sha256

@@ -39,9 +39,7 @@ const player={
   'data-media-base':records+'/',
   // The pinned player accepts a URL. Inline the same manifest it verifies
   // so starting playback only requests the media from the server.
-  'data-metadata':module.packageIndex.version===3
-    ? 'data:application/json,'+encodeURIComponent(recording.playbackManifest)
-    : base+module.assetPath+'/'+recording.metadataPath,
+  'data-metadata':'data:application/json,'+encodeURIComponent(recording.playbackManifest),
   'data-bundle':addon?records+'/'+meta.bundle:undefined,
   'data-cast':addon?undefined:records+'/'+meta.cast
 };
@@ -54,7 +52,7 @@ const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame rep
 {meta.kind==='guarded-example'&&<p class="notice">The action is skipped in this example. No session is disconnected and no notification is sent.</p>}
 {meta.kind==='seeded-ui-replay'&&<p class="notice">This preview uses deterministic UI frames with sample data. It does not run the cmdlet or connect to a service.</p>}
 <div class="example">
-  {!embed&&<details><summary>{recording.sourceState==='legacy-current'?'Example source · saved separately from the recording':'Commands and setup'}</summary><CodeBlock copy code={source}/></details>}
+  {!embed&&<details><summary>Commands and setup</summary><CodeBlock copy code={source}/></details>}
   <div class="recording-slot" style={ratio?{'--recording-ratio':ratio}:undefined}>
     <div {...player} class:list={{recording:!addon}}>
       <button type="button" class="load-recording" aria-label="Play recording"></button>

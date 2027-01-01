@@ -88,12 +88,6 @@ try {
         $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
     }
     Import-Module Rewind.Docs -ErrorAction Stop
-    # The frozen recorder predates the short cmdlet names.
-    if (-not (Get-Command Rewind.Docs\Invoke-RewindDocs -ErrorAction Ignore)) {
-        Set-Alias -Name Invoke-RewindDocs -Value Rewind.Docs\Invoke-RewindDocumentation -Scope Local
-        Set-Alias -Name Export-RewindHelp -Value Rewind.Docs\Export-RewindModuleHelp -Scope Local
-        Set-Alias -Name Import-RewindPackage -Value Rewind.Docs\Import-RewindDocumentation -Scope Local
-    }
     function Resolve-ArtifactPath([string]$Path, [switch]$Contained) {
         $full = [IO.Path]::GetFullPath($Path, $artifactDirectory)
         if (-not $Contained) { return $full }
@@ -159,7 +153,7 @@ try {
         }
         if ($CommandName) {
             # The package still holds the whole catalog: unselected examples come from the cache.
-            $recording.Only = $CommandName
+            $recording.Include = $CommandName
             $recording.Force = $true
         }
         Invoke-RewindDocs @recording
