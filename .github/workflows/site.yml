@@ -15,7 +15,6 @@ permissions:
   contents: read
 env:
   FULLSCREEN_DESIGNER_REF: 79218eaa5b8181a89766dc1ab0d500ba1df4f828 # fullscreen v0.6.0
-  DIAGRAMMA_REF: ${{ vars.DIAGRAMMA_REF || 'latest' }}
 concurrency:
   # Publishing must not cancel the push/PR checks for the same commit.
   group: docs-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'repository_dispatch') && 'publish' || 'check' }}
@@ -83,68 +82,10 @@ jobs:
           name: fullscreen-designer
           path: src/fullscreen.Designer.Web/bin/Release/net10.0-netwasm/publish/wwwroot
           if-no-files-found: error
-  # The guide, the API reference from the XML docs in the source, and the live editor. None of them is kept in this repository.
-  diagramma-release:
-    runs-on: ubuntu-latest
-    outputs:
-      commit: ${{ steps.release.outputs.commit }}
-      version: ${{ steps.release.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Resolve the Diagramma release
-        id: release
-        shell: pwsh -NoProfile -File {0}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $release = ./tools/Get-DiagrammaRelease.ps1 -Reference $env:DIAGRAMMA_REF
-          if (!$release) { return }
-          "commit=$($release.Commit)" >> $env:GITHUB_OUTPUT
-          "version=$($release.Version)" >> $env:GITHUB_OUTPUT
   diagramma:
-    needs: diagramma-release
-    if: needs.diagramma-release.outputs.commit != ''
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Check out Diagramma
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: trackd/Diagramma
-          ref: ${{ needs.diagramma-release.outputs.commit }}
-          path: .sources/Diagramma
-          persist-credentials: false
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
-        with:
-          dotnet-version: '10.0.4xx'
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: '24.22.3'
-      - name: Make the documentation
-        env:
-          LIBRARY_VERSION: ${{ needs.diagramma-release.outputs.version }}
-        run: node tools/sync-library.mjs diagramma .sources/Diagramma
-      - name: Build the live editor
-        working-directory: .sources/Diagramma
-        run: dotnet publish src/Diagramma.Editor.Web -c Release
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: diagramma-docs
-          path: content/diagramma
-          if-no-files-found: error
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: diagramma-editor
-          path: .sources/Diagramma/src/Diagramma.Editor.Web/bin/Release/net10.0-netwasm/publish/wwwroot
-          if-no-files-found: error
+    uses: ./.github/workflows/diagramma.yml
   build:
-    needs: [designer, diagramma-release, diagramma]
-    if: ${{ !cancelled() && needs.designer.result == 'success' && needs.diagramma-release.result == 'success' && (needs.diagramma.result == 'success' || needs.diagramma-release.outputs.commit == '') }}
+    needs: [designer, diagramma]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -172,17 +113,17 @@ jobs:
           npm ci --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed.' }
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        if: needs.diagramma.result == 'success'
+        if: needs.diagramma.outputs.commit != ''
         with:
           name: diagramma-docs
           path: content/diagramma
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        if: needs.diagramma.result == 'success'
+        if: needs.diagramma.outputs.commit != ''
         with:
           name: diagramma-editor
           path: .local/diagramma-editor
       - name: Select the Diagramma editor
-        if: needs.diagramma.result == 'success'
+        if: needs.diagramma.outputs.commit != ''
         shell: pwsh -NoProfile -File {0}
         run: |
           "DIAGRAMMA_EDITOR_DIST=$((Resolve-Path .local/diagramma-editor).Path)" >> $env:GITHUB_ENV

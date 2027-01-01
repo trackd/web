@@ -1,0 +1,104 @@
+name: Diagramma documentation
+on:
+  workflow_call:
+    outputs:
+      commit:
+        description: Verified library commit, empty before the first release
+        value: ${{ jobs.diagramma-release.outputs.commit }}
+permissions:
+  contents: read
+env:
+  DIAGRAMMA_REF: ${{ vars.DIAGRAMMA_REF || 'latest' }}
+jobs:
+  # The guide, the API reference from the XML docs in the source, and the live editor. None of them is kept in this repository.
+  diagramma-release:
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.release.outputs.commit }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Resolve the Diagramma release
+        id: release
+        shell: pwsh -NoProfile -File {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # NuGet may still be indexing packages when GitHub announces the release.
+          for ($attempt = 0; ; $attempt++) {
+              try {
+                  $release = ./tools/Get-DiagrammaRelease.ps1 -Reference $env:DIAGRAMMA_REF
+                  break
+              }
+              catch [Microsoft.PowerShell.Commands.HttpResponseException] {
+                  if ($attempt -ge 10 -or [int]$_.Exception.Response.StatusCode -ne 404 -or
+                      $_.Exception.Response.RequestMessage.RequestUri.Host -ne 'api.nuget.org') { throw }
+                  Write-Output 'Waiting for NuGet to index the release.'
+                  Start-Sleep -Seconds 60
+              }
+          }
+          if (!$release) { return }
+          "commit=$($release.Commit)" >> $env:GITHUB_OUTPUT
+          "version=$($release.Version)" >> $env:GITHUB_OUTPUT
+  diagramma:
+    needs: diagramma-release
+    if: needs.diagramma-release.outputs.commit != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore documentation and editor for this source
+        id: library-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          key: diagramma-v1-${{ needs.diagramma-release.outputs.commit }}-${{ needs.diagramma-release.outputs.version }}-${{ hashFiles('tools/sync-library.mjs', 'content/libraries/diagramma.json', '.github/workflows/diagramma.yml') }}
+          path: |
+            content/diagramma
+            .sources/Diagramma/src/Diagramma.Editor.Web/bin/Release/net10.0-netwasm/publish/wwwroot
+      - name: Check out Diagramma
+        if: steps.library-cache.outputs.cache-hit != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: trackd/Diagramma
+          ref: ${{ needs.diagramma-release.outputs.commit }}
+          path: .sources/Diagramma
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        if: steps.library-cache.outputs.cache-hit != 'true'
+        with:
+          dotnet-version: '10.0.4xx'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: steps.library-cache.outputs.cache-hit != 'true'
+        with:
+          node-version: '24.22.3'
+      - name: Make the documentation
+        if: steps.library-cache.outputs.cache-hit != 'true'
+        env:
+          LIBRARY_VERSION: ${{ needs.diagramma-release.outputs.version }}
+        run: node tools/sync-library.mjs diagramma .sources/Diagramma
+      - name: Build the live editor
+        if: steps.library-cache.outputs.cache-hit != 'true'
+        working-directory: .sources/Diagramma
+        run: dotnet publish src/Diagramma.Editor.Web -c Release
+      - name: Cache the generated guide, reference and editor
+        if: steps.library-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          key: ${{ steps.library-cache.outputs.cache-primary-key }}
+          path: |
+            content/diagramma
+            .sources/Diagramma/src/Diagramma.Editor.Web/bin/Release/net10.0-netwasm/publish/wwwroot
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: diagramma-docs
+          path: content/diagramma
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: diagramma-editor
+          path: .sources/Diagramma/src/Diagramma.Editor.Web/bin/Release/net10.0-netwasm/publish/wwwroot
+          if-no-files-found: error
