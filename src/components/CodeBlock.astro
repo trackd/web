@@ -1,5 +1,5 @@
 ---
 import {highlightCode} from '../lib/code-highlight.mjs';
-const {code,lang='powershell'}=Astro.props;
+const {code,lang='powershell',copy=false}=Astro.props;
 ---
-<Fragment set:html={highlightCode(code,lang,{compact:true})}/>
+<Fragment set:html={highlightCode(code,lang,{compact:true,copy})}/>

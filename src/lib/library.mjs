@@ -102,10 +102,10 @@ export const packagePath=(slug,name)=>referencePath(slug,'packages')+'#'+anchorO
 // ---- Text ----
 
 /** The HTML of a page with the site's addresses and its colours for code. */
-export function siteHtml(html,slug,base,{inReference=false}={}) {
+export function siteHtml(html,slug,base,{inReference=false,guide=false}={}) {
   return html
     .replace(/<pre><code(?: class="language-([\w-]+)")?>([\s\S]*?)<\/code><\/pre>/g,(_,language,code)=>{
-      const block=highlightCode(decodeHTML(code).replace(/\n$/,''),language??'shellscript',{compact:true});
+      const block=highlightCode(decodeHTML(code).replace(/\n$/,''),language??'shellscript',{compact:true,copy:guide&&language!=='text'});
       return language==='text'?`<div class="text-drawing">${block}</div>`:block;
     })
     .replace(/href="(reference\/|\.\.\/)?([\w-]+)\.md(#[^"]*)?"/g,(_,folder,page,hash='')=>{

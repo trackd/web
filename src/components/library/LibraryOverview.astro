@@ -15,7 +15,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
   <h2 id="install">Install</h2><p>From nuget.org, into your project.</p>
   <CodeBlock code={library.install}/>
   <h2 id="start">C# example</h2><p>{example.description}</p>
-  <div class="library-example"><CodeBlock code={example.code} lang="csharp"/><img class="paper" src={Astro.props.image} alt={example.alt}/></div>
+  <div class="library-example"><CodeBlock copy code={example.code} lang="csharp"/><img class="paper" src={Astro.props.image} alt={example.alt}/></div>
   <a class="button secondary" href={base+guidePath(slug,example.next)}>Your first diagram, step by step</a>
   <h2 id="packages">Packages</h2><p>Choose a package to open its guide. {library.types.length>0&&<a href={base+referencePath(slug,'packages')}>Browse the API by package</a>}</p>
   <div class="cards library-packages">{library.packages.map(item=><a class="card" href={base+guidePath(slug,item.page)}><h3>{item.name}</h3><p>{item.text}</p></a>)}</div>

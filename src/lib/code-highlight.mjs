@@ -12,9 +12,10 @@ export function codeLanguage(value) {
 }
 
 // Release refreshes can run against an older published stylesheet.
-export function highlightCode(value,language='powershell',{compact=false}={}) {
+export function highlightCode(value,language='powershell',{compact=false,copy=false}={}) {
   return highlighter.codeToHtml(String(value??''),{
     lang:codeLanguage(language),
+    transformers:copy?[{pre(node){node.properties['data-copy-example']='';}}]:[],
     themes:compact?{l:'github-light',d:'github-dark'}:{light:'github-light',dark:'github-dark'},
     cssVariablePrefix:compact?'--s-':'--shiki-',
     mergeSameStyleTokens:true,

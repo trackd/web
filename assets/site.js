@@ -1,5 +1,35 @@
 import {searchEntries} from './search-query.mjs';
 
+for(const block of document.querySelectorAll('pre[data-copy-example]')){
+  const code=block.querySelector('code');
+  if(!code?.textContent.trim())continue;
+  const wrapper=document.createElement('div');
+  wrapper.className='code-example';
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='copy-code';
+  button.title='Copy to clipboard';
+  button.setAttribute('aria-label',button.title);
+  button.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>';
+  const status=document.createElement('span');
+  status.className='copy-status';
+  status.setAttribute('role','status');
+  block.replaceWith(wrapper);
+  wrapper.append(block,button,status);
+  let reset;
+  button.addEventListener('click',async()=>{
+    clearTimeout(reset);
+    try{
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent='Copied';
+    }catch{
+      window.getSelection()?.selectAllChildren(code);
+      status.textContent='Code selected. Copy manually.';
+    }
+    reset=setTimeout(()=>{status.textContent='';},2500);
+  });
+}
+
 const themeButton=document.querySelector('[data-theme-toggle]');
 const systemTheme=matchMedia('(prefers-color-scheme: light)');
 let explicitTheme=false;

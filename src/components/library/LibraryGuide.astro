@@ -4,7 +4,7 @@ import {libraryPath,guidePath,siteHtml,withoutTitle} from '../../lib/library.mjs
 // A page of a library's guide, from its Markdown file.
 const {library,page,file}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const html=withoutTitle(siteHtml(await file.compiledContent(),library.slug,base));
+const html=withoutTitle(siteHtml(await file.compiledContent(),library.slug,base,{guide:true}));
 const sections=file.getHeadings().filter(heading=>heading.depth===2).map(heading=>[heading.slug,heading.text]);
 const at=library.pages.findIndex(item=>item.slug===page.slug),before=library.pages[at-1],next=library.pages[at+1];
 ---

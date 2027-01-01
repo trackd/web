@@ -50,11 +50,11 @@ const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame rep
 <section class="recorded-example" id={embed||!showHeading?recordingAnchor(recording):undefined}>
 {!embed&&showHeading&&<><h3 id={recordingAnchor(recording)}>{recording.title??recording.id}</h3>{!information&&recording.description&&<p>{recording.description}</p>}</>}
   {!embed&&information&&<div class="example-information"><p>{information.useCase}</p><p>{information.whatToNotice}</p>{information.links?.map(link=><p><a href={link.url}>{link.label}</a></p>)}</div>}
-{!embed&&information?.followAlongCode&&<details><summary>Try the public-data example</summary><p>{information.prerequisites}</p><CodeBlock code={information.followAlongCode}/></details>}
+{!embed&&information?.followAlongCode&&<details><summary>Try the public-data example</summary><p>{information.prerequisites}</p><CodeBlock copy code={information.followAlongCode}/></details>}
 {meta.kind==='guarded-example'&&<p class="notice">The action is skipped in this example. No session is disconnected and no notification is sent.</p>}
 {meta.kind==='seeded-ui-replay'&&<p class="notice">This preview uses deterministic UI frames with sample data. It does not run the cmdlet or connect to a service.</p>}
 <div class="example">
-  {!embed&&<details><summary>{recording.sourceState==='legacy-current'?'Example source · saved separately from the recording':'Commands and setup'}</summary><CodeBlock code={source}/></details>}
+  {!embed&&<details><summary>{recording.sourceState==='legacy-current'?'Example source · saved separately from the recording':'Commands and setup'}</summary><CodeBlock copy code={source}/></details>}
   <div class="recording-slot" style={ratio?{'--recording-ratio':ratio}:undefined}>
     <div {...player} class:list={{recording:!addon}}>
       <button type="button" class="load-recording" aria-label="Play recording"></button>
@@ -73,5 +73,5 @@ const kind=recording.label??(meta.kind==='seeded-ui-replay'?'Seeded UI frame rep
     <a href={`${base}${recordingSharePath(module,recording)}`}>Example source</a>
   </div>}
 </div>
-{primary&&!embed&&hooks.map(hook=><details><summary>{hook.name} · setup and cleanup</summary><CodeBlock code={hook.source}/></details>)}
+{primary&&!embed&&hooks.map(hook=><details><summary>{hook.name} · setup and cleanup</summary><CodeBlock copy code={hook.source}/></details>)}
 </section>
