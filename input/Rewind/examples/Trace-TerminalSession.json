@@ -1,0 +1,40 @@
+{
+  "steps": [
+    {
+      "title": "Ask for the cursor position",
+      "command": [
+        "$run = Trace-TerminalSession -ScriptPath ./Probe.ps1 -Columns 64 -Rows 12 -NoShellIntegration",
+        "$run.Trace.Messages | Where-Object Operation -like 'CursorPosition*'"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Inspect the reply",
+      "command": [
+        "$reply = $run.Trace.Messages | Where-Object Operation -eq CursorPositionReport",
+        "$reply.Meaning",
+        "$reply.Hex"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Probe.ps1"
+  ],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "See what the terminal sends back",
+    "useCase": "Check how a program learns the terminal size when there is no visible console.",
+    "whatToNotice": "The query asks for the cursor position. Rewind reports row 4, column 12, and the trace shows the exact reply bytes.",
+    "id": "Trace-TerminalSession.showcase",
+    "dataSource": "synthetic",
+    "preview": {
+      "marker": "Inspect the reply"
+    }
+  }
+}

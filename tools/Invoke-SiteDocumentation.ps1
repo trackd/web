@@ -13,6 +13,7 @@ Root containing the exact demonstrated module artifacts and dependencies.
 .PARAMETER RecorderRoot
 Optional directory holding the pinned Rewind module folder;
 otherwise Rewind is imported from PSModulePath.
+For Rewind's own examples, the demonstrated package supplies the recorder.
 .PARAMETER Destination
 New output directory containing packages and coverage.json.
 .PARAMETER Module
@@ -86,7 +87,6 @@ try {
     if ($RecorderRoot) {
         $env:PSModulePath = (Resolve-Path -LiteralPath $RecorderRoot).Path + [IO.Path]::PathSeparator + $env:PSModulePath
     }
-    Import-Module Rewind -ErrorAction Stop
     function Resolve-ArtifactPath([string]$Path, [switch]$Contained) {
         $full = [IO.Path]::GetFullPath($Path, $artifactDirectory)
         if (-not $Contained) { return $full }
@@ -96,12 +96,38 @@ try {
         }
         $full
     }
+    # Rewind cannot load two builds of its own assemblies in one process.
+    $recorder = if ($entries.Count -eq 1 -and $entries[0].slug -ieq 'Rewind') {
+        Resolve-ArtifactPath $entries[0].modulePath -Contained
+    }
+    else {
+        'Rewind'
+    }
+    Import-Module $recorder -ErrorAction Stop
     $env:PSModulePath = $artifactDirectory + [IO.Path]::PathSeparator + $env:PSModulePath
     [void][IO.Directory]::CreateDirectory($outputDirectory)
     $coverage = [Collections.Generic.List[object]]::new()
     foreach ($entry in $entries) {
         $moduleFile = Resolve-ArtifactPath $entry.modulePath -Contained
         $moduleOutput = Join-Path $outputDirectory $entry.slug
+        if ($entry.slug -ieq 'Rewind' -and $entries.Count -gt 1) {
+            # A mixed plan already has the pinned recorder loaded. Isolate the
+            # self-recording so other modules still use the site pin.
+            $isolated = Join-Path $outputDirectory '.rewind-self'
+            $arguments = @('-NoProfile', '-NonInteractive', '-File', $PSCommandPath,
+                '-PlanPath', $planFile, '-ArtifactRoot', $artifactDirectory,
+                '-Destination', $isolated, '-Module', $entry.slug)
+            if ($RecordingPath) { $arguments += @('-RecordingPath', $RecordingPath) }
+            & (Get-Process -Id $PID).Path @arguments | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw 'Rewind self-recording failed.' }
+            $self = (Get-Content (Join-Path $isolated coverage.json) -Raw | ConvertFrom-Json)[0]
+            $source = Join-Path $isolated $entry.slug
+            Move-Item -LiteralPath $source -Destination $moduleOutput
+            $self.PackagePath = Join-Path $moduleOutput package
+            $self.CatalogPath = $self.CatalogPath.Replace($source, $moduleOutput)
+            $coverage.Add($self)
+            continue
+        }
         $helpPath = Join-Path $moduleOutput help
         $packagePath = Join-Path $moduleOutput package
         Export-RewindHelp -ModulePath $moduleFile -Destination $helpPath
@@ -175,8 +201,8 @@ try {
                 CatalogPath = $catalog
                 PackagePath = $packagePath
             })
-        ConvertTo-Json -InputObject @($coverage.ToArray()) -Depth 6 | Set-Content -LiteralPath (Join-Path $outputDirectory coverage.json)
     }
+    ConvertTo-Json -InputObject @($coverage.ToArray()) -Depth 6 | Set-Content -LiteralPath (Join-Path $outputDirectory coverage.json)
     $coverage.ToArray()
 }
 finally {

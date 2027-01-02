@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "title": "Read the example",
+      "command": "(Get-Content ./Inspect.json -Raw | ConvertFrom-Json).steps[0].command",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Prepare the recording",
+      "command": [
+        "$plan = Export-RewindExample ./Inspect.json -Destination ./plan -PassThru",
+        "Split-Path $plan.ManifestPath -Leaf",
+        "Get-ChildItem ./plan -Filter *.playbook.json -Name"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Inspect.json"
+  ],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Turn a playbook into a recording plan",
+    "useCase": "Review an example before running any of its commands.",
+    "whatToNotice": "Rewind prepares the manifest and playbook. The script has not run, and there is no cast yet.",
+    "id": "Export-RewindExample.showcase",
+    "dataSource": "synthetic"
+  }
+}

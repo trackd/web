@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "title": "Preview a new stream",
+      "command": [
+        "New-AsciinemaStream -Title \"Pairing on Atlas\" -Visibility Unlisted `",
+        "    -ServerUri https://casts.example.test -WhatIf"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Check the stream options",
+      "command": "Get-Command New-AsciinemaStream -Syntax",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Plan a live pairing session",
+    "useCase": "Preview creating an unlisted stream for a remote pairing session.",
+    "whatToNotice": "WhatIf shows the request without creating a stream. For a live run, share the viewer URL and keep the producer URI private.",
+    "id": "New-AsciinemaStream.showcase",
+    "dataSource": "synthetic"
+  }
+}

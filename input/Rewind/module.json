@@ -1,0 +1,23 @@
+{
+  "slug": "Rewind",
+  "name": "Rewind",
+  "package": "Rewind",
+  "firstVersion": "0.1.0",
+  "repository": "https://github.com/trackd/Rewind",
+  "tagline": "Record a terminal session, replay it and turn it into documentation.",
+  "description": "Capture a PowerShell command or a whole terminal session. Check what appeared on screen, trim the recording and publish a playable example with its code and output.",
+  "quickStartCommand": "Start-Recording",
+  "quickStart": "Import-Module Rewind\n$demo = Join-Path (Get-Module Rewind).ModuleBase examples/Show-Demo.ps1\n$build = Start-Recording ./build -ScriptPath $demo -Headless\nShow-Recording $build.Path",
+  "quickStartDescription": "Record and replay the build demo included with Rewind.",
+  "showcaseCommands": [
+    "Start-Recording",
+    "Export-Recording",
+    "Test-TerminalSession",
+    "Invoke-RewindDocs",
+    "Export-RewindSite",
+    "Trace-TerminalSession"
+  ],
+  "platforms": [
+    "Windows"
+  ]
+}

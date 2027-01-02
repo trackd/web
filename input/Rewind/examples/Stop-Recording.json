@@ -1,0 +1,40 @@
+{
+  "steps": [
+    {
+      "title": "Start a screen capture",
+      "command": "Start-Recording ./screen.cast -CurrentSession -ClearHost",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Show the build result",
+      "command": "./Build.ps1",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Save the final screen",
+      "command": [
+        "$screen = Stop-Recording",
+        "Split-Path $screen.Path -Leaf",
+        "(Get-Recording $screen.Path -Scan).EventCount"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Build.ps1"
+  ],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Finish a Windows screen capture",
+    "useCase": "Record just the part of an existing PowerShell session that shows the build result.",
+    "whatToNotice": "Stop-Recording closes the capture and returns the saved file. The event count shows how many screen updates it recorded.",
+    "id": "Stop-Recording.showcase",
+    "dataSource": "synthetic"
+  }
+}

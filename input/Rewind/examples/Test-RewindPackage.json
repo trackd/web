@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "title": "Verify the original",
+      "command": [
+        "$package = $docs.PackagePath",
+        "Test-RewindPackage $package -RequireComplete -Detailed"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Change a disposable copy",
+      "command": [
+        "Export-RewindPackage -Path $package -Destination ./copy",
+        "$cast = Get-Item ./copy/recordings/example.cast.zst",
+        "Add-Content $cast.FullName -Value \"changed\""
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Check it again",
+      "command": "Test-RewindPackage ./copy -Detailed",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Inspect.json"
+  ],
+  "setupScriptPath": "Prepare.ps1",
+  "documentation": {
+    "title": "Detect a changed recording",
+    "useCase": "Check the integrity of a documentation package before deploying a site.",
+    "whatToNotice": "The original package passes. Editing the recording breaks the file hash and the second check reports the change.",
+    "id": "Test-RewindPackage.showcase",
+    "dataSource": "synthetic"
+  }
+}

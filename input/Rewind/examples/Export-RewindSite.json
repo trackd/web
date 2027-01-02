@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "title": "Build an interactive reference",
+      "command": [
+        "Export-RewindSite -Path $docs.PackagePath -Destination ./reference",
+        "Get-ChildItem ./reference/player -Filter loader.js -Name"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Build Markdown for GitHub",
+      "command": [
+        "Export-RewindSite -Path $docs.PackagePath -Destination ./docs -Format Markdown -Playback WebP",
+        "Get-ChildItem ./docs/recordings -Name"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Inspect.json"
+  ],
+  "setupScriptPath": "Prepare.ps1",
+  "documentation": {
+    "title": "Publish one example two ways",
+    "useCase": "Use a single recording to build a reference page and a GitHub README example.",
+    "whatToNotice": "The interactive site ships the player. The Markdown export uses an animated WebP and a transcript.",
+    "id": "Export-RewindSite.showcase",
+    "dataSource": "synthetic",
+    "preview": {
+      "marker": "Build Markdown for GitHub"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "title": "Check the source",
+      "command": [
+        "$cast = Join-Path (Get-Module Rewind).ModuleBase examples/demo.cast",
+        "$info = Get-Recording $cast -Scan",
+        "\"$($info.MarkerCount) chapters in $([math]::Round($info.DurationSeconds, 2)) seconds\""
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Export the last chapter",
+      "command": [
+        "Export-Recording $cast ./result.webp -StartAtMarker Result",
+        "\"result.webp  |  $((Get-Item ./result.webp).Length) bytes\""
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Turn one chapter into a WebP",
+    "useCase": "Share the result of a build as a short animation in a README.",
+    "whatToNotice": "The Result marker sets the start of the clip. The WebP can play in a browser without a script.",
+    "id": "Export-Recording.showcase",
+    "dataSource": "synthetic",
+    "preview": {
+      "marker": "Export the last chapter"
+    }
+  }
+}

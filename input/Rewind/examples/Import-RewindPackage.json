@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "title": "Inspect the package",
+      "command": "Get-ChildItem \"$($docs.PackagePath)/recordings\" -Name",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Restore the cache",
+      "command": [
+        "Import-RewindPackage $docs.PackagePath -Destination ./cache",
+        "Get-ChildItem ./cache -File -Name"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Inspect.json"
+  ],
+  "setupScriptPath": "Prepare.ps1",
+  "documentation": {
+    "title": "Restore a recording cache",
+    "useCase": "Resume work on a site from its last reviewed package.",
+    "whatToNotice": "The recordings return to the cache without running the original commands.",
+    "id": "Import-RewindPackage.showcase",
+    "dataSource": "synthetic"
+  }
+}

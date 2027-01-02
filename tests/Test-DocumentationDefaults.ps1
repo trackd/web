@@ -19,7 +19,9 @@ Uses a local synthetic module; no downloads or publication.
 param([Parameter(Mandatory)][string]$RecorderRoot)
 $ErrorActionPreference = 'Stop'
 $siteRoot = Split-Path $PSScriptRoot -Parent
-$schema = Get-Content -LiteralPath (Join-Path $RecorderRoot Rewind/schemas/docs/package-v3.schema.json) -Raw | ConvertFrom-Json
+$schemaFile = @(Get-ChildItem -LiteralPath (Join-Path $RecorderRoot Rewind/schemas) -Filter package-v3.schema.json -File -Recurse)
+if ($schemaFile.Count -ne 1) { throw 'Expected one Rewind v3 package schema.' }
+$schema = Get-Content -LiteralPath $schemaFile[0].FullName -Raw | ConvertFrom-Json
 $fields = $schema.properties.recordings.items.properties.metadata.properties
 $defaults = Get-Content -LiteralPath (Join-Path $siteRoot tools/recording-defaults-v3.json) -Raw | ConvertFrom-Json
 foreach ($field in $fields.PSObject.Properties) {

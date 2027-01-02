@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "title": "Choose the installed module",
+      "command": [
+        "$module = Join-Path (Get-Module Rewind).ModuleBase Rewind.psd1",
+        "Export-RewindHelp -ModulePath $module -Destination ./help"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Read the snapshot",
+      "command": [
+        "$source = Get-Content ./help/source.json -Raw | ConvertFrom-Json",
+        "\"$($source.module) $($source.version)  |  $($source.commands.Count) commands\"",
+        "$source.commands[0..3]"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Snapshot the commands in a module",
+    "useCase": "Save the help for a particular build before recording its examples.",
+    "whatToNotice": "The snapshot identifies the module version and lists the commands. You can review it without running the examples.",
+    "id": "Export-RewindHelp.showcase",
+    "dataSource": "synthetic"
+  }
+}

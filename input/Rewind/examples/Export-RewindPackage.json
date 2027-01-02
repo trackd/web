@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "title": "Package the saved inputs",
+      "command": [
+        "Export-RewindPackage -ManifestPath $docs.ManifestPath -HelpPath $docs.HelpPath `",
+        "    -RecordingPath $docs.RecordingPath -Destination ./release"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Verify the release",
+      "command": "Test-RewindPackage ./release -Detailed",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Inspect.json"
+  ],
+  "setupScriptPath": "Prepare.ps1",
+  "documentation": {
+    "title": "Package a reviewed recording",
+    "useCase": "Bundle an existing help snapshot and recording for a website build.",
+    "whatToNotice": "The export uses the saved capture. Check the new package before handing it to a site generator.",
+    "id": "Export-RewindPackage.showcase",
+    "dataSource": "synthetic"
+  }
+}

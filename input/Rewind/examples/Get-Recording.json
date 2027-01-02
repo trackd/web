@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "title": "Read the recording header",
+      "command": [
+        "$cast = Join-Path (Get-Module Rewind).ModuleBase examples/demo.cast",
+        "$header = Get-Recording $cast",
+        "\"$($header.Title)  |  $($header.Columns) × $($header.Rows)\""
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Scan the events",
+      "command": [
+        "$info = Get-Recording $cast -Scan",
+        "\"$($info.MarkerCount) chapters  |  $($info.Playback)  |  exit $($info.ExitCode)\"",
+        "\"Duration: $([math]::Round($info.DurationSeconds, 2)) seconds\""
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Inspect a build before sharing it",
+    "useCase": "Find the size, duration and exit code of a saved recording without replaying it.",
+    "whatToNotice": "The scan counts the chapter markers and reports the player the recording needs.",
+    "id": "Get-Recording.showcase",
+    "dataSource": "synthetic"
+  }
+}

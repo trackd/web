@@ -1,0 +1,37 @@
+{
+  "steps": [
+    {
+      "title": "Read the playbook",
+      "command": "(Get-Content ./Inspect.json -Raw | ConvertFrom-Json).steps[0].command",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Record the example",
+      "command": [
+        "$docs = Invoke-RewindDocs -PlaybookPath ./Inspect.json -Destination ./build -PassThru",
+        "$docs.Status",
+        "Get-ChildItem \"$($docs.PackagePath)/recordings\" -Name"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Inspect.json"
+  ],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Record a command from a playbook",
+    "useCase": "Build a documentation package for a single example that checks a terminal recording.",
+    "whatToNotice": "The package keeps the command, output and recording together. The check runs against the bundled demo.",
+    "id": "Invoke-RewindDocs.showcase",
+    "dataSource": "synthetic",
+    "preview": {
+      "marker": "Record the example"
+    }
+  }
+}

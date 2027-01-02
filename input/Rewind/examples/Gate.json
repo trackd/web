@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "scriptPath": "Ready.ps1",
+  "columns": 96,
+  "rows": 26,
+  "steps": [
+    {
+      "action": "WaitForSignal",
+      "signal": "ready",
+      "timeoutSeconds": 15
+    },
+    {
+      "action": "SendKey",
+      "key": "Enter"
+    }
+  ]
+}

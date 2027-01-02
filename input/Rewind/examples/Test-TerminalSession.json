@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "title": "Check the build result",
+      "command": [
+        "$cast = Join-Path (Get-Module Rewind).ModuleBase examples/demo.cast",
+        "Test-TerminalSession $cast -ContainsText 'Build complete' -ExpectedExitCode 0"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Ask for a line that never appeared",
+      "command": [
+        "Test-TerminalSession $cast -ContainsText 'Published' -ExpectedExitCode 0 -Detailed"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Check the final screen",
+    "useCase": "Catch a missing success message even when a build exits with code zero.",
+    "whatToNotice": "The first assertion passes. The second reports the missing text, and the exit code stays the same.",
+    "id": "Test-TerminalSession.showcase",
+    "dataSource": "synthetic",
+    "preview": {
+      "marker": "Ask for a line that never appeared"
+    }
+  }
+}

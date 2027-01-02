@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "module": "Rewind",
+  "commands": [
+    "Test-TerminalSession"
+  ],
+  "title": "Verify a finished build",
+  "steps": [
+    {
+      "title": "Check the build output",
+      "command": "$cast = Join-Path (Get-Module Rewind).ModuleBase examples/demo.cast\nTest-TerminalSession $cast -ContainsText 'Build complete' -ExpectedExitCode 0",
+      "holdMilliseconds": 900
+    }
+  ]
+}

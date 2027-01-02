@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "title": "Render the first frame",
+      "command": [
+        "\"Atlas  |  3 checks passed\"",
+        "Send-RewindSignal -Name Rendered"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Verify the signal",
+      "command": "Get-ChildItem $env:REWIND_SIGNAL_DIRECTORY -Filter *rendered* -Name",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Signal a completed render",
+    "useCase": "Let a documentation example know when the first frame is ready for interaction.",
+    "whatToNotice": "The signal file appears after the render. Use a distinct name for each phase of the example.",
+    "id": "Send-RewindSignal.showcase",
+    "dataSource": "synthetic"
+  }
+}

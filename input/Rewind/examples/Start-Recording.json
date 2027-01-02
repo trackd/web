@@ -1,0 +1,53 @@
+{
+  "steps": [
+    {
+      "title": "Record a plain build",
+      "command": [
+        "$options = @{ ScriptPath = './Build.ps1'; Columns = 96; Rows = 26; Headless = $true }",
+        "$plain = Start-Recording ./plain @options",
+        "$plain.Path | Split-Path -Leaf",
+        "Show-Recording $plain.Path"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Add a live status line",
+      "command": [
+        "$rich = Start-Recording ./rich @options -ArgumentList Status",
+        "$rich.Path | Split-Path -Leaf",
+        "Show-Recording $rich.Path"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Compare the recordings",
+      "command": [
+        "foreach ($file in $plain.Path, $rich.Path) {",
+        "    $info = Get-Recording $file -Scan",
+        "    \"$($info.ContainerFormat)  |  $($info.Playback)  |  exit $($info.ExitCode)\"",
+        "}"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Build.ps1"
+  ],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Choose a recording format by content",
+    "useCase": "Run the same build twice and let Rewind choose the file format for each recording.",
+    "whatToNotice": "The plain run saves a cast. The live status line at the bottom of the terminal needs a Rewind bundle. Both builds exit successfully.",
+    "id": "Start-Recording.showcase",
+    "dataSource": "synthetic",
+    "preview": {
+      "marker": "Compare the recordings"
+    }
+  }
+}

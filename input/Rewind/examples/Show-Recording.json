@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "title": "Play the original",
+      "command": [
+        "$mark = @{ TimeSeconds = 1; Label = 'Result' }",
+        "$build = Start-Recording ./build -ScriptPath ./Build.ps1 -Headless `",
+        "    -Columns 96 -Rows 26 -Marker $mark",
+        "Show-Recording $build.Path"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Jump to the result",
+      "command": "Show-Recording $build.Path -StartAtMarker Result -Speed 2",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Build.ps1"
+  ],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Replay a build at two speeds",
+    "useCase": "Use a marker to review the last part of a recorded build.",
+    "whatToNotice": "Rewind draws the earlier output immediately and starts timed playback at the Result marker.",
+    "id": "Show-Recording.showcase",
+    "dataSource": "synthetic"
+  }
+}

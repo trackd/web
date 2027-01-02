@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "title": "Check the readiness gate",
+      "command": "(Get-Content ./Gate.json -Raw | ConvertFrom-Json).steps",
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Run the producer",
+      "command": [
+        "$run = Start-Recording ./gated -PlaybookPath ./Gate.json -Headless",
+        "Show-Recording $run.Path"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [
+    "Gate.json",
+    "Ready.ps1"
+  ],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Release a waiting playbook",
+    "useCase": "Let a program signal readiness after it has painted its first frame.",
+    "whatToNotice": "The playbook waits for ready before sending Enter. The second line appears only after the program receives that key.",
+    "id": "Send-PlaybookSignal.showcase",
+    "dataSource": "synthetic"
+  }
+}

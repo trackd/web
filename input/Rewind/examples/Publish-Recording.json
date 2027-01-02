@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "title": "Review the output",
+      "command": [
+        "$cast = Join-Path (Get-Module Rewind).ModuleBase examples/demo.cast",
+        "Export-Recording $cast ./review -Format Review",
+        "Get-Content ./review/review.txt -Tail 5"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    },
+    {
+      "title": "Preview the upload",
+      "command": [
+        "Publish-Recording ./review/recording.cast -Title Atlas -Visibility Unlisted `",
+        "    -ServerUri https://casts.example.test -WhatIf"
+      ],
+      "holdMilliseconds": 2300,
+      "timeoutSeconds": 90
+    }
+  ],
+  "typingIntervalMilliseconds": 14,
+  "rows": 26,
+  "columns": 96,
+  "inputPaths": [],
+  "setupScriptPath": "dependency:Presentation/Initialize.ps1",
+  "documentation": {
+    "title": "Check an upload before sending it",
+    "useCase": "Review the build transcript and preview an unlisted upload.",
+    "whatToNotice": "The review contains the terminal output. WhatIf shows the intended upload without contacting the server.",
+    "id": "Publish-Recording.showcase",
+    "dataSource": "synthetic"
+  }
+}
