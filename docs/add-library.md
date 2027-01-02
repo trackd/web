@@ -90,9 +90,9 @@ update. Missing or inconsistent packages fail verification and the next
 hourly run retries. Run `./tests/Test-DiagrammaRelease.ps1` to check the
 selection logic offline.
 
-The library overview, guides and editor share `/lib/diagramma/`. The API
+The library overview and guides share `/lib/diagramma/`. The API
 reference at `/lib/diagramma/reference/` groups types by task, package and
-namespace. Use `/lib/diagramma/editor/` for links from the gallery.
+namespace. Use `/editor/` for links from the gallery.
 
 ## PowerShell help and recordings
 

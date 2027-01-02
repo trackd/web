@@ -109,8 +109,8 @@ Extract the artifact and serve its root directory over localhost.
 npx --yes http-server@14.1.1 . -p 4321
 ```
 
-Open `http://localhost:4321/fullscreen/designer/`. The designer is also
-included in published builds at `https://x64.se/fullscreen/designer/`.
+Open `http://localhost:4321/designer/`. The designer is also
+included in published builds at `https://x64.se/designer/`.
 
 The preview draws fullscreen's terminal cells in the browser. Enable **Interact**
 and click the preview to use its controls. Press Escape to return to layout
@@ -136,6 +136,6 @@ $env:FULLSCREEN_DESIGNER_DIST = (Resolve-Path ../fullscreen/src/fullscreen.Desig
 npm run dev
 ```
 
-Open /fullscreen/designer/ on the local site. The same environment variable
+Open /designer/ on the local site. The same environment variable
 includes the designer in a static build. Select Layout JSON to copy the layout
 for Show-TuiDesigner, or use Copy PowerShell to take the generated script.

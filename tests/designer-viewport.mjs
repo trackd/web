@@ -13,7 +13,9 @@ test('wide designer presets fit the web workspace on large monitors', { timeout:
   const page = await openBrowser(t, origin);
   reportDesignerErrors(page,origin);
   await page.setViewportSize({ width: 2560, height: 1440 });
-  await page.goto(origin + '/fullscreen/designer/');
+  const suffix = '?key=a%2Bb&key=c+d#view%2F1';
+  await page.goto(origin + '/fullscreen/designer/' + suffix);
+  await page.waitForURL(url => url.href === origin + '/designer/' + suffix);
   const designer = page.frameLocator('iframe[title="fullscreen Designer workspace" i]');
   const frame = designer.locator('.terminal-frame');
   const stage = designer.locator('.stage');

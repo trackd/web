@@ -5,8 +5,17 @@ import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {prepareReleaseRefresh,refreshReleaseSite,siteHashes} from '../src/lib/release-refresh.mjs';
 import {releaseCacheSignature} from '../src/lib/release-data.mjs';
+import {releaseTitle} from '../src/lib/release-render.mjs';
 
 const module={slug:'Alpha',name:'Alpha',repository:'https://github.com/trackd/Alpha',path:'/Alpha',version:'1.0'};
+test('release titles keep the project name once and distinguish similar prefixes',()=>{
+  assert.equal(releaseTitle(module,{name:'alpha 1.0'}),'alpha 1.0');
+  assert.equal(releaseTitle(module,{name:'Introducing Alpha 1.0'}),'Introducing Alpha 1.0');
+  assert.equal(releaseTitle({name:'A.B'},{name:'v2 (A.B)'}),'v2 (A.B)');
+  assert.equal(releaseTitle({name:'A.B'},{name:'AxB integration'}),'A.B AxB integration');
+  assert.equal(releaseTitle(module,{name:'v1.0'}),'Alpha v1.0');
+  assert.equal(releaseTitle(module,{name:'Alphabet support'}),'Alpha Alphabet support');
+});
 const release=(tag,body='Initial notes')=>({tag,name:tag,published:'2026-12-16T10:00:00Z',prerelease:false,body,text:body,html:`<h2>${body}</h2><ul><li>Change</li></ul>`,url:`https://github.com/trackd/Alpha/releases/tag/${tag}`});
 function fixture(t) {
   const root=mkdtempSync(join(tmpdir(),'release-refresh-'));
@@ -23,7 +32,7 @@ function fixture(t) {
   write('sitemap.xml','<urlset><url><loc>https://example.test/nested/Alpha/releases/v1/</loc></url><url><loc>https://example.test/nested/Alpha/cmdlets/get-alpha/</loc></url></urlset>');
   write('release-refresh.json',JSON.stringify({version:2,sourceCommit:'a'.repeat(40),origin:site.url,base:site.basePath,title:site.title,description:site.description,modules:[module],posts:site.posts,lists:site.modules.map(item=>({slug:item.slug,path:item.path.replace(/^\//,'')+'/releases/index.html'})),releasePaths:['Alpha/releases/v1/index.html'],signature:releaseCacheSignature(initial)}));
   write('documentation/Alpha/recordings/example.cast.zst',Buffer.from([0,255,42,128]));
-  write('assets/player/addon.js','pinned-player');write('fullscreen/designer/app.wasm',Buffer.from([1,2,3]));
+  write('assets/player/addon.js','pinned-player');write('designer/app.wasm',Buffer.from([1,2,3]));
   write('Alpha/cmdlets/get-alpha/index.html','command help');
   prepareReleaseRefresh(root);
   return {root,initial,write,read:path=>readFileSync(join(root,path),'utf8')};
@@ -36,6 +45,7 @@ test('unchanged release data leaves every deployed byte untouched',t=>{
 test('new and edited releases refresh real pages, lists, Notes, feeds and sitemap while preserving docs and binaries',t=>{
   const f=fixture(t),before=siteHashes(f.root);
   const edited=release('v1','Corrected notes');
+  edited.name='Alpha 1.0';
   const added=release('v2');added.name='Version "2" <unsafe>';added.html='<h2>New version</h2><script>evil()</script><a href="javascript:evil()">bad</a><ul><li>Fixed</li></ul>';
   refreshReleaseSite(f.root,[{module,release:edited},{module,release:added}]);
   const page=f.read('Alpha/releases/v2/index.html');
@@ -44,9 +54,13 @@ test('new and edited releases refresh real pages, lists, Notes, feeds and sitema
   assert.ok(page.includes('https://example.test/nested/Alpha/releases/v2/'));
   assert.doesNotMatch(page,/evil\(|data-release-page|data-release-fallback/);
   assert.ok(f.read('Alpha/releases/v1/index.html').includes('Corrected notes'));
+  for(const path of ['Alpha/releases/v1/index.html','notes/index.html','notes/feed.xml']){
+    assert.match(f.read(path),/>Alpha 1\.0(?: ·|<)/);
+    assert.doesNotMatch(f.read(path),/Alpha Alpha/);
+  }
   for(const path of ['Alpha/releases/index.html','notes/index.html','notes/feed.xml','blog/feed.xml','sitemap.xml'])assert.ok(f.read(path).includes('/nested/Alpha/releases/v2/'),path);
   const after=siteHashes(f.root);
-  for(const path of ['documentation/Alpha/recordings/example.cast.zst','assets/player/addon.js','fullscreen/designer/app.wasm','Alpha/cmdlets/get-alpha/index.html'])assert.equal(before.get(path),after.get(path),path);
+  for(const path of ['documentation/Alpha/recordings/example.cast.zst','assets/player/addon.js','designer/app.wasm','Alpha/cmdlets/get-alpha/index.html'])assert.equal(before.get(path),after.get(path),path);
 });
 test('deleted and unpublished releases disappear without removing fixed sitemap entries',t=>{
   const f=fixture(t);

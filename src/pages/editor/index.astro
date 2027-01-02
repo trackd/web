@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {editorPath,libraries} from '../../lib/library.mjs';
+const editor=libraries().find(item=>item.slug==='diagramma'&&item.hasEditor);
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const title='Diagramma live editor';
+---
+<SiteLayout title={title} description="Write, draw and export Mermaid diagrams in your browser. Nothing is uploaded." workspace>
+  <h1 class="editor-heading">{title}</h1>
+  {editor ? <iframe class="editor-workspace" src={base+editorPath(editor.slug)+'app.html'} title={title+' workspace'} allow="clipboard-read; clipboard-write"></iframe>
+    : <p>The editor is unavailable in this build.</p>}
+</SiteLayout>
+<style is:global>
+  .frame.workspace-frame { max-width: none; padding: 0; }
+  .editor-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .editor-workspace { display: block; width: 100%; height: calc(100dvh - 74px); border: 0; }
+  @media (max-width: 760px) { .editor-workspace { height: calc(100dvh - 64px); } }
+  @media (max-width: 520px) { .editor-workspace { height: calc(100dvh - 85px); } }
+</style>

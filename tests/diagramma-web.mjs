@@ -17,7 +17,7 @@ test('Diagramma guide, API and live editor open from the site', {timeout:60000},
     assert.ok(await page.locator('header').evaluate(el=>el.scrollWidth<=el.clientWidth),String(width));
   }
   await nav.getByRole('link',{name:'Editor',exact:true}).click();
-  assert.equal(new URL(page.url()).pathname,'/lib/diagramma/editor/');
+  assert.equal(new URL(page.url()).pathname,'/editor/');
   assert.equal(await nav.getByRole('link',{name:'Editor',exact:true}).getAttribute('aria-current'),'page');
   await page.setViewportSize({width:390,height:844});
   await page.locator('[data-mobile-navigation] > summary').click();
@@ -66,8 +66,14 @@ test('Diagramma guide, API and live editor open from the site', {timeout:60000},
   await editor.locator('html[data-ready]').waitFor({state:'attached'});
   const source='flowchart LR\n  VerifyStart --> VerifyEnd';
   const hash=deflateRawSync(source).toString('base64url');
-  await page.goto(origin+'/lib/diagramma/editor/#d='+hash);
+  const suffix='?key=a%2Bb&key=c+d#d='+hash;
+  // The editor removes the fragment from history as soon as it imports the document.
+  const redirected=page.waitForURL(url=>url.href===origin+'/editor/'+suffix,{waitUntil:'commit'});
+  await page.goto(origin+'/lib/diagramma/editor/'+suffix,{waitUntil:'commit'});
+  await redirected;
   await editor.locator('.drawing-holder svg text').filter({hasText:'VerifyEnd'}).first().waitFor();
+  const shared=await editor.locator('diagramma-editor').evaluate(element=>element.toLink(element.value));
+  assert.ok(shared.startsWith(origin+'/editor/#d='),shared);
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

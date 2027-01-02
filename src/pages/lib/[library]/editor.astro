@@ -1,20 +1,8 @@
 ---
-import SiteLayout from '../../../layouts/SiteLayout.astro';
+import WorkspaceRedirect from '../../../components/WorkspaceRedirect.astro';
 import {editorPath,libraries} from '../../../lib/library.mjs';
 export function getStaticPaths() {
-  return libraries().filter(item=>item.hasEditor).map(item=>({params:{library:item.slug},props:{name:item.name}}));
+  return libraries().filter(item=>item.slug==='diagramma'&&item.hasEditor).map(item=>({params:{library:item.slug},props:{name:item.name}}));
 }
-const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const title=Astro.props.name+' live editor';
 ---
-<SiteLayout title={title} description="Write, draw and export Mermaid diagrams in your browser. Nothing is uploaded." workspace>
-  <h1 class="editor-heading">{title}</h1>
-  <iframe class="editor-workspace" src={base+editorPath(Astro.params.library)+'app.html'} title={title+' workspace'} allow="clipboard-read; clipboard-write"></iframe>
-</SiteLayout>
-<style is:global>
-  .frame.workspace-frame { max-width: none; padding: 0; }
-  .editor-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .editor-workspace { display: block; width: 100%; height: calc(100dvh - 74px); border: 0; }
-  @media (max-width: 760px) { .editor-workspace { height: calc(100dvh - 64px); } }
-  @media (max-width: 520px) { .editor-workspace { height: calc(100dvh - 85px); } }
-</style>
+<WorkspaceRedirect path={editorPath(Astro.params.library)} title={Astro.props.name+' live editor'} />

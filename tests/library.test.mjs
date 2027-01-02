@@ -7,7 +7,9 @@ test('Diagramma keeps the module root and groups its .NET packages under lib',()
   const config=JSON.parse(readFileSync('content/libraries/diagramma.json','utf8'));
   assert.equal(config.module,'Diagramma');
   assert.equal(guidePath(config.slug),'/lib/diagramma/');
-  assert.equal(editorPath(config.slug),'/lib/diagramma/editor/');
+  assert.equal(editorPath(config.slug),'/editor/');
+  assert.equal(siteHtml('<a href="https://x64.se/lib/diagramma/editor/?a=1#d=abc">Open</a>',config.slug,'/docs'),
+    '<a href="/docs/editor/?a=1#d=abc">Open</a>');
   assert.equal(packagePath(config.slug,'Diagramma.Blazor'),'/lib/diagramma/reference/packages/#diagramma.blazor');
 });
 
@@ -42,8 +44,8 @@ for(const it of libraries()) {
   test(`${slug}: no two pages have one address, and the live editor's is free`,()=>{
     const paths=libraryPages(it).map(page=>page.path);
     assert.equal(new Set(paths.map(path=>path.toLowerCase())).size,paths.length);
-    assert.equal(paths.includes(`/lib/${slug}/editor/`),it.hasEditor);
-    assert.ok(paths.every(path=>path.startsWith(`/lib/${slug}/`)));
+    assert.equal(paths.includes(editorPath(slug)),it.hasEditor);
+    assert.ok(paths.every(path=>path===editorPath(slug)||path.startsWith(`/lib/${slug}/`)));
   });
 }
 

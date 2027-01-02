@@ -184,7 +184,7 @@ jobs:
         shell: pwsh -NoProfile -File {0}
         run: |
           foreach ($designerFile in 'index.html', 'app.html', 'designer-logo.png', 'app.mjs', 'browser/Designer.wasm') {
-            if (-not (Test-Path -LiteralPath "./output/site/fullscreen/designer/$designerFile" -PathType Leaf)) {
+            if (-not (Test-Path -LiteralPath "./output/site/designer/$designerFile" -PathType Leaf)) {
               throw "The built site is missing fullscreen Designer file '$designerFile'."
             }
           }

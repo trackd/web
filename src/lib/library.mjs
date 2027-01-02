@@ -76,7 +76,7 @@ export const anchorOf=text=>text.toLowerCase().replaceAll(' ','-');
 
 export const routes={guide:slug=>slug==='editor'?'editor-guide':slug,type:slug=>`reference/${slug}`};
 export const libraryPath=slug=>`/lib/${slug}/`;
-export const editorPath=slug=>libraryPath(slug)+'editor/';
+export const editorPath=slug=>slug==='diagramma'?'/editor/':libraryPath(slug)+'editor/';
 export const directoryPage={path:'/lib/',title:'.NET libraries',summary:'Browse NuGet packages, C# guides and API references.'};
 export function libraryIndex(){
   const items=libraries();
@@ -104,6 +104,7 @@ export const packagePath=(slug,name)=>referencePath(slug,'packages')+'#'+anchorO
 /** The HTML of a page with the site's addresses and its colours for code. */
 export function siteHtml(html,slug,base,{inReference=false,guide=false}={}) {
   return html
+    .replaceAll('href="https://x64.se/lib/diagramma/editor/','href="'+base+editorPath('diagramma'))
     .replace(/<pre><code(?: class="language-([\w-]+)")?>([\s\S]*?)<\/code><\/pre>/g,(_,language,code)=>{
       const block=highlightCode(decodeHTML(code).replace(/\n$/,''),language??'shellscript',{compact:true,copy:guide&&language!=='text'});
       return language==='text'?`<div class="text-drawing">${block}</div>`:block;

@@ -12,7 +12,7 @@ const availableLibraries=libraries();
 const relatedLibrary=module&&availableLibraries.find(item=>item.module===module.slug);
 const editor=availableLibraries.find(item=>item.slug==='diagramma'&&item.hasEditor);
 const editorUrl=editor&&href(editorPath(editor.slug));
-const designerPath=href('/fullscreen/designer/');
+const designerPath=href('/designer/');
 const aboutPath=href('/about/');
 const navigation=[
   {label:'Projects',path:href('/')},

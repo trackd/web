@@ -6,7 +6,7 @@ import {querySelector} from 'ultrahtml/selector';
 import {releasePagePath} from './releases-api.mjs';
 import {cachedReleaseHtml} from './release-html.mjs';
 import {releaseCacheSignature} from './release-data.mjs';
-import {releaseArticle,releaseList,noteCards,notesFeed,escape} from './release-render.mjs';
+import {releaseTitle,releaseArticle,releaseList,noteCards,notesFeed,escape} from './release-render.mjs';
 import {writeSearchIndex} from './site-search.mjs';
 
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
@@ -68,7 +68,7 @@ export function refreshReleaseSite(root,records,{force=false}={}) {
   const releasePaths=[];
   for(const {module,release} of records) {
     const path=releasePagePath(module,release.tag),file=pageFile(path);
-    const doc=page(manifest.template,`${module.name} ${release.name} · ${manifest.title}`,`Release notes for ${module.name} ${release.tag}.`,new URL(base+path,origin).href);
+    const doc=page(manifest.template,`${releaseTitle(module,release)} · ${manifest.title}`,`Release notes for ${module.name} ${release.tag}.`,new URL(base+path,origin).href);
     replace(doc,'[data-refresh-release]',releaseArticle(module,release,base));
     write(root,file,renderSync(doc));releasePaths.push(file);
   }

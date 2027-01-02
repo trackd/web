@@ -66,7 +66,7 @@ test('trackd/web navigation opens the embedded WASM designer', { timeout: 60000 
 
     for (const route of ['/fullscreen/', '/fullscreen/cmdlets/show-tuidesigner/']) {
         await page.goto(origin + route);
-        assert.equal(await page.getByRole('link', { name: 'Open browser designer', exact: true }).getAttribute('href'), '/fullscreen/designer/');
+        assert.equal(await page.getByRole('link', { name: 'Open browser designer', exact: true }).getAttribute('href'), '/designer/');
     }
 });
 

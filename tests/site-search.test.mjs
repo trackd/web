@@ -14,8 +14,8 @@ test('indexes current and archived pages without navigation or embeds',t=>{
   write('Sixel/versions/1.0/cmdlets/show-image/index.html','<main><h1>Show-Image</h1><p>Render pixels</p></main>');
   write('Sixel/cmdlets/show-image/index.html','<main><h1>Show-Image</h1><p>Render pixels</p></main>');
   write('Sixel/releases/v1/index.html','<main><h1>Release v1</h1><p>Published notes</p></main>');
-  write('fullscreen/designer/index.html','<main><h1>fullscreen Designer</h1><iframe title="Designer workspace"></iframe></main>');
-  write('fullscreen/designer/app.html','<html>Designer bundle</html>');
+  write('designer/index.html','<main><h1>fullscreen Designer</h1><iframe title="Designer workspace"></iframe></main>');
+  write('designer/app.html','<html>Designer bundle</html>');
   write('Sixel/cmdlets/show-image/embed/index.html','<main><h1>Duplicate embed</h1></main>');
   write('assets/example/index.html','<main><h1>Asset</h1></main>');
   const entries=writeSearchIndex(root,'/docs');
@@ -23,11 +23,11 @@ test('indexes current and archived pages without navigation or embeds',t=>{
   assert.deepEqual(entries.find(entry=>entry.url==='/docs/'),{title:'Home & projects',url:'/docs/',body:'Home & projects Terminal images'});
   assert.ok(entries.some(entry=>entry.url==='/docs/Sixel/cmdlets/show-image/'&&entry.body.includes('Render pixels')));
   assert.ok(entries.some(entry=>entry.url==='/docs/Sixel/releases/v1/'));
-  assert.ok(entries.some(entry=>entry.url==='/docs/fullscreen/designer/'&&entry.title==='fullscreen Designer'));
+  assert.ok(entries.some(entry=>entry.url==='/docs/designer/'&&entry.title==='fullscreen Designer'));
   assert.ok(entries.some(entry=>entry.url.includes('/versions/')));
   assert.deepEqual(JSON.parse(readFileSync(join(root,'search-index.json'),'utf8')),entries);
-  rmSync(join(root,'fullscreen/designer/app.html'));
-  assert.ok(!writeSearchIndex(root,'/docs').some(entry=>entry.url==='/docs/fullscreen/designer/'));
+  rmSync(join(root,'designer/app.html'));
+  assert.ok(!writeSearchIndex(root,'/docs').some(entry=>entry.url==='/docs/designer/'));
 });
 
 test('development index includes commands and omits draft notes',()=>{
@@ -54,8 +54,8 @@ test('selects stable and prerelease versions in version order',()=>{
 });
 test('only includes the Designer in the development index when available',()=>{
   const site={description:'Docs',modules:[],snapshots:[],posts:[]};
-  assert.ok(!catalogSearchIndex(site).some(entry=>entry.url==='/fullscreen/designer/'));
-  assert.ok(catalogSearchIndex(site,'/docs',{designer:true}).some(entry=>entry.url==='/docs/fullscreen/designer/'));
+  assert.ok(!catalogSearchIndex(site).some(entry=>entry.url==='/designer/'));
+  assert.ok(catalogSearchIndex(site,'/docs',{designer:true}).some(entry=>entry.url==='/docs/designer/'));
 });
 
 test('development index includes the Diagramma guide',()=>{

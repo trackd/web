@@ -36,11 +36,11 @@ export default defineConfig({
           if(!['index.html','app.mjs','browser/Designer.wasm'].every(file=>existsSync(join(published,file)))) {
             throw new Error('FULLSCREEN_DESIGNER_DIST must point to the published fullscreen Designer wwwroot.');
           }
-          const target='./.generated/public/fullscreen/designer';
+          const target='./.generated/public/designer';
           cpSync(published,target,{recursive:true});
           cpSync(resolve("src/assets/fullscreen-designer.png"),join(target,"designer-logo.png"));
           const index=join(target,'index.html');
-          const canonical=new URL(base.replace(/\/$/,'')+'/fullscreen/designer/',origin).href;
+          const canonical=new URL(base.replace(/\/$/,'')+'/designer/',origin).href;
           const html=readFileSync(index,'utf8');
           const assets=base.replace(/\/$/,'')+'/assets';
           writeFileSync(join(target,'app.html'),html.replace('</head>',[
@@ -58,10 +58,10 @@ export default defineConfig({
           if(!['index.html','app.mjs','element/browser/Editor.wasm'].every(file=>existsSync(join(published,file)))) {
             throw new Error('DIAGRAMMA_EDITOR_DIST must point to the published wwwroot of the Diagramma editor.');
           }
-          const target='./.generated/public/lib/diagramma/editor';
+          const target='./.generated/public/editor';
           cpSync(published,target,{recursive:true});
           const index=join(target,'index.html');
-          const canonical=new URL(base.replace(/\/$/,'')+'/lib/diagramma/editor/',origin).href;
+          const canonical=new URL(base.replace(/\/$/,'')+'/editor/',origin).href;
           const assets=base.replace(/\/$/,'')+'/assets';
           writeFileSync(join(target,'app.html'),readFileSync(index,'utf8').replace('</head>',[
             `  <link rel="canonical" href="${canonical}">`,

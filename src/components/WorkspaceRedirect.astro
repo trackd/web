@@ -1,0 +1,23 @@
+---
+const {path,title}=Astro.props;
+const target=import.meta.env.BASE_URL.replace(/\/$/,'')+path;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target,Astro.site??Astro.url)} />
+    <noscript><meta http-equiv="refresh" content={'0;url='+target} /></noscript>
+  </head>
+  <body>
+    <a id="workspace" href={target}>Open {title}</a>
+    <script is:inline>
+      // The shared document lives in the fragment, which never reaches GitHub Pages.
+      const link = document.getElementById('workspace');
+      link.href += location.search + location.hash;
+      location.replace(link.href);
+    </script>
+  </body>
+</html>
